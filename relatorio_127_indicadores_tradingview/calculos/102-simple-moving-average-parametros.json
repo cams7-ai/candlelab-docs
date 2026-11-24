@@ -1,0 +1,1 @@
+{"id":102,"name":"Simple moving average","configuration":"Média aritmética dos últimos20 fechamentos.","specific":{},"levels":[],"units":"Preço (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

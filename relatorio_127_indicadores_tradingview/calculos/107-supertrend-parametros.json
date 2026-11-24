@@ -1,0 +1,1 @@
+{"id":107,"name":"Supertrend","configuration":"ATR10 de Wilder; multiplicador3; continuidade das bandas e estado recursivo.","specific":{},"levels":[],"units":"Preço (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

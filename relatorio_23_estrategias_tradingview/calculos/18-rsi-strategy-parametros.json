@@ -1,0 +1,1 @@
+{"strategy":"RSI strategy","specific":{"length":14,"smoothing":"Wilder","oversold":30,"overbought":70},"common":"parametros_comuns.json","rules":["RSI14 Wilder; cruza acima30 para compra / abaixo70 para saída.","Mercado na abertura seguinte."]}

@@ -1,0 +1,1 @@
+{"strategy":"Two moving averages crossover","specific":{"fast_sma":9,"slow_sma":18},"common":"parametros_comuns.json","rules":["SMA9 cruza SMA18.","Mercado na abertura seguinte."]}

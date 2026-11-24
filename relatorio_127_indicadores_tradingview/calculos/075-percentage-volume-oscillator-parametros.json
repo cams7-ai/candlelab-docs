@@ -1,0 +1,1 @@
+{"id":75,"name":"Percentage volume oscillator","configuration":"Diferença percentual entre EMA12 e EMA26 do volume.","specific":{},"levels":[0],"units":"Variação relativa (%)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

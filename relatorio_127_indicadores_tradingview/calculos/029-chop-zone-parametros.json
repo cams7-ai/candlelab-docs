@@ -1,0 +1,1 @@
+{"id":29,"name":"Chop zone","configuration":"Mapa simplificado: ΔEMA34/ATR14; positivo>0,10, negativo<−0,10, neutro entre ambos.","specific":{"ema":34,"atr":14,"thresholds":[-0.1,0.1]},"levels":[],"units":"Inclinação / ATR","status":"adaptacao","common_parameters_file":"parametros_comuns.json"}

@@ -1,0 +1,1 @@
+{"strategy":"Price channel strategy","specific":{"length":20,"tick_offset":0},"common":"parametros_comuns.json","rules":["Canal20; stops no HH20/LL20, sem tick adicional.","Níveis conhecidos antes da barra; alcance é >= ou <=."]}

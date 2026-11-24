@@ -1,0 +1,1 @@
+{"id":112,"name":"Triple exponential moving average","configuration":"3 EMA1 - 3 EMA2 + EMA3; todas com período20.","specific":{},"levels":[],"units":"Preço (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

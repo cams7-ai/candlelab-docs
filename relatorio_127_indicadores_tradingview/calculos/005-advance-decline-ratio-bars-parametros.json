@@ -1,0 +1,1 @@
+{"id":5,"name":"Advance-decline ratio (bars)","configuration":"Janela 20; alta se C>O e baixa se C<O; dojis excluídos.","specific":{},"levels":[1],"units":"Razão","status":"calculado","common_parameters_file":"parametros_comuns.json"}

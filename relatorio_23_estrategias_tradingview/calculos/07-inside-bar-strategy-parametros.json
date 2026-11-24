@@ -1,0 +1,1 @@
+{"strategy":"Inside bar strategy","specific":{"strict_inside":true,"direction":"candle_body"},"common":"parametros_comuns.json","rules":["Inside estrito H<H anterior e L>L anterior; direção pela cor.","Mercado na abertura posterior ao fechamento do padrão."]}

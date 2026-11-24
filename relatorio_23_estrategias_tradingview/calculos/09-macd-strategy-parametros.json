@@ -1,0 +1,1 @@
+{"strategy":"MACD strategy","specific":{"fast":12,"slow":26,"signal":9,"signal_ma":"EMA","trigger":"histogram_zero_cross"},"common":"parametros_comuns.json","rules":["MACD12/26, sinalEMA9; histograma cruza zero.","Mercado na abertura seguinte."]}

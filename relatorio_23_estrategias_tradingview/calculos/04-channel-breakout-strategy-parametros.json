@@ -1,0 +1,1 @@
+{"strategy":"Channel breakout strategy","specific":{"length":5,"tick_offset":1},"common":"parametros_comuns.json","rules":["Canal5; stop HH5+0,01 / LL5−0,01.","Níveis calculados no fechamento anterior e atualizados a cada barra."]}

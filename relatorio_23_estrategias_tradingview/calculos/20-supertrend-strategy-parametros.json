@@ -1,0 +1,1 @@
+{"strategy":"Supertrend strategy","specific":{"atr_length":10,"factor":3,"smoothing":"Wilder"},"common":"parametros_comuns.json","rules":["Supertrend ATR10 Wilder, fator3; continuidade das bandas.","Mudança de estado confirmada no fechamento; mercado na abertura seguinte."]}

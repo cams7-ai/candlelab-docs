@@ -1,0 +1,1 @@
+{"strategy":"Pivot extension strategy","specific":{"left_bars":4,"right_bars":2,"trigger":"pivot_confirmation"},"common":"parametros_comuns.json","rules":["Pivôs4 barras à esquerda e2à direita; fundo compra, topo vende.","Mercado somente após fechamento da confirmação; nunca no extremo passado."]}

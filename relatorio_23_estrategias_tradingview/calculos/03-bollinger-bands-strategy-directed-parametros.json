@@ -1,0 +1,1 @@
+{"strategy":"Bollinger Bands strategy directed","specific":{"length":20,"stddev_ddof":0,"stddev_multiplier":2,"direction":1},"common":"parametros_comuns.json","rules":["Mesmo cálculo de Bollinger; direção somente comprada.","No Spot, mesma execução da 02; as duas ficam iguais nesta adaptação."]}

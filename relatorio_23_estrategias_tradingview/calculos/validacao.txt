@@ -1,0 +1,26 @@
+OK 01: ledger, custos, exemplos e busca trimestral
+OK 02: ledger, custos, exemplos e busca trimestral
+OK 03: ledger, custos, exemplos e busca trimestral
+OK 04: ledger, custos, exemplos e busca trimestral
+OK 05: ledger, custos, exemplos e busca trimestral
+OK 06: ledger, custos, exemplos e busca trimestral
+OK 07: ledger, custos, exemplos e busca trimestral
+OK 08: ledger, custos, exemplos e busca trimestral
+OK 09: ledger, custos, exemplos e busca trimestral
+OK 10: ledger, custos, exemplos e busca trimestral
+OK 11: ledger, custos, exemplos e busca trimestral
+OK 12: ledger, custos, exemplos e busca trimestral
+OK 13: ledger, custos, exemplos e busca trimestral
+OK 14: ledger, custos, exemplos e busca trimestral
+OK 15: ledger, custos, exemplos e busca trimestral
+OK 16: ledger, custos, exemplos e busca trimestral
+OK 17: ledger, custos, exemplos e busca trimestral
+OK 18: ledger, custos, exemplos e busca trimestral
+OK 19: ledger, custos, exemplos e busca trimestral
+OK 20: ledger, custos, exemplos e busca trimestral
+OK 21: ledger, custos, exemplos e busca trimestral
+OK 22: ledger, custos, exemplos e busca trimestral
+OK 23: ledger, custos, exemplos e busca trimestral
+OK: 81149 candles; 111 arquivos SHA-256; 23 estratégias; vínculos, cálculos, seleção e integridade.
+
+Testes do motor: causalidade dos indicadores e pivôs, sinal antes de execução, custos e PnL, invariância a mudanças futuras, stops opostos ambíguos, gaps e stop conservador no candle de entrada: OK.

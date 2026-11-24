@@ -1,0 +1,2766 @@
+{
+  "report": "relatorio_23_estrategias_tradingview.md",
+  "symbol": "BTCUSDT",
+  "interval": "1h",
+  "real_candles": 81149,
+  "strategy_count": 23,
+  "chart_count": 23,
+  "profitable_selected_examples": 22,
+  "no_profitable_example": [
+    "Greedy strategy"
+  ],
+  "historical_months_checksum_verified": 111,
+  "search": "independent fixed-calendar quarters, newest first; continuous-history backtest retained separately",
+  "artifacts": [
+    {
+      "path": "README.md",
+      "bytes": 1490,
+      "sha256": "ade048fb20d70a5f282a62304cbd4e047cfc1a8e10e9779765577a90f94104ea"
+    },
+    {
+      "path": "calculos/01-bar-up-down-strategy-busca.json",
+      "bytes": 1333,
+      "sha256": "2778992563d0a0648bba5bd03f2c4ca508cb51871081acce6e58b5f237cc396b"
+    },
+    {
+      "path": "calculos/01-bar-up-down-strategy-completo.json.gz",
+      "bytes": 1016772,
+      "sha256": "8f54cd5d8d3cdbf50ea8e8375d1f9cacf81dd0a3a2b1a94a47aafff6288e3786"
+    },
+    {
+      "path": "calculos/01-bar-up-down-strategy-operacoes.csv",
+      "bytes": 789241,
+      "sha256": "8ebab7bf5fcc571cb55a2a0cb339722f21820f0bae0c322393eec70ec771af20"
+    },
+    {
+      "path": "calculos/01-bar-up-down-strategy-parametros.json",
+      "bytes": 301,
+      "sha256": "dc06f9167563aee35fb54298d12c30e14fbad962164b1fbdcd60240c2bd100ea"
+    },
+    {
+      "path": "calculos/01-bar-up-down-strategy-patrimonio.csv.gz",
+      "bytes": 372405,
+      "sha256": "1999fb2e546f19d58b23d02fa5f16de8acf057ef1ce09590d15339292650a0f5"
+    },
+    {
+      "path": "calculos/02-bollinger-bands-strategy-busca.json",
+      "bytes": 1331,
+      "sha256": "2117c3de80484d28a7b4a5bafa90fb2292b75d0ae0490f4b55962e6a2e843f75"
+    },
+    {
+      "path": "calculos/02-bollinger-bands-strategy-completo.json.gz",
+      "bytes": 2173524,
+      "sha256": "a5b5280412480359e30f13095fa37199b423a28cd6a72de6beb177242b52f583"
+    },
+    {
+      "path": "calculos/02-bollinger-bands-strategy-operacoes.csv",
+      "bytes": 271306,
+      "sha256": "c5c76a138e2325a53d125dac2c525b4a4472f29268bdc1699adfbfb30f264dc8"
+    },
+    {
+      "path": "calculos/02-bollinger-bands-strategy-parametros.json",
+      "bytes": 300,
+      "sha256": "b499e3366dc30644e86085b12f3fe18f4abbde75736490fbf0a3372d711511cf"
+    },
+    {
+      "path": "calculos/02-bollinger-bands-strategy-patrimonio.csv.gz",
+      "bytes": 541177,
+      "sha256": "468d8ecf39e816bb0f87e744a1d64f8d3c4e668b066f3d8d27e8dc5aeda5a6aa"
+    },
+    {
+      "path": "calculos/03-bollinger-bands-strategy-directed-busca.json",
+      "bytes": 1349,
+      "sha256": "8b87e8699824c80d52998049434fea5d052f9d1497d5c0f3b50e1c05eaae15f7"
+    },
+    {
+      "path": "calculos/03-bollinger-bands-strategy-directed-completo.json.gz",
+      "bytes": 2173552,
+      "sha256": "89326b0c19d1636727a7d46a7801653ee93b7b3fb774b542887d1a94ddaa5ca8"
+    },
+    {
+      "path": "calculos/03-bollinger-bands-strategy-directed-operacoes.csv",
+      "bytes": 271306,
+      "sha256": "c5c76a138e2325a53d125dac2c525b4a4472f29268bdc1699adfbfb30f264dc8"
+    },
+    {
+      "path": "calculos/03-bollinger-bands-strategy-directed-parametros.json",
+      "bytes": 303,
+      "sha256": "4bad0b3ca469e97c4357029fa815d88b113f197224b7b27274658355d65daabe"
+    },
+    {
+      "path": "calculos/03-bollinger-bands-strategy-directed-patrimonio.csv.gz",
+      "bytes": 541186,
+      "sha256": "f83631ad8aa1f5f235dd3e1b18e0f3449a2856180c0abe92a297d4d2f7832719"
+    },
+    {
+      "path": "calculos/04-channel-breakout-strategy-busca.json",
+      "bytes": 1332,
+      "sha256": "534231a31d28dc0e9b9cbdc96ed4e61c7d0c07ec29dcb9bc649c46a0a1f410c4"
+    },
+    {
+      "path": "calculos/04-channel-breakout-strategy-completo.json.gz",
+      "bytes": 3434304,
+      "sha256": "4bc0aebcf32be6ade24351dc32372d9d36df817d4fb1a04065024230e7d1e6ec"
+    },
+    {
+      "path": "calculos/04-channel-breakout-strategy-operacoes.csv",
+      "bytes": 1099203,
+      "sha256": "32cde5616659377a1781fea208ff60265481494a5a4e84e3b51fd575ecbedac4"
+    },
+    {
+      "path": "calculos/04-channel-breakout-strategy-parametros.json",
+      "bytes": 234,
+      "sha256": "8197a68051acb495df9cd4c6e3277b6ca74e3f85d1382cadfc2cc49386afb5d7"
+    },
+    {
+      "path": "calculos/04-channel-breakout-strategy-patrimonio.csv.gz",
+      "bytes": 540186,
+      "sha256": "48dc74f764eda5fe922d1e666e9790c584ad15586dc96f8fddced1209e13df6d"
+    },
+    {
+      "path": "calculos/05-consecutive-up-down-strategy-busca.json",
+      "bytes": 1356,
+      "sha256": "c44d047a67fb4921711cc2e38cabba7ef85c5a50b11c1d35a3704d7624785c5c"
+    },
+    {
+      "path": "calculos/05-consecutive-up-down-strategy-completo.json.gz",
+      "bytes": 1218753,
+      "sha256": "41c0444908eb51e27a56bc1d2c91fc642d0e938c646a98d3309a14309624a7c4"
+    },
+    {
+      "path": "calculos/05-consecutive-up-down-strategy-operacoes.csv",
+      "bytes": 763203,
+      "sha256": "51fd1fba7768f2850a87c6d95ffb73c3a503a48a49d9e9708f504261dbcae9eb"
+    },
+    {
+      "path": "calculos/05-consecutive-up-down-strategy-parametros.json",
+      "bytes": 246,
+      "sha256": "7c15e5977d2b9960dd92c70399b9cf11c0afec6a2bf42cadd388402d0caac8fb"
+    },
+    {
+      "path": "calculos/05-consecutive-up-down-strategy-patrimonio.csv.gz",
+      "bytes": 600018,
+      "sha256": "8bed70bf4873e3c5a513a21a2326bbc0116ff6f4da5bfe851c5fc252707594a3"
+    },
+    {
+      "path": "calculos/06-greedy-strategy-busca.json",
+      "bytes": 7622,
+      "sha256": "bbf6aae0a72adfacd381f2504a1789100e598d99904153f174510ed5b5537bff"
+    },
+    {
+      "path": "calculos/06-greedy-strategy-completo.json.gz",
+      "bytes": 217772,
+      "sha256": "b4ee4bf654b26fd29e6663469fcb6b2c6d817a2207605ebfbca7f50e28012277"
+    },
+    {
+      "path": "calculos/06-greedy-strategy-operacoes.csv",
+      "bytes": 16949,
+      "sha256": "280bd68377bdd559e02913a9158626588ca6019c15e6bcce30ca3d57ed01beca"
+    },
+    {
+      "path": "calculos/06-greedy-strategy-parametros.json",
+      "bytes": 583,
+      "sha256": "2e6b24e5624c3e344339ca654512c700537d098771afcc4991ac38ecd13c6230"
+    },
+    {
+      "path": "calculos/06-greedy-strategy-patrimonio.csv.gz",
+      "bytes": 206216,
+      "sha256": "2156781840f7eb807a1897626a9751bd23beafb54e8f12ba5106a8f48ffdb638"
+    },
+    {
+      "path": "calculos/07-inside-bar-strategy-busca.json",
+      "bytes": 1334,
+      "sha256": "53cc755eea9297304c0aa64dd22c66d8703e5b9b8629b9d6ff088d4dd248c7a6"
+    },
+    {
+      "path": "calculos/07-inside-bar-strategy-completo.json.gz",
+      "bytes": 1380012,
+      "sha256": "c0a35d836def426b51567ee235edb2d8c89c2d01fff133943990ab56da7a3264"
+    },
+    {
+      "path": "calculos/07-inside-bar-strategy-operacoes.csv",
+      "bytes": 1097064,
+      "sha256": "82ceda29b19c8f04789f9977aeca367169b8182ec8bd46a798e19fbe9f5f5bf4"
+    },
+    {
+      "path": "calculos/07-inside-bar-strategy-parametros.json",
+      "bytes": 262,
+      "sha256": "e4e9c9ddec9a1a87ca1291be2c3d8e03395c01bb71022ea2b6529db92432e03c"
+    },
+    {
+      "path": "calculos/07-inside-bar-strategy-patrimonio.csv.gz",
+      "bytes": 604232,
+      "sha256": "f0e3a6064aaed39144cf8cef846ada89ede528ae27ba3737e7866eee20ace6fe"
+    },
+    {
+      "path": "calculos/08-keltner-channels-strategy-busca.json",
+      "bytes": 1340,
+      "sha256": "2f0685fd32f3485edc69eba4469f29de6de255a6726636784e29f9db77c5ffef"
+    },
+    {
+      "path": "calculos/08-keltner-channels-strategy-completo.json.gz",
+      "bytes": 744927,
+      "sha256": "d211f2359313d7fb1e3438ecb320cc0d5d3d17e3a09f7bf4516bc84f481b9b56"
+    },
+    {
+      "path": "calculos/08-keltner-channels-strategy-operacoes.csv",
+      "bytes": 197782,
+      "sha256": "fb590b7af32d3efb47ce2e4bcd8b3cb934c8d0ee01271e30ea242ab8b2a872b6"
+    },
+    {
+      "path": "calculos/08-keltner-channels-strategy-parametros.json",
+      "bytes": 279,
+      "sha256": "89125ba81629e9bf71bd36b7b12f0ffe0e8a1499cd3d52040cb0652225a3f920"
+    },
+    {
+      "path": "calculos/08-keltner-channels-strategy-patrimonio.csv.gz",
+      "bytes": 568624,
+      "sha256": "f36f93d0097f9165c3738f40fadb7c3ea8b0dfcc3a5cf9b9bd20fe7424f14793"
+    },
+    {
+      "path": "calculos/09-macd-strategy-busca.json",
+      "bytes": 1312,
+      "sha256": "fbe7fd57b6eafc992e32e33dea5ee5c8f5cceb6e8ef9f47052e9faa1935ef092"
+    },
+    {
+      "path": "calculos/09-macd-strategy-completo.json.gz",
+      "bytes": 1169389,
+      "sha256": "63b81e17f14506bc67cf6a8dd6a1e2a5a80a10398f4569a1e58728729e9ce508"
+    },
+    {
+      "path": "calculos/09-macd-strategy-operacoes.csv",
+      "bytes": 884499,
+      "sha256": "3eceef3b049547fad69cabc28a386d192412ed248597fd86c5cbe46e19a652ed"
+    },
+    {
+      "path": "calculos/09-macd-strategy-parametros.json",
+      "bytes": 246,
+      "sha256": "097ae407ac47fd8f5bb2948acf0000d91818d66da3a3df837699aed627358e1e"
+    },
+    {
+      "path": "calculos/09-macd-strategy-patrimonio.csv.gz",
+      "bytes": 591678,
+      "sha256": "2299b20f1f5c22be54211aae5eb794fbb6619f19cda6f4338e3375712dc356b8"
+    },
+    {
+      "path": "calculos/10-momentum-strategy-busca.json",
+      "bytes": 1335,
+      "sha256": "38f0c9502bc0ae2bb52ee7f8a448196bbb12600b6b45562677905a72ebcdb994"
+    },
+    {
+      "path": "calculos/10-momentum-strategy-completo.json.gz",
+      "bytes": 2371993,
+      "sha256": "9a6607a9b75c2c3b4451d66b00c336fefe7d92e4be27dde6ead70af98926e07c"
+    },
+    {
+      "path": "calculos/10-momentum-strategy-operacoes.csv",
+      "bytes": 1014005,
+      "sha256": "b31a380805ec6d021b8b8b937387ce252033f9a9e2f9d8faf216f0d8e52403da"
+    },
+    {
+      "path": "calculos/10-momentum-strategy-parametros.json",
+      "bytes": 290,
+      "sha256": "cf18c0513c7ee2ee18a6e9762ffbea7fe64058f1b7b58c9466c5936c351b7c84"
+    },
+    {
+      "path": "calculos/10-momentum-strategy-patrimonio.csv.gz",
+      "bytes": 603601,
+      "sha256": "e745cf01f0226bbf40f186fe36468df6ad176c13362f5bdf249c2148aae8ac79"
+    },
+    {
+      "path": "calculos/11-moving-average-crossover-busca.json",
+      "bytes": 1321,
+      "sha256": "552448c5a6ab72d9c622a6a3d68bcf0b85c8cb25d8ff18173de37ad2ef94beec"
+    },
+    {
+      "path": "calculos/11-moving-average-crossover-completo.json.gz",
+      "bytes": 1662675,
+      "sha256": "8078240e72eb403e01557b874d620034e677d7d0bf58185607b26822c683c5c2"
+    },
+    {
+      "path": "calculos/11-moving-average-crossover-operacoes.csv",
+      "bytes": 966277,
+      "sha256": "c37671b10bb6cb206aa6d0691d4ad7d37148a6a6af38d9c1384563a5015fdad4"
+    },
+    {
+      "path": "calculos/11-moving-average-crossover-parametros.json",
+      "bytes": 238,
+      "sha256": "e815cd7450e59c7075c70b108feaffb3a3a44f6122f2d293b7cbe08043a7e7c2"
+    },
+    {
+      "path": "calculos/11-moving-average-crossover-patrimonio.csv.gz",
+      "bytes": 596171,
+      "sha256": "6cc4dab7736ff74bc45073ba237ac12f42df353282e15e8da5ffc6a3e748d852"
+    },
+    {
+      "path": "calculos/12-outside-bar-strategy-busca.json",
+      "bytes": 1315,
+      "sha256": "c50284b6cd10801e26f65b97761c533d566fce0e6a4ef1400757f576d71a726b"
+    },
+    {
+      "path": "calculos/12-outside-bar-strategy-completo.json.gz",
+      "bytes": 966572,
+      "sha256": "32aa8a5abb001ad63f4d1cabc080033b0e6de16cd1a0d2ae04622e272917c420"
+    },
+    {
+      "path": "calculos/12-outside-bar-strategy-operacoes.csv",
+      "bytes": 572919,
+      "sha256": "3ed301fc3e8476397549ca9b2ea42cf50a7746e661c0d17735e0e3d5e9c9e3fb"
+    },
+    {
+      "path": "calculos/12-outside-bar-strategy-parametros.json",
+      "bytes": 239,
+      "sha256": "b1b0038ca7345e47bef1ec6365a11c2efa1b31e5a46a98db743dd42ac3d6d500"
+    },
+    {
+      "path": "calculos/12-outside-bar-strategy-patrimonio.csv.gz",
+      "bytes": 548896,
+      "sha256": "e0ac5af03fa1705e3bc91d8250c1e8c3b82fa305073d21e2737f49a637ea0f36"
+    },
+    {
+      "path": "calculos/13-parabolic-sar-strategy-busca.json",
+      "bytes": 1329,
+      "sha256": "912a8a264d5a2f5ae5f9890f07b66a33b00145be3460bc9968ace727b9718c66"
+    },
+    {
+      "path": "calculos/13-parabolic-sar-strategy-completo.json.gz",
+      "bytes": 1093202,
+      "sha256": "31b861e0b628282a3a1899216df7a25842c2d3ae8a41f947218a5f8e9e3ea1db"
+    },
+    {
+      "path": "calculos/13-parabolic-sar-strategy-operacoes.csv",
+      "bytes": 824319,
+      "sha256": "e09f50c12ba602b183c12b199dc6fab620c1e921cd5ac7806c16feb408ab0e5e"
+    },
+    {
+      "path": "calculos/13-parabolic-sar-strategy-parametros.json",
+      "bytes": 388,
+      "sha256": "a002370a2909de77c4b4ad5de7a4fc8f25ee0f5f3b3c9e75d1f65c6e661a5f7f"
+    },
+    {
+      "path": "calculos/13-parabolic-sar-strategy-patrimonio.csv.gz",
+      "bytes": 556372,
+      "sha256": "e1aa3f3b55089b3e197a1407a9f0dab1657baaba5f428877e73e613c3624f80c"
+    },
+    {
+      "path": "calculos/14-pivot-extension-strategy-busca.json",
+      "bytes": 1330,
+      "sha256": "54b0a55b567cc3e3439a4b524e1b6669a2d80e27fab7e4a5317e1b52926aa1bc"
+    },
+    {
+      "path": "calculos/14-pivot-extension-strategy-completo.json.gz",
+      "bytes": 1271325,
+      "sha256": "8accf9a46d925fe3daca974e27518f185c331a2c7dd3e6977fe0a550b2fd850e"
+    },
+    {
+      "path": "calculos/14-pivot-extension-strategy-operacoes.csv",
+      "bytes": 1072566,
+      "sha256": "3eab5b9208cebe6e856fa5fa5245cc0b2c494a7752060c2c52f6d4ec97d372ae"
+    },
+    {
+      "path": "calculos/14-pivot-extension-strategy-parametros.json",
+      "bytes": 304,
+      "sha256": "89a6165f4f397b36ca0b127daaca03cfe70feb5b781b5d31125808bccb7de7e5"
+    },
+    {
+      "path": "calculos/14-pivot-extension-strategy-patrimonio.csv.gz",
+      "bytes": 497723,
+      "sha256": "455d69975c27f09df8f29a643119795971b184a24a0455cecb26e8e5e299bf48"
+    },
+    {
+      "path": "calculos/15-pivot-reversal-strategy-busca.json",
+      "bytes": 1320,
+      "sha256": "a7f64137d41a22b229b3dec0bf21324e52d90ec1d8d3a5bd261c2f3d4b7b412b"
+    },
+    {
+      "path": "calculos/15-pivot-reversal-strategy-completo.json.gz",
+      "bytes": 2875665,
+      "sha256": "3556c5ef3d028b4b67b2481075e6a5433267c7aee27d0705e40d9248c1a483ea"
+    },
+    {
+      "path": "calculos/15-pivot-reversal-strategy-operacoes.csv",
+      "bytes": 587807,
+      "sha256": "db9364066e5b4c60f6ff11f89910e8af07b23ab668db8c8e4578e0822470fe24"
+    },
+    {
+      "path": "calculos/15-pivot-reversal-strategy-parametros.json",
+      "bytes": 348,
+      "sha256": "91cfea9833a54705e2892492bd30ae3d0ed9ffaabedc5446d523f242b8ece7d0"
+    },
+    {
+      "path": "calculos/15-pivot-reversal-strategy-patrimonio.csv.gz",
+      "bytes": 623321,
+      "sha256": "56cc29d708c3016f3ce76c037849a99d55a83a166d0d9b7a7342d8cca124049d"
+    },
+    {
+      "path": "calculos/16-price-channel-strategy-busca.json",
+      "bytes": 1323,
+      "sha256": "1e9c3dc7c490dc1949c570e74f46e545b259e53dfed1b00e83abdc0e218879bb"
+    },
+    {
+      "path": "calculos/16-price-channel-strategy-completo.json.gz",
+      "bytes": 2921994,
+      "sha256": "45e96da477559777d9c9e095b6320b2ee5f151ec1e41f9042eb773b6f804e4cc"
+    },
+    {
+      "path": "calculos/16-price-channel-strategy-operacoes.csv",
+      "bytes": 371564,
+      "sha256": "16b7860bd3b80a9ece197c5e15d23477f43dfbf8e9d6aad07d86bf08d7cfd933"
+    },
+    {
+      "path": "calculos/16-price-channel-strategy-parametros.json",
+      "bytes": 231,
+      "sha256": "f469bfd781715990123f9ba032b8c27383ca1cbaa283040925a1fbcb7dabcbf8"
+    },
+    {
+      "path": "calculos/16-price-channel-strategy-patrimonio.csv.gz",
+      "bytes": 596335,
+      "sha256": "e37bddc40b3b7eceedfd5df563b3cc8800b2219bd99e56b8becb691a127ca688"
+    },
+    {
+      "path": "calculos/17-rob-booker-adx-breakout-busca.json",
+      "bytes": 1526,
+      "sha256": "b2d29145a796ddae11ea8994d5651347fd238fe5992f7b932c44c6e875a6dacd"
+    },
+    {
+      "path": "calculos/17-rob-booker-adx-breakout-completo.json.gz",
+      "bytes": 672391,
+      "sha256": "b75dc7d227d9c3bd1500b5e4a6b57307b67dd7501fdf307f3160e0a8b46bc004"
+    },
+    {
+      "path": "calculos/17-rob-booker-adx-breakout-operacoes.csv",
+      "bytes": 127403,
+      "sha256": "79118acb202f4fc54343fc5b68d669955dd558d7f30fad79a30c4f4bda8bdf1f"
+    },
+    {
+      "path": "calculos/17-rob-booker-adx-breakout-parametros.json",
+      "bytes": 502,
+      "sha256": "a1407757c6a320e612fd76ed7c9dc1c5da5afcca7fbcf0467759be56d32bf05f"
+    },
+    {
+      "path": "calculos/17-rob-booker-adx-breakout-patrimonio.csv.gz",
+      "bytes": 556137,
+      "sha256": "4bdb0b6fd993e8da9770f76b4a6b5dc36c9d7653e479bed325e70107c9ea72a8"
+    },
+    {
+      "path": "calculos/18-rsi-strategy-busca.json",
+      "bytes": 1504,
+      "sha256": "dde174499bbd573e075a2c9117d62384815daa3e7218fff49f3ff163a5f5088b"
+    },
+    {
+      "path": "calculos/18-rsi-strategy-completo.json.gz",
+      "bytes": 601729,
+      "sha256": "a30f705207e9646b8c145d6f1005d585763657347194e8597413ccb11bc6a42a"
+    },
+    {
+      "path": "calculos/18-rsi-strategy-operacoes.csv",
+      "bytes": 87794,
+      "sha256": "91989bbb15d111a135fbb3b8a9d4a512f14a0b2de346f8c265581d2f7ab930c0"
+    },
+    {
+      "path": "calculos/18-rsi-strategy-parametros.json",
+      "bytes": 245,
+      "sha256": "d0e53cb595c583bcbe29f40fe8059effc190391ee29014619a74f16c9de90192"
+    },
+    {
+      "path": "calculos/18-rsi-strategy-patrimonio.csv.gz",
+      "bytes": 522690,
+      "sha256": "1b8878e087cf671c6f659582c479b1be2d62351f8999749219b33d37611c064d"
+    },
+    {
+      "path": "calculos/19-stochastic-slow-strategy-busca.json",
+      "bytes": 1342,
+      "sha256": "07f31380363b36bee49c3d93c66fad58c58a91d8de80b3538a4989b1b790fe0a"
+    },
+    {
+      "path": "calculos/19-stochastic-slow-strategy-completo.json.gz",
+      "bytes": 642559,
+      "sha256": "0480981d99a16bdd145ad09159a830b771969ba478bff5a02331b3178b090d10"
+    },
+    {
+      "path": "calculos/19-stochastic-slow-strategy-operacoes.csv",
+      "bytes": 202185,
+      "sha256": "462b979dc8ff788fbfb970865dd8741aa536a57d6090279e015bc9698089d7f5"
+    },
+    {
+      "path": "calculos/19-stochastic-slow-strategy-parametros.json",
+      "bytes": 276,
+      "sha256": "343e6eb9c804e24e321dad6ea0f6f994bf885558c7e7130f95dd4fc927941975"
+    },
+    {
+      "path": "calculos/19-stochastic-slow-strategy-patrimonio.csv.gz",
+      "bytes": 481510,
+      "sha256": "11cc327d89dfdc11c9371cc6844061cb48a60017ace888a296904d6b0794f97e"
+    },
+    {
+      "path": "calculos/20-supertrend-strategy-busca.json",
+      "bytes": 1312,
+      "sha256": "5bbe7044d93e970aede15b73e88a7b2d982088f4f007dac6585e9dcf0ad3a909"
+    },
+    {
+      "path": "calculos/20-supertrend-strategy-completo.json.gz",
+      "bytes": 731137,
+      "sha256": "c6e95b4ac286b77f3afda949c8f88c6a0ed9641afcc4c2f664b5cbeba8c0a601"
+    },
+    {
+      "path": "calculos/20-supertrend-strategy-operacoes.csv",
+      "bytes": 240264,
+      "sha256": "48b1508a5ae5ef99db7e0023e24b9de20c718e77cd149f7a69beed589446bed0"
+    },
+    {
+      "path": "calculos/20-supertrend-strategy-parametros.json",
+      "bytes": 276,
+      "sha256": "5c9db595bba08345e92d6e4dfaa09cfd7bef5cad2824f42641dbf403cc572af3"
+    },
+    {
+      "path": "calculos/20-supertrend-strategy-patrimonio.csv.gz",
+      "bytes": 563191,
+      "sha256": "46cecac3a673c1c2121858125d9f83aac473c0bdaae4c5dae5e4dd9c65fe4e43"
+    },
+    {
+      "path": "calculos/21-technical-ratings-strategy-busca.json",
+      "bytes": 1324,
+      "sha256": "848460b5ace15220c8e13162e29a45ddfd1076721424e93660f0de3857818478"
+    },
+    {
+      "path": "calculos/21-technical-ratings-strategy-completo.json.gz",
+      "bytes": 1487087,
+      "sha256": "1ca3217f589dda5b74472964ca314f861d09935c79d6d959c5a6cbbb72cac11f"
+    },
+    {
+      "path": "calculos/21-technical-ratings-strategy-operacoes.csv",
+      "bytes": 566339,
+      "sha256": "0a4a93c6b317f1e8c7da7876276989c5ee00d4bc9f456979dff6a9ae5879bfd0"
+    },
+    {
+      "path": "calculos/21-technical-ratings-strategy-parametros.json",
+      "bytes": 971,
+      "sha256": "ba4a5f3e37b6f27dd7957a4b69aa2d8e5b07e3200f0cec8296ca6347b9d8d487"
+    },
+    {
+      "path": "calculos/21-technical-ratings-strategy-patrimonio.csv.gz",
+      "bytes": 601731,
+      "sha256": "dc3b234ef1eb8d610a8248279db525d1351a833c7f1c83a441db074e6c9d4b2f"
+    },
+    {
+      "path": "calculos/22-two-moving-averages-crossover-busca.json",
+      "bytes": 1346,
+      "sha256": "7f38a9e9a4280432de794480514008576626dfc38495d56c19cb7c2e6b12c9c5"
+    },
+    {
+      "path": "calculos/22-two-moving-averages-crossover-completo.json.gz",
+      "bytes": 1105075,
+      "sha256": "be03e77734b25dbb42d6e1298b534d83f5939afeef9e0535ff92fb8e7a0616ee"
+    },
+    {
+      "path": "calculos/22-two-moving-averages-crossover-operacoes.csv",
+      "bytes": 743373,
+      "sha256": "2ecc8e886be4ebaca8e115f396db5c15f4f8c8db3ec3acc410f3446144f120cf"
+    },
+    {
+      "path": "calculos/22-two-moving-averages-crossover-parametros.json",
+      "bytes": 180,
+      "sha256": "5277547d21f080f97d8103685bdaa4a146e6994ea756d8a770f9aa955f1d490e"
+    },
+    {
+      "path": "calculos/22-two-moving-averages-crossover-patrimonio.csv.gz",
+      "bytes": 606903,
+      "sha256": "29bb69db9af73894f614e5577fb2d57d11c4e2faf5bf0109599ada2fa0636ff7"
+    },
+    {
+      "path": "calculos/23-volatility-expansion-close-strategy-busca.json",
+      "bytes": 1366,
+      "sha256": "4ddf2e50b5c3296b85904f223d1d23352347b526744f794299c447ef3abe11bf"
+    },
+    {
+      "path": "calculos/23-volatility-expansion-close-strategy-completo.json.gz",
+      "bytes": 3656149,
+      "sha256": "b5265fce57e32d6d5720563b950954e8aefd7afda397173791d2a26e01bb14cc"
+    },
+    {
+      "path": "calculos/23-volatility-expansion-close-strategy-operacoes.csv",
+      "bytes": 855571,
+      "sha256": "9b8849a3e9ba0897f7ab7fd0b15d435ec88fab764591f960ed9d14d4b2ea0db0"
+    },
+    {
+      "path": "calculos/23-volatility-expansion-close-strategy-parametros.json",
+      "bytes": 269,
+      "sha256": "36f17de436b1d5283a7cbad8380e5596b97be503bde755d6b6385811faefe1c7"
+    },
+    {
+      "path": "calculos/23-volatility-expansion-close-strategy-patrimonio.csv.gz",
+      "bytes": 386616,
+      "sha256": "45978d04534b6224e6c87de532f33a81eae3be3b0677278ec4c76335cde52d17"
+    },
+    {
+      "path": "calculos/busca-trimestral/01-bar-up-down-strategy/2026Q4-completo.json.gz",
+      "bytes": 27429,
+      "sha256": "89ec0e779af4bd6efbc2de7fe5a7d16a69364cf3a8a0630a299fa4e323ca3f14"
+    },
+    {
+      "path": "calculos/busca-trimestral/01-bar-up-down-strategy/2026Q4-operacoes.csv",
+      "bytes": 20246,
+      "sha256": "b707dfe61a7a15e3abca974381570f7f4600b9c38fb7239f833634b3fe86f274"
+    },
+    {
+      "path": "calculos/busca-trimestral/02-bollinger-bands-strategy/2026Q4-completo.json.gz",
+      "bytes": 44568,
+      "sha256": "b7ede613c4bbeabaa349aade3f474031aa2e17da6c85a996d5950833630a49c5"
+    },
+    {
+      "path": "calculos/busca-trimestral/02-bollinger-bands-strategy/2026Q4-operacoes.csv",
+      "bytes": 3940,
+      "sha256": "9af34a2ca37b48b8f4ff849b3627bf9000e27db5604c8e9c442791d3cc8d4a3b"
+    },
+    {
+      "path": "calculos/busca-trimestral/03-bollinger-bands-strategy-directed/2026Q4-completo.json.gz",
+      "bytes": 44586,
+      "sha256": "fd0cd1fb66aab1db3bd6158f2eb9982dc7e570816fb8fd99648d13859ac1debd"
+    },
+    {
+      "path": "calculos/busca-trimestral/03-bollinger-bands-strategy-directed/2026Q4-operacoes.csv",
+      "bytes": 3940,
+      "sha256": "9af34a2ca37b48b8f4ff849b3627bf9000e27db5604c8e9c442791d3cc8d4a3b"
+    },
+    {
+      "path": "calculos/busca-trimestral/04-channel-breakout-strategy/2026Q4-completo.json.gz",
+      "bytes": 69340,
+      "sha256": "ab2b2ed6f293fd1e2252946a7b5a2940ddc7b0b8ac48d85794f594dea9ad42c3"
+    },
+    {
+      "path": "calculos/busca-trimestral/04-channel-breakout-strategy/2026Q4-operacoes.csv",
+      "bytes": 22993,
+      "sha256": "3aae7cae152c0b5c7cf3909a0a20075eca20dcfc9d09d33233f1dd829d89bbc8"
+    },
+    {
+      "path": "calculos/busca-trimestral/05-consecutive-up-down-strategy/2026Q4-completo.json.gz",
+      "bytes": 25695,
+      "sha256": "a31a1e62777219b7537e10c70c01e1c3c5a0cf9d5673a464e59595c626d26219"
+    },
+    {
+      "path": "calculos/busca-trimestral/05-consecutive-up-down-strategy/2026Q4-operacoes.csv",
+      "bytes": 15721,
+      "sha256": "8cff5d080a4515baca07960b76f0a88d9b9739554bab8e4d3faaeb836e8ef8be"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2017Q3-completo.json.gz",
+      "bytes": 6676,
+      "sha256": "9dfcff34ec6b65e374a31fc7f48686e175e57b4aec7a267d602146f96ce5e46c"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2017Q3-operacoes.csv",
+      "bytes": 4029,
+      "sha256": "f8dfff9542461f6270b16c59fb9651f3ee1b23be3525605ae99f71f15bee5d64"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2017Q4-completo.json.gz",
+      "bytes": 11924,
+      "sha256": "baa235b38067afb3fbd8c07592e980e16b3e9381fe6c1287bd24c4153e832064"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2017Q4-operacoes.csv",
+      "bytes": 6117,
+      "sha256": "149d9d035981f209282289daf58500cec4689b28c78ccfbb56e99f9f471f5672"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2018Q1-completo.json.gz",
+      "bytes": 8448,
+      "sha256": "3f1de3f31396834ee7641a05b4a4aeb3a20cc3eb2dbda67570d986c1f8f00acd"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2018Q1-operacoes.csv",
+      "bytes": 1209,
+      "sha256": "e5c046955e37d3ddbc48135ab8080ed5113318e2f9209ca0def009fa090cabe2"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2018Q2-completo.json.gz",
+      "bytes": 8339,
+      "sha256": "ce4ab044a085bd2bce1638521993ad41b2829eed9e159c7e0939b9b36acff39f"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2018Q2-operacoes.csv",
+      "bytes": 651,
+      "sha256": "15d473a9bf12aeb07713fdc0c5c71e96e4b645ce7ce3e540de93577775706130"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2018Q3-completo.json.gz",
+      "bytes": 8283,
+      "sha256": "539070b0f4bf5b05b75d17c92673274b536f85e06d352ddbb5dd57409872f98b"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2018Q3-operacoes.csv",
+      "bytes": 624,
+      "sha256": "ad4262793662e68c10160c4d55112a57248d87fe009c9bc21215baabd5ea153f"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2018Q4-completo.json.gz",
+      "bytes": 8684,
+      "sha256": "8f672799145e79d8ab373ba6aa9d65351556919f344ad18aaf683f85cdd9e77a"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2018Q4-operacoes.csv",
+      "bytes": 646,
+      "sha256": "37bc77ba172f01f00238025a1b12172dd00af0e64d9f248e77ea63d37eab6afe"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2019Q1-completo.json.gz",
+      "bytes": 8206,
+      "sha256": "f23738d5b16031720df9842515a623b516f9eb3bc10680a83fdd70048fe8a9e0"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2019Q1-operacoes.csv",
+      "bytes": 645,
+      "sha256": "cd5158fd0c169964027963a8d752d0417e8ff416236ac44e9165c331e89a674d"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2019Q2-completo.json.gz",
+      "bytes": 8419,
+      "sha256": "abeb764c18d29549e396391085933b15829e449556adbfc6278e16e50dbbc9ce"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2019Q2-operacoes.csv",
+      "bytes": 634,
+      "sha256": "732fb4ac7060f652ba84f43bef2914ec3c25f14cd7f74a39b2489b2671af91e5"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2019Q3-completo.json.gz",
+      "bytes": 8312,
+      "sha256": "d1b0fe24df2a7c7931e3a303cd4e02b265195804f0a76d00cfc7ec48e3a12af8"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2019Q3-operacoes.csv",
+      "bytes": 650,
+      "sha256": "c6e37ad734613e781fd1cce8ebef315d7bc1d8f6380c1410d2fbbc611beb1bb0"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2019Q4-completo.json.gz",
+      "bytes": 8712,
+      "sha256": "871a8cff0240f1a36cefab4949f62a8fd744af3b0a2a04eb8f9df66ecf78b1b1"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2019Q4-operacoes.csv",
+      "bytes": 940,
+      "sha256": "b267eccb7dd62fb19c7cd65cd557c9200495cc0d9f197b95311910e6243951aa"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2020Q1-completo.json.gz",
+      "bytes": 8483,
+      "sha256": "e744441c767b20b90bcebfefe69e8a684bf08bcacd8365aa8159cc6365a30b5b"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2020Q1-operacoes.csv",
+      "bytes": 650,
+      "sha256": "85228c6aa8175951a1ca7ba9aafaaf9fe044ee2a65bc09066b8dd32fdd67056a"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2020Q2-completo.json.gz",
+      "bytes": 7370,
+      "sha256": "1db5b3db2cddceb07d1a8bb6005f0580c3c16b8777ca4de4b00dcf9b0f2ba2d9"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2020Q2-operacoes.csv",
+      "bytes": 37,
+      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2020Q3-completo.json.gz",
+      "bytes": 8584,
+      "sha256": "04f6e91127a39e66dafceb300710373ff281dd151a2371fca4ebb5ecf0853d80"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2020Q3-operacoes.csv",
+      "bytes": 647,
+      "sha256": "01333eec849025604f66b5114e9519d2c4bf793e9c90cb3e364b858c0bb3ecdc"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2020Q4-completo.json.gz",
+      "bytes": 8981,
+      "sha256": "b91c3b7bfb6a7ab359e135e81a6150e6b0f411b3d31894b3291873ba22e7dc77"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2020Q4-operacoes.csv",
+      "bytes": 1255,
+      "sha256": "9693b6898f33db0af2f76a8bb88704dfe6ab30be30201fb737bc5888c679311e"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2021Q1-completo.json.gz",
+      "bytes": 7518,
+      "sha256": "58018760a619628eede38c5631f2eeaa5202b0b67ca0ee082c8fc588ea575d1d"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2021Q1-operacoes.csv",
+      "bytes": 37,
+      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2021Q2-completo.json.gz",
+      "bytes": 8135,
+      "sha256": "46da5d6380989ccb25b2d06c45ebdd1902dc7c3e8a2c8b200ebe74080389b25f"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2021Q2-operacoes.csv",
+      "bytes": 636,
+      "sha256": "f59ca2e0431dccd1181c87b1274126df0fd01a516cf50b8a9f63d6c91aa7ca30"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2021Q3-completo.json.gz",
+      "bytes": 8725,
+      "sha256": "f22c5ebb0c41ddcbb286fe7a285c76865f960e2742d1705fef08f10fa4478826"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2021Q3-operacoes.csv",
+      "bytes": 947,
+      "sha256": "888a57c6eb6a12cb1096aec6e66ebe14c2c51f2b4994ce0a3723b11d2e57bde1"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2021Q4-completo.json.gz",
+      "bytes": 7340,
+      "sha256": "719099a717772f42ce7677b68a2f28162a1d1fe96005c7f8c82a6983aca5529c"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2021Q4-operacoes.csv",
+      "bytes": 37,
+      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2022Q1-completo.json.gz",
+      "bytes": 7192,
+      "sha256": "d46265eec2a0fa03d24750267acd247048f155a3c3b9c34918deb7a9b0bf5a9c"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2022Q1-operacoes.csv",
+      "bytes": 37,
+      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2022Q2-completo.json.gz",
+      "bytes": 7254,
+      "sha256": "62f26d0fd9aad8492c1dcd5079ec797a03eb25790d94c44fdf2e600ed2f1b739"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2022Q2-operacoes.csv",
+      "bytes": 37,
+      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2022Q3-completo.json.gz",
+      "bytes": 7316,
+      "sha256": "b6b7616d0acf572a49683607667281d554e63e2b337efa3815be30cd74cdb85d"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2022Q3-operacoes.csv",
+      "bytes": 37,
+      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2022Q4-completo.json.gz",
+      "bytes": 7319,
+      "sha256": "1d8b9dabcbfacaec8937e1caf028cc095cf0de9f54f9e00dd29e795f90281afe"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2022Q4-operacoes.csv",
+      "bytes": 37,
+      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2023Q1-completo.json.gz",
+      "bytes": 7272,
+      "sha256": "1001285677c4df5064ff45589ce3e853dcc7e053c37882e33339df925cd88598"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2023Q1-operacoes.csv",
+      "bytes": 37,
+      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2023Q2-completo.json.gz",
+      "bytes": 7262,
+      "sha256": "596e7745e1d4cc9bd0f008e4125bce202f4bf7cf1b59e7d9725ba95b65b0b298"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2023Q2-operacoes.csv",
+      "bytes": 37,
+      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2023Q3-completo.json.gz",
+      "bytes": 7316,
+      "sha256": "3945b3ecf4a5f8f75c557cec6dc2298a75904070b154bab8f66310f8913d428c"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2023Q3-operacoes.csv",
+      "bytes": 37,
+      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2023Q4-completo.json.gz",
+      "bytes": 8265,
+      "sha256": "613a633792377dd951a30e9a2939d1bae96038c61ab670acc8c26aee6c6424ef"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2023Q4-operacoes.csv",
+      "bytes": 628,
+      "sha256": "c3e6e634d70e531c4cd6e0bf0d938ea8f039ffa8f5c323323cd7d66f1c96ebbb"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2024Q1-completo.json.gz",
+      "bytes": 7255,
+      "sha256": "b2f06f064129a322a2b50b217af0258e0c3d1f5081fe74635552765250bf6174"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2024Q1-operacoes.csv",
+      "bytes": 37,
+      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2024Q2-completo.json.gz",
+      "bytes": 7255,
+      "sha256": "1cf2b8c557ad7d3dd99d9ae4adefb78982cf8bdf7ed56d003916b18784dbf74a"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2024Q2-operacoes.csv",
+      "bytes": 37,
+      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2024Q3-completo.json.gz",
+      "bytes": 7325,
+      "sha256": "602a5f4fc24d6b0f07dea2247dc694848d1ce6c9c348c75ba9c870f12ffb3b23"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2024Q3-operacoes.csv",
+      "bytes": 37,
+      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2024Q4-completo.json.gz",
+      "bytes": 8263,
+      "sha256": "6d96afdbc7f63274ecf70031c9b57b46cacbeba4bfbde463b75daabc5cd1dc84"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2024Q4-operacoes.csv",
+      "bytes": 649,
+      "sha256": "2f851f20846f7e40beb149432e4e9e31359640205101c1ea661806e0e6db84ef"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2025Q1-completo.json.gz",
+      "bytes": 7195,
+      "sha256": "eaae8aaf10834b9f08e7867a7c58fabd14d0cd911be2f4d76e975d25a8b814c3"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2025Q1-operacoes.csv",
+      "bytes": 37,
+      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2025Q2-completo.json.gz",
+      "bytes": 7260,
+      "sha256": "fb6e0a06fe3a03a9c63099ead434eea68409669166353cd7b9f9736ff533320d"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2025Q2-operacoes.csv",
+      "bytes": 37,
+      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2025Q3-completo.json.gz",
+      "bytes": 8337,
+      "sha256": "ac17d804fc4cc0ed1e1ab3c571f4e1619343a637a58bddfb6ba75a74a6721574"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2025Q3-operacoes.csv",
+      "bytes": 632,
+      "sha256": "dd92e310c5a05fe7932d1acd237fc6a8ae83b97e77b1191313612ac44935f260"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2025Q4-completo.json.gz",
+      "bytes": 8368,
+      "sha256": "adf3d57e769d48503a9d8100c8add83612a88cba001b98a9a6ca047479e2ed44"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2025Q4-operacoes.csv",
+      "bytes": 631,
+      "sha256": "0024f1054091c30ac3edaad32f9ac7e8ee5594a3c8c7bf7df20d44ac53eae8ad"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2026Q1-completo.json.gz",
+      "bytes": 7189,
+      "sha256": "e450edfa25e6cc54a1c0c98fbb3cd1b72ad7202763d058b2cd04dcf6548cd73c"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2026Q1-operacoes.csv",
+      "bytes": 37,
+      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2026Q2-completo.json.gz",
+      "bytes": 7253,
+      "sha256": "0ae0f36b711b729e761be7b12fb6194da6ea194b76a7b15f73992324797bb833"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2026Q2-operacoes.csv",
+      "bytes": 37,
+      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2026Q3-completo.json.gz",
+      "bytes": 7317,
+      "sha256": "1f95f570483a72028ade96645e06f0b960a23eed96e5191c95ace1e8edf182a3"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2026Q3-operacoes.csv",
+      "bytes": 37,
+      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2026Q4-completo.json.gz",
+      "bytes": 5028,
+      "sha256": "9b7fc1f9b5141997f37451d6e7e0d49c5d6049130fa0fb7fa3369851fe0a0fbc"
+    },
+    {
+      "path": "calculos/busca-trimestral/06-greedy-strategy/2026Q4-operacoes.csv",
+      "bytes": 37,
+      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+    },
+    {
+      "path": "calculos/busca-trimestral/07-inside-bar-strategy/2026Q4-completo.json.gz",
+      "bytes": 27390,
+      "sha256": "dc085a0acbaf7715cdbed0a3df4f4e27a178d5550a87214f9c4c131bcace19c3"
+    },
+    {
+      "path": "calculos/busca-trimestral/07-inside-bar-strategy/2026Q4-operacoes.csv",
+      "bytes": 18841,
+      "sha256": "f13f42f7239f9f31e92ce0bea73f1cd782f55625d251574013130e881ae9c2b0"
+    },
+    {
+      "path": "calculos/busca-trimestral/08-keltner-channels-strategy/2026Q4-completo.json.gz",
+      "bytes": 12660,
+      "sha256": "6edfd484bddb2b2d00f4856a48e14e8da119b0ca34cee114c4c93a093efa2303"
+    },
+    {
+      "path": "calculos/busca-trimestral/08-keltner-channels-strategy/2026Q4-operacoes.csv",
+      "bytes": 3655,
+      "sha256": "52d6190ed835ed4c1b72b9618a2d70f87174fd9698a87438a677656de9e7852a"
+    },
+    {
+      "path": "calculos/busca-trimestral/09-macd-strategy/2026Q4-completo.json.gz",
+      "bytes": 25981,
+      "sha256": "2db18449d73da111dc0cb417f0e883c6f88cfeac05d2fe2408ac9e5baf2ec45e"
+    },
+    {
+      "path": "calculos/busca-trimestral/09-macd-strategy/2026Q4-operacoes.csv",
+      "bytes": 17311,
+      "sha256": "b6f135c1257048f05b445d0bfb6181f396b5e61c49576af1b75319b299c55606"
+    },
+    {
+      "path": "calculos/busca-trimestral/10-momentum-strategy/2026Q4-completo.json.gz",
+      "bytes": 47562,
+      "sha256": "669d7b4451ec760f7e392176a257b245e086f1e740dc56aa1959a1d70c8ca246"
+    },
+    {
+      "path": "calculos/busca-trimestral/10-momentum-strategy/2026Q4-operacoes.csv",
+      "bytes": 17908,
+      "sha256": "bfd16cfc51f05aba7ef4b7431bca98301b2e6fbb07e0616d7e95355617d4db6e"
+    },
+    {
+      "path": "calculos/busca-trimestral/11-moving-average-crossover/2026Q4-completo.json.gz",
+      "bytes": 31748,
+      "sha256": "81416bc904562a1f614d146f38e428e991ad6fb6d0335100e7f8c79aa3886eae"
+    },
+    {
+      "path": "calculos/busca-trimestral/11-moving-average-crossover/2026Q4-operacoes.csv",
+      "bytes": 15432,
+      "sha256": "c654fa7507f200989e96e70ea19ddb4c30eae1e3893e409e28e68406577b03cf"
+    },
+    {
+      "path": "calculos/busca-trimestral/12-outside-bar-strategy/2026Q4-completo.json.gz",
+      "bytes": 19579,
+      "sha256": "54c1b1db73534503811f795a58078ec1784015b727e37690a8b8333478a68930"
+    },
+    {
+      "path": "calculos/busca-trimestral/12-outside-bar-strategy/2026Q4-operacoes.csv",
+      "bytes": 9960,
+      "sha256": "208ffff961e433d7c58cc0641ec447634b8567d6103e4f5dcbd2f9ce10e3f316"
+    },
+    {
+      "path": "calculos/busca-trimestral/13-parabolic-sar-strategy/2026Q4-completo.json.gz",
+      "bytes": 23462,
+      "sha256": "c011a5cd04ff35c5282fbba50508ec72be2481e09c59b44afba5947bb760a1ca"
+    },
+    {
+      "path": "calculos/busca-trimestral/13-parabolic-sar-strategy/2026Q4-operacoes.csv",
+      "bytes": 14819,
+      "sha256": "4fcd06e32a8e76a26105a23c27c8a5e9ea64213ff48ec013d0acc9daeabe2700"
+    },
+    {
+      "path": "calculos/busca-trimestral/14-pivot-extension-strategy/2026Q4-completo.json.gz",
+      "bytes": 34613,
+      "sha256": "f9867a92ae49c98f74782be61cf1131e35a83049a894ceacd3027e8ff7ee1ba0"
+    },
+    {
+      "path": "calculos/busca-trimestral/14-pivot-extension-strategy/2026Q4-operacoes.csv",
+      "bytes": 27234,
+      "sha256": "73d7acae9678dcd3aa721bc9630cdb4f7cc46b00d0bb4391e919a8737d1cf470"
+    },
+    {
+      "path": "calculos/busca-trimestral/15-pivot-reversal-strategy/2026Q4-completo.json.gz",
+      "bytes": 50117,
+      "sha256": "520c43a97deb0cdcf008373c51f77f719544555cf0156f24caf8b86e89aec1fe"
+    },
+    {
+      "path": "calculos/busca-trimestral/15-pivot-reversal-strategy/2026Q4-operacoes.csv",
+      "bytes": 9814,
+      "sha256": "32f211b25c10025cb3271e4290e9e660831725e361e9b58406a3c11d5b7a4394"
+    },
+    {
+      "path": "calculos/busca-trimestral/16-price-channel-strategy/2026Q4-completo.json.gz",
+      "bytes": 51802,
+      "sha256": "dba6d48bab4929ff8a5a3138ce6c7a1defa78c6cdfe4ae14753360da6c40e225"
+    },
+    {
+      "path": "calculos/busca-trimestral/16-price-channel-strategy/2026Q4-operacoes.csv",
+      "bytes": 7585,
+      "sha256": "5c76d87c7dea272fa2391774b918c9d46ed1df2fefe1ea0bc4a74c4c8b1be67b"
+    },
+    {
+      "path": "calculos/busca-trimestral/17-rob-booker-adx-breakout/2026Q3-completo.json.gz",
+      "bytes": 23518,
+      "sha256": "d679b7e33c1f3e690dc1d0d52b3648146753109d56d97b8638ccfa2992312ee2"
+    },
+    {
+      "path": "calculos/busca-trimestral/17-rob-booker-adx-breakout/2026Q3-operacoes.csv",
+      "bytes": 5750,
+      "sha256": "4cd1c3344feb40c0d463e5e33825a4598ab5954df0c134821f8e31e40322c73b"
+    },
+    {
+      "path": "calculos/busca-trimestral/17-rob-booker-adx-breakout/2026Q4-completo.json.gz",
+      "bytes": 10794,
+      "sha256": "2a3182ee7fc2452aeb70ff27973f7bda0e80495ac199284288dff59cc2c63dc9"
+    },
+    {
+      "path": "calculos/busca-trimestral/17-rob-booker-adx-breakout/2026Q4-operacoes.csv",
+      "bytes": 2101,
+      "sha256": "8ca3bdfed1381290824351c582279d42704da09f25c82ab25b3d46bf3daabd3a"
+    },
+    {
+      "path": "calculos/busca-trimestral/18-rsi-strategy/2026Q3-completo.json.gz",
+      "bytes": 19281,
+      "sha256": "01374f55276fd0a23515db84d9d38513429246ac398f63f76ea4207c614ed0d2"
+    },
+    {
+      "path": "calculos/busca-trimestral/18-rsi-strategy/2026Q3-operacoes.csv",
+      "bytes": 3960,
+      "sha256": "1c4fb15449847e6bcb553c2dbfe36354fffef94eaf482bfcbfd690453ad514b0"
+    },
+    {
+      "path": "calculos/busca-trimestral/18-rsi-strategy/2026Q4-completo.json.gz",
+      "bytes": 15407,
+      "sha256": "3c7b881717b202f5406f3bf516a6bbf6e45d8a51ec9fc9d146c5f190783df1ca"
+    },
+    {
+      "path": "calculos/busca-trimestral/18-rsi-strategy/2026Q4-operacoes.csv",
+      "bytes": 1557,
+      "sha256": "657bf2c66650d97e3bac3dbc044250b68bc52a84dd968aadf4c68a89c50f2277"
+    },
+    {
+      "path": "calculos/busca-trimestral/19-stochastic-slow-strategy/2026Q4-completo.json.gz",
+      "bytes": 15568,
+      "sha256": "9bdc64e8c441d0f8e8c3b988dde11ee035a010fdab97c80b2860817711f3e988"
+    },
+    {
+      "path": "calculos/busca-trimestral/19-stochastic-slow-strategy/2026Q4-operacoes.csv",
+      "bytes": 5446,
+      "sha256": "34dd83255c19fcb2f2c9f5706e6307d31907bb77c20c3af32099a605b8a49f2b"
+    },
+    {
+      "path": "calculos/busca-trimestral/20-supertrend-strategy/2026Q4-completo.json.gz",
+      "bytes": 13339,
+      "sha256": "f64a4440f45fe4697330489cddea29f85a47ef083d4c7fc9d8394be616c9994f"
+    },
+    {
+      "path": "calculos/busca-trimestral/20-supertrend-strategy/2026Q4-operacoes.csv",
+      "bytes": 5196,
+      "sha256": "5ae9a780ba50493034c6b7f4bbad8f3d362849becf4306519c799677157a3608"
+    },
+    {
+      "path": "calculos/busca-trimestral/21-technical-ratings-strategy/2026Q4-completo.json.gz",
+      "bytes": 23270,
+      "sha256": "11c9d626b21fa83c2d818059dd173f1eaf880da92dc11f628a071fb48ba7d75a"
+    },
+    {
+      "path": "calculos/busca-trimestral/21-technical-ratings-strategy/2026Q4-operacoes.csv",
+      "bytes": 9208,
+      "sha256": "17600ceaa106cdd69cab27b26b28c12284f75205eac73a7c3b6c82b7fd2c86e2"
+    },
+    {
+      "path": "calculos/busca-trimestral/22-two-moving-averages-crossover/2026Q4-completo.json.gz",
+      "bytes": 20236,
+      "sha256": "f538d732c9eca226deebdc1580ac943600735e8e6c15b8527bcb138f31d26e9f"
+    },
+    {
+      "path": "calculos/busca-trimestral/22-two-moving-averages-crossover/2026Q4-operacoes.csv",
+      "bytes": 12674,
+      "sha256": "aeee4f44e78d17448c46d4c634b05b8f552c249226f37a4309b958f885802663"
+    },
+    {
+      "path": "calculos/busca-trimestral/23-volatility-expansion-close-strategy/2026Q4-completo.json.gz",
+      "bytes": 97660,
+      "sha256": "440660631ec94ae5b7ad2194e3a73f89584f237443d112ba07994052a7400397"
+    },
+    {
+      "path": "calculos/busca-trimestral/23-volatility-expansion-close-strategy/2026Q4-operacoes.csv",
+      "bytes": 43456,
+      "sha256": "ee41a181620bb7936a2d0a0944a240c30f4d9abde20793e58978a677e5b47513"
+    },
+    {
+      "path": "calculos/indicadores_completos.json.gz",
+      "bytes": 24350300,
+      "sha256": "b26ab4dfe92ad4c34553571131fabe27744dfc65da1189a6dc759b76248ff980"
+    },
+    {
+      "path": "calculos/parametros_comuns.json",
+      "bytes": 736,
+      "sha256": "d04da7f12f5e70bff4673711fe15f2a8f9fa7ab55e3ddc7dcea2172985e34e4f"
+    },
+    {
+      "path": "calculos/resumo_resultados.csv",
+      "bytes": 6024,
+      "sha256": "99d633fd69837175517ba241de917f5bed6ff5bf711fa6090ac90b04f870f84a"
+    },
+    {
+      "path": "calculos/resumo_resultados.json",
+      "bytes": 62057,
+      "sha256": "4198ffadbfcf0463c612b87a65d4652a54eedf5831a0431e950e5593eea5b47b"
+    },
+    {
+      "path": "calculos/validacao.txt",
+      "bytes": 1484,
+      "sha256": "b6941b8f7ba12302646e44187646e7cd942b912dc7374f798490a4532bf050ff"
+    },
+    {
+      "path": "data/01-bar-up-down-strategy-exemplo.json",
+      "bytes": 1976,
+      "sha256": "663faba03f6cbb677af87f692e6db883d3b0ef0e1c6bb2881d689a408a43a776"
+    },
+    {
+      "path": "data/01-bar-up-down-strategy-klines.json",
+      "bytes": 8066,
+      "sha256": "3cc438280edce4a90e3779f6a23b5c51b4417486fdfdd6507bfd2cbd02c66419"
+    },
+    {
+      "path": "data/02-bollinger-bands-strategy-exemplo.json",
+      "bytes": 4705,
+      "sha256": "522443c161cd5e04b4e8e71554f6084c7d977375929aa069a96caf3234995233"
+    },
+    {
+      "path": "data/02-bollinger-bands-strategy-klines.json",
+      "bytes": 9834,
+      "sha256": "a3ef89b69d2db9c8c4dd48df508f98e69aaf6ae994dd72896d12ab053ea30dba"
+    },
+    {
+      "path": "data/03-bollinger-bands-strategy-directed-exemplo.json",
+      "bytes": 4764,
+      "sha256": "c33fe0639ffcc934de9cd7adcd6132a081694310095d62f7980607ee3eae255a"
+    },
+    {
+      "path": "data/03-bollinger-bands-strategy-directed-klines.json",
+      "bytes": 9834,
+      "sha256": "a3ef89b69d2db9c8c4dd48df508f98e69aaf6ae994dd72896d12ab053ea30dba"
+    },
+    {
+      "path": "data/04-channel-breakout-strategy-exemplo.json",
+      "bytes": 3403,
+      "sha256": "6b5d5a5c58367a9d147f7ce9396f1c2086b8dea9057b169e9daf985f5ae32861"
+    },
+    {
+      "path": "data/04-channel-breakout-strategy-klines.json",
+      "bytes": 10585,
+      "sha256": "bdbf49312330993bb96f950ec4d4b6fbcc7ae50a5dedab3b7345fc1491a320d1"
+    },
+    {
+      "path": "data/05-consecutive-up-down-strategy-exemplo.json",
+      "bytes": 2513,
+      "sha256": "987840de471cee66683dd79c877794314cbb50ac1e57bae97f6f28112cac900b"
+    },
+    {
+      "path": "data/05-consecutive-up-down-strategy-klines.json",
+      "bytes": 9690,
+      "sha256": "d1e50fceb81b49927f73df8e4fd48d577b7fd594d31ab4ae1fc603ed6118ecf5"
+    },
+    {
+      "path": "data/06-greedy-strategy-exemplo.json",
+      "bytes": 1619,
+      "sha256": "f737bf6350d0278b9e684343f91e45bb2a6369d393e996c16a2270ea36363766"
+    },
+    {
+      "path": "data/06-greedy-strategy-klines.json",
+      "bytes": 21568,
+      "sha256": "c9d9cd990ea9f33980f1359580f992fd8bf4226862e3a19a77c8f4d518597bb2"
+    },
+    {
+      "path": "data/07-inside-bar-strategy-exemplo.json",
+      "bytes": 2097,
+      "sha256": "19082cf683ada458e8712a0d16aaed305d11e4835af7a5cb84fc2e866403e7c3"
+    },
+    {
+      "path": "data/07-inside-bar-strategy-klines.json",
+      "bytes": 11877,
+      "sha256": "667cb6e36711ba8e4549255927f9c643203244ffb92d7d2e2a70683e4444bc44"
+    },
+    {
+      "path": "data/08-keltner-channels-strategy-exemplo.json",
+      "bytes": 8705,
+      "sha256": "39a6e0ace369269a40c5f5c074309ddb0ee1953889c50dc2b7f765b47e3b2800"
+    },
+    {
+      "path": "data/08-keltner-channels-strategy-klines.json",
+      "bytes": 20723,
+      "sha256": "0f20915c0fde74b16c7679c6deae0e08f4be0100f781bed2a70716f2edfd6e96"
+    },
+    {
+      "path": "data/09-macd-strategy-exemplo.json",
+      "bytes": 5496,
+      "sha256": "4dac3ea3050a5544b1c0ab43ffcec186ae75088ef140ae79c17500f5038bac98"
+    },
+    {
+      "path": "data/09-macd-strategy-klines.json",
+      "bytes": 10802,
+      "sha256": "574f9db3bb437665ec2c2eba65b06a31d84bae88d872e42b9aabc31ddb7fb76f"
+    },
+    {
+      "path": "data/10-momentum-strategy-exemplo.json",
+      "bytes": 4379,
+      "sha256": "fff371cad87133094ebd13d36d5a5bcc60ad6cb2a1eedef90cb779fc43867820"
+    },
+    {
+      "path": "data/10-momentum-strategy-klines.json",
+      "bytes": 10947,
+      "sha256": "a3a6b6d997c45c9619442d1290cebd6f6cc6bdece4357ec01b0c7de21367c1eb"
+    },
+    {
+      "path": "data/11-moving-average-crossover-exemplo.json",
+      "bytes": 3097,
+      "sha256": "46385c7aeb0f2fbee56c86bff2e9c0f20071fa089f208095ac7331624dfcf26c"
+    },
+    {
+      "path": "data/11-moving-average-crossover-klines.json",
+      "bytes": 10623,
+      "sha256": "8b576991d16ee35552af04fcf53c7cf50329da80cfac0b62bb1be9b616a5e0a3"
+    },
+    {
+      "path": "data/12-outside-bar-strategy-exemplo.json",
+      "bytes": 2023,
+      "sha256": "db26fc0763d4e6ae8a9e88b9bae2eac5bd0ea24183af2bd10caccaf13d7c1b93"
+    },
+    {
+      "path": "data/12-outside-bar-strategy-klines.json",
+      "bytes": 10048,
+      "sha256": "115c6916a92ae6ea087946d993ed2d28018ef2ab3b34e5afaf518b1383d61605"
+    },
+    {
+      "path": "data/13-parabolic-sar-strategy-exemplo.json",
+      "bytes": 3463,
+      "sha256": "6ddaaaed921d87d27a9c327facbc0b083bbde9045078a00bbef2265029ffabaa"
+    },
+    {
+      "path": "data/13-parabolic-sar-strategy-klines.json",
+      "bytes": 13090,
+      "sha256": "df3d6176f085b7fbcf36391d39866eca671762ff735db2669895a5f9ccbb065c"
+    },
+    {
+      "path": "data/14-pivot-extension-strategy-exemplo.json",
+      "bytes": 2485,
+      "sha256": "843ce5ce38805fd55c5f8ebd2d017ebccee181b470f01f58c6c54068e4386107"
+    },
+    {
+      "path": "data/14-pivot-extension-strategy-klines.json",
+      "bytes": 7535,
+      "sha256": "3fa5b57df8f2cd08c08e55fae7706ce8ce1207d050e820c86a85934e2cce1742"
+    },
+    {
+      "path": "data/15-pivot-reversal-strategy-exemplo.json",
+      "bytes": 3446,
+      "sha256": "99072534b9bc69df58bd2505c37ac307e9ffaa80cb96816cddea7964ee37552a"
+    },
+    {
+      "path": "data/15-pivot-reversal-strategy-klines.json",
+      "bytes": 9903,
+      "sha256": "540dd419a9b95a74058d8112455bc1d75bb6d7f865835bc7f642e9c0ceca7f92"
+    },
+    {
+      "path": "data/16-price-channel-strategy-exemplo.json",
+      "bytes": 3915,
+      "sha256": "3404a5449864c5d7a3e984a7781030cd20830104a1e7c8252d8d223918e5823b"
+    },
+    {
+      "path": "data/16-price-channel-strategy-klines.json",
+      "bytes": 17077,
+      "sha256": "0e0704213d601c799400ad85f92ff13c5a6d6de14b197bbf9d0ad9eefb73c29a"
+    },
+    {
+      "path": "data/17-rob-booker-adx-breakout-exemplo.json",
+      "bytes": 13560,
+      "sha256": "3f7d269bf691830fa087fa6ea9c6187e90add30d6be7d836c4e0c8fc4deb5731"
+    },
+    {
+      "path": "data/17-rob-booker-adx-breakout-klines.json",
+      "bytes": 49324,
+      "sha256": "52b9bedabf959860f463c00afcef4ec4dfe7a63b18101c1c63e74f4aca7871bd"
+    },
+    {
+      "path": "data/18-rsi-strategy-exemplo.json",
+      "bytes": 3910,
+      "sha256": "d6e7aa1290ee14c3ee84d1585c30b9452430d1f467f85bfa7fef634dbe547760"
+    },
+    {
+      "path": "data/18-rsi-strategy-klines.json",
+      "bytes": 16440,
+      "sha256": "37db296e660c228a6aafcc84343e1f8e085c6732f189eda1f6e5a96198e242f6"
+    },
+    {
+      "path": "data/19-stochastic-slow-strategy-exemplo.json",
+      "bytes": 3706,
+      "sha256": "a5eaa2d0c3e37c678fc61250460c327bb33eb3848310094200069f96f3f58794"
+    },
+    {
+      "path": "data/19-stochastic-slow-strategy-klines.json",
+      "bytes": 8248,
+      "sha256": "2a919606b38838903b6116864dc24b58a8c05180c737a1919f039a9f58ff6917"
+    },
+    {
+      "path": "data/20-supertrend-strategy-exemplo.json",
+      "bytes": 3973,
+      "sha256": "f5119548836076788d3dd0730bd3881ff2de15cd764a29805e9e16a3d330f8eb"
+    },
+    {
+      "path": "data/20-supertrend-strategy-klines.json",
+      "bytes": 17077,
+      "sha256": "0e0704213d601c799400ad85f92ff13c5a6d6de14b197bbf9d0ad9eefb73c29a"
+    },
+    {
+      "path": "data/21-technical-ratings-strategy-exemplo.json",
+      "bytes": 3538,
+      "sha256": "0c1205e71926d37aa7d581357de5f8a4120e224f1fe401bfcb7845d44d69dfd0"
+    },
+    {
+      "path": "data/21-technical-ratings-strategy-klines.json",
+      "bytes": 11298,
+      "sha256": "49d560718ad99369aec999c2ba81b1857644aeffe06e4e58117391e93108f1e7"
+    },
+    {
+      "path": "data/22-two-moving-averages-crossover-exemplo.json",
+      "bytes": 4681,
+      "sha256": "392e91fbad5d4b3528ced07d56baf1b0c7f76fe63b24228e740a434a7e6fd5cb"
+    },
+    {
+      "path": "data/22-two-moving-averages-crossover-klines.json",
+      "bytes": 12551,
+      "sha256": "f36f9e6049557dbdec55e7aca37112c44e20620451b71a6cc01b4855099819bd"
+    },
+    {
+      "path": "data/23-volatility-expansion-close-strategy-exemplo.json",
+      "bytes": 3144,
+      "sha256": "47a7a803a393f2ae4d65018d35aef7546fd05477751a91cfa9f86a6236fae76b"
+    },
+    {
+      "path": "data/23-volatility-expansion-close-strategy-klines.json",
+      "bytes": 7532,
+      "sha256": "b15920b160a61db073c4c8196cc92c773deedc1265e5d68b7bbb3238d8ea4a35"
+    },
+    {
+      "path": "data/BTCUSDT-1h-historico-klines.json.gz",
+      "bytes": 4833099,
+      "sha256": "9cffa560892375ec715efc75f1b51d0012fdfa9d677bcf098806d77381e7a642"
+    },
+    {
+      "path": "data/origem_dados.json",
+      "bytes": 51436,
+      "sha256": "815177871ecca588506c3b3ea201fab1ae190cfeecdd8c12bb488b78e30ca30b"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2017-08.zip",
+      "bytes": 21363,
+      "sha256": "5bb9ba06a86363aef0c7481148ecf00d96383b1bc794f28454c1177ee500a61b"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2017-08.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "dd62d1b3c6953d47c777f2cdc6b3acd64e0d2dcd39161296f7f8bdcc067696b1"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2017-09.zip",
+      "bytes": 42670,
+      "sha256": "d1e21aef67c8cd565e57fd422c7faab3fe709d0d5f04e85fbce8aafe0b1c6cdd"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2017-09.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "0e797ce5142bc5a7da3dfbcfbb6abbae692df19b45b8de1c904accf824f9d573"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2017-10.zip",
+      "bytes": 44624,
+      "sha256": "8b3de5650f1aebe4c923eda13aca8a25b5b73b95fa4e0b6cf47fd5abfac00eca"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2017-10.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "31f8ce8b30053922df9296301c55f7b7c3e2b3f30d50a698c94a3dd405ffae09"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2017-11.zip",
+      "bytes": 44942,
+      "sha256": "3df1d2c3378f0aab1b7bb64901e87f2f4cf71fccecbb12a48cd917770a7ba77c"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2017-11.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "937ad1e7f5aa5579d4a0f8f7dcd2ea921b2cd0e2906540aeab342a1f6c7ea77b"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2017-12.zip",
+      "bytes": 46065,
+      "sha256": "9b86b43c9a649065cc1e7f3b8fe4825e614d9e8ca43808b74a0efe96465bd90c"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2017-12.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "17e6f6b668cbee1e3d4c569eec7d92411d4f07dff2ed33e2f5c241f31ded59bb"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-01.zip",
+      "bytes": 43217,
+      "sha256": "b649198039645124717f334443ae550d1060661ee03c5fb605cf067fab26dc85"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-01.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "fde96b80f3c365dea3b4999f549e16cdc604afa4f0875e80ea1b6be122b7cde8"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-02.zip",
+      "bytes": 37572,
+      "sha256": "4e040b57a38af99b1f86efb12d95aed406b575af67b8038831523ff6362225d1"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-02.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "e34b157ff3e8bcda161fe69aa53d530d08e2de735eef1a897507cf866386610b"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-03.zip",
+      "bytes": 42999,
+      "sha256": "a3f45f20d28eab88292d1baac72402ebf59f4462d0bb834288f69b59a65cbf5f"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-03.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "342ca25787feb24561e4b65f3db0dbaf5eedd9e021d0d59b9491047b1507824b"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-04.zip",
+      "bytes": 41169,
+      "sha256": "d0fe439f2afab8677e423c9748bc96ef9694b8d60bf8a59790fd776d8ed18d87"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-04.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "682c35a4acf16dc0704864aa2c30ba00795f377f9a0d753adefaf0b4651e1276"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-05.zip",
+      "bytes": 42573,
+      "sha256": "a365154fb49c29060df5f5b6a79181e4e667ca1bac049df26a067faa634ffa62"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-05.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "841354abe656d377e4b536f641add60ef8ce77883f3fc7c479a830e2e531bfe5"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-06.zip",
+      "bytes": 40629,
+      "sha256": "20894cb34d1049cbdd93df83be5f218c6ae1b5ca27b689b1b076ac5bc809fb81"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-06.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "a74b5f6d468ee2aad8e6bb14fc726143107ffc85bf673a521bb9dcef637db8fa"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-07.zip",
+      "bytes": 42249,
+      "sha256": "29610f0bb84011e494b83881584d1eb2d3a61c5801ee51ebea7c1c4e6a9b4210"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-07.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "b508e75b62c6d63d29a752d933bdd0e7ed966cae660e6d78c4f06a1092d852d4"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-08.zip",
+      "bytes": 42956,
+      "sha256": "cad3b2b11aefa082a07ae3d8f11dfd6ee5018702dfd3986277151b66ae002991"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-08.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "0aab73e44635a4243201d8725367f2096f29cc1c0a8fe2f716f51c4d3e86ef22"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-09.zip",
+      "bytes": 41166,
+      "sha256": "d8109c9f64af195fb9babf498f84ece9e7ac471618977202dcf710461e124d00"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-09.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "442b4987db997425203078a9867d0714b5d23d757a2319b3a34ebf9732418da4"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-10.zip",
+      "bytes": 41446,
+      "sha256": "959094f6d37e7cae75951cea30fdc3d5b1eb9de58a6cf1ce40f0e49d0adfb79b"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-10.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "c3c252cc14a26b207fa8876e25006f47e3323c66ec64c6ef92072e0a8064abee"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-11.zip",
+      "bytes": 40709,
+      "sha256": "a75aba58d80b798809e47819990fad71418c0982be1c4643b5a0490e0f86bd91"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-11.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "3bac99bda80c883a2fd61ac522b68079467dde11613d9b94e2dcb3dfd8a11e31"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-12.zip",
+      "bytes": 42802,
+      "sha256": "c5f05f2966529220add51dc1ee66ab7408ae787179f96c288e4f6ff021f51edd"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2018-12.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "bacadde2cb7b2b30d5e863f5d3a83ec3bc4468a9cea454f0c6a8d95e39567ca7"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-01.zip",
+      "bytes": 41901,
+      "sha256": "41cb84ccff03d5372f22e7502a1c563dd7b3b15347fe086b16daa98aced7a179"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-01.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "abba4bd3bb42b6e89a8128076160092e2b8c44e38e3626cd2145296a30771f05"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-02.zip",
+      "bytes": 37982,
+      "sha256": "fc054507a0f33b54bcc2f292243b8caa765927572e92731283f42498c64dc4e6"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-02.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "2695c1a2225c6c62ae2616cd8041076bd7f13c1dd40a17683f4f0904ec5226e6"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-03.zip",
+      "bytes": 41360,
+      "sha256": "2c4a969908c2570299052b4faf27b4a39561b1043babc7a65a846a6a65abaa2e"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-03.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "8d391b7a7b7d8f4a626dc8d20769b70a8fc7a4d0d6a9286898702e59fb330ef9"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-04.zip",
+      "bytes": 41191,
+      "sha256": "d37e1150e8f4556a22cb2ed98d9b6eefe7b5df3be9f06587e273baea2bbf960e"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-04.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "ab82f2f07f4d87ca9c19b3253497869ba891670aea4e0d4126c86ba2fd0f6904"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-05.zip",
+      "bytes": 43004,
+      "sha256": "ddffd71adc100760d31ab5ea0fb8d8ccf5f3c80a06a31808a024324b4a693799"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-05.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "27fc8556bbb1687e014ebda652ab7be47c6e7256e4dfb4451c21a0b94201fea7"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-06.zip",
+      "bytes": 42603,
+      "sha256": "079b0071aaf0642d3608bca3ee14e50e394550176da3e4029d22761e288466e8"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-06.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "94a5a27fce8f43779be0b6eef0c672adb668271220a4ef50ddd3a6071896ff76"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-07.zip",
+      "bytes": 44318,
+      "sha256": "f45beec30a4812d42b8eb3a34da3f75e5dee0433032a06ba57ff48644ee7c2f9"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-07.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "7e6b767fb98ebf895a21c024587c06435b5f7065879a39588c5aa99d4f58554b"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-08.zip",
+      "bytes": 43243,
+      "sha256": "50b058b5774190b577f1bc45767aeb33f4e947dc00e8d143f6c4afa0f5a3cd34"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-08.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "1d2afc93e8c06c39eb3b943601df82c162fd5c5edb12eeb6d8b2b5fc180cfb7c"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-09.zip",
+      "bytes": 42109,
+      "sha256": "2aaaf6e4d0455b889225ca1cfde23a15e2359850f803bc9998df30ac1bbef63f"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-09.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "a857b45d9c8f77de0b86e5781bed1f83037cca15c8d58396ce99df804863224a"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-10.zip",
+      "bytes": 43434,
+      "sha256": "d44a2b3e463683c8bfc61c2f15f156665dc3dd3835e69c2ea3b49a518ca14b43"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-10.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "beb46dc6c0b7b71bcb65bf02b70159d3dbb002b5647bdd3dca3347c081416e2f"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-11.zip",
+      "bytes": 41930,
+      "sha256": "63572600e87350f1d5679049a44e8338cf7b692d0c67220dc316267a91af108b"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-11.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "d90f67d1d1621c4e710f9be141580f9ee5fd2a435e70b96d0abb72021e0d7732"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-12.zip",
+      "bytes": 43061,
+      "sha256": "87267b84d9f0e64ec94799d62de6730825c6a44f154ada5ed8c2dd267df78481"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2019-12.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "4503eb950e74b025eb46e5d5333ae3ccc380a82a0294e37dfc5d067231a079dc"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-01.zip",
+      "bytes": 43583,
+      "sha256": "4ef7fa698b6821493f4c8317bc616d48bcdf5951d32fe6e40aaa7608886e51ca"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-01.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "622d4874b7064179cf1303af8320a3f2440956b299dca5853a7da23bbcd6b755"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-02.zip",
+      "bytes": 40628,
+      "sha256": "0189065a1b789825448530cb3fdddcefa45ca13b0a6bca181f358c72d3a6d5e6"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-02.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "ace735a04eb00e5d9f60292fe41af1fe447dd39a33efaa482d06fabe109499a5"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-03.zip",
+      "bytes": 44270,
+      "sha256": "cc36c481c31ef93115d96b5a7045ec2ef737e5339546d6688cb1f677526c6787"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-03.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "3f29f747081bce9a10cc102f2f941104d326be5186c7795719a335e73d6294e6"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-04.zip",
+      "bytes": 42275,
+      "sha256": "4f08d13c81cadf8d5fc7afcd0924d084d2f81c7d004323812e7508ad135f89e7"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-04.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "23e08db18563615e8d9e8439923924628954fbf59ce3d42b43353e1949bd2e68"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-05.zip",
+      "bytes": 44022,
+      "sha256": "1559b30329851938a54e6782cd28dcbf34ec27a6cc82132250db9a357f4eaf5a"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-05.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "ff190d9835ea6a6f9d2b9e5cc09ad60ef727360594d1e6bb2f0cf71376c3c000"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-06.zip",
+      "bytes": 41724,
+      "sha256": "2ccf45a7307e09dec1fd3622d54057e7e44371bf70a8be1030687f654341799e"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-06.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "ab9483336a9bfa898f8d2fd5fea1acadeca7eb6f3723d9ac40cd3d3f0fdadf5e"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-07.zip",
+      "bytes": 43137,
+      "sha256": "378b83c163c8d315075189b039b027d705c3ae225461f04c1226569a4edfcb99"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-07.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "c1831917b12d7fe9d1ac0b97343b5ee9760d8629ac17550d8f510dc4fc390f1f"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-08.zip",
+      "bytes": 43923,
+      "sha256": "3b4fbdfe798389a1317e333772f176bce711856d87e68c1b77f09631b0cf4b84"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-08.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "a0abdc9e03a3e2f4ea8c2d5e9954b8b5c6b3271895e84f27ecb71b64ad2260e0"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-09.zip",
+      "bytes": 42467,
+      "sha256": "46f236c7cd38d72d4a37e80a45e357e7bec48bc89cc6a36c0c17ceb92ce8d101"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-09.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "bcdfe9a4882764cb3b04d24dd20c18179d4469f7672760d80052544e09f73309"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-10.zip",
+      "bytes": 43559,
+      "sha256": "72fe011922ace0851a44ffa51327d75545212a7e8179867d514a5934ce93a6e0"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-10.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "5fe9d1b1824d39840909a8879844bbb8bbf0f7f73fdb53f9472a46a26f9f8229"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-11.zip",
+      "bytes": 43234,
+      "sha256": "c3f3548fd082f0fa63d2138a5aca3b572729f6351de8a20c895a80acd3ae395b"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-11.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "1adccb663b8d67d53f53e86e254ca99f9b2518cf1f78dfbcf4257ad6caa6d135"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-12.zip",
+      "bytes": 44596,
+      "sha256": "c880c8e76e2dbcbed04bc1ddd549949a94a4314520dc1f1becbd881453aa5ede"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2020-12.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "4667acdb39e22fec2b2ab09f4760ecd427818724a79a945471f313dc3ee967e1"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-01.zip",
+      "bytes": 45988,
+      "sha256": "a2fa12bec12d942e58dbc7fb223973bd2173dfccf8e09edc501bda40b3c3638e"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-01.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "bdb19f302bd62bd70f726b251f939f95257b9383f55698a67be98c87f2acc361"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-02.zip",
+      "bytes": 41575,
+      "sha256": "8cd20f5058dc7585cfa874a3ab0e5fd0096f369c182d8fda80dc16495050e018"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-02.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "693c580d904b704c293e257c5c82ee49264b70a07a40f5173167b0d5f04d0388"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-03.zip",
+      "bytes": 45712,
+      "sha256": "748783e9715835dd334fbc0cbbff0518962ebbcbe0430acb65f2f506193bad2d"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-03.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "ee1da631b9a76919482851df8a4dce1d011ac7625c2ee2efb54584a70c8c51ce"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-04.zip",
+      "bytes": 43918,
+      "sha256": "e5a33803814e6771c4c85e8f2e28e90e46d40f14ca3180a8c10c305cf07fab74"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-04.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "196f424d290f65f136c2a3be29b810ad4a082ce7f25aceaaece8dbfeda601e76"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-05.zip",
+      "bytes": 46221,
+      "sha256": "728503d417904afff17b403e66f74c18ed0067d3f8e4215130c8a97180c9fccc"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-05.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "e877627ca2a6b573ab615db552d5684fdd9d7cbb17f374f2e6355923e8f84fe2"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-06.zip",
+      "bytes": 44232,
+      "sha256": "9ea9585cf2c938044d2d1b613f451ff9482bd7d2a38da2c9d22cf0c9f00f65ac"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-06.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "839fcdbc1ce780a0ba406b36ee78fa8420fdf423b1d379805a2526f6abf37b19"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-07.zip",
+      "bytes": 45217,
+      "sha256": "993a88728e31b4c4e6f3b28442ab251de5ee434fe06865e1b57063a4f91fc8d9"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-07.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "eb9d820f75103fc9c85db36434be8c0b2dd89c0bcfc065b2bea3b941c68489fd"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-08.zip",
+      "bytes": 44883,
+      "sha256": "5cadb462255761842326a2c4b5fe2a91c8a2135c3ba6dd5f0969877f0722f4be"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-08.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "61dc37eb65c781d2e0d5bcec029ec78636478311ed057dd7e56dcf41eef71a63"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-09.zip",
+      "bytes": 42473,
+      "sha256": "0d344f8ab39d910c148b89fada91256afcb3e8b20eb812ebc158ac8ac527ea07"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-09.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "a61b2d74e50e5f9bb9b09ad42a7e804981b231ea815f90ccb3f4712b50f38016"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-10.zip",
+      "bytes": 44164,
+      "sha256": "8065fe2ddd9992398b49fb76e83a60e51392e1ecd4b46c438c075d3e5f6e2291"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-10.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "79b8b34daa5df80b24566972707294c949c5716f20da2d125957acdcc60a4d41"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-11.zip",
+      "bytes": 42690,
+      "sha256": "64d376e949c3518c3b526cac41322114a2e7287395e9089f0da34e25079c2940"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-11.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "56e04d238b1a4dc9f6b35df82d557d5b9adfe5660d454347f6d1fd187872b1b0"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-12.zip",
+      "bytes": 43757,
+      "sha256": "b01133a69b22aa7904742a06a892ff3811152377f61e23977051a937afe2fbaa"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2021-12.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "b6146c87c9b26d52303e3e31a18d7936994187e53c8e8f5de3853e7b796a498b"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-01.zip",
+      "bytes": 43687,
+      "sha256": "e04068d0aee5e3571dc7e9a1d220475047f544e1cf1bad800b7cbbf190281c40"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-01.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "ee91eb1362fa219f7cbff3ec9585a69d0572c45211135be90afa217774511c40"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-02.zip",
+      "bytes": 39642,
+      "sha256": "4e479b38278726cccb9257f5564c5c78477144d3ffe69df6afaf3b55ace617be"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-02.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "fce03e6ccdf10b0746e6472957c8d77b161917961541ef23588851895c0a5ac6"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-03.zip",
+      "bytes": 43784,
+      "sha256": "1cfb082f6bc9a2937b5b846073ddf65f71b18f2502778ac667aab3421ef80085"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-03.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "ccf0c17bdf5112efb54d5507f2004a20a57a549d6cc36fec633b4f8bef3ba69b"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-04.zip",
+      "bytes": 42204,
+      "sha256": "7157a267e70bcd9ae04a8898527fad00d7733e941df9b95a1d5e0ae6dcd61c3e"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-04.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "3e31bcccdc88f9bb736342a86e711ebefa2b86c814dfbd8db2a5f6a82a7ea43d"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-05.zip",
+      "bytes": 43955,
+      "sha256": "ff0744eceba5e6d2f7145ecfdc9d3fac84f4576c15221dbeb71c6d6e59484300"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-05.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "435ac91413e8ff094a862d123f1159b96390648af95cc5a09d392a8738f5ba59"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-06.zip",
+      "bytes": 42662,
+      "sha256": "b18f6f8edbb41960f81aec100c7836fdc0de6d640ee4309a3d0fad999ae0a2c8"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-06.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "5189a2a4c1df2651ba3541e7aca6dc61ae93b45b59fbb0560c7edaaf69b6c564"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-07.zip",
+      "bytes": 44740,
+      "sha256": "9f0ba9663f9fada7692b3cfe645df3832599f9e785056ddd77bd464475553e9e"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-07.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "6291f4fbab9c594465ff0bb61c5887739b083ae7f2e5c570ec02e01724870306"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-08.zip",
+      "bytes": 44748,
+      "sha256": "3cc22044f94cb303d12013293ba6db6d44abdf1490d38d00f1389e98717a3891"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-08.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "b7053c0fc1359ad50225b84055510e7ca5301d0830d56e06922b7435a2226295"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-09.zip",
+      "bytes": 43701,
+      "sha256": "a65dcd73017d92ea8d86e82ea1aee3dac55881f8672594d2e85d1cf392e1e78a"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-09.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "f217dde1a12de2e22093ae439c8e9485ed04351261eb067f00e42acf0438828b"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-10.zip",
+      "bytes": 44566,
+      "sha256": "2591cbbe022ce9d4559aee1fa41ea0033324c2c4debc776cfedc9588167d413b"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-10.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "795a06bfc29aa565963e464700162a91de2abd6d35ed95e6f78409f070fd41d7"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-11.zip",
+      "bytes": 43509,
+      "sha256": "5608adf8602a8ac616ee03c2c4461a37f4646631d67edf3d2f1a94e82e5c5065"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-11.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "2ada4f7cb801531817afcc76ae95708e5a01823fd3fbcb3dc6f62df95aa5289a"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-12.zip",
+      "bytes": 44019,
+      "sha256": "69c5e5f01df947bfea48ab3c8e2f462b7358effa9e2700489a4ad0dbd29b24aa"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2022-12.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "71d515a0d0f5bd782d540f6a61464deca16053296e91d231ad3caf2a85792788"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-01.zip",
+      "bytes": 44765,
+      "sha256": "ea8caf7fd56c7f7143723f56f8d12a2fc0b643badbcdae5c660db2d11454a11d"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-01.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "1b65007b7303e71da6ec7f9b47ab02e97d888bde14e0f431b8a87c26a927f22d"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-02.zip",
+      "bytes": 40955,
+      "sha256": "53525b700548a19488fcb8754778acdf7941c9ba0b6e7eb548a51a376ef8d86b"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-02.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "ff3375d5a4d92b97dec807d707e00c4b4adb55f169d693a8436d93aa2dcd63e1"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-03.zip",
+      "bytes": 44928,
+      "sha256": "7f2afb8e0179a57ac31eab5205660298ba5eb77039ac2e21aef9b715ff3d06ce"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-03.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "0723db47f2c7d886dc8c832edeeb6e4d72c3b8e0da9404e12a718b19f8dbe21b"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-04.zip",
+      "bytes": 41904,
+      "sha256": "1787dc83836deafaa77d4276cbe3b3ca1fe0083b3017079e3560605ff4f7a4ba"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-04.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "37ae88200c83f4764bee0f3019b9dedee691a3fb3c2cce93d4667197a0ee3814"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-05.zip",
+      "bytes": 43095,
+      "sha256": "16b33557a4a4040fc56c711f4b1a750ebafb5a7f8dd46c060d9fc8c66cdc1982"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-05.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "d617401ef04d25a6b4aa03d2a7f5e0a69aa534f7abe991416d6a74748ee1752d"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-06.zip",
+      "bytes": 41669,
+      "sha256": "05f87fb5f004ee0aff019adb7015afab8df0baaaf2b77154d75ae53e18d59b11"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-06.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "b570a9b7671751331764eaf4aeef5c02a7e9e8d1e95bea63ca5d3caab4498330"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-07.zip",
+      "bytes": 42245,
+      "sha256": "f49a738a793055a583784e78a54840a43861fd110118cbe1add14ef1afb63032"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-07.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "ff616ae667726cb5813a319cf113e24a3bb2ded64458881b8cdec1326327ad24"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-08.zip",
+      "bytes": 42213,
+      "sha256": "e983243d44536a06ff4707cf35df29f636fe788e6fb69c3b3feed2ef43d343d4"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-08.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "b6e03ef1b1e7219dbbe8f327735a8a0ccb71621f09014aab8c7c7802fabd1002"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-09.zip",
+      "bytes": 40962,
+      "sha256": "28e12ccaf15745bfe11f570b9079793750047fde3d340fe0231858b26bc0f9d9"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-09.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "0321fb2033b1cac2da479e8fd82a1c10904785c06da6b4b2c512a39dc5cb9718"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-10.zip",
+      "bytes": 42928,
+      "sha256": "165ec50601f914d6c41b776414096bc73974bf45fcd41aaddfedd1cf66cb6c6e"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-10.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "e41af45262b53f853e8351fa147cbba1a0022e56426adf1e07a77139fd66f5ad"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-11.zip",
+      "bytes": 41648,
+      "sha256": "4f550d182d529839dd9cfc28ef0ecca8cd8003e991067e92a2af5b9e92762f49"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-11.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "ec0c2570dc1aebf4cefa44516c1eb48d008ee526699e88ebe12447420bab05ec"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-12.zip",
+      "bytes": 43309,
+      "sha256": "6117d93e3eb6574df6b0087a45cf12e171afe91789b523b0bfcce00d8f1b6e37"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2023-12.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "4696ac76a5c633474c9ade84ed7278ff9350356839b785bec6cfd17fadd6020e"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-01.zip",
+      "bytes": 43482,
+      "sha256": "cf873a185bd5b24b8e00034e49583fcb49928e0c3a45c6fc27a632a683655417"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-01.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "2a3a18a6694096a33a7ebf3342e10b1b0a13adbae2e6f63f2fc5de01f3766988"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-02.zip",
+      "bytes": 40711,
+      "sha256": "b83aa7319ef1d4baa7b923c0fe802b88dfaf241c7456af295f1f656a24379b33"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-02.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "8ab74a1cb6a22ec4d0a518794240506cc669eb9d48172d2b28dfcbd466090ab0"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-03.zip",
+      "bytes": 44044,
+      "sha256": "b0851daf609d6ab82fdf8f1d1c4fbd974bc1b4e6530a832067516ac1c2be63a6"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-03.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "c6787e3607bd438aa1eec4a31a5b80fc70c83acb39513446f10ccea756cd6de8"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-04.zip",
+      "bytes": 42474,
+      "sha256": "e266707ad2ea3cd4680bf1ac5025f0c1bfeb38e703374a91f8dc193d1ec8d48f"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-04.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "1dc85d5c39b410d7c9c460f97ccbfb43a95dced22931b96e78d8f2957ec3a724"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-05.zip",
+      "bytes": 43425,
+      "sha256": "077c71eec71a8ecf2edb6e3a3927b600b8f358fd37066ce120c19fb5302a9ab8"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-05.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "1a0549018eedb8fefa3d53acd66a9c62427467453d23575d828e42808e35dcde"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-06.zip",
+      "bytes": 41535,
+      "sha256": "2e1f968fa34b9feabfb19cc6eec47a146e20d64a706f4b17d0babf4d2f475c39"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-06.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "1194faad01b23f7873b79cbdabebb6131653c61ebe5e7491aa5c525740396c00"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-07.zip",
+      "bytes": 43162,
+      "sha256": "41fd58a70ae40bebb74682555cc5054709f8dde0f5c8193ae2103dac95274e5f"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-07.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "737ae2ccb2e0550c624480c68d99ee75cdd8372e4ce47fd45e5b9cb48e55178b"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-08.zip",
+      "bytes": 43406,
+      "sha256": "88521a975ee7bfdd21f891d81f4243a01b90b977cf525d11747e27c66e3bad60"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-08.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "36eb2120ec821f4a47a48703cc58120ff4583ec8b7e32cee399deb3c94113a15"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-09.zip",
+      "bytes": 41468,
+      "sha256": "123f402c6dbf19b9b72b4af7ad4d5325c73ba4833148cc398b803d7a34ac5c5f"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-09.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "e839bd692a8777d211dc0ea0cad03e7a69e50d167d6b052cb6b12c33d0412de2"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-10.zip",
+      "bytes": 42989,
+      "sha256": "393b18ad2634f0cd3b2fd54321c8286ea143419cf3129b4cc44e089681912b03"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-10.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "ecd7116252901caee8893a4a1f2c0644a0a8ad97f0ca9177be1df4928f4278e4"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-11.zip",
+      "bytes": 42752,
+      "sha256": "7a51fe8811c754ff43a2be0ba10e53a6d4218521e27ac765fbc9a1ca0fc15bac"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-11.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "7f82d1d069f2c23b7d548be4816a31813de95c8a102d4565ef6d5f5b185db7b9"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-12.zip",
+      "bytes": 44271,
+      "sha256": "dfec812f73a84257b195cbdaed34d020fa77e845625c061c13bd6a60e7ef9372"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2024-12.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "b8ed8ba0d52a240ed5bd2ffe49f1d7671b8a59210096b4b1c9c74ddeabe29417"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-01.zip",
+      "bytes": 44655,
+      "sha256": "e7f2aaa5396a8062a57ab29ce9fab2d76b2c84ec58815d4ab7b3fe16f78c7118"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-01.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "271a45ec61a89a526c1ddf6f9f90e4fd61a974a24bf3faea1354ffb061dc3702"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-02.zip",
+      "bytes": 40203,
+      "sha256": "7420f55c93f61d7e734fc9d2507c7f2fcb5eaf48112277cecd241d4e1dbf3bd5"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-02.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "39aad157be4a3418c1ad7c9b5c088822a4d05d0a4a17a5dde6814565ecceb6a6"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-03.zip",
+      "bytes": 44468,
+      "sha256": "b5ae8bb57e5e526c2050c9f8229b723871a5af47d80c53453abf61847a5f3aa6"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-03.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "d6c8fff7d5ea4765feb729d0113cfd5824627c2a75673f9df0117265211270b2"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-04.zip",
+      "bytes": 42741,
+      "sha256": "bbec48ed5f7b603bbceff943ad0dccd3c29cae6d14161bcd2eabc9f762ff0a35"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-04.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "449ce4ac55a096f73b8e86f6d78d7f528b14cc99ac492e48d07eed883dfa26c8"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-05.zip",
+      "bytes": 44381,
+      "sha256": "da6213bf4c57ea60faed3ef1f6a0ecb87f22ca7a3a67614604cf44d2d6b265fe"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-05.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "e4c568e6fd8c87c044dec0525cf7fc2c8a8b7ddcf757de430befe451ebb6aab7"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-06.zip",
+      "bytes": 42662,
+      "sha256": "d0760943538f48032dd066401e53f46bbf4868e6545929678e23bcdee032a5e8"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-06.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "73be3e3c02ba65b02589ce34b3c1943d6bc6cf0a8fdfa7fc346ece58123fc8cd"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-07.zip",
+      "bytes": 43886,
+      "sha256": "487738ee596380eaad32a2a93c75d17e1ebdd165a9b544c0e44be36079f5c02e"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-07.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "b60ef25c982a2f2d1e2c011b0b47c5525b9476e812a34985ebf9d5c3c91bf641"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-08.zip",
+      "bytes": 44104,
+      "sha256": "a99ec5bac64333fb521b2ab1bac5e8387eede6413cc7841656a02be95613c64f"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-08.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "963fc8c1e0033d9dbc9cbdc20c1b12dc947717c678c01731770b931ae8ab6d9a"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-09.zip",
+      "bytes": 42491,
+      "sha256": "b0ad5b54097f6adb440d07204fd215dae9b224fb73569fd4309a55c9234d46b3"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-09.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "3ee2646a774511c2192567f0496dc1847f78217b17179cee81ae21bcd14b3c41"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-10.zip",
+      "bytes": 44751,
+      "sha256": "5426b1b48905963d50e11d1243910b5fa05a89c9a2003bcd5082561d352a2123"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-10.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "93370144894549ce1079b2f18c714661a26490e5eb3f570424cc6a21ee286bfb"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-11.zip",
+      "bytes": 43273,
+      "sha256": "1f28f02e33e1f19e5163cd45b67c07b3b75870e78dbbf9f861d1348ca372d942"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-11.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "be820b467aacdf04d50445fd5992cd2b7b63cee1a4f7e331ed2295eac2772951"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-12.zip",
+      "bytes": 43894,
+      "sha256": "d546c6e44b443e34cef5122043c5cdd3b9c76980e23cc408dafd9f6f76d65c05"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2025-12.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "971da81f7a1fc28c8db7b9818589108f206d4e04dc928451a62516b14c2652cd"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2026-01.zip",
+      "bytes": 43807,
+      "sha256": "a40e86beb4f1e6d4b19ca022c87b8b2f0e4e40874d349a5a75b27baa9634c858"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2026-01.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "4133e8751248f43816625addd0a8aed63f6c90e108d2e975b18800f908fdf7eb"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2026-02.zip",
+      "bytes": 40150,
+      "sha256": "0be4e5c92892495c5da5b371fe8755f2d508b28a58414b4171284480806ed6c4"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2026-02.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "6658a2078003dea7a0a972098ce01d534a97c005e33e1936d84b2a73d7776ad1"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2026-03.zip",
+      "bytes": 44392,
+      "sha256": "44f383f9423f96cdc29e03b4ba8062296763dd740ab1d93f04b62c88bac30aa6"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2026-03.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "ccaba3dd0a83dc0555069f107a51099b60f9f282252085c21eba6e81405c7209"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2026-04.zip",
+      "bytes": 42394,
+      "sha256": "9f8e49b70978177414a005a6e84b1cf891f97b0196526cbd579535449c14b6f6"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2026-04.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "db8d8f5683cf7d8bbc8c4b62be67706045325ff14835c5d3e209dc7aae1c14bf"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2026-05.zip",
+      "bytes": 43547,
+      "sha256": "11b8537dc1769a7de9d6cb2e0354dd4a376018986a826c67d1078e25fbf8fb80"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2026-05.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "2a49e21f2710fbe9338aee22e9052472f9d7487c8d2eb30f1afc1fbc6ab9b3f7"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2026-06.zip",
+      "bytes": 42265,
+      "sha256": "7c446aee297f382ee92b8d9b3300a1d7c21bed8166118f3bb261275bed5e308e"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2026-06.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "5df37a0877ad1eafa29738188d1f35e55a0403305f984a7e771e4f3395f03037"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2026-07.zip",
+      "bytes": 43238,
+      "sha256": "ec98553c10acdbf3f210c55045614e8d3daf616e407c36718269361b1e972b16"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2026-07.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "db21356abec34c017934428044fd2c8237b0b01901c5ef87ad5258733e3075dd"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2026-08.zip",
+      "bytes": 43110,
+      "sha256": "1fa85817e358f73e0dd9509f6f31c79bf9b23d9470971a882c8f814871a3fccf"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2026-08.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "218bd33275901f079c20c05ba306b024f5d2dd3a44920406afad4d524759d138"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2026-09.zip",
+      "bytes": 41901,
+      "sha256": "39b31046d702bd7e482e03b125d6fbfd730147aa5d9ad03d8b04bf1961a8e9bd"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2026-09.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "53c2c60f970bcbeb5d891bf9234fb91aad4659c6921e28c49f87043bc4bea392"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2026-10.zip",
+      "bytes": 43248,
+      "sha256": "da174c1563c8436f1700be3587800376f6edadfa12e28a142ac8a5dc53f2d1a3"
+    },
+    {
+      "path": "fontes/arquivos/BTCUSDT-1h-2026-10.zip.CHECKSUM",
+      "bytes": 88,
+      "sha256": "c885582defb01ad488cac2079f31105700f60d3739d7467282b8e76ed35e594c"
+    },
+    {
+      "path": "fontes/estrategias_base.txt",
+      "bytes": 12850,
+      "sha256": "a6772612d7f7ed4691ed195eaa3a8f3b59cddc86ed317860d46f27fb825aed49"
+    },
+    {
+      "path": "fontes/fontes_tradingview.json",
+      "bytes": 2125,
+      "sha256": "102d8ed6410dfebfdaf91a8f097324d0ca3147f85cc2cc23ebe8c08e305b6098"
+    },
+    {
+      "path": "fontes/origem_historico.json",
+      "bytes": 47606,
+      "sha256": "6713ce4690698158746ba6acfac510f20daef569674d29d2b78c6c04718e06de"
+    },
+    {
+      "path": "fontes/relatorio_23_estrategias_tradingview.pdf",
+      "bytes": 3100264,
+      "sha256": "c63519ba8f9c117cbea09ba28f06a0d8d086ffc666485333338353e0da33fe0c"
+    },
+    {
+      "path": "fontes/ultimo_mes_api.json",
+      "bytes": 108483,
+      "sha256": "b8f8f561aea942f705d993895b6cd0bcbae59031f5629635f553a28568d87f7c"
+    },
+    {
+      "path": "images/01-bar-up-down-strategy.png",
+      "bytes": 110041,
+      "sha256": "349881af50720f103ad5b6fbb07cf3d6033ae3a2be1f38f843b5cc2e1f981d9f"
+    },
+    {
+      "path": "images/02-bollinger-bands-strategy.png",
+      "bytes": 163512,
+      "sha256": "5733beae0136443744fd428626b1f298c70bee4965fa31712cb956b36f45c986"
+    },
+    {
+      "path": "images/03-bollinger-bands-strategy-directed.png",
+      "bytes": 164693,
+      "sha256": "9839ef9ba100712528eb7e311f9f1ddffca28a127a6062678019a8628ee5c768"
+    },
+    {
+      "path": "images/04-channel-breakout-strategy.png",
+      "bytes": 142335,
+      "sha256": "25b942c6db082d0a99ca1e86004ef300022399259262ef35a85e5a16e115391c"
+    },
+    {
+      "path": "images/05-consecutive-up-down-strategy.png",
+      "bytes": 151506,
+      "sha256": "18c0db42ae2f36935cfd39cb94c237edf19c4b0c3bba4b7410cefcd58c070175"
+    },
+    {
+      "path": "images/06-greedy-strategy.png",
+      "bytes": 96224,
+      "sha256": "01c130f527a07d8b30a57fe87d61d054e4a8b826acf1073fad032b86407c9c91"
+    },
+    {
+      "path": "images/07-inside-bar-strategy.png",
+      "bytes": 115905,
+      "sha256": "99a765dff4bb16695ec4a4baadd82a585547194e7e9dd9b789d94d4a5fcaa3cf"
+    },
+    {
+      "path": "images/08-keltner-channels-strategy.png",
+      "bytes": 195927,
+      "sha256": "cb7d0f48526115b430d0daf8ad142d48cb59b611fded953a96a08b7cc13e80af"
+    },
+    {
+      "path": "images/09-macd-strategy.png",
+      "bytes": 152141,
+      "sha256": "445b8b3e9963a916c90526343ed486c9ca4e802d0cbc718374c4d80491711d89"
+    },
+    {
+      "path": "images/10-momentum-strategy.png",
+      "bytes": 150941,
+      "sha256": "a64a1f4522e54ff02c2833b5d8062f9f348de4e3a8d1de9444f354ca9490f38d"
+    },
+    {
+      "path": "images/11-moving-average-crossover.png",
+      "bytes": 140664,
+      "sha256": "6f5fb5d1453b6566a797826392ae48b5bc6b9841870bc852bda8be4f3b51f63a"
+    },
+    {
+      "path": "images/12-outside-bar-strategy.png",
+      "bytes": 108644,
+      "sha256": "49ce6df0768c98442ab2ac8693e2782bd78acf0691acd24a7d0d9031476e92a6"
+    },
+    {
+      "path": "images/13-parabolic-sar-strategy.png",
+      "bytes": 137865,
+      "sha256": "430ed2f4d91c2b6c0449637bb9b788814939c3732e199ddb677f00587a8adf47"
+    },
+    {
+      "path": "images/14-pivot-extension-strategy.png",
+      "bytes": 110006,
+      "sha256": "671406c5632cdd54be2240365ecb930d6165be7ea4cd73a6d30a5346f3136938"
+    },
+    {
+      "path": "images/15-pivot-reversal-strategy.png",
+      "bytes": 138722,
+      "sha256": "3c4e84fdfa1c1a978a01b3eb986f9049d6f6139edbbbd1961509d6f6d1b68605"
+    },
+    {
+      "path": "images/16-price-channel-strategy.png",
+      "bytes": 132440,
+      "sha256": "dc5a8f0ab7bc83f897352797ccdad50e39a0d68e6ec189639966122dd96c644e"
+    },
+    {
+      "path": "images/17-rob-booker-adx-breakout.png",
+      "bytes": 198798,
+      "sha256": "fe9b902883bd506ff6318d090efc9ea4b8ee3848dcbe7f09ad555cf46c6e6cd8"
+    },
+    {
+      "path": "images/18-rsi-strategy.png",
+      "bytes": 152347,
+      "sha256": "8db023cbf46aa533e7ea60e9c1f818f5b488517e25b28918d083f2288e7fc9ac"
+    },
+    {
+      "path": "images/19-stochastic-slow-strategy.png",
+      "bytes": 153747,
+      "sha256": "f1eabfa782e85706e87ff2236c41472d0bf94652ab3f6901d540b891cf476a8d"
+    },
+    {
+      "path": "images/20-supertrend-strategy.png",
+      "bytes": 127843,
+      "sha256": "d228fd7f77f2da9369ab4fa168fff827026607db1bee4fb2fb40e1352d76733c"
+    },
+    {
+      "path": "images/21-technical-ratings-strategy.png",
+      "bytes": 126208,
+      "sha256": "0c30e1bbfcae50029304a55de0b6e867c4e960677e0db529187b3cfb8d48f673"
+    },
+    {
+      "path": "images/22-two-moving-averages-crossover.png",
+      "bytes": 151106,
+      "sha256": "0a2018cca892218b546179819063372994297c4cb8a75b697f40bf3e6808a717"
+    },
+    {
+      "path": "images/23-volatility-expansion-close-strategy.png",
+      "bytes": 164214,
+      "sha256": "44a4a92c91a878d014117cc7ae064a72893eed74b79229b12fb69dbf6890ce18"
+    },
+    {
+      "path": "metodologia_calculos.md",
+      "bytes": 11693,
+      "sha256": "ecfa1a65d019588983be8377bb252dad23fb55be471370fc9ab0e9fc6b5631bb"
+    },
+    {
+      "path": "relatorio_23_estrategias_tradingview.md",
+      "bytes": 92435,
+      "sha256": "bf81e1e96394057650077675dbe55da021c2bdb2a662360914a43e573f1dc534"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 46,
+      "sha256": "4a3b8f655b2cbaa5e7a06fea1584c7553e94ef3ff58161798cb4c120fd627c3a"
+    },
+    {
+      "path": "scripts/descompactar_anexos.py",
+      "bytes": 297,
+      "sha256": "f33472c8c82f4dc31ab4ccdbfa3fa2d9f4d614814259c0f6b1e91551a39048be"
+    },
+    {
+      "path": "scripts/gerar_relatorio.py",
+      "bytes": 47056,
+      "sha256": "1538ed6ff8d5c2c47606292df17c187ff20483349a8f15f0245e3093d7105f30"
+    },
+    {
+      "path": "scripts/testar_motor.py",
+      "bytes": 2799,
+      "sha256": "6a3d58cdf805434f11dbde0f16fa87a97caff5dfbd6e5feedb0a0a527d197fcd"
+    },
+    {
+      "path": "scripts/validar_pacote.py",
+      "bytes": 3515,
+      "sha256": "a90b9991a3cbd68b30fe18330373d56810b435ec40ef2d61d46c2574f2188c6a"
+    }
+  ]
+}

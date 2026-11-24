@@ -1,0 +1,1 @@
+{"id":87,"name":"Rate of change","configuration":"100 × (C/C de dez barras atrás - 1).","specific":{},"levels":[0],"units":"Retorno (%)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

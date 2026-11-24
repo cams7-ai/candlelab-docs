@@ -1,0 +1,1 @@
+{"id":100,"name":"SAR Parabólico","configuration":"Fator de aceleração inicial/passo0,02; máximo0,20; inicialização comprada na primeira barra.","specific":{},"levels":[],"units":"Preço (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

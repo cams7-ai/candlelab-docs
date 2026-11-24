@@ -1,0 +1,1 @@
+{"id":80,"name":"Preço médio ponderado por volume","configuration":"Âncora na barra0; soma de preço típico × volume / soma do volume.","specific":{},"levels":[],"units":"Preço (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

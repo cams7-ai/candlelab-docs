@@ -1,0 +1,1 @@
+{"id":19,"name":"Bandas de Bollinger","configuration":"SMA20 ± 2 desvios-padrão populacionais do fechamento.","specific":{},"levels":[],"units":"Preço (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

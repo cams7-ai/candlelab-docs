@@ -1,0 +1,1 @@
+{"id":36,"name":"Detrended price oscillator","configuration":"Preço de 11 barras atrás menos SMA20 atual; valor exibido na barra de cálculo, sem deslocar o desenho para o passado.","specific":{},"levels":[0],"units":"Diferença (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

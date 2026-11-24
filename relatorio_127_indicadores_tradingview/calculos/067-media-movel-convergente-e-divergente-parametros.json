@@ -1,0 +1,1 @@
+{"id":67,"name":"Média móvel convergente e divergente","configuration":"EMA12 - EMA26; EMA9 do MACD; histograma MACD - sinal.","specific":{},"levels":[0],"units":"Diferença (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

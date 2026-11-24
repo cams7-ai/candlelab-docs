@@ -1,0 +1,1 @@
+{"id":96,"name":"Rob Booker - reversal","configuration":"MACD12/26 cruza zero junto comK(14,3)<20 para condição de alta; caso simétrico comK>80 para baixa.","specific":{"macd_fast":12,"macd_slow":26,"stochastic_length":14,"k_smoothing":3,"levels":[20,80]},"levels":[],"units":"Índice","status":"adaptacao","common_parameters_file":"parametros_comuns.json"}

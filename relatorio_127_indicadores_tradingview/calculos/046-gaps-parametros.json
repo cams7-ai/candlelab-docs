@@ -1,0 +1,1 @@
+{"id":46,"name":"Gaps","configuration":"Gap de amplitude: L atual>H anterior ou H atual<L anterior; busca nas4.000 horas reais.","specific":{"type":"non-overlapping consecutive ranges","search_bars":4000},"levels":[],"units":"Índice","status":"calculado","common_parameters_file":"parametros_comuns.json"}

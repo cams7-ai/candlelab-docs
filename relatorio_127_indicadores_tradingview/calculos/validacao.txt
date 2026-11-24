@@ -1,0 +1,13 @@
+OK: 127 fichas,254 imagens, parâmetros, JSONs, séries, vínculos e definições preservadas.
+OK: 81.149 candles reais;4.000 barras contínuas de cálculo;240 barras recentes; origens SHA-256 verificadas.
+OK: volume financeiro, SMA, ROC, correlação BTC/ETH e280 horas de agregação intrabar/CVD conferidos.
+OK: uma ausência de consenso de analistas declarada; nenhuma rentabilidade inventada; confirmação temporal de pivôs validada.
+
+OK: A/D e CVI conferidos contra os preços e volumes reais dos5 pares; razão indefinida preservada como null.
+OK: iluminação lunar e eventos de fase consistentes com efemérides e horáriosUTC reais.
+OK:240 horas de OpenInterest conferidas contra observações reais de futuros, sem interpolação nem atribuição aoSpot.
+OK: apenas PriceTarget permanece sem fonte externa; TechnicalRatings MAs tem15 votos reais.
+
+Teste de causalidade da base da primeira edição preservado; fórmulas-base não alteradas:
+OK: valores de102 cálculos-base invariantes à remoção das barras futuras; inicialização e causalidade preservadas.
+Geometrias retrospectivas e dados ausentes são tratados separadamente; teste não certifica paridade com TradingView.

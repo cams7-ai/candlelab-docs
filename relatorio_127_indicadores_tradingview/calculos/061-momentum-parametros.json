@@ -1,0 +1,1 @@
+{"id":61,"name":"Momentum","configuration":"Fechamento atual menos fechamento de dez barras atrás.","specific":{},"levels":[0],"units":"Variação (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

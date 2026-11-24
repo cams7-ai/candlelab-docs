@@ -1,0 +1,1 @@
+{"id":6,"name":"Amplitude média diária","configuration":"Média das amplitudes H−L de5 dias UTC anteriores completos; valor constante no dia atual.","specific":{"completed_prior_days":5,"timezone":"UTC","include_current_day":false},"levels":[],"units":"Amplitude (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

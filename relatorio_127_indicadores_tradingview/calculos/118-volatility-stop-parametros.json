@@ -1,0 +1,1 @@
+{"id":118,"name":"Volatility stop","configuration":"ATR20 ×2; extremo de fechamento desde a mudança de estado; referência móvel com troca de lado.","specific":{},"levels":[],"units":"Preço (USDT)","status":"adaptacao","common_parameters_file":"parametros_comuns.json"}

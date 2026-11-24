@@ -1,0 +1,1 @@
+{"id":27,"name":"Chande momentum oscillator","configuration":"100 × (altas - baixas)/(altas + baixas); janela 14.","specific":{},"levels":[-50,0,50],"units":"Índice","status":"calculado","common_parameters_file":"parametros_comuns.json"}

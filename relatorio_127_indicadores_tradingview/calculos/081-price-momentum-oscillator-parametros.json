@@ -1,0 +1,1 @@
+{"id":81,"name":"Price momentum oscillator","configuration":"ROC1; filtros exponenciais com alfa 2/35 e 2/20; fator10; sinal EMA10.","specific":{},"levels":[0],"units":"Índice","status":"calculado","common_parameters_file":"parametros_comuns.json"}

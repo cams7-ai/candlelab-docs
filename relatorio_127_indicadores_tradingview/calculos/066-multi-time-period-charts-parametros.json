@@ -1,0 +1,1 @@
+{"id":66,"name":"Multi-time period charts","configuration":"CaixasOHLC de cada diaUTC; dia atual parcial identificado; semHeikinAshi.","specific":{"period":"1D UTC","current_day":"partial","heikin_ashi":false},"levels":[],"units":"Índice","status":"retrospectivo","common_parameters_file":"parametros_comuns.json"}

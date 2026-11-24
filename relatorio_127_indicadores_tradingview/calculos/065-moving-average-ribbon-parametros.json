@@ -1,0 +1,1 @@
+{"id":65,"name":"Moving average ribbon","configuration":"Faixa com quatro SMAs: 5, 10, 20 e 40.","specific":{},"levels":[],"units":"Preço (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

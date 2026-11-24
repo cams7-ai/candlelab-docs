@@ -1,0 +1,1 @@
+{"id":43,"name":"Exponential moving average","configuration":"Alfa=2/21; inicialização no primeiro fechamento.","specific":{},"levels":[],"units":"Preço (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

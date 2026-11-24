@@ -1,0 +1,1 @@
+{"strategy":"Pivot reversal strategy","specific":{"left_bars":4,"right_bars":2,"tick_offset":1,"one_activation_per_pivot_per_side":true},"common":"parametros_comuns.json","rules":["Topo4/2 confirmado arma compra+tick; fundo confirmado arma venda−tick.","Nível persistente até novo pivô; uma ativação por pivô e lado; sem inversão short."]}

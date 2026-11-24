@@ -1,0 +1,1 @@
+{"id":73,"name":"On-balance volume","configuration":"Volume somado em altas de fechamento, subtraído em baixas, zero em empates.","specific":{},"levels":[],"units":"Volume acumulado","status":"calculado","common_parameters_file":"parametros_comuns.json"}

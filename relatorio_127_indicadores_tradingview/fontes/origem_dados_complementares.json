@@ -1,0 +1,106 @@
+{
+  "archives": [
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2026-06.zip",
+      "file": "fontes/arquivos/ETHUSDT-1h-2026-06.zip",
+      "sha256": "e24954ab4ada9dc5f6bbf9ac30275d459a5729fb522f045f627296b4ad7ee985",
+      "verified": true
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2026-07.zip",
+      "file": "fontes/arquivos/ETHUSDT-1h-2026-07.zip",
+      "sha256": "5e8c974c008689943b473ccc5890707d0c2cd0b7e71bdb28c0ad65a87abde338",
+      "verified": true
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2026-08.zip",
+      "file": "fontes/arquivos/ETHUSDT-1h-2026-08.zip",
+      "sha256": "ebac99df5b1d9c84c56ea8f7a86daf09bcb43f8fdbded0049fec5205ab977dcc",
+      "verified": true
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2026-09.zip",
+      "file": "fontes/arquivos/ETHUSDT-1h-2026-09.zip",
+      "sha256": "04a3deb832f99c5f4e961c28baa4c6856b1f1cc5a7d887068aafeed6a717f4ac",
+      "verified": true
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2026-10.zip",
+      "file": "fontes/arquivos/ETHUSDT-1h-2026-10.zip",
+      "sha256": "1d89c6824d40f6a14f25df6e5a6a3e7f0710990f60c219d78b934446d44ce398",
+      "verified": true
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-11-13.zip",
+      "file": "fontes/arquivos/BTCUSDT-1m-2026-11-13.zip",
+      "sha256": "b6f16d63c9fb5dba371c2ca005fcc8a0bf1e5d3bbc271932f54055c7d2ee4634",
+      "verified": true
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-11-14.zip",
+      "file": "fontes/arquivos/BTCUSDT-1m-2026-11-14.zip",
+      "sha256": "46f5e3dd9d7a3381c1d6e87339aa462f8c9b6677fe82c020abe8768e5d4a327c",
+      "verified": true
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-11-15.zip",
+      "file": "fontes/arquivos/BTCUSDT-1m-2026-11-15.zip",
+      "sha256": "8666e3cadcb0ce26a577ed35a05b1294ec8823d8ae0da88c39780d4ee783fc05",
+      "verified": true
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-11-16.zip",
+      "file": "fontes/arquivos/BTCUSDT-1m-2026-11-16.zip",
+      "sha256": "7d9412a36208188d6bd1e0ed50d3dabcb0781e571b5dcee70c323428e59debc9",
+      "verified": true
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-11-17.zip",
+      "file": "fontes/arquivos/BTCUSDT-1m-2026-11-17.zip",
+      "sha256": "56b6261da7b6a64c648b1113072e2895b24f8482e50ad2d3f29edef1db69d374",
+      "verified": true
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-11-18.zip",
+      "file": "fontes/arquivos/BTCUSDT-1m-2026-11-18.zip",
+      "sha256": "777b0aa8a86bb97dcc12ce46e59f57a6abacb614d08d8034abe112f62338826d",
+      "verified": true
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-11-19.zip",
+      "file": "fontes/arquivos/BTCUSDT-1m-2026-11-19.zip",
+      "sha256": "a226e3346ee0fa7a5d5431df94e063a062194b8d3e7764383a9532d8b1a42b75",
+      "verified": true
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-11-20.zip",
+      "file": "fontes/arquivos/BTCUSDT-1m-2026-11-20.zip",
+      "sha256": "5639f84d068dd27cae306b17ff265f979283cd93eb79643f9056611069e59bbb",
+      "verified": true
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-11-21.zip",
+      "file": "fontes/arquivos/BTCUSDT-1m-2026-11-21.zip",
+      "sha256": "cc899f1a6aa2e03d0096d2a28fb6e670ac3cb5be1e1c362f1f44097eec732970",
+      "verified": true
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-11-22.zip",
+      "file": "fontes/arquivos/BTCUSDT-1m-2026-11-22.zip",
+      "sha256": "aeb1f0c9e61fc7170f66a1e0442bb71fdb1a07cee6f35bcb2fafb0a1a4fad9f6",
+      "verified": true
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-11-23.zip",
+      "file": "fontes/arquivos/BTCUSDT-1m-2026-11-23.zip",
+      "sha256": "998c27e11e772725e2dc372b6ad96246d8c49d04533572c4c7ec71d4be96027e",
+      "verified": true
+    }
+  ],
+  "retrieval_utc": "2026-11-24T16:49:51.077628+00:00",
+  "end_closed_candle_ms": 1795535999999,
+  "api_endpoint": "https://data-api.binance.vision/api/v3/klines",
+  "eth_bars": 4000,
+  "btc_1m_bars": 16800,
+  "btc_1m_first_ms": 1794528000000
+}

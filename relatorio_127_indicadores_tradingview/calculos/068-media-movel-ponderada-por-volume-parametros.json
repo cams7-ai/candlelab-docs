@@ -1,0 +1,1 @@
+{"id":68,"name":"Média móvel ponderada por volume","configuration":"Soma20 de fechamento × volume / soma20 de volume.","specific":{},"levels":[],"units":"Preço (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

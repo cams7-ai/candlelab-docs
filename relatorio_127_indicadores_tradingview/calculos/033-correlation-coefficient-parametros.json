@@ -1,0 +1,1 @@
+{"id":33,"name":"Correlation coefficient","configuration":"Pearson dos retornos percentuais de1h deBTCUSDT eETHUSDT, janela30; alinhamento por timestampUTC.","specific":{"comparison_symbol":"ETHUSDT","window":30,"returns_lag":1,"method":"Pearson"},"levels":[0],"units":"Correlação (−1 a1)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

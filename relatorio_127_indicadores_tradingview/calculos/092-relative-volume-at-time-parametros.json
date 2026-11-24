@@ -1,0 +1,1 @@
+{"id":92,"name":"Relative volume at time","configuration":"Volume de cada hora / média da mesma hora em até cinco dias anteriores; modo não acumulado.","specific":{},"levels":[1],"units":"Razão","status":"calculado","common_parameters_file":"parametros_comuns.json"}

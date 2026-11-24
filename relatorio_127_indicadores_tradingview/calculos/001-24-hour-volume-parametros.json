@@ -1,0 +1,1 @@
+{"id":1,"name":"24-hour volume","configuration":"Soma do quote asset volume Binance (campo7) de24 candles horários fechados.","specific":{"rolling_hours":24,"field_index":7,"currency":"USDT"},"levels":[],"units":"Volume financeiro (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

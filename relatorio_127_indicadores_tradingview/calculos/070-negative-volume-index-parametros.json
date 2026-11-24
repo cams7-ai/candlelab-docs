@@ -1,0 +1,1 @@
+{"id":70,"name":"Negative volume index","configuration":"Atualização pelo retorno apenas quando V atual < V anterior.","specific":{},"levels":[],"units":"Índice base 1.000","status":"calculado","common_parameters_file":"parametros_comuns.json"}

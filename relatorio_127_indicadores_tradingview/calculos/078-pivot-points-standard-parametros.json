@@ -1,0 +1,1 @@
+{"id":78,"name":"Pivot points standard","configuration":"H/L/C do dia UTC anterior completo: P=(H+L+C)/3; R1=2P−L; S1=2P−H.","specific":{"period":"1D UTC","type":"traditional","resistance_count":1,"support_count":1},"levels":[],"units":"Preço (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

@@ -1,0 +1,1 @@
+{"id":69,"name":"Média Móvel Tripla (TRIX)","configuration":"Variação percentual da terceira EMA15; sinal EMA9.","specific":{},"levels":[0],"units":"Variação (%)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

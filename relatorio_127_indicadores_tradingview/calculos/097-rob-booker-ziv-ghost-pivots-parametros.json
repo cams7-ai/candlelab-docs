@@ -1,0 +1,1 @@
+{"id":97,"name":"Rob Booker - Ziv ghost pivots","configuration":"P=(máxima do dia até agora+mínima do dia até agora+C atual)/3.","specific":{"period":"1D UTC","lookahead":false},"levels":[],"units":"Índice","status":"calculado","common_parameters_file":"parametros_comuns.json"}

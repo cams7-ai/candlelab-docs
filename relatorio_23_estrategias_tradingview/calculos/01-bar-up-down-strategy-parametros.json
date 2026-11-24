@@ -1,0 +1,1 @@
+{"strategy":"Bar up/down strategy","specific":{"max_intraday_loss_pct":1,"daily_timezone":"UTC"},"common":"parametros_comuns.json","rules":["C>O e O>C anterior; venda no caso simétrico.","Mercado; limite intradiário 1% do pico diário, verificado nos fechamentos e liquidado na abertura seguinte."]}

@@ -1,0 +1,1 @@
+{"id":50,"name":"Intervalo percentual de Williams","configuration":"Maior máxima e menor mínima de 14 barras; escala -100 a 0.","specific":{},"levels":[-80,-20],"units":"Escala -100 a 0","status":"calculado","common_parameters_file":"parametros_comuns.json"}

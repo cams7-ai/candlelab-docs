@@ -1,0 +1,1 @@
+{"id":125,"name":"Williams fractal","configuration":"Pivôs2/2; empate de extremos aceito; valores alinhados na confirmação.","specific":{"left":2,"right":2,"alignment":"confirmation","equal_extrema_allowed":true},"levels":[],"units":"Índice","status":"adaptacao","common_parameters_file":"parametros_comuns.json"}

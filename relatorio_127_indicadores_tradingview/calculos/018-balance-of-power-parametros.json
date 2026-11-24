@@ -1,0 +1,1 @@
+{"id":18,"name":"Balance of power","configuration":"BOP bruto = (C-O)/(H-L); gráfico suavizado por SMA5.","specific":{},"levels":[0],"units":"Razão","status":"calculado","common_parameters_file":"parametros_comuns.json"}

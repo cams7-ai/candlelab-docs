@@ -1,0 +1,1 @@
+{"id":31,"name":"Commodity channel index","configuration":"Preço típico; SMA20; desvio absoluto médio; constante 0,015.","specific":{},"levels":[-100,0,100],"units":"Índice","status":"calculado","common_parameters_file":"parametros_comuns.json"}

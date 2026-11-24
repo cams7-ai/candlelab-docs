@@ -1,0 +1,1 @@
+{"id":37,"name":"Donchian channels","configuration":"Canal de 20 barras anteriores; candle atual excluído para ilustrar comparação de rompimentos.","specific":{},"levels":[],"units":"Preço (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

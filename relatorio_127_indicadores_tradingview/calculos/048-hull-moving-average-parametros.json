@@ -1,0 +1,1 @@
+{"id":48,"name":"Hull moving average","configuration":"WMA4 de (2 WMA10 - WMA20); raiz de 20 arredondada para baixo.","specific":{},"levels":[],"units":"Preço (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

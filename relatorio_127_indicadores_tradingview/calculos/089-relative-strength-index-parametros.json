@@ -1,0 +1,1 @@
+{"id":89,"name":"Relative strength index","configuration":"Ganhos e perdas suavizados por Wilder; período14.","specific":{},"levels":[30,50,70],"units":"Escala 0-100","status":"calculado","common_parameters_file":"parametros_comuns.json"}

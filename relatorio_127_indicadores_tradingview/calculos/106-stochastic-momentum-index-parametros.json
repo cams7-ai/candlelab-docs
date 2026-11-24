@@ -1,0 +1,1 @@
+{"id":106,"name":"Stochastic momentum index","configuration":"Amplitude10; dupla EMA3 para distância ao centro e amplitude; razão ×200; sinal3.","specific":{},"levels":[-40,0,40],"units":"Escala aproximada -100 a 100","status":"calculado","common_parameters_file":"parametros_comuns.json"}

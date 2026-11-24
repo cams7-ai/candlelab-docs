@@ -1,0 +1,1 @@
+{"id":86,"name":"Rank correlation index","configuration":"Correlação de Spearman entre ordem dos preços e ordem temporal em 14 barras; escala ×100.","specific":{},"levels":[-80,0,80],"units":"Correlação por postos ×100","status":"calculado","common_parameters_file":"parametros_comuns.json"}

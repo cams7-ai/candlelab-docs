@@ -1,0 +1,1 @@
+{"id":44,"name":"Fisher transform","configuration":"Normalização H/L em 10 barras; filtro recursivo 0,33/0,67; clipping ±0,999; transformação logarítmica.","specific":{},"levels":[0],"units":"Índice","status":"calculado","common_parameters_file":"parametros_comuns.json"}

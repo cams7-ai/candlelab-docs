@@ -1,0 +1,1 @@
+{"strategy":"Volatility expansion-close strategy","specific":{"tr_length":5,"range_average":"SMA","multiplier":0.75},"common":"parametros_comuns.json","rules":["Fechamento±0,75×SMA(TR,5).","Stops baseados no candle anterior; não requer fechamento além do nível."]}

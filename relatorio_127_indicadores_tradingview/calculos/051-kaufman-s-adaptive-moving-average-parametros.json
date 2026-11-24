@@ -1,0 +1,1 @@
+{"id":51,"name":"Kaufman's adaptive moving average","configuration":"Eficiência10; limites de resposta 2/30; constante de suavização elevada ao quadrado.","specific":{},"levels":[],"units":"Preço (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

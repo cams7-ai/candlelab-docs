@@ -1,0 +1,1 @@
+{"id":77,"name":"Pivot points high low","configuration":"Pivôs3/3; empate de extremos aceito; valores alinhados na confirmação.","specific":{"left":3,"right":3,"alignment":"confirmation","equal_extrema_allowed":true},"levels":[],"units":"Índice","status":"adaptacao","common_parameters_file":"parametros_comuns.json"}

@@ -1,0 +1,1 @@
+{"id":71,"name":"Net volume","configuration":"Sinal pela variação C-C anterior; volume com sinal; empates produzem zero.","specific":{},"levels":[0],"units":"Volume com sinal","status":"calculado","common_parameters_file":"parametros_comuns.json"}

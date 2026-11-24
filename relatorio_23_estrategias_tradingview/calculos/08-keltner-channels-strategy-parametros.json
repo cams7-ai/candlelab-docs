@@ -1,0 +1,1 @@
+{"strategy":"Keltner channels strategy","specific":{"center":"EMA","length":20,"range":"ATR_Wilder","atr_length":10,"multiplier":1.5},"common":"parametros_comuns.json","rules":["EMA20 ± 1,5 ATR10 Wilder; cruzamento para fora do canal.","Mercado na abertura seguinte ao sinal."]}

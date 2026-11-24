@@ -1,0 +1,1 @@
+{"strategy":"Bollinger Bands strategy","specific":{"length":20,"stddev_ddof":0,"stddev_multiplier":2},"common":"parametros_comuns.json","rules":["SMA20 ± 2 desvios populacionais; retorno pela banda inferior/superior.","Stops nas bandas, válidos por uma barra após o sinal; venda encerra o long."]}

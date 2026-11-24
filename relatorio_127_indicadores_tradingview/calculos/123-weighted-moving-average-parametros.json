@@ -1,0 +1,1 @@
+{"id":123,"name":"Weighted moving average","configuration":"Pesos lineares1a20; o maior peso corresponde ao fechamento mais recente.","specific":{},"levels":[],"units":"Preço (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

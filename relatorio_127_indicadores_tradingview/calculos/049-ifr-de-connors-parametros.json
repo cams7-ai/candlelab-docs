@@ -1,0 +1,1 @@
+{"id":49,"name":"IFR de Connors","configuration":"Média de RSI3 do preço, RSI2 da sequência e rank da variação atual contra 100 anteriores.","specific":{},"levels":[20,80],"units":"Escala 0-100","status":"calculado","common_parameters_file":"parametros_comuns.json"}

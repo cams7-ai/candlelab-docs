@@ -1,0 +1,1 @@
+{"id":99,"name":"RSI Estocástico","configuration":"RSI14; janela estocástica14; %K SMA3; escala0-100.","specific":{},"levels":[20,80],"units":"Escala 0-100","status":"calculado","common_parameters_file":"parametros_comuns.json"}

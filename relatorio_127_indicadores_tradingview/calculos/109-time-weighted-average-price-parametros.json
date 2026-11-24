@@ -1,0 +1,1 @@
+{"id":109,"name":"Time-weighted average price","configuration":"Média acumulada deOHLC4 por candles igualmente espaçados; reinício à00:00UTC.","specific":{"source":"OHLC4","reset":"00:00 UTC"},"levels":[],"units":"Preço (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

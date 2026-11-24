@@ -1,0 +1,1334 @@
+# Relatório das 23 estratégias do TradingView — BTC/USDT com candles reais
+
+Edição histórica para César Antônio de Magalhães · 24 de novembro de 2026.
+
+Conversão ampliada do `relatorio_23_estrategias_tradingview.pdf`, organizada conforme o tutorial `tutorial_estrategias_cripto_candles.md`. O PDF original usava preços simulados. **Esta edição recalcula os indicadores e as operações sobre dados históricos reais da Binance**; os gráficos novos não são capturas do TradingView. O [PDF original](fontes/relatorio_23_estrategias_tradingview.pdf) é preservado como referência, com seus cenários fictícios claramente separados desta edição.
+
+## Leitura e alcance
+
+Os candles são reais; **as execuções e os custos são simulados**. Cada exemplo positivo é selecionado após analisar os resultados, não uma previsão. O relatório não é um ranking de estratégias. Os cálculos completos, as operações perdedoras e os parâmetros permanecem nos anexos, evitando sobrecarregar o texto principal.
+
+Foram carregados **81.149 candles**, de **2017-08-17T04:00:00Z** até **2026-11-24T15:59:59.999000Z**, com 111 arquivos mensais conferidos por SHA-256 e complemento da API. Somente candles fechados foram usados. A coleta terminou em **2026-11-24T16:25:04.366473+00:00**. Há **29 lacunas** registradas; não foram criados candles para preenchê-las. Confira os períodos exatos e a origem em [origem dos dados](data/origem_dados.json).
+
+O teste contínuo é executado cronologicamente desde o início disponível, sem reposição de caixa. Separadamente, a seleção inicia no trimestre mais recente e recua em **sessões trimestrais independentes de 10.000 USDT**, com 240 barras anteriores para aquecimento. A sessão atual usa somente os candles já fechados. Dentro de cada sessão, o cálculo também avança do passado para o futuro e escolhe a saída natural lucrativa mais recente. A busca para no primeiro trimestre com vencedor. Não se altera parâmetro nem se encerra uma posição só porque ficou positiva; encerramentos no fim da sessão não contam como vencedores. A primeira sessão de 2017 tem 240 barras iniciais reservadas ao aquecimento.
+
+A seleção trimestral representa iniciar uma nova sessão com caixa disponível; não é o resultado de uma única carteira mantida desde 2017. O teste contínuo preserva as perdas acumuladas, inclusive a eventual falta de saldo para negociar. “Mais recente” se refere ao universo de operações dessas sessões predefinidas, não a todas as entradas imagináveis. Posições não atravessam o limite entre sessões; saídas forçadas ficam nos anexos e não entram na seleção. Não se somam retornos de sessões independentes como se fossem uma carteira única.
+
+## Parâmetros comuns
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| Mercado / par / intervalo | Binance Spot / BTCUSDT / 1h |
+| Capital independente por estratégia | 10.000 USDT |
+| Alocação normal | 95% do caixa disponível por entrada |
+| Alocação Greedy | Até 10% do caixa inicial por adição, limitada ao caixa disponível |
+| Taxa assumida | 0,10% na compra e 0,10% na venda, em USDT |
+| Spread e slippage adversos combinados | 0,05% sobre cada preço de referência, por lado |
+| Tick / passo de quantidade assumidos | 0,01 USDT / 0,00001 BTC |
+| Mínimo de operação assumido | 5 USDT |
+| Aquecimento | 240 candles de cada trecho sem lacunas; sem ordens nesse trecho |
+| Direção / alavancagem | Somente comprado / nenhuma |
+| Otimização de parâmetros | Nenhuma; parâmetros fixos antes da busca |
+| Fechamento forçado final | Apenas contabilidade; não participa da escolha do exemplo lucrativo |
+
+Taxas, spread, slippage e filtros são **hipóteses explícitas**, não uma reconstrução dos custos da sua conta ou dos filtros históricos da Binance. Não foram usados livro de ofertas, fila, latência ou impostos. USDT não é convertido para reais. Veja os [parâmetros em JSON](calculos/parametros_comuns.json).
+
+## Regras de execução
+
+Sinais confirmados no fechamento enviam ordens para a abertura seguinte. Stops só podem atuar após a criação do nível; gaps atravessando um stop são preenchidos no preço de abertura mais desfavorável, acrescido do custo de execução. Não há compra e venda por reversão na mesma barra. As séries de máximas/mínimas conhecidas até o fechamento anterior orientam os gatilhos de rompimento.
+
+Se stop e alvo de uma posição existente forem alcançados no mesmo candle, vence o stop. Se dois gatilhos opostos forem alcançados quando o robô está sem posição, a compra é ignorada; se já estiver comprado, só a saída é considerada. Um stop novo pode ser aplicado adversamente no candle de entrada; seu alvo favorável só vale a partir da próxima barra. Essa convenção é conservadora, mas não revela a trajetória real intrabar. A gestão trailing só é atualizada para a barra posterior. Não existe certeza de preenchimento baseada apenas em OHLCV.
+
+Os horários das operações identificam o candle; apenas operações a mercado na abertura e a liquidação predeterminada no fechamento têm ponto de referência temporal definido. Uma lacuna cancela a continuidade: a posição é liquidada no primeiro preço disponível depois dela e 240 novas barras são exigidas antes de negociar. Indicadores são reinicializados em cada trecho contínuo.
+
+## Como usar os arquivos
+
+Abra este Markdown mantendo a pasta `images` ao lado. Para importar candles no CandleLab, use os arquivos `data/NN-…-klines.json`: são arrays puros no formato de 12 campos de `/api/v3/klines`, com timestamps em **milissegundos**. Os arquivos públicos Spot de 2025 em diante usam microssegundos; a conversão está registrada e os arquivos ZIP originais estão preservados.
+
+Os arquivos `.json.gz` e `.csv.gz` são anexos completos compactados com gzip. O script [descompactar anexos](scripts/descompactar_anexos.py) cria versões legíveis sem sobrescrever os compactados. [Metodologia e fórmulas](metodologia_calculos.md) explica a organização e a reprodução.
+
+Para análise por IA, use o JSON e os dados numéricos correspondentes; o link para uma imagem não significa que o modelo tenha lido seus pixels. Preços dos candles e preços simulados de execução são campos diferentes.
+
+<a id="indice"></a>
+## Índice dos exemplos
+
+Os valores abaixo pertencem exclusivamente às operações selecionadas, após custos. Não são o retorno total das estratégias.
+
+| Nº | Estratégia | Candle da saída mais recente (UTC) | Lucro líquido do exemplo (USDT) |
+|---|---|---|---|
+| 01 | [Bar up/down strategy](#estrategia-01) | 2026-11-22 13:00 | +115.1647 |
+| 02 | [Bollinger Bands strategy](#estrategia-02) | 2026-11-04 18:00 | +436.6710 |
+| 03 | [Bollinger Bands strategy directed](#estrategia-03) | 2026-11-04 18:00 | +436.6710 |
+| 04 | [Channel breakout strategy](#estrategia-04) | 2026-11-23 02:00 | +118.2246 |
+| 05 | [Consecutive up/down strategy](#estrategia-05) | 2026-11-23 12:00 | +14.7115 |
+| 06 | [Greedy strategy](#estrategia-06) | Não encontrado | — |
+| 07 | [Inside bar strategy](#estrategia-07) | 2026-11-22 11:00 | +312.7482 |
+| 08 | [Keltner channels strategy](#estrategia-08) | 2026-10-22 03:00 | +59.9013 |
+| 09 | [MACD strategy](#estrategia-09) | 2026-11-22 04:00 | +155.9209 |
+| 10 | [Momentum strategy](#estrategia-10) | 2026-11-23 19:00 | +1.9349 |
+| 11 | [Moving average crossover](#estrategia-11) | 2026-11-22 03:00 | +196.6016 |
+| 12 | [Outside bar strategy](#estrategia-12) | 2026-11-23 12:00 | +42.4076 |
+| 13 | [Parabolic SAR strategy](#estrategia-13) | 2026-11-23 18:00 | +45.3458 |
+| 14 | [Pivot extension strategy](#estrategia-14) | 2026-11-23 06:00 | +24.7895 |
+| 15 | [Pivot reversal strategy](#estrategia-15) | 2026-11-22 02:00 | +156.6261 |
+| 16 | [Price channel strategy](#estrategia-16) | 2026-11-24 02:00 | +128.0225 |
+| 17 | [Rob Booker — ADX breakout](#estrategia-17) | 2026-09-27 23:00 | +829.1941 |
+| 18 | [RSI strategy](#estrategia-18) | 2026-09-30 14:00 | +194.0100 |
+| 19 | [Stochastic slow strategy](#estrategia-19) | 2026-11-22 13:00 | +201.4036 |
+| 20 | [Supertrend strategy](#estrategia-20) | 2026-11-24 02:00 | +270.0933 |
+| 21 | [Technical ratings strategy](#estrategia-21) | 2026-11-23 15:00 | +193.7523 |
+| 22 | [Two moving averages crossover](#estrategia-22) | 2026-11-24 00:00 | +39.2674 |
+| 23 | [Volatility expansion-close strategy](#estrategia-23) | 2026-11-23 14:00 | +140.8886 |
+
+<a id="estrategia-01"></a>
+## 01 — Bar up/down strategy
+
+**Categoria:** Direção do candle e abertura · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+Combina a cor do candle com a posição da abertura diante do fechamento anterior. Não é apenas comprar qualquer candle verde.
+
+- **Compra:** C>O e O>C anterior: solicita compra.
+- **Short na referência:** C<O e O<C anterior: solicita venda a descoberto.
+- **Saída e gestão na referência:** Sinal oposto pode inverter a posição. O script também configura limite de perda intradiária; o exemplo documental usa 1%.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| max_intraday_loss_pct | `1` |
+| daily_timezone | `"UTC"` |
+
+**Cálculo do exemplo:** C>O e O>C anterior; venda no caso simétrico.
+
+**Execução e adaptações:** Mercado; limite intradiário 1% do pico diário, verificado nos fechamentos e liquidado na abertura seguinte.
+
+### Exemplo gráfico com dados reais
+
+![Bar up/down strategy — candles reais BTC/USDT 1h e execução simulada](images/01-bar-up-down-strategy.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T09:00:00Z**, por **59829.94 USDT/BTC**; venda no candle de **2026-11-22T13:00:00Z**, por **60821.86 USDT/BTC**. Resultado líquido: **+115.1647 USDT (+1.45% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **2533 operações encerradas naturalmente**, sendo **597 lucrativas** e **1936 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.95%**; drawdown máximo por fechamentos: **-99.95%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** Pequenas diferenças de abertura podem ser raras em séries contínuas. O limite diário não garante execução sem slippage
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/01-bar-up-down-strategy-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/01-bar-up-down-strategy-exemplo.json)
+- [Parâmetros completos — JSON](calculos/01-bar-up-down-strategy-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/01-bar-up-down-strategy-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/01-bar-up-down-strategy/2026Q4-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/01-bar-up-down-strategy-completo.json.gz)
+- [Todas as operações — CSV](calculos/01-bar-up-down-strategy-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/01-bar-up-down-strategy-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599823-barupdn-strategy/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-02"></a>
+## 02 — Bollinger Bands strategy
+
+**Categoria:** Retorno à faixa de Bollinger · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+Procura recuperação após um excesso em relação às bandas. A média central e a dispersão definem a faixa de referência.
+
+- **Compra:** No exemplo, o fechamento cruza de baixo para cima a banda inferior.
+- **Short na referência:** No exemplo, o fechamento cruza de cima para baixo a banda superior.
+- **Saída e gestão na referência:** O sinal oposto é usado como referência de reversão. Não se presume saída automática na média central.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| length | `20` |
+| stddev_ddof | `0` |
+| stddev_multiplier | `2` |
+
+**Cálculo do exemplo:** SMA20 ± 2 desvios populacionais; retorno pela banda inferior/superior.
+
+**Execução e adaptações:** Stops nas bandas, válidos por uma barra após o sinal; venda encerra o long.
+
+### Exemplo gráfico com dados reais
+
+![Bollinger Bands strategy — candles reais BTC/USDT 1h e execução simulada](images/02-bollinger-bands-strategy.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-04T04:00:00Z**, por **76534.30 USDT/BTC**; venda no candle de **2026-11-04T18:00:00Z**, por **80387.44 USDT/BTC**. Resultado líquido: **+436.6710 USDT (+4.82% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **862 operações encerradas naturalmente**, sendo **521 lucrativas** e **341 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-86.45%**; drawdown máximo por fechamentos: **-91.49%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** Tocar uma banda não garante reversão.
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/02-bollinger-bands-strategy-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/02-bollinger-bands-strategy-exemplo.json)
+- [Parâmetros completos — JSON](calculos/02-bollinger-bands-strategy-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/02-bollinger-bands-strategy-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/02-bollinger-bands-strategy/2026Q4-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/02-bollinger-bands-strategy-completo.json.gz)
+- [Todas as operações — CSV](calculos/02-bollinger-bands-strategy-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/02-bollinger-bands-strategy-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000589104-bollinger-bands-strategy/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-03"></a>
+## 03 — Bollinger Bands strategy directed
+
+**Categoria:** Bollinger com restrição de direção · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+Acrescenta um seletor de direção à lógica de retorno às bandas. No código publicado, a compra usa crossover da banda inferior e a venda, crossunder da superior.
+
+- **Compra:** Permitida quando direção=0 ou 1 e ocorre o cruzamento de alta da banda inferior.
+- **Short na referência:** Permitida quando direção=0 ou -1 e ocorre o cruzamento de baixa da banda superior.
+- **Saída e gestão na referência:** A restrição permite ambos os lados, somente compras ou somente vendas. Uma entrada contrária proibida pode encerrar a posição sem abrir a direção bloqueada.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| length | `20` |
+| stddev_ddof | `0` |
+| stddev_multiplier | `2` |
+| direction | `1` |
+
+**Cálculo do exemplo:** Mesmo cálculo de Bollinger; direção somente comprada.
+
+**Execução e adaptações:** No Spot, mesma execução da 02; as duas ficam iguais nesta adaptação.
+
+### Exemplo gráfico com dados reais
+
+![Bollinger Bands strategy directed — candles reais BTC/USDT 1h e execução simulada](images/03-bollinger-bands-strategy-directed.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-04T04:00:00Z**, por **76534.30 USDT/BTC**; venda no candle de **2026-11-04T18:00:00Z**, por **80387.44 USDT/BTC**. Resultado líquido: **+436.6710 USDT (+4.82% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **862 operações encerradas naturalmente**, sendo **521 lucrativas** e **341 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-86.45%**; drawdown máximo por fechamentos: **-91.49%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** O texto resumido do artigo é menos preciso que o código; o gráfico segue os cruzamentos do código. A marca cinza indica uma entrada short bloqueada, não uma venda executada.
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/03-bollinger-bands-strategy-directed-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/03-bollinger-bands-strategy-directed-exemplo.json)
+- [Parâmetros completos — JSON](calculos/03-bollinger-bands-strategy-directed-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/03-bollinger-bands-strategy-directed-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/03-bollinger-bands-strategy-directed/2026Q4-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/03-bollinger-bands-strategy-directed-completo.json.gz)
+- [Todas as operações — CSV](calculos/03-bollinger-bands-strategy-directed-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/03-bollinger-bands-strategy-directed-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599826-bollinger-bands-strategy-directed/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-04"></a>
+## 04 — Channel breakout strategy
+
+**Categoria:** Rompimento de canal · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+Mantém ordens stop de entrada além da maior máxima e da menor mínima da janela. Busca continuação após rompimento.
+
+- **Compra:** Stop comprador na maior máxima da janela mais um tick.
+- **Short na referência:** Stop vendedor na menor mínima da janela menos um tick.
+- **Saída e gestão na referência:** Um disparo contrário pode inverter a posição. O script básico não define take-profit nem stop-loss separado.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| length | `5` |
+| tick_offset | `1` |
+
+**Cálculo do exemplo:** Canal5; stop HH5+0,01 / LL5−0,01.
+
+**Execução e adaptações:** Níveis calculados no fechamento anterior e atualizados a cada barra.
+
+### Exemplo gráfico com dados reais
+
+![Channel breakout strategy — candles reais BTC/USDT 1h e execução simulada](images/04-channel-breakout-strategy.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T08:00:00Z**, por **59697.86 USDT/BTC**; venda no candle de **2026-11-23T02:00:00Z**, por **60743.16 USDT/BTC**. Resultado líquido: **+118.2246 USDT (+1.55% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **3503 operações encerradas naturalmente**, sendo **916 lucrativas** e **2587 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.95%**; drawdown máximo por fechamentos: **-99.97%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **549 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** Stop de entrada abre exposição; não é proteção de uma posição existente. Toque dos dois lados na mesma barra exige dados intrabar ou hipótese de execução explícita.
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/04-channel-breakout-strategy-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/04-channel-breakout-strategy-exemplo.json)
+- [Parâmetros completos — JSON](calculos/04-channel-breakout-strategy-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/04-channel-breakout-strategy-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/04-channel-breakout-strategy/2026Q4-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/04-channel-breakout-strategy-completo.json.gz)
+- [Todas as operações — CSV](calculos/04-channel-breakout-strategy-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/04-channel-breakout-strategy-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599828-channel-breakout-strategy/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-05"></a>
+## 05 — Consecutive up/down strategy
+
+**Categoria:** Persistência dos fechamentos · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+Conta quantos fechamentos consecutivos superam ou ficam abaixo do fechamento anterior. A referência é C anterior, e não a cor C-O.
+
+- **Compra:** Depois de pelo menos X altas consecutivas de fechamento.
+- **Short na referência:** Depois de pelo menos Y baixas consecutivas de fechamento.
+- **Saída e gestão na referência:** O sinal contrário pode inverter a posição. Não existe alvo fixo implícito no método básico.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| up_bars | `3` |
+| down_bars | `3` |
+
+**Cálculo do exemplo:** Três altas ou três baixas consecutivas dos fechamentos.
+
+**Execução e adaptações:** Mercado na abertura seguinte; não conta a cor do candle.
+
+### Exemplo gráfico com dados reais
+
+![Consecutive up/down strategy — candles reais BTC/USDT 1h e execução simulada](images/05-consecutive-up-down-strategy.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T23:00:00Z**, por **61145.65 USDT/BTC**; venda no candle de **2026-11-23T12:00:00Z**, por **61395.30 USDT/BTC**. Resultado líquido: **+14.7115 USDT (+0.21% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **2460 operações encerradas naturalmente**, sendo **757 lucrativas** e **1703 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.37%**; drawdown máximo por fechamentos: **-99.74%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** Sequências longas podem terminar logo após a entrada. Com X=Y=3, três deslocamentos consecutivos são necessários; um empate interrompe a sequência.
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/05-consecutive-up-down-strategy-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/05-consecutive-up-down-strategy-exemplo.json)
+- [Parâmetros completos — JSON](calculos/05-consecutive-up-down-strategy-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/05-consecutive-up-down-strategy-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/05-consecutive-up-down-strategy/2026Q4-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/05-consecutive-up-down-strategy-completo.json.gz)
+- [Todas as operações — CSV](calculos/05-consecutive-up-down-strategy-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/05-consecutive-up-down-strategy-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599836-consecutive-up-down-strategy/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-06"></a>
+## 06 — Greedy strategy
+
+**Categoria:** Gap e aumento de exposição · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+Abre a partir de um gap além da amplitude anterior e permite novas entradas a favor do lado já aberto quando a cor do candle concorda.
+
+- **Compra:** Abertura acima da máxima anterior; com posição comprada, candles verdes permitem adições.
+- **Short na referência:** Abertura abaixo da mínima anterior; com posição vendida, candles vermelhos permitem adições.
+- **Saída e gestão na referência:** Usa take-profit e stop-loss em ticks relativos ao preço médio, além de limite de ordens preenchidas por dia. Gap contrário pode mudar o lado.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| take_profit_ticks | `10` |
+| stop_loss_ticks | `10` |
+| max_entry_fills_per_day | `5` |
+| max_pyramid_entries | `100` |
+| entry_budget_fraction_initial_cash | `0.1` |
+| protective_exits_allowed_after_daily_limit | `true` |
+
+**Cálculo do exemplo:** Gap O>H anterior para compra; gap O<L anterior para saída. Adições em candles verdes.
+
+**Execução e adaptações:** TP/SL10 ticks de 0,01; até100 entradas, no máximo5 preenchimentos/dia UTC; parcela de10% do caixa inicial por adição, limitada ao caixa. Limite suspende novas compras; saídas protetivas permanecem permitidas.
+
+### Exemplo gráfico com dados reais
+
+![Greedy strategy — candles reais BTC/USDT 1h e execução simulada](images/06-greedy-strategy.png)
+
+**Nenhuma operação naturalmente encerrada com lucro líquido foi encontrada nas sessões trimestrais analisadas com estes parâmetros.** A figura mostra o trecho mais recente, sem fabricar uma operação vencedora. Isso não prova inexistência de lucro com outras regras ou custos.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **54 operações encerradas naturalmente**, sendo **0 lucrativas** e **54 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-1.62%**; drawdown máximo por fechamentos: **-1.62%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **54 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** Pirâmide aumenta exposição e muda preço médio. TP=10 e SL=10 significam dez ticks, não 10%.
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/06-greedy-strategy-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/06-greedy-strategy-exemplo.json)
+- [Parâmetros completos — JSON](calculos/06-greedy-strategy-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/06-greedy-strategy-busca.json)
+
+Não há sessão com exemplo vencedor; as sessões examinadas constam no JSON da busca.
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/06-greedy-strategy-completo.json.gz)
+- [Todas as operações — CSV](calculos/06-greedy-strategy-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/06-greedy-strategy-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599876-greedy-strategy/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-07"></a>
+## 07 — Inside bar strategy
+
+**Categoria:** Candle dentro da amplitude anterior · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+No código nativo consultado, identifica H<H anterior e L>L anterior. A direção é dada pela cor do próprio candle interno.
+
+- **Compra:** Inside bar com C>O solicita compra.
+- **Short na referência:** Inside bar com C<O solicita short.
+- **Saída e gestão na referência:** O código simples reage ao padrão oposto; não exige rompimento posterior da barra-mãe nem fornece alvo fixo.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| strict_inside | `true` |
+| direction | `"candle_body"` |
+
+**Cálculo do exemplo:** Inside estrito H<H anterior e L>L anterior; direção pela cor.
+
+**Execução e adaptações:** Mercado na abertura posterior ao fechamento do padrão.
+
+### Exemplo gráfico com dados reais
+
+![Inside bar strategy — candles reais BTC/USDT 1h e execução simulada](images/07-inside-bar-strategy.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-21T10:00:00Z**, por **58058.60 USDT/BTC**; venda no candle de **2026-11-22T11:00:00Z**, por **60845.78 USDT/BTC**. Resultado líquido: **+312.7482 USDT (+4.59% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **3524 operações encerradas naturalmente**, sendo **1246 lucrativas** e **2278 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.94%**; drawdown máximo por fechamentos: **-99.97%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** O artigo descreve outras formas de negociar inside bars, mas elas não devem ser confundidas com esse script.
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/07-inside-bar-strategy-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/07-inside-bar-strategy-exemplo.json)
+- [Parâmetros completos — JSON](calculos/07-inside-bar-strategy-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/07-inside-bar-strategy-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/07-inside-bar-strategy/2026Q4-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/07-inside-bar-strategy-completo.json.gz)
+- [Todas as operações — CSV](calculos/07-inside-bar-strategy-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/07-inside-bar-strategy-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000591665-inside-bar-strategy/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-08"></a>
+## 08 — Keltner channels strategy
+
+**Categoria:** Rompimento de canal de volatilidade · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+Negocia cruzamentos das bordas do canal de Keltner. A linha central pode ser SMA ou EMA e a largura pode usar diferentes medidas de amplitude.
+
+- **Compra:** Fechamento cruzando acima da banda superior.
+- **Short na referência:** Fechamento cruzando abaixo da banda inferior.
+- **Saída e gestão na referência:** O sinal oposto pode inverter a posição. Usar a média central como saída seria uma regra adicional.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| center | `"EMA"` |
+| length | `20` |
+| range | `"ATR_Wilder"` |
+| atr_length | `10` |
+| multiplier | `1.5` |
+
+**Cálculo do exemplo:** EMA20 ± 1,5 ATR10 Wilder; cruzamento para fora do canal.
+
+**Execução e adaptações:** Mercado na abertura seguinte ao sinal.
+
+### Exemplo gráfico com dados reais
+
+![Keltner channels strategy — candles reais BTC/USDT 1h e execução simulada](images/08-keltner-channels-strategy.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-10-19T00:00:00Z**, por **82157.06 USDT/BTC**; venda no candle de **2026-10-22T03:00:00Z**, por **82875.45 USDT/BTC**. Resultado líquido: **+59.9013 USDT (+0.67% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **627 operações encerradas naturalmente**, sendo **208 lucrativas** e **419 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **+103.10%**; drawdown máximo por fechamentos: **-70.06%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** Escolher ATR, True Range ou H-L muda o canal.
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/08-keltner-channels-strategy-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/08-keltner-channels-strategy-exemplo.json)
+- [Parâmetros completos — JSON](calculos/08-keltner-channels-strategy-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/08-keltner-channels-strategy-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/08-keltner-channels-strategy/2026Q4-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/08-keltner-channels-strategy-completo.json.gz)
+- [Todas as operações — CSV](calculos/08-keltner-channels-strategy-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/08-keltner-channels-strategy-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000644929-keltner-channels-strategy/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-09"></a>
+## 09 — MACD strategy
+
+**Categoria:** Cruzamento de impulso suavizado · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+Usa a mudança de sinal do histograma MACD, equivalente ao cruzamento entre linha MACD e sinal. Não exige que a própria linha MACD cruze zero.
+
+- **Compra:** Histograma passa de negativo para positivo.
+- **Short na referência:** Histograma passa de positivo para negativo.
+- **Saída e gestão na referência:** O evento contrário pode encerrar e inverter a posição.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| fast | `12` |
+| slow | `26` |
+| signal | `9` |
+| signal_ma | `"EMA"` |
+| trigger | `"histogram_zero_cross"` |
+
+**Cálculo do exemplo:** MACD12/26, sinalEMA9; histograma cruza zero.
+
+**Execução e adaptações:** Mercado na abertura seguinte.
+
+### Exemplo gráfico com dados reais
+
+![MACD strategy — candles reais BTC/USDT 1h e execução simulada](images/09-macd-strategy.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-21T09:00:00Z**, por **57834.41 USDT/BTC**; venda no candle de **2026-11-22T04:00:00Z**, por **59330.31 USDT/BTC**. Resultado líquido: **+155.9209 USDT (+2.38% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **2845 operações encerradas naturalmente**, sendo **863 lucrativas** e **1982 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.81%**; drawdown máximo por fechamentos: **-99.89%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** O padrão 12/26/9 mede barras do intervalo escolhido, não necessariamente dias. Lateralizações podem gerar várias inversões e custos elevados.
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/09-macd-strategy-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/09-macd-strategy-exemplo.json)
+- [Parâmetros completos — JSON](calculos/09-macd-strategy-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/09-macd-strategy-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/09-macd-strategy/2026Q4-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/09-macd-strategy-completo.json.gz)
+- [Todas as operações — CSV](calculos/09-macd-strategy-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/09-macd-strategy-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000644943-macd-strategy/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-10"></a>
+## 10 — Momentum strategy
+
+**Categoria:** Impulso e sua aceleração · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+Considera M=C-C de N barras atrás e a variação desse momentum. Exige concordância entre sinal e aceleração.
+
+- **Compra:** M>0 e M-M anterior>0: arma stop de entrada em H+um tick.
+- **Short na referência:** M<0 e M-M anterior<0: arma stop de entrada em L-um tick.
+- **Saída e gestão na referência:** Cancela a ordem pendente se a condição deixa de valer; isso não significa fechar uma posição já existente. A figura marca a condição, sem preencher ordens.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| momentum_length | `12` |
+| acceleration_length | `1` |
+| tick_offset | `1` |
+
+**Cálculo do exemplo:** Momentum12 e sua variação concordam no sinal.
+
+**Execução e adaptações:** Stop H+0,01 na compra / L−0,01 na venda; atualizar ou cancelar após cada fechamento.
+
+### Exemplo gráfico com dados reais
+
+![Momentum strategy — candles reais BTC/USDT 1h e execução simulada](images/10-momentum-strategy.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T23:00:00Z**, por **61145.66 USDT/BTC**; venda no candle de **2026-11-23T19:00:00Z**, por **61285.12 USDT/BTC**. Resultado líquido: **+1.9349 USDT (+0.03% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **3221 operações encerradas naturalmente**, sendo **755 lucrativas** e **2466 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.93%**; drawdown máximo por fechamentos: **-99.96%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** Momentum positivo isolado não basta. Os parâmetros e a mecânica de ordens precisam ser conferidos ao reproduzir o built-in.
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/10-momentum-strategy-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/10-momentum-strategy-exemplo.json)
+- [Parâmetros completos — JSON](calculos/10-momentum-strategy-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/10-momentum-strategy-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/10-momentum-strategy/2026Q4-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/10-momentum-strategy-completo.json.gz)
+- [Todas as operações — CSV](calculos/10-momentum-strategy-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/10-momentum-strategy-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599883-momentum-strategy/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-11"></a>
+## 11 — Moving average crossover
+
+**Categoria:** Preço versus uma média · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+Apesar do nome, esta estratégia compara o preço com uma única média. O artigo correspondente é MovingAvg Cross.
+
+- **Compra:** Fechamento permanece acima da média pelo número configurado de barras de confirmação.
+- **Short na referência:** Fechamento permanece abaixo da média pelo mesmo critério de confirmação.
+- **Saída e gestão na referência:** O lado confirmado contrário pode inverter a posição.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| ma | `"SMA"` |
+| length | `9` |
+| confirm_bars | `3` |
+
+**Cálculo do exemplo:** SMA9; três fechamentos consecutivos do mesmo lado.
+
+**Execução e adaptações:** Mercado na abertura seguinte à confirmação.
+
+### Exemplo gráfico com dados reais
+
+![Moving average crossover — candles reais BTC/USDT 1h e execução simulada](images/11-moving-average-crossover.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-21T09:00:00Z**, por **57834.41 USDT/BTC**; venda no candle de **2026-11-22T03:00:00Z**, por **59468.82 USDT/BTC**. Resultado líquido: **+196.6016 USDT (+2.62% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **3104 operações encerradas naturalmente**, sendo **848 lucrativas** e **2256 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.95%**; drawdown máximo por fechamentos: **-99.97%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** Não confundir com Two moving averages crossover.
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/11-moving-average-crossover-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/11-moving-average-crossover-exemplo.json)
+- [Parâmetros completos — JSON](calculos/11-moving-average-crossover-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/11-moving-average-crossover-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/11-moving-average-crossover/2026Q4-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/11-moving-average-crossover-completo.json.gz)
+- [Todas as operações — CSV](calculos/11-moving-average-crossover-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/11-moving-average-crossover-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599885-movingavg-cross/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-12"></a>
+## 12 — Outside bar strategy
+
+**Categoria:** Expansão da amplitude do candle · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+Identifica uma barra que engloba estritamente a anterior: H>H anterior e L<L anterior. A cor do candle determina a direção.
+
+- **Compra:** Outside bar com C>O solicita compra.
+- **Short na referência:** Outside bar com C<O solicita short.
+- **Saída e gestão na referência:** O sinal contrário pode inverter a posição. O método não fornece por si só um stop ou alvo fixo.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| strict_outside | `true` |
+| direction | `"candle_body"` |
+
+**Cálculo do exemplo:** Outside estrito H>H anterior e L<L anterior; direção pela cor.
+
+**Execução e adaptações:** Mercado na abertura seguinte.
+
+### Exemplo gráfico com dados reais
+
+![Outside bar strategy — candles reais BTC/USDT 1h e execução simulada](images/12-outside-bar-strategy.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T21:00:00Z**, por **60947.32 USDT/BTC**; venda no candle de **2026-11-23T12:00:00Z**, por **61395.30 USDT/BTC**. Resultado líquido: **+42.4076 USDT (+0.53% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **1842 operações encerradas naturalmente**, sendo **642 lucrativas** e **1200 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.39%**; drawdown máximo por fechamentos: **-99.73%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** Candle amplo pode refletir disputa e volatilidade, sem continuação garantida. Considerar somente o corpo, como em um engolfo, é outro padrão.
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/12-outside-bar-strategy-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/12-outside-bar-strategy-exemplo.json)
+- [Parâmetros completos — JSON](calculos/12-outside-bar-strategy-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/12-outside-bar-strategy-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/12-outside-bar-strategy/2026Q4-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/12-outside-bar-strategy-completo.json.gz)
+- [Todas as operações — CSV](calculos/12-outside-bar-strategy-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/12-outside-bar-strategy-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599887-outside-bar-strategy/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-13"></a>
+## 13 — Parabolic SAR strategy
+
+**Categoria:** Mudança de estado do SAR · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+Usa a passagem dos pontos do Parabolic SAR de um lado do preço para o outro. O fator de aceleração ajusta a evolução dos pontos.
+
+- **Compra:** SAR muda de acima para abaixo do preço.
+- **Short na referência:** SAR muda de abaixo para acima do preço.
+- **Saída e gestão na referência:** O sinal contrário gera a mudança de lado da estratégia.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| start_af | `0.02` |
+| step_af | `0.02` |
+| max_af | `0.2` |
+| initial_state | `"bullish"` |
+| execution_adaptation | `"close_confirmed_next_open"` |
+
+**Cálculo do exemplo:** ParabolicSAR0,02/0,02/0,20, semente inicial comprada.
+
+**Execução e adaptações:** Adaptação por mudança de lado ao fechamento, a mercado na abertura seguinte; não replica stops nativos do SAR.
+
+### Exemplo gráfico com dados reais
+
+![Parabolic SAR strategy — candles reais BTC/USDT 1h e execução simulada](images/13-parabolic-sar-strategy.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T10:00:00Z**, por **61153.54 USDT/BTC**; venda no candle de **2026-11-23T18:00:00Z**, por **61643.33 USDT/BTC**. Resultado líquido: **+45.3458 USDT (+0.60% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **2646 operações encerradas naturalmente**, sendo **848 lucrativas** e **1798 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.95%**; drawdown máximo por fechamentos: **-99.97%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** Mercado lateral pode produzir muitas reversões. Os pontos são referência do modelo e não asseguram negociação exatamente nesses valores
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/13-parabolic-sar-strategy-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/13-parabolic-sar-strategy-exemplo.json)
+- [Parâmetros completos — JSON](calculos/13-parabolic-sar-strategy-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/13-parabolic-sar-strategy-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/13-parabolic-sar-strategy/2026Q4-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/13-parabolic-sar-strategy-completo.json.gz)
+- [Todas as operações — CSV](calculos/13-parabolic-sar-strategy-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/13-parabolic-sar-strategy-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000645065-parabolic-sar-strategy/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-14"></a>
+## 14 — Pivot extension strategy
+
+**Categoria:** Reação à confirmação do pivô · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+Procura extremos locais usando barras à esquerda e à direita. Após a confirmação, opera contra o extremo identificado.
+
+- **Compra:** Confirmação de um fundo local.
+- **Short na referência:** Confirmação de um topo local.
+- **Saída e gestão na referência:** Um pivô contrário confirmado pode inverter a posição.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| left_bars | `4` |
+| right_bars | `2` |
+| trigger | `"pivot_confirmation"` |
+
+**Cálculo do exemplo:** Pivôs4 barras à esquerda e2à direita; fundo compra, topo vende.
+
+**Execução e adaptações:** Mercado somente após fechamento da confirmação; nunca no extremo passado.
+
+### Exemplo gráfico com dados reais
+
+![Pivot extension strategy — candles reais BTC/USDT 1h e execução simulada](images/14-pivot-extension-strategy.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-23T05:00:00Z**, por **61270.62 USDT/BTC**; venda no candle de **2026-11-23T06:00:00Z**, por **61654.60 USDT/BTC**. Resultado líquido: **+24.7895 USDT (+0.43% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **3445 operações encerradas naturalmente**, sendo **1179 lucrativas** e **2266 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.95%**; drawdown máximo por fechamentos: **-99.97%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** A detecção atrasa pelo número de barras à direita. A seta aparece na confirmação, não sobre o extremo passado; operar como se o pivô fosse conhecido antes cria viés.
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/14-pivot-extension-strategy-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/14-pivot-extension-strategy-exemplo.json)
+- [Parâmetros completos — JSON](calculos/14-pivot-extension-strategy-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/14-pivot-extension-strategy-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/14-pivot-extension-strategy/2026Q4-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/14-pivot-extension-strategy-completo.json.gz)
+- [Todas as operações — CSV](calculos/14-pivot-extension-strategy-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/14-pivot-extension-strategy-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599888-pivot-extension-strategy/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-15"></a>
+## 15 — Pivot reversal strategy
+
+**Categoria:** Rompimento de pivô confirmado · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+No código nativo consultado, guarda o último topo e fundo confirmados e arma entradas stop além desses níveis. Não é simplesmente vender todo topo confirmado.
+
+- **Compra:** Stop acima do topo confirmado mais um tick.
+- **Short na referência:** Stop abaixo do fundo confirmado menos um tick.
+- **Saída e gestão na referência:** O rompimento contrário pode mudar o lado. Há controle de ativação dos níveis; a figura simplifica as ordens pendentes.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| left_bars | `4` |
+| right_bars | `2` |
+| tick_offset | `1` |
+| one_activation_per_pivot_per_side | `true` |
+
+**Cálculo do exemplo:** Topo4/2 confirmado arma compra+tick; fundo confirmado arma venda−tick.
+
+**Execução e adaptações:** Nível persistente até novo pivô; uma ativação por pivô e lado; sem inversão short.
+
+### Exemplo gráfico com dados reais
+
+![Pivot reversal strategy — candles reais BTC/USDT 1h e execução simulada](images/15-pivot-reversal-strategy.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-21T12:00:00Z**, por **58701.40 USDT/BTC**; venda no candle de **2026-11-22T02:00:00Z**, por **59958.00 USDT/BTC**. Resultado líquido: **+156.6261 USDT (+1.94% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **1868 operações encerradas naturalmente**, sendo **582 lucrativas** e **1286 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **+14.32%**; drawdown máximo por fechamentos: **-88.18%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **134 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** O artigo geral discute rejeições em pivôs, mas o código consultado arma rompimentos de extremos locais.
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/15-pivot-reversal-strategy-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/15-pivot-reversal-strategy-exemplo.json)
+- [Parâmetros completos — JSON](calculos/15-pivot-reversal-strategy-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/15-pivot-reversal-strategy-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/15-pivot-reversal-strategy/2026Q4-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/15-pivot-reversal-strategy-completo.json.gz)
+- [Todas as operações — CSV](calculos/15-pivot-reversal-strategy-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/15-pivot-reversal-strategy-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000594526-pivot-reversal-strategy/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-16"></a>
+## 16 — Price channel strategy
+
+**Categoria:** Entrada nos extremos do canal · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+O código consultado coloca ordens stop na maior máxima e menor mínima da janela. Difere do Channel breakout, que acrescenta um tick além das bordas.
+
+- **Compra:** Stop comprador no próprio extremo superior.
+- **Short na referência:** Stop vendedor no próprio extremo inferior.
+- **Saída e gestão na referência:** As ordens são atualizadas com o canal e o lado oposto pode inverter a posição.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| length | `20` |
+| tick_offset | `0` |
+
+**Cálculo do exemplo:** Canal20; stops no HH20/LL20, sem tick adicional.
+
+**Execução e adaptações:** Níveis conhecidos antes da barra; alcance é >= ou <=.
+
+### Exemplo gráfico com dados reais
+
+![Price channel strategy — candles reais BTC/USDT 1h e execução simulada](images/16-price-channel-strategy.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-21T13:00:00Z**, por **59613.81 USDT/BTC**; venda no candle de **2026-11-24T02:00:00Z**, por **60733.01 USDT/BTC**. Resultado líquido: **+128.0225 USDT (+1.67% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **1193 operações encerradas naturalmente**, sendo **392 lucrativas** e **801 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **+106.16%**; drawdown máximo por fechamentos: **-81.43%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **42 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** Não implemente como igualdade exata entre máxima atual e borda anterior: o preço pode ultrapassar a ordem.
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/16-price-channel-strategy-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/16-price-channel-strategy-exemplo.json)
+- [Parâmetros completos — JSON](calculos/16-price-channel-strategy-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/16-price-channel-strategy-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/16-price-channel-strategy/2026Q4-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/16-price-channel-strategy-completo.json.gz)
+- [Todas as operações — CSV](calculos/16-price-channel-strategy-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/16-price-channel-strategy-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000601862-price-channel-strategy/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-17"></a>
+## 17 — Rob Booker — ADX breakout
+
+**Categoria:** Consolidação seguida de rompimento · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+Combina identificação de pouca direção pelo ADX com rompimento de uma faixa de preço. ADX mede força, sem determinar sozinho o lado.
+
+- **Compra:** No exemplo adaptado, rompe para cima uma faixa formada durante ADX baixo.
+- **Short na referência:** No exemplo adaptado, rompe para baixo a mesma faixa.
+- **Saída e gestão na referência:** O exemplo mostra invalidação na borda oposta. Stops, alvos e janela são escolhas explicitadas na figura, sem afirmar equivalência integral ao script.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| adapted_not_native | `true` |
+| di_length | `14` |
+| adx_length | `14` |
+| adx_threshold | `25` |
+| consecutive_low_adx_bars | `20` |
+| box_length | `20` |
+| trigger | `"close_cross_frozen_box"` |
+
+**Cálculo do exemplo:** ADX14 Wilder; após20 barras comADX<25, guarda e atualiza caixaHH20/LL20.
+
+**Execução e adaptações:** Adaptação explícita: caixa congelada fora da fase de consolidação; fechamento cruzando borda gera mercado na abertura seguinte. Não é réplica nativa RobBooker.
+
+### Exemplo gráfico com dados reais
+
+![Rob Booker — ADX breakout — candles reais BTC/USDT 1h e execução simulada](images/17-rob-booker-adx-breakout.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-09-18T04:00:00Z**, por **77422.16 USDT/BTC**; venda no candle de **2026-09-27T23:00:00Z**, por **84153.17 USDT/BTC**. Resultado líquido: **+829.1941 USDT (+8.48% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **404 operações encerradas naturalmente**, sendo **121 lucrativas** e **283 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **+501.34%**; drawdown máximo por fechamentos: **-62.88%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** Não comprar apenas porque ADX cruza 25. A documentação explica força de tendência, mas não especifica todas as ordens; o gráfico é uma adaptação didática identificada.
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/17-rob-booker-adx-breakout-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/17-rob-booker-adx-breakout-exemplo.json)
+- [Parâmetros completos — JSON](calculos/17-rob-booker-adx-breakout-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/17-rob-booker-adx-breakout-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/17-rob-booker-adx-breakout/2026Q3-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/17-rob-booker-adx-breakout-completo.json.gz)
+- [Todas as operações — CSV](calculos/17-rob-booker-adx-breakout-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/17-rob-booker-adx-breakout-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000591333-rob-booker-adx-breakout/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-18"></a>
+## 18 — RSI strategy
+
+**Categoria:** Saída de uma região extrema · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+Espera o RSI sair de uma região extrema, em vez de operar apenas porque o valor ficou sobrecomprado ou sobrevendido.
+
+- **Compra:** RSI cruza para cima o nível de sobrevenda.
+- **Short na referência:** RSI cruza para baixo o nível de sobrecompra.
+- **Saída e gestão na referência:** O sinal oposto pode inverter a posição. Não há alvo de preço fixo implícito.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| length | `14` |
+| smoothing | `"Wilder"` |
+| oversold | `30` |
+| overbought | `70` |
+
+**Cálculo do exemplo:** RSI14 Wilder; cruza acima30 para compra / abaixo70 para saída.
+
+**Execução e adaptações:** Mercado na abertura seguinte.
+
+### Exemplo gráfico com dados reais
+
+![RSI strategy — candles reais BTC/USDT 1h e execução simulada](images/18-rsi-strategy.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-09-28T11:00:00Z**, por **83001.49 USDT/BTC**; venda no candle de **2026-09-30T14:00:00Z**, por **84595.42 USDT/BTC**. Resultado líquido: **+194.0100 USDT (+1.72% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **272 operações encerradas naturalmente**, sendo **174 lucrativas** e **98 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-53.08%**; drawdown máximo por fechamentos: **-76.61%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** No exemplo RSI14 e níveis30/70. Permanecer abaixo de30 não gera compras sucessivas por si só; é necessário o cruzamento de retorno.
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/18-rsi-strategy-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/18-rsi-strategy-exemplo.json)
+- [Parâmetros completos — JSON](calculos/18-rsi-strategy-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/18-rsi-strategy-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/18-rsi-strategy/2026Q3-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/18-rsi-strategy-completo.json.gz)
+- [Todas as operações — CSV](calculos/18-rsi-strategy-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/18-rsi-strategy-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000645066-rsi-strategy/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-19"></a>
+## 19 — Stochastic slow strategy
+
+**Categoria:** Cruzamento do Estocástico em extremos · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+Usa %K e %D suavizados e exige cruzamento dentro da região extrema. O código nativo consultado combina as duas condições.
+
+- **Compra:** %K cruza acima de %D e %K<20.
+- **Short na referência:** %K cruza abaixo de %D e %K>80.
+- **Saída e gestão na referência:** O evento contrário pode inverter a posição.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| length | `14` |
+| k_smoothing | `3` |
+| d_smoothing | `3` |
+| oversold | `20` |
+| overbought | `80` |
+
+**Cálculo do exemplo:** Estocástico14, SMA3 K, SMA3 D; crossover comK<20 / crossunder comK>80.
+
+**Execução e adaptações:** Mercado na abertura seguinte.
+
+### Exemplo gráfico com dados reais
+
+![Stochastic slow strategy — candles reais BTC/USDT 1h e execução simulada](images/19-stochastic-slow-strategy.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T08:00:00Z**, por **59199.62 USDT/BTC**; venda no candle de **2026-11-22T13:00:00Z**, por **60821.86 USDT/BTC**. Resultado líquido: **+201.4036 USDT (+2.54% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **647 operações encerradas naturalmente**, sendo **377 lucrativas** e **270 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-78.37%**; drawdown máximo por fechamentos: **-83.33%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** Não basta %K cruzar 20 ou80, nem basta qualquer cruzamento K/D.
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/19-stochastic-slow-strategy-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/19-stochastic-slow-strategy-exemplo.json)
+- [Parâmetros completos — JSON](calculos/19-stochastic-slow-strategy-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/19-stochastic-slow-strategy-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/19-stochastic-slow-strategy/2026Q4-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/19-stochastic-slow-strategy-completo.json.gz)
+- [Todas as operações — CSV](calculos/19-stochastic-slow-strategy-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/19-stochastic-slow-strategy-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000592285-stochastic-slow-strategy/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-20"></a>
+## 20 — Supertrend strategy
+
+**Categoria:** Mudança de lado da linha ATR · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+Segue mudanças de estado do Supertrend, cuja linha se ajusta à volatilidade e mantém regras de continuidade.
+
+- **Compra:** Linha muda de acima para abaixo do preço.
+- **Short na referência:** Linha muda de abaixo para acima do preço.
+- **Saída e gestão na referência:** A mudança de estado oposta gera reversão.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| atr_length | `10` |
+| factor | `3` |
+| smoothing | `"Wilder"` |
+
+**Cálculo do exemplo:** Supertrend ATR10 Wilder, fator3; continuidade das bandas.
+
+**Execução e adaptações:** Mudança de estado confirmada no fechamento; mercado na abertura seguinte.
+
+### Exemplo gráfico com dados reais
+
+![Supertrend strategy — candles reais BTC/USDT 1h e execução simulada](images/20-supertrend-strategy.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-21T13:00:00Z**, por **58894.95 USDT/BTC**; venda no candle de **2026-11-24T02:00:00Z**, por **61060.29 USDT/BTC**. Resultado líquido: **+270.0933 USDT (+3.47% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **764 operações encerradas naturalmente**, sendo **251 lucrativas** e **513 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **+49.01%**; drawdown máximo por fechamentos: **-85.79%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** Não equivale a simplesmente desenhar preço±ATR.
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/20-supertrend-strategy-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/20-supertrend-strategy-exemplo.json)
+- [Parâmetros completos — JSON](calculos/20-supertrend-strategy-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/20-supertrend-strategy-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/20-supertrend-strategy/2026Q4-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/20-supertrend-strategy-completo.json.gz)
+- [Todas as operações — CSV](calculos/20-supertrend-strategy-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/20-supertrend-strategy-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000645068-supertrend-strategy/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-21"></a>
+## 21 — Technical ratings strategy
+
+**Categoria:** Pontuação técnica e gestão ATR · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+Usa a classificação composta Technical Ratings. O grupo de avaliação pode ser médias, osciladores ou combinação.
+
+- **Compra:** Classificação Strong Buy, correspondente a pontuação acima de0,5.
+- **Short na referência:** Classificação Strong Sell, correspondente a pontuação abaixo de-0,5.
+- **Saída e gestão na referência:** A referência documentada usa stop3×ATR14 e trailing ativado após ganho5×ATR14, a distância2×ATR14 do melhor avanço.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| rating_group | `"MAs"` |
+| constituents | `15` |
+| sma_lengths | `[10, 20, 30, 50, 100, 200]` |
+| ema_lengths | `[10, 20, 30, 50, 100, 200]` |
+| hma_length | `9` |
+| hma_half_length_rounding | `"floor"` |
+| hma_sqrt_length | `3` |
+| vwma_length | `20` |
+| ichimoku | `[9, 26, 52]` |
+| ichimoku_comparison | `"unshifted_computed_spans"` |
+| buy_threshold | `0.5` |
+| sell_threshold | `-0.5` |
+| atr_length | `14` |
+| initial_stop_atr | `3` |
+| trailing_activation_atr | `5` |
+| trailing_distance_atr | `2` |
+| atr_reference | `"signal_before_first_entry_frozen_for_position"` |
+
+**Cálculo do exemplo:** TechnicalRatings, grupo MAs:15 componentes (12 SMA/EMA10/20/30/50/100/200, HMA9, VWMA20, Ichimoku9/26/52).
+
+**Execução e adaptações:** Compra quando rating>0,5; saída quando<−0,5. Stop3ATR14 da entrada; trailing ativa em+5ATR e fica2ATR abaixo do melhor avanço, atualizado para a próxima barra. Ichimoku usa spans calculados na barra, sem deslocamento gráfico. Implementação independente, não certificada pelo TradingView.
+
+### Exemplo gráfico com dados reais
+
+![Technical ratings strategy — candles reais BTC/USDT 1h e execução simulada](images/21-technical-ratings-strategy.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T17:00:00Z**, por **61283.10 USDT/BTC**; venda no candle de **2026-11-23T15:00:00Z**, por **62860.96 USDT/BTC**. Resultado líquido: **+193.7523 USDT (+2.37% sobre o custo da posição)**. Motivo da saída: `stop_gap`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **1838 operações encerradas naturalmente**, sendo **509 lucrativas** e **1329 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-85.57%**; drawdown máximo por fechamentos: **-95.26%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **14 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** O rating foi calculado com os 15 componentes do grupo MAs; não inclui o grupo de osciladores. Consenso técnico não é probabilidade de lucro, e a implementação independente pode diferir da plataforma.
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/21-technical-ratings-strategy-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/21-technical-ratings-strategy-exemplo.json)
+- [Parâmetros completos — JSON](calculos/21-technical-ratings-strategy-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/21-technical-ratings-strategy-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/21-technical-ratings-strategy/2026Q4-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/21-technical-ratings-strategy-completo.json.gz)
+- [Todas as operações — CSV](calculos/21-technical-ratings-strategy-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/21-technical-ratings-strategy-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000628415-technical-ratings-strategy/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-22"></a>
+## 22 — Two moving averages crossover
+
+**Categoria:** Cruzamento entre duas médias · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+Compara uma média rápida com uma lenta. O artigo correspondente é MovingAvg2Line Cross, com períodos ajustáveis.
+
+- **Compra:** Média rápida cruza acima da lenta.
+- **Short na referência:** Média rápida cruza abaixo da lenta.
+- **Saída e gestão na referência:** O cruzamento oposto pode inverter a posição.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| fast_sma | `9` |
+| slow_sma | `18` |
+
+**Cálculo do exemplo:** SMA9 cruza SMA18.
+
+**Execução e adaptações:** Mercado na abertura seguinte.
+
+### Exemplo gráfico com dados reais
+
+![Two moving averages crossover — candles reais BTC/USDT 1h e execução simulada](images/22-two-moving-averages-crossover.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T14:00:00Z**, por **60770.19 USDT/BTC**; venda no candle de **2026-11-24T00:00:00Z**, por **61240.28 USDT/BTC**. Resultado líquido: **+39.2674 USDT (+0.57% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **2394 operações encerradas naturalmente**, sendo **716 lucrativas** e **1678 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-97.48%**; drawdown máximo por fechamentos: **-98.96%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** Os períodos documentados de referência são9e18
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/22-two-moving-averages-crossover-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/22-two-moving-averages-crossover-exemplo.json)
+- [Parâmetros completos — JSON](calculos/22-two-moving-averages-crossover-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/22-two-moving-averages-crossover-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/22-two-moving-averages-crossover/2026Q4-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/22-two-moving-averages-crossover-completo.json.gz)
+- [Todas as operações — CSV](calculos/22-two-moving-averages-crossover-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/22-two-moving-averages-crossover-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599886-movingavg2line-cross/)
+
+[Voltar ao índice](#indice)
+
+<a id="estrategia-23"></a>
+## 23 — Volatility expansion-close strategy
+
+**Categoria:** Expansão além de faixa do fechamento · **Dados:** BTC/USDT Spot, 1h, Binance real.
+
+### Ideia e regras de referência
+
+Constrói referências a partir do fechamento e de uma média do True Range multiplicada por um fator. Procura deslocamentos além dessa amplitude.
+
+- **Compra:** Preço alcança a referência superior definida na barra anterior.
+- **Short na referência:** Preço alcança a referência inferior definida na barra anterior.
+- **Saída e gestão na referência:** Um evento contrário pode inverter a posição. Não há take-profit fixo implícito.
+
+Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+
+### Parâmetros usados
+
+| Parâmetro | Valor utilizado |
+|---|---|
+| tr_length | `5` |
+| range_average | `"SMA"` |
+| multiplier | `0.75` |
+
+**Cálculo do exemplo:** Fechamento±0,75×SMA(TR,5).
+
+**Execução e adaptações:** Stops baseados no candle anterior; não requer fechamento além do nível.
+
+### Exemplo gráfico com dados reais
+
+![Volatility expansion-close strategy — candles reais BTC/USDT 1h e execução simulada](images/23-volatility-expansion-close-strategy.png)
+
+**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-23T13:00:00Z**, por **61655.05 USDT/BTC**; venda no candle de **2026-11-23T14:00:00Z**, por **63158.28 USDT/BTC**. Resultado líquido: **+140.8886 USDT (+2.23% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+
+### Resultado do teste contínuo do histórico completo
+
+O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **2694 operações encerradas naturalmente**, sendo **703 lucrativas** e **1991 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.95%**; drawdown máximo por fechamentos: **-99.95%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **1391 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+
+**Limitação do método:** A figura usa média simples do True Range, período5 e fator0,75. Não confundir com stop-loss: as referências mostradas são gatilhos de entrada.
+
+### Arquivos para conferir
+
+- [Candles do exemplo — JSON Binance de 12 campos](data/23-volatility-expansion-close-strategy-klines.json)
+- [Exemplo e séries desenhadas — JSON](data/23-volatility-expansion-close-strategy-exemplo.json)
+- [Parâmetros completos — JSON](calculos/23-volatility-expansion-close-strategy-parametros.json)
+- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/23-volatility-expansion-close-strategy-busca.json)
+- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/23-volatility-expansion-close-strategy/2026Q4-completo.json.gz)
+- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/23-volatility-expansion-close-strategy-completo.json.gz)
+- [Todas as operações — CSV](calculos/23-volatility-expansion-close-strategy-operacoes.csv)
+- [Patrimônio por candle — CSV compactado](calculos/23-volatility-expansion-close-strategy-patrimonio.csv.gz)
+- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599890-volty-expan-close-strategy/)
+
+[Voltar ao índice](#indice)
+
+## Fontes e validação
+
+- [Arquivos públicos da Binance](https://github.com/binance/binance-public-data)
+- [Ordens e emulação de estratégias do TradingView](https://www.tradingview.com/pine-script-docs/concepts/strategies/)
+- [Technical Ratings — grupo de médias](https://www.tradingview.com/support/solutions/43000614331-technical-ratings/)
+
+Os links oficiais de cada estratégia estão nas respectivas fichas. Este pacote é uma implementação independente e didática; não houve certificação de igualdade numérica com os scripts atuais do TradingView. ADX Breakout é uma adaptação explícita; SAR usa mudança de lado ao fechamento. As regras de Spot e de execução também diferem do emulador nativo.

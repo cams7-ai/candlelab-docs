@@ -1,0 +1,1 @@
+{"id":116,"name":"Up/down volume","configuration":"Soma dos volumes de1m conforme C>O ou C<O; doji compara C com C anterior e empate é alta.","specific":{"intrabar":"1m","equal_open_close_and_previous":"up"},"levels":[],"units":"Volume (BTC)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

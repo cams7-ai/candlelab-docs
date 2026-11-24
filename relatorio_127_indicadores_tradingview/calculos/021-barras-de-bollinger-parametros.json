@@ -1,0 +1,1 @@
+{"id":21,"name":"Barras de Bollinger","configuration":"OHLC reais; pavios e corpo com largura visual igual; últimas60 horas.","specific":{"wide_wicks":true,"display_bars":60},"levels":[],"units":"Índice","status":"calculado","common_parameters_file":"parametros_comuns.json"}

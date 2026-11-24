@@ -1,0 +1,637 @@
+[
+  {
+    "id": 1,
+    "pdf_page": 5,
+    "text": "VOLUME\n001 24-hour volume\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n5\nCÁLCULO DIDÁTICO\nO que é: Soma o volume negociado nas últimas 24 horas corridas e o expressa em moeda. Pode usar candles\nmenores e converter volume-base pelo preço escolhido.\nExemplo: Se as últimas 24 horas somam 20 mil BTC, a conversão para USDT depende dos preços usados em cada\nparcela.\nCuidado: Volume alto mostra atividade, sem dizer se o próximo movimento será de alta. A conversão por preço\npode diferir do volume financeiro exato da Binance.\nConfiguração do gráfico: 24 barras horárias; soma de preço típico × volume; moeda arbitrária.\nComo ler este exemplo: A linha mostra atividade em uma janela móvel de 24 horas, e não o volume de um dia fixo.\nDados necessários: OHLCV intradiário; câmbio se houver conversão\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 2,
+    "pdf_page": 6,
+    "text": "VOLUME\n002 Accumulation/distribution\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n6\nCÁLCULO DIDÁTICO\nO que é: A ADL acumula volume ponderado pela posição do fechamento dentro da máxima e mínima:\nmultiplicador = (2C-H-L)/(H-L). Fechar perto da máxima gera contribuição positiva.\nExemplo: Um candle com H=110, L=100, C=108 e V=1.000 acrescenta 600 à ADL.\nCuidado: Não mede compras líquidas reais e pode subir mesmo após um gap de baixa. Trate H=L explicitamente.\nConfiguração do gráfico: Multiplicador (2 C-H-L)/(H-L), aplicado ao volume e acumulado desde a primeira barra.\nComo ler este exemplo: Compare o rumo da ADL ao preço. A linha pode discordar dele porque considera a posição do\nfechamento no candle.\nDados necessários: OHLCV\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 3,
+    "pdf_page": 7,
+    "text": "AMPLITUDE DE MERCADO\n003 Advance-decline line\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n7\nDADOS EXTERNOS SIMULADOS\nO que é: Acumula a diferença entre a quantidade de ativos que subiram e a quantidade que caíram em um\nuniverso definido. Avalia a participação coletiva em uma tendência.\nExemplo: Com 70 ativos em alta e 30 em baixa, acrescenta 40 à linha.\nCuidado: Não pode ser reconstruída só com BTCUSDT. A composição do universo e ativos deslistados afetam o\nhistórico.\nConfiguração do gráfico: Universo hipotético de 100 ativos; contagens simuladas a cada período.\nComo ler este exemplo: A inclinação resume a participação dos ativos. É um exemplo de amplitude coletiva, e não uma\ntransformação só de BTCUSDT.\nDados necessários: Vários ativos ou séries de amplitude\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 4,
+    "pdf_page": 8,
+    "text": "AMPLITUDE DE MERCADO\n004 Advance-decline ratio\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n8\nDADOS EXTERNOS SIMULADOS\nO que é: Divide o número de ativos em alta pelo número de ativos em baixa. Acima de 1 indica mais participantes\navançando no universo observado.\nExemplo: Sessenta ativos em alta e vinte em baixa produzem razão 3.\nCuidado: Não confundir com a versão Bars. É preciso definir universo, referência de fechamento e tratamento de\ndenominador zero.\nConfiguração do gráfico: Mesmo universo hipotético de 100 ativos; contagens sem empates.\nComo ler este exemplo: Acima de 1 há mais ativos em alta do que em baixa. Não confundir com a contagem de candles\ndo próprio ativo.\nDados necessários: Vários ativos ou séries de amplitude\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 5,
+    "pdf_page": 9,
+    "text": "MOMENTUM\n005 Advance-decline ratio (bars)\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n9\nCÁLCULO DIDÁTICO\nO que é: Conta barras de alta e baixa do próprio símbolo dentro de uma janela e divide a primeira contagem pela\nsegunda. Resume a predominância de candles positivos.\nExemplo: Em nove candles, seis de alta e três de baixa resultam em razão 2.\nCuidado: Não considera o tamanho de cada movimento: seis pequenas altas podem ser anuladas por uma grande\nqueda. Confira a regra de classificação da implementação.\nConfiguração do gráfico: Janela 20; alta se C>O e baixa se C<O; dojis excluídos.\nComo ler este exemplo: O tamanho do corpo não entra na contagem: predominância numérica de altas não equivale a\nretorno positivo.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 6,
+    "pdf_page": 10,
+    "text": "VOLATILIDADE\n006 Amplitude média diária\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n10\nCÁLCULO DIDÁTICO\nO que é: O ADR mede a média das amplitudes diárias H-L de vários dias. Ajuda a dimensionar o deslocamento\ndiário típico e comparar o dia atual com o histórico.\nExemplo: Amplitudes diárias de 100, 120 e 80 dão ADR de 100 unidades.\nCuidado: Diferentemente do ATR, não incorpora gaps usando o fechamento anterior. Não indica direção nem\nlimite máximo do dia.\nConfiguração do gráfico: Cinco dias completos; cada dia contém 24 barras horárias. Valor conhecido ao fim do dia é\nexibido retrospectivamente para fins visuais.\nComo ler este exemplo: A curva descreve a média H-L diária. É um gráfico descritivo; os valores não estavam todos\ndisponíveis no início do próprio dia.\nDados necessários: OHLC diário\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 7,
+    "pdf_page": 11,
+    "text": "VOLATILIDADE\n007 Amplitude média verdadeira\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n11\nCÁLCULO DIDÁTICO\nO que é: O ATR suaviza o True Range: maior entre H-L, valor absoluto de H-C anterior e de L-C anterior. Mede o\ntamanho típico dos movimentos, incluindo gaps.\nExemplo: ATR=500 USDT e multiplicador 2 correspondem a uma distância ilustrativa de 1.000 USDT.\nCuidado: Não diz se o preço vai subir ou cair. Período, suavização e unidade precisam ser iguais ao comparar\nplataformas.\nConfiguração do gráfico: True Range suavizado por Wilder em 14 barras.\nComo ler este exemplo: ATR maior significa maior amplitude típica; a direção do preço é observada no painel superior.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 8,
+    "pdf_page": 12,
+    "text": "MÉDIAS\n008 Arnaud Legoux moving average\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n12\nCÁLCULO DIDÁTICO\nO que é: A ALMA calcula uma média com pesos gaussianos. O deslocamento e a dispersão dos pesos controlam o\nequilíbrio entre suavidade e resposta às mudanças.\nExemplo: ALMA de 20 barras inclinada para cima sugere aumento do preço suavizado nesse horizonte.\nCuidado: Ajustes muito responsivos ampliam sinais falsos. Não elimina atraso e não equivale a uma EMA de\nmesmo período.\nConfiguração do gráfico: Janela 20; offset 0,85; sigma 6; pesos gaussianos.\nComo ler este exemplo: Observe como o peso maior nas posições recentes acompanha mudanças do preço sem repetir\ncada oscilação.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 9,
+    "pdf_page": 13,
+    "text": "TENDÊNCIA\n009 Aroon\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n13\nCÁLCULO DIDÁTICO\nO que é: Aroon Up e Down medem quão recentes são a máxima e a mínima de uma janela, normalmente em\nescala 0-100. Extremos recentes aumentam a linha correspondente.\nExemplo: Uma máxima recém-formada coloca Aroon Up perto de 100; uma mínima antiga reduz Aroon Down.\nCuidado: Mede tempo desde extremos, não o tamanho do movimento. Em lateralizações as linhas podem alternar\nsem tendência útil.\nConfiguração do gráfico: 25 intervalos entre extremos; janela de 26 barras; empate favorece o extremo mais recente.\nComo ler este exemplo: Up perto de 100 significa máxima recente; Down perto de 100 significa mínima recente.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 10,
+    "pdf_page": 14,
+    "text": "TENDÊNCIA\n010 Aroon oscillator\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n14\nCÁLCULO DIDÁTICO\nO que é: Subtrai Aroon Down de Aroon Up e resume o balanço temporal dos extremos em uma linha entre -100 e\n100.\nExemplo: Up=90 e Down=20 geram oscilador 70, favorecendo a leitura de altas recentes.\nCuidado: Cruzar zero não confirma rompimento nem rentabilidade. Oscilações curtas podem refletir somente a\njanela escolhida.\nConfiguração do gráfico: Mesmas linhas Aroon 25; diferença em pontos.\nComo ler este exemplo: O sinal da linha resume qual extremo é mais recente. Zero não é garantia de mudança de\ntendência.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 11,
+    "pdf_page": 15,
+    "text": "ESTRUTURA\n011 Auto fib extension\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n15\nESQUEMA DIDÁTICO\nO que é: Seleciona automaticamente pivôs e projeta extensões proporcionais de Fibonacci a partir de um\nmovimento e sua correção. Mostra regiões geométricas de referência.\nExemplo: Um impulso de 100 a 120 e correção a 110 permite projetar 110+1,618×20=142,36.\nCuidado: A seleção de pivôs pode mudar. As projeções são hipóteses geométricas, sem probabilidade de acerto\nembutida.\nConfiguração do gráfico: Âncoras ilustrativas A=100, B=120, C=110; extensões C+r×(B-A). Não executa seleção\nautomática de pivôs.\nComo ler este exemplo: As projeções dependem das três âncoras. Trocar um pivô altera todos os níveis; os níveis não\nsão previsões de retorno.\nDados necessários: OHLC; pivôs confirmados\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 12,
+    "pdf_page": 16,
+    "text": "ESTRUTURA\n012 Auto fib retracement\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n16\nESQUEMA DIDÁTICO\nO que é: Identifica um movimento e marca retrações como 38,2%, 50% e 61,8%. Os níveis ajudam a descrever\ncorreções dentro do trecho selecionado.\nExemplo: Na alta de 100 a 120, retração de 50% fica em 110; de 61,8%, em 107,64.\nCuidado: O nível de 50% é convencional, não razão de Fibonacci. Novos extremos podem alterar as âncoras e\nredesenhar níveis.\nConfiguração do gráfico: Movimento 100→120; retrações desde 120. Âncoras fixadas para o desenho, sem seleção\nautomática.\nComo ler este exemplo: O nível 50% fica em 110. As faixas apenas descrevem proporções de uma correção sobre o\nmovimento escolhido.\nDados necessários: OHLC; pivôs confirmados\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 13,
+    "pdf_page": 17,
+    "text": "ESTRUTURA E VOLUME\n013 Auto key levels - BETA\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n17\nESQUEMA DIDÁTICO\nO que é: Traça níveis OHLC e níveis de perfil de volume, como POC, VAH e VAL, em períodos diários, semanais ou\nmensais. POC é o nível de maior volume do perfil.\nExemplo: O preço pode se aproximar do POC anterior, uma referência de concentração histórica de negócios.\nCuidado: A reprodução fiel usa dados de menor intervalo e o mesmo algoritmo de perfil. Um candle diário isolado\nnão revela volume por preço.\nConfiguração do gráfico: Perfil esquemático: volume de cada candle alocado ao preço típico em 24 faixas; envelope das\nfaixas de maior volume até 70%.\nComo ler este exemplo: Mostra a ideia de concentração de volume. Não reproduz o perfil intrabar do TradingView nem\nseu algoritmo de expansão contígua de área de valor.\nDados necessários: OHLCV intradiário de menor intervalo\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 14,
+    "pdf_page": 18,
+    "text": "ESTRUTURA\n014 Auto pitchfork\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n18\nESQUEMA DIDÁTICO\nO que é: Escolhe três pivôs e constrói um garfo de Andrews: linha mediana e paralelas que organizam\ngeometricamente o movimento.\nExemplo: Preço caminhando entre a mediana e a paralela superior descreve um canal ascendente no trecho\nescolhido.\nCuidado: Os pivôs automáticos podem ser substituídos. Um canal ajustado ao passado não garante suporte ou\nresistência futura.\nConfiguração do gráfico: Garfo de Andrews com A(0,100), B(4,112), C(7,104); mediana liga A ao ponto médio B/C.\nComo ler este exemplo: As paralelas organizam geometricamente o movimento. Os três pivôs foram escolhidos para\nensino; o processo automático de seleção não é reproduzido.\nDados necessários: OHLC; pivôs confirmados\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 15,
+    "pdf_page": 19,
+    "text": "ESTRUTURA\n015 Auto trendlines - BETA\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n19\nESQUEMA DIDÁTICO\nO que é: Detecta pivôs e desenha automaticamente linhas de tendência, procurando organizar suportes e\nresistências inclinados.\nExemplo: Dois fundos ascendentes podem originar uma linha que será acompanhada em um terceiro teste.\nCuidado: Confirmação de pivôs exige barras posteriores. Linhas podem desaparecer ou mudar; simulações\nprecisam registrar quando ficaram disponíveis.\nConfiguração do gráfico: Dois fundos fixados manualmente; extensão geométrica da reta. Não replica filtros e seleção de\nlinhas do built-in.\nComo ler este exemplo: O desenho mostra como pontos de oscilação originam uma referência inclinada. Sua\ndisponibilidade depende da confirmação dos pivôs.\nDados necessários: OHLC; pivôs confirmados\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 16,
+    "pdf_page": 20,
+    "text": "TENDÊNCIA\n016 Average directional index\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n20\nCÁLCULO DIDÁTICO\nO que é: O ADX suaviza a diferença relativa entre +DI e -DI. Mede intensidade da tendência; valores maiores\nsugerem movimento mais direcional.\nExemplo: ADX subindo de 15 para 30 sugere fortalecimento de tendência, que pode ser de alta ou baixa.\nCuidado: O ADX sozinho não determina direção. Referências como 20 ou 25 são convenções e dependem do\nmercado e do intervalo.\nConfiguração do gráfico: Suavização Wilder; DMI 14 e ADX 14.\nComo ler este exemplo: Leia intensidade, não direção: a linha pode subir durante quedas persistentes.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 17,
+    "pdf_page": 21,
+    "text": "MOMENTUM\n017 Awesome oscillator\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n21\nCÁLCULO DIDÁTICO\nO que é: O AO é a diferença entre médias simples de 5 e 34 períodos do ponto médio (H+L)/2. O histograma\nmostra aceleração relativa de curto prazo.\nExemplo: AO passando de negativo para positivo indica que a média curta superou a longa.\nCuidado: As cores geralmente refletem a variação entre barras, não ordens executadas. Lateralizações geram\nmúltiplos cruzamentos.\nConfiguração do gráfico: SMA 5 - SMA 34 do ponto médio H/L.\nComo ler este exemplo: Barras acima de zero correspondem à média curta maior que a longa.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 18,
+    "pdf_page": 22,
+    "text": "MOMENTUM\n018 Balance of power\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n22\nCÁLCULO DIDÁTICO\nO que é: O BOP relaciona o corpo do candle à amplitude: (C-O)/(H-L). Procura resumir a posição de fechamento\nfrente à abertura e aos extremos.\nExemplo: O=100, C=108, H=110 e L=90 produzem BOP=0,4.\nCuidado: É uma leitura do candle, não uma medição direta de compradores e vendedores. Amplitudes muito\npequenas tornam a leitura instável.\nConfiguração do gráfico: BOP bruto = (C-O)/(H-L); gráfico suavizado por SMA 5.\nComo ler este exemplo: A posição do corpo dentro da amplitude gera uma leitura de força estimada; não há contagem\nreal de compradores.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 19,
+    "pdf_page": 23,
+    "text": "VOLATILIDADE\n019 Bandas de Bollinger\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n23\nCÁLCULO DIDÁTICO\nO que é: Usam uma média central e bandas a um múltiplo do desvio-padrão. Uma configuração ilustrativa é SMA\nde 20 barras e duas vezes o desvio.\nExemplo: Média 100 e desvio 3 dão bandas em 94 e 106. A largura cresce quando a dispersão aumenta.\nCuidado: Tocar a banda superior não implica venda: tendências fortes podem seguir junto à banda. Não são\nintervalos de confiança garantidos.\nConfiguração do gráfico: SMA 20 ± 2 desvios-padrão populacionais do fechamento.\nComo ler este exemplo: Compare a expansão das bandas com a dispersão do preço e observe que um toque pode\nocorrer em plena tendência.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 20,
+    "pdf_page": 24,
+    "text": "MOMENTUM E VOLATILIDADE\n020 Bandas de Bollinger %B\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n24\nCÁLCULO DIDÁTICO\nO que é: Normaliza a posição do preço entre as bandas: %B=(C-banda inferior)/(banda superior-banda inferior). A\nescala usual tem 0 na inferior e 1 na superior.\nExemplo: Bandas 90 e 110 com preço 105 geram %B=0,75.\nCuidado: Pode ficar acima de 1 ou abaixo de 0. Alguns gráficos mostram porcentagem; verifique a escala antes de\naplicar limiares.\nConfiguração do gráfico: Bandas SMA 20/2 desvios; escala em razão 0-1.\nComo ler este exemplo: 0 fica na banda inferior e 1 na superior; sair dessa faixa significa que o preço ultrapassou uma\nbanda.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 21,
+    "pdf_page": 25,
+    "text": "VISUALIZAÇÃO\n021 Barras de Bollinger\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n25\nVISUALIZAÇÃO CALCULADA DE OHLC\nO que é: Redesenham o candle mantendo a mesma largura no corpo e nos pavios, diferenciados por cores.\nDestacam a amplitude completa da negociação.\nExemplo: Um candle com corpo pequeno e pavio longo passa a mostrar esse pavio como um bloco largo.\nCuidado: Não são Bandas de Bollinger nem calculam limites estatísticos. Mudam a apresentação dos mesmos\ndados OHLC.\nConfiguração do gráfico: Candles 45 a 64; corpo e pavios têm mesma largura. Cores apenas destacam corpo e\namplitude.\nComo ler este exemplo: Os pavios aparecem como blocos largos, enfatizando o intervalo completo do candle. Não\nexistem bandas estatísticas neste indicador.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 22,
+    "pdf_page": 26,
+    "text": "TENDÊNCIA\n022 BBTrend\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n26\nCÁLCULO DIDÁTICO\nO que é: Compara a geometria de duas Bandas de Bollinger, uma curta e outra longa, e normaliza a diferença em\nrelação à média curta. O resultado é um histograma.\nExemplo: Valores positivos indicam viés de alta; negativos, de baixa. A distância de zero descreve intensidade no\nmodelo.\nCuidado: Não confundir com largura de banda ou %B. A cor pode indicar fortalecimento ou enfraquecimento\ndentro do mesmo sinal.\nConfiguração do gráfico: Bandas curtas 20 e longas 50, ambas com 2 desvios-padrão.\nComo ler este exemplo: Positivo e negativo mostram o viés do modelo; a distância de zero descreve sua intensidade.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 23,
+    "pdf_page": 27,
+    "text": "MOMENTUM\n023 CCI Woodies\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n27\nCOMPONENTES CALCULADOS; VISUAL SIMPLIFICADO\nO que é: Combina CCI principal e um CCI curto, chamado turbo, com cores e regras do método Woodies. Destaca\npermanência acima ou abaixo da linha zero.\nExemplo: CCI principal positivo durante várias barras e turbo retomando alta descrevem uma configuração do\nmétodo.\nCuidado: Exige regras completas para cada padrão; uma cor isolada não é estratégia. Parâmetros e contagem de\nbarras variam.\nConfiguração do gráfico: Dois CCIs do preço típico; não são reproduzidas todas as cores e regras dos padrões Woodies.\nComo ler este exemplo: A comparação destaca impulso curto frente ao principal. Um cruzamento isolado não representa\no sistema Woodies completo.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 24,
+    "pdf_page": 28,
+    "text": "VOLUME\n024 Chaikin money flow\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n28\nCÁLCULO DIDÁTICO\nO que é: O CMF divide a soma do volume ponderado pela posição do fechamento no candle pela soma do volume\nda janela.\nExemplo: CMF=0,20 indica predomínio de fechamentos na parte superior da amplitude, ponderado pelo volume.\nCuidado: É uma estimativa de pressão. Gaps e candles estreitos podem produzir interpretação diferente da\nvariação efetiva de preço.\nConfiguração do gráfico: Soma do volume ponderado pelo fechamento na amplitude / soma de volume; janela 20.\nComo ler este exemplo: Acima de zero prevalece contribuição de fechamentos na metade superior dos candles.\nDados necessários: OHLCV\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 25,
+    "pdf_page": 29,
+    "text": "VOLUME\n025 Chaikin oscillator\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n29\nCÁLCULO DIDÁTICO\nO que é: Subtrai uma EMA longa de uma EMA curta da ADL; a configuração clássica usa 3 e 10 períodos. Mede a\naceleração do fluxo estimado pela ADL.\nExemplo: Oscilador cruzando acima de zero significa que a EMA curta da ADL superou a longa.\nCuidado: Herda limitações da ADL. Não corresponde ao saldo real de ordens agressoras, e não usa apenas o\nvolume bruto.\nConfiguração do gráfico: EMA 3 da ADL - EMA 10 da ADL.\nComo ler este exemplo: A linha mede a aceleração da ADL, em vez de somar o volume bruto da bolsa.\nDados necessários: OHLCV\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 26,
+    "pdf_page": 30,
+    "text": "SAÍDAS E RISCO\n026 Chande Kroll stop\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n30\nCÁLCULO DIDÁTICO\nO que é: Produz linhas de stop com extremos recentes e ATR, aplicando uma janela adicional para consolidar os\nníveis. Adapta a distância à volatilidade.\nExemplo: Com maior ATR, a linha de proteção pode ficar mais distante do preço, dependendo dos extremos da\njanela.\nCuidado: Um stop desenhado não é uma ordem na corretora. Gaps, custos e execução podem causar perda\nsuperior à distância indicada.\nConfiguração do gráfico: ATR 10 × 1; extremos de 10 barras; segunda janela de 9 barras.\nComo ler este exemplo: São níveis calculados para acompanhamento. As linhas podem cruzar e não representam ordens\nexecutadas.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 27,
+    "pdf_page": 31,
+    "text": "MOMENTUM\n027 Chande momentum oscillator\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n31\nCÁLCULO DIDÁTICO\nO que é: O CMO calcula 100×(soma das altas-soma das baixas)/(soma das altas+soma das baixas). Oscila entre\n-100 e 100.\nExemplo: Altas somadas de 15 e baixas de 5 produzem CMO=50.\nCuidado: Extremos podem persistir em tendências. Divisão por zero e a forma de suavização precisam de\ntratamento consistente.\nConfiguração do gráfico: 100 × (altas - baixas)/(altas + baixas); janela 14.\nComo ler este exemplo: O resultado resume o saldo entre deslocamentos positivos e negativos, com extremos em ±100.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 28,
+    "pdf_page": 32,
+    "text": "SAÍDAS E RISCO\n028 Chandelier exit\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n32\nCÁLCULO DIDÁTICO\nO que é: Define uma saída móvel a partir de um extremo e uma distância de ATR. Para compras, a referência\ntípica é máxima da janela menos múltiplo do ATR.\nExemplo: Máxima de 110, ATR=2 e fator 3 geram referência em 104.\nCuidado: Não confundir nível calculado com execução garantida. Em mercado lateral as trocas de direção podem\nser frequentes.\nConfiguração do gráfico: Extremos de 22 e ATR 22 × 3; fórmulas brutas dos dois lados, sem estado de posição.\nComo ler este exemplo: A distância muda com os extremos e a volatilidade. Uma estratégia precisa escolher seu lado e a\nregra de execução.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 29,
+    "pdf_page": 33,
+    "text": "REGIME DE MERCADO\n029 Chop zone\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n33\nESQUEMA DIDÁTICO\nO que é: Colore uma faixa conforme a inclinação de uma EMA, usando normalização de preço. Serve para\nvisualizar direção e intensidade do movimento suavizado.\nExemplo: Uma sequência de cores de alta mostra persistência da inclinação positiva; cores neutras sugerem\npouca direção.\nCuidado: Não é o Choppiness Index. A interpretação depende da legenda e de sua implementação; cores não\nquantificam probabilidade.\nConfiguração do gráfico: Mapa de cores simplificado da inclinação de EMA 34; limiares arbitrários±0,08. Não replica a\nnormalização do Chop Zone built-in.\nComo ler este exemplo: As cores resumem regimes de direção neste exemplo. A paleta e os limiares são didáticos e não\ndevem ser usados como valores exatos do TradingView.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 30,
+    "pdf_page": 34,
+    "text": "REGIME DE MERCADO\n030 Choppiness index\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n34\nCÁLCULO DIDÁTICO\nO que é: O CHOP compara a soma do True Range com a amplitude total da janela, em escala logarítmica. Valores\naltos sugerem trajetória mais lateral e irregular.\nExemplo: CHOP próximo de 65 sugere maior lateralização que uma leitura de 35, nas mesmas condições.\nCuidado: Não indica direção. Níveis como 38,2 e 61,8 são referências usuais, e não fronteiras universais.\nConfiguração do gráfico: 14 barras; razão logarítmica entre caminho por True Range e amplitude total.\nComo ler este exemplo: Valores mais altos descrevem caminho relativamente mais irregular ou lateral, sem dizer a\ndireção de saída.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 31,
+    "pdf_page": 35,
+    "text": "MOMENTUM\n031 Commodity channel index\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n35\nCÁLCULO DIDÁTICO\nO que é: O CCI mede o afastamento do preço típico em relação à sua média, normalizado pelo desvio absoluto\nmédio e pelo fator 0,015.\nExemplo: CCI acima de 100 sinaliza afastamento positivo relevante no próprio modelo, não ganho de 100%.\nCuidado: Não tem limites fixos. Pode continuar extremo durante tendências; a escolha da fonte de preço altera o\ncálculo.\nConfiguração do gráfico: Preço típico; SMA 20; desvio absoluto médio; constante 0,015.\nComo ler este exemplo: O afastamento da linha zero é normalizado pelo desvio médio; o indicador não está limitado a\n±100.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 32,
+    "pdf_page": 36,
+    "text": "MOMENTUM\n032 Coppock curve\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n36\nCÁLCULO DIDÁTICO\nO que é: Suaviza uma combinação de taxas de variação, classicamente ROC de 14 e 11 períodos com WMA de 10.\nFoi concebida para movimentos longos.\nExemplo: A curva saindo de negativa e ganhando inclinação pode marcar recuperação do momentum de longo\nprazo.\nCuidado: O contexto original é mensal. Usá-la em candles de minutos exige validação própria, sem transferir\nautomaticamente a interpretação histórica.\nConfiguração do gráfico: ROC 14 + ROC 11, suavizados por WMA 10. Barras horárias para ensino, sem equivalência ao\nuso mensal original.\nComo ler este exemplo: A curva organiza impulso suavizado; mudar a unidade temporal muda a hipótese analisada.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 33,
+    "pdf_page": 37,
+    "text": "RELAÇÃO ENTRE SÉRIES\n033 Correlation coefficient\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n37\nDUAS SÉRIES SIMULADAS\nO que é: Calcula a correlação de Pearson entre duas séries alinhadas, variando de -1 a 1. Mostra associação linear\ndentro da janela.\nExemplo: Correlação de retornos BTC/ETH em 0,8 indica forte associação positiva naquele recorte.\nCuidado: Correlação não implica causalidade nem garante estabilidade. Correlacionar preços pode produzir leitura\ndiferente de correlacionar retornos.\nConfiguração do gráfico: Duas séries sintéticas; Pearson entre retornos de 1 barra, janela 30.\nComo ler este exemplo: A associação pode variar ao longo do tempo. O gráfico não compara níveis brutos de preço.\nDados necessários: Duas séries sincronizadas\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 34,
+    "pdf_page": 38,
+    "text": "FLUXO\n034 Cumulative volume delta\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n38\nCÁLCULO DIDÁTICO\nO que é: Acumula o saldo de volume classificado como comprador e vendedor a partir de uma âncora. No\nTradingView, o método pode usar intrabarras ou ticks disponíveis.\nExemplo: Deltas de +20, -5 e +10 somam CVD=25 após a âncora.\nCuidado: Uma estimativa por direção de intrabarras difere do saldo por agressor. A âncora e a granularidade\nalteram o resultado.\nConfiguração do gráfico: Compras e vendas agressoras simuladas separadamente; CVD = soma de seus deltas.\nComo ler este exemplo: A curva acumula os saldos, portanto uma queda pode apenas reduzir um saldo que ainda é\npositivo.\nDados necessários: Intrabarras ou ticks; saldo alternativo nos klines\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 35,
+    "pdf_page": 39,
+    "text": "AMPLITUDE DE MERCADO\n035 Cumulative volume index\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n39\nDADOS EXTERNOS SIMULADOS\nO que é: O CVI acumula o volume dos ativos em alta menos o volume dos ativos em baixa de um universo.\nCombina amplitude de mercado e participação por volume.\nExemplo: Volume dos ativos em alta de 10 milhões e dos em baixa de 7 milhões acrescenta 3 milhões.\nCuidado: Não é OBV nem CVD de BTCUSDT. Exige um universo de ativos e política estável para ponderação e\nvolume.\nConfiguração do gráfico: Volumes sintéticos agregados dos ativos em alta menos os dos ativos em baixa.\nComo ler este exemplo: É volume coletivo de um universo, sem equivalência ao CVD ou ao OBV de um único par.\nDados necessários: Volumes de vários ativos\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 36,
+    "pdf_page": 40,
+    "text": "CICLOS\n036 Detrended price oscillator\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n40\nCÁLCULO DIDÁTICO\nO que é: O DPO remove uma média deslocada do preço para evidenciar oscilações em torno da tendência. Ajuda a\nobservar ciclos históricos.\nExemplo: Oscilações positivas e negativas repetidas podem destacar a distância típica entre topos e fundos locais.\nCuidado: A versão centrada desloca a visualização no tempo. Não use valores desenhados no passado como se\nestivessem disponíveis naquela barra.\nConfiguração do gráfico: Preço de 11 barras atrás menos SMA 20 atual; valor exibido na barra de cálculo, sem deslocar o\ndesenho para o passado.\nComo ler este exemplo: Oscilações em torno de zero destacam ciclos do trecho. Evitar centralização facilita preservar o\ntempo de disponibilidade.\nDados necessários: Preço; atenção ao deslocamento\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 37,
+    "pdf_page": 41,
+    "text": "ESTRUTURA E TENDÊNCIA\n037 Donchian channels\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n41\nCÁLCULO DIDÁTICO\nO que é: A banda superior é a maior máxima da janela, a inferior é a menor mínima e o centro é a média das duas.\nExemplo: Máxima dos últimos 20 candles em 110 e mínima em 90 formam canal com centro 100.\nCuidado: Para testar rompimentos, compare com o canal anterior, excluindo o candle do sinal. Incluir a máxima\natual pode impedir a condição pretendida.\nConfiguração do gráfico: Canal de 20 barras anteriores; candle atual excluído para ilustrar comparação de rompimentos.\nComo ler este exemplo: O preço pode ultrapassar o canal anterior. Essa convenção difere do canal que inclui a barra\natual.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 38,
+    "pdf_page": 42,
+    "text": "MÉDIAS\n038 Double exponential moving average\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n42\nCÁLCULO DIDÁTICO\nO que é: A DEMA combina duas suavizações: 2×EMA(preço)-EMA(EMA(preço)). Procura reduzir o atraso de uma\nEMA convencional.\nExemplo: Uma DEMA curta tende a acompanhar uma mudança de inclinação mais rapidamente que uma EMA\ncomparável.\nCuidado: Não é apenas aplicar EMA duas vezes. Pode ultrapassar o preço suavizado e produzir mais sinais em\nruído.\nConfiguração do gráfico: DEMA = 2 EMA 20 - EMA 20(EMA 20).\nComo ler este exemplo: A combinação tenta reduzir atraso, podendo mostrar maior resposta ao ruído.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 39,
+    "pdf_page": 43,
+    "text": "VOLUME\n039 Ease of movement\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n43\nCÁLCULO DIDÁTICO\nO que é: O EOM relaciona o deslocamento do ponto médio do preço à amplitude e ao volume. Movimentos amplos\ncom pouco volume recebem maior destaque.\nExemplo: Uma alta de preço com amplitude ampla e volume reduzido tende a gerar leitura positiva elevada.\nCuidado: O valor depende de escalas e unidades de volume. Não prova ausência de resistência nem mede\nliquidez do livro de ofertas.\nConfiguração do gráfico: Deslocamento do ponto médio × amplitude / volume; escala visual × 10.000; SMA 14.\nComo ler este exemplo: A alta com amplitude ampla e volume relativamente pequeno recebe maior contribuição\npositiva.\nDados necessários: OHLCV\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 40,
+    "pdf_page": 44,
+    "text": "VOLUME\n040 Elder's force index\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n44\nCÁLCULO DIDÁTICO\nO que é: O EFI combina a variação do fechamento com o volume: (C-C anterior)×V, geralmente suavizado por\nEMA. Resume intensidade do movimento ponderada por atividade.\nExemplo: Alta de 2 unidades com volume 1.000 gera força bruta +2.000.\nCuidado: Um pico pode refletir uma única barra ou evento. Não informa o número de compradores nem a\nagressão de cada negociação.\nConfiguração do gráfico: Variação absoluta do fechamento × volume, suavizada por EMA 13.\nComo ler este exemplo: A linha relaciona deslocamento do preço e quantidade negociada, sem medir a agressão de cada\nnegócio.\nDados necessários: Preço e volume\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 41,
+    "pdf_page": 45,
+    "text": "VOLATILIDADE E TENDÊNCIA\n041 Envelope\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n45\nCÁLCULO DIDÁTICO\nO que é: Desenha limites a uma porcentagem fixa acima e abaixo de uma média. Diferentemente de Bollinger, a\nlargura relativa não vem do desvio-padrão.\nExemplo: Média 100 com envelope de 2% produz linhas em 98 e 102.\nCuidado: Percentual fixo pode ser inadequado quando a volatilidade muda. Toques nos limites precisam de\ncontexto de tendência.\nConfiguração do gráfico: Envelope fixo de ±2% em torno da SMA 20.\nComo ler este exemplo: A largura percentual permanece fixa, ao contrário da expansão estatística das Bandas de\nBollinger.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 42,
+    "pdf_page": 46,
+    "text": "MOMENTUM\n042 Estocástico\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n46\nCÁLCULO DIDÁTICO\nO que é: O %K localiza o fechamento dentro da amplitude de uma janela: 100×(C-menor mínima)/(maior\nmáxima-menor mínima). %D suaviza o %K.\nExemplo: Máxima 110, mínima 90 e fechamento 106 geram %K bruto=80.\nCuidado: Acima de 80 não significa queda imediata. Suavizações de %K e %D alteram os cruzamentos.\nConfiguração do gráfico: Amplitude 14; %K suavizado por SMA 3; %D=SMA 3 de %K.\nComo ler este exemplo: As linhas mostram a posição suavizada do fechamento na amplitude, sem impor reversão ao\ntocar 20 ou 80.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 43,
+    "pdf_page": 47,
+    "text": "MÉDIAS\n043 Exponential moving average\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n47\nCÁLCULO DIDÁTICO\nO que é: A EMA dá peso maior aos preços recentes. Usa atualização recursiva com alfa=2/(N+1), na forma\nconvencional.\nExemplo: Com EMA anterior 100, preço 110 e alfa 0,2, a nova média fica em 102.\nCuidado: A inicialização e o aquecimento afetam o começo da série. Uma EMA ainda acompanha dados passados\ne tem atraso.\nConfiguração do gráfico: Alfa=2/21; inicialização no primeiro fechamento.\nComo ler este exemplo: O preço recente recebe maior peso, mas a linha ainda depende de dados passados.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 44,
+    "pdf_page": 48,
+    "text": "MOMENTUM\n044 Fisher transform\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n48\nCÁLCULO DIDÁTICO\nO que é: Normaliza o preço em uma janela e aplica uma transformação logarítmica para destacar extremos e\nmudanças de direção.\nExemplo: Um pico positivo seguido de queda da linha pode indicar perda de impulso no modelo.\nCuidado: Não transforma o mercado em distribuição perfeitamente normal nem oferece probabilidade de\nreversão. Há clipping e suavização na implementação.\nConfiguração do gráfico: Normalização H/L em 10 barras; filtro recursivo 0,33/0,67; clipping ±0,999; transformação\nlogarítmica.\nComo ler este exemplo: Picos são realçados pela transformação; não são probabilidades estatísticas de reversão.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 45,
+    "pdf_page": 49,
+    "text": "MOMENTUM\n045 Força Altista Baixista\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n49\nCÁLCULO DIDÁTICO\nO que é: Bull Power compara a máxima com uma EMA; Bear Power compara a mínima com a mesma EMA. A\napresentação combinada resume essas distâncias.\nExemplo: EMA=100, H=105 e L=98 dão Bull Power=5 e Bear Power=-2.\nCuidado: Os nomes descrevem distância de preço, não volume comprador e vendedor. Confira se o script mostra\nas duas séries ou sua combinação.\nConfiguração do gráfico: Dois componentes exibidos separadamente para facilitar a leitura.\nComo ler este exemplo: Distâncias positivas e negativas descrevem os extremos em relação à EMA, não o saldo real de\nordens.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 46,
+    "pdf_page": 50,
+    "text": "ESTRUTURA\n046 Gaps\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n50\nESQUEMA DIDÁTICO\nO que é: Identifica espaços entre amplitudes de barras consecutivas e os mantém destacados até serem cobertos,\nconforme as opções do script.\nExemplo: Se a máxima anterior é 100 e a mínima seguinte é 103, existe uma faixa sem sobreposição entre 100 e\n103.\nCuidado: BTC Spot negocia continuamente, mas saltos ainda podem ocorrer. Lacuna por dados ausentes não deve\nser tratada automaticamente como gap negociável.\nConfiguração do gráfico: Exemplo independente com salto entre máxima da barra 3 e mínima da barra 4;\npreenchimento posterior ilustrado.\nComo ler este exemplo: A zona marca falta de sobreposição entre amplitudes consecutivas. Não confundir gap de preço\ncom ausência de candles no arquivo de dados.\nDados necessários: OHLC íntegro\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 47,
+    "pdf_page": 51,
+    "text": "VOLATILIDADE\n047 Historical volatility\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n51\nCÁLCULO DIDÁTICO\nO que é: Mede a dispersão dos retornos logarítmicos históricos, frequentemente anualizada. Expressa\nvariabilidade passada em termos percentuais.\nExemplo: Desvio diário de 2% resulta em cerca de 38,2% ao multiplicar por raiz de 365, em convenção cripto\ndiária.\nCuidado: Não é previsão de volatilidade nem direção. Use fator de anualização compatível com intervalo e\nmercado.\nConfiguração do gráfico: Desvio-padrão de retornos logarítmicos horários em 30 barras; anualização √(365 × 24).\nComo ler este exemplo: A curva descreve dispersão histórica. Um intervalo diferente exige outro fator de anualização.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 48,
+    "pdf_page": 52,
+    "text": "MÉDIAS\n048 Hull moving average\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n52\nCÁLCULO DIDÁTICO\nO que é: A HMA usa médias ponderadas para reduzir atraso: WMA de raiz de N aplicada a 2×WMA(N/2)-WMA(N).\nExemplo: Uma HMA de 16 usa uma combinação de WMA de 8 e 16, suavizada por WMA de 4.\nCuidado: Arredondamentos de períodos precisam ser definidos. Resposta rápida pode aumentar mudanças de\ninclinação em lateralizações.\nConfiguração do gráfico: WMA 4 de (2 WMA 10 - WMA 20); raiz de 20 arredondada para baixo.\nComo ler este exemplo: Uma resposta rápida nas viradas também pode acompanhar oscilações pequenas.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 49,
+    "pdf_page": 53,
+    "text": "MOMENTUM\n049 IFR de Connors\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n53\nCÁLCULO DIDÁTICO\nO que é: O Connors RSI combina três componentes: RSI do preço, RSI da sequência de altas/baixas e posição\npercentual de uma variação recente no histórico.\nExemplo: Um preço que caiu por vários candles e teve variação excepcional pode produzir CRSI muito baixo.\nCuidado: Não equivale ao RSI simples. O cálculo das sequências e do percent rank deve ser igual ao da plataforma\ncomparada.\nConfiguração do gráfico: Média de RSI 3 do preço, RSI 2 da sequência e rank da variação atual contra 100 anteriores.\nComo ler este exemplo: O resultado combina intensidade, persistência de altas/baixas e excepcionalidade do retorno\nrecente.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 50,
+    "pdf_page": 54,
+    "text": "MOMENTUM\n050 Intervalo percentual de Williams\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n54\nCÁLCULO DIDÁTICO\nO que é: O Williams %R localiza o fechamento entre a maior máxima e a menor mínima, em escala de -100 a 0.\nExemplo: Máxima 110, mínima 90 e fechamento 106 resultam em %R=-20.\nCuidado: Faixas -20 e -80 são referências usuais. Extremos podem persistir e não identificam ponto de reversão\nexato.\nConfiguração do gráfico: Maior máxima e menor mínima de 14 barras; escala -100 a 0.\nComo ler este exemplo: Perto de zero, fechamento perto da máxima; perto de -100, fechamento perto da mínima.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 51,
+    "pdf_page": 55,
+    "text": "MÉDIAS\n051 Kaufman's adaptive moving average\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n55\nCÁLCULO DIDÁTICO\nO que é: A KAMA adapta a suavização pela razão de eficiência: movimento líquido dividido pela soma dos\nmovimentos absolutos. Responde mais em trajetórias direcionais.\nExemplo: Preço que sobe quase sem recuar tem eficiência maior que outro que termina no mesmo lugar após\ngrandes oscilações.\nCuidado: Adaptação não elimina atraso. Período da eficiência e limites rápido/lento mudam bastante a resposta.\nConfiguração do gráfico: Eficiência 10; limites de resposta 2/30; constante de suavização elevada ao quadrado.\nComo ler este exemplo: A média muda sua velocidade conforme o caminho se torna mais direto ou mais irregular.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 52,
+    "pdf_page": 56,
+    "text": "VOLATILIDADE\n052 Keltner channels\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n56\nCÁLCULO DIDÁTICO\nO que é: Usam uma média central, frequentemente EMA, e bandas afastadas por múltiplos de ATR. Descrevem\ntendência e amplitude típica.\nExemplo: EMA=100, ATR=2 e fator 2 produzem canal entre 96 e 104.\nCuidado: Diferem de Bollinger, que usa desvio-padrão. Rompimentos podem sinalizar força ou excesso, conforme\no regime.\nConfiguração do gráfico: Canal de Keltner ilustrativo: EMA 20 e ATR 14 × 2.\nComo ler este exemplo: O canal acompanha a amplitude média verdadeira; seus limites não são baseados em\ndesvio-padrão.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 53,
+    "pdf_page": 57,
+    "text": "VOLUME\n053 Klinger oscillator\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n57\nESQUEMA DIDÁTICO; FORÇA DE VOLUME HIPOTÉTICA\nO que é: Compara médias de uma medida de força de volume que combina direção e amplitude do preço. Busca\nacompanhar mudanças no fluxo de curto e longo prazo.\nExemplo: A linha superando sua linha de sinal sugere aceleração da força de volume estimada.\nCuidado: A força de volume não é o saldo real de agressão. O algoritmo possui regras cumulativas que precisam\nser reproduzidas com cuidado.\nConfiguração do gráfico: Volume Force (VF) hipotética = seno(barra/17) × V × 100; apenas as duas EMAs finais são\ncalculadas.\nComo ler este exemplo: Ilustra a comparação entre força de volume curta e longa. Não reproduz a construção completa\nde VF do Klinger nem o código built-in.\nDados necessários: OHLCV\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 54,
+    "pdf_page": 58,
+    "text": "MOMENTUM\n054 Know sure thing\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n58\nCÁLCULO DIDÁTICO\nO que é: O KST soma taxas de variação suavizadas de quatro horizontes, com pesos crescentes, e costuma exibir\numa linha de sinal.\nExemplo: Vários horizontes de ROC positivos e crescentes podem manter o KST acima de zero e de seu sinal.\nCuidado: O nome não implica certeza. É uma combinação de medidas correlacionadas, sujeita a atraso.\nConfiguração do gráfico: ROCs 10/15/20/30; SMAs 10/10/10/15; pesos 1/2/3/4; sinal 9.\nComo ler este exemplo: O resultado combina vários horizontes de impulso, que ainda dependem do mesmo preço.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 55,
+    "pdf_page": 59,
+    "text": "VOLATILIDADE\n055 Largura da Banda de Bollinger\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n59\nCÁLCULO DIDÁTICO\nO que é: O BBW mede 100×(banda superior-banda inferior)/média central. Quantifica expansão e contração\nrelativas das bandas.\nExemplo: Bandas 106 e 94 com média 100 produzem BBW=12%.\nCuidado: Baixa largura sugere compressão, sem antecipar a direção do próximo movimento. Compare com o\nhistórico do próprio ativo.\nConfiguração do gráfico: 100 × (banda superior - inferior)/SMA 20; bandas de 2 desvios.\nComo ler este exemplo: A largura relativa destaca compressões e expansões, sem indicar a direção de um rompimento.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 56,
+    "pdf_page": 60,
+    "text": "MÉDIAS\n056 Least squares moving average\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n60\nCÁLCULO DIDÁTICO\nO que é: A LSMA ajusta uma regressão linear aos preços da janela e mostra o valor da reta em seu extremo, com\ndeslocamento configurável.\nExemplo: Uma LSMA crescente indica que a reta ajustada termina em valores progressivamente maiores.\nCuidado: É sensível a extremos e à janela. Deslocar a linha visualmente não cria informação futura.\nConfiguração do gráfico: Regressão linear em 25 barras; valor da reta no extremo direito; offset zero.\nComo ler este exemplo: A linha é o término de um ajuste local, e não uma projeção conhecida de preços futuros.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 57,
+    "pdf_page": 61,
+    "text": "ESTRUTURA\n057 Linear regression channel\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n61\nCÁLCULO DIDÁTICO EM JANELA FIXA\nO que é: Traça uma reta de regressão sobre uma janela e bandas de dispersão ao redor dela. Mostra inclinação e\ndistância do preço à trajetória ajustada.\nExemplo: Preço próximo da borda superior está acima da trajetória média ajustada daquele recorte.\nCuidado: O canal pode recalcular todo o trecho quando a janela muda. Não é limite garantido nem canal preditivo\nvalidado.\nConfiguração do gráfico: Regressão linear das barras 120 a 199; limites em±2 desvios-padrão populacionais dos\nresíduos.\nComo ler este exemplo: O ajuste usa todo o trecho destacado e é retrospectivo. Não estava integralmente disponível na\nprimeira barra do canal.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 58,
+    "pdf_page": 62,
+    "text": "VOLATILIDADE\n058 Mass index\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n62\nCÁLCULO DIDÁTICO\nO que é: Soma razões entre uma EMA da amplitude H-L e uma segunda EMA dessa mesma medida. Procura\nexpansões e contrações associadas a possíveis reversões.\nExemplo: No uso clássico, uma elevação acima de 27 e retorno abaixo de 26,5 forma uma configuração a\ninvestigar.\nCuidado: Não determina a direção da reversão. Os níveis clássicos dependem dos períodos usados.\nConfiguração do gráfico: Soma 25 de EMA 9(H-L)/EMA 9(EMA 9(H-L)).\nComo ler este exemplo: Expansão seguida de contração da curva pode motivar análise de reversão, sem apontar sua\ndireção.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 59,
+    "pdf_page": 63,
+    "text": "MÉDIAS\n059 McGinley dynamic\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n63\nCÁLCULO DIDÁTICO\nO que é: É uma média recursiva cuja velocidade muda conforme a relação entre preço e média anterior, buscando\nacompanhar variações na velocidade do mercado.\nExemplo: Um afastamento do preço altera o denominador da atualização e, portanto, o passo da média.\nCuidado: Não é uma média sem atraso. Inicialização e parâmetros são essenciais para reproduzir valores.\nConfiguração do gráfico: MD = MD anterior + (C-MD anterior)/(14 × (C/MD anterior)^4); sem fator adicional k.\nComo ler este exemplo: A razão entre preço e média altera a velocidade da atualização; outras convenções podem usar\nfator adicional.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 60,
+    "pdf_page": 64,
+    "text": "TENDÊNCIA E VOLATILIDADE\n060 Mediana\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n64\nCÁLCULO DIDÁTICO\nO que é: No script do TradingView, calcula a mediana da fonte em uma janela, compara-a com sua EMA e\nacrescenta bandas de ATR. A nuvem mostra qual linha está acima.\nExemplo: Mediana acima de sua EMA colore uma região de viés positivo; ATR maior alarga o canal.\nCuidado: Não confundir o script completo com apenas (H+L)/2. A fonte padrão e os períodos devem ser\nconferidos.\nConfiguração do gráfico: Mediana 20 da fonte HL 2, EMA 20 e bandas de ATR 14 × 2.\nComo ler este exemplo: Compare mediana e EMA para direção; compare as bandas para amplitude. Não é apenas\ndesenhar (H+L)/2.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 61,
+    "pdf_page": 65,
+    "text": "MOMENTUM\n061 Momentum\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n65\nCÁLCULO DIDÁTICO\nO que é: Mede a diferença absoluta entre o preço atual e o de N barras atrás: C-C de N períodos. Indica\ndeslocamento no horizonte escolhido.\nExemplo: Preço atual 110 e preço de dez barras atrás 100 geram momentum +10.\nCuidado: Sua escala depende do preço do ativo. Para comparação percentual entre ativos, ROC costuma ser mais\nadequado.\nConfiguração do gráfico: Fechamento atual menos fechamento de dez barras atrás.\nComo ler este exemplo: A escala representa deslocamento absoluto de preço; não é variação percentual.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 62,
+    "pdf_page": 66,
+    "text": "VOLUME E MOMENTUM\n062 Money flow index\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n66\nCÁLCULO DIDÁTICO\nO que é: O MFI combina preço típico e volume, separando fluxos conforme a variação do preço típico. O resultado\né um oscilador entre 0 e 100.\nExemplo: MFI elevado indica predominância de fluxo positivo na janela; 80 e 20 são referências comuns.\nCuidado: Não é entrada e saída contábil de dinheiro. Volume atípico ou indisponível compromete a leitura.\nConfiguração do gráfico: Preço típico × volume; fluxo separado pela direção do preço típico; janela 14.\nComo ler este exemplo: A escala se assemelha ao RSI, mas o volume participa do cálculo. Não representa depósitos ou\nsaques reais.\nDados necessários: OHLCV\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 63,
+    "pdf_page": 67,
+    "text": "CALENDÁRIO\n063 Moon phases\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n67\nESQUEMA DIDÁTICO\nO que é: Marca fases da Lua no eixo temporal do gráfico. É uma sobreposição de calendário, sem cálculo de\ntendência a partir dos candles.\nExemplo: Uma marca identifica uma lua nova ou cheia e permite observar o preço naquela data.\nCuidado: Coincidência visual não demonstra poder preditivo. Qualquer hipótese precisa de teste fora da amostra e\ncontrole de múltiplas tentativas.\nConfiguração do gráfico: Ciclo idealizado de 29,53059 dias; origem fictícia; não calcula efemérides nem datas\nastronômicas reais.\nComo ler este exemplo: O gráfico mostra a natureza de calendário da ferramenta. Não relaciona fases a lucro e não\ndemonstra associação com preço.\nDados necessários: Calendário astronômico\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 64,
+    "pdf_page": 68,
+    "text": "TENDÊNCIA\n064 Moving average crossover\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n68\nCÁLCULO DIDÁTICO\nO que é: Mostra cruzamentos entre duas médias, uma rápida e outra lenta. Procura identificar mudanças no\nrelacionamento entre tendência curta e longa.\nExemplo: SMA de 9 ultrapassando SMA de 21 gera um cruzamento de alta após confirmação do candle.\nCuidado: O sinal costuma atrasar e pode alternar em mercados laterais. Custos e regras de execução fazem parte\nda estratégia.\nConfiguração do gráfico: Cruzamentos de duas médias simples, 9 e 21.\nComo ler este exemplo: Os marcadores indicam mudanças de ordem entre as linhas depois de calcular a barra, sem\nexecutar operações.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 65,
+    "pdf_page": 69,
+    "text": "MÉDIAS\n065 Moving average ribbon\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n69\nCÁLCULO DIDÁTICO\nO que é: Exibe várias médias de períodos diferentes como uma faixa. A ordem e a separação entre elas ajudam a\nvisualizar alinhamento e compressão.\nExemplo: Médias curtas acima das longas e todas ascendentes descrevem alinhamento de alta.\nCuidado: As linhas usam a mesma série e não são confirmações independentes. Mais médias não significam mais\nevidência.\nConfiguração do gráfico: Faixa com quatro SMAs: 5, 10, 20 e 40.\nComo ler este exemplo: Alinhamento e espaçamento mostram organização de horizontes diferentes; as linhas não são\nevidências independentes.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 66,
+    "pdf_page": 70,
+    "text": "VISUALIZAÇÃO\n066 Multi-time period charts\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n70\nVISUALIZAÇÃO CALCULADA DE OHLC\nO que é: Desenha caixas com amplitudes de candles de intervalo maior sobre o gráfico atual. Pode usar preços\nnormais ou Heikin Ashi, conforme a opção.\nExemplo: Em candles de 15 minutos, caixas diárias mostram a máxima e mínima de cada dia.\nCuidado: O candle maior ainda aberto muda durante a formação. Preços Heikin Ashi são sintéticos e não devem\nser usados como execução real.\nConfiguração do gráfico: Caixas de máxima/mínima diárias, construídas a partir de 24 barras horárias; sem Heikin Ashi.\nComo ler este exemplo: Cada caixa reúne a amplitude de um dia. As caixas completas são retrospectivas: durante a\nformação, seus limites ainda mudam.\nDados necessários: OHLC de vários intervalos\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 67,
+    "pdf_page": 71,
+    "text": "MOMENTUM\n067 Média móvel convergente e divergente\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n71\nCÁLCULO DIDÁTICO\nO que é: O MACD é a diferença entre EMA rápida e lenta; a linha de sinal suaviza essa diferença. O histograma\nmostra MACD menos sinal, normalmente com parâmetros 12/26/9.\nExemplo: MACD acima de zero significa EMA rápida acima da lenta. Cruzar o sinal indica mudança relativa de\nimpulso.\nCuidado: Histograma menor não significa necessariamente queda do preço. O MACD não tem limites fixos de\nsobrecompra ou sobrevenda.\nConfiguração do gráfico: EMA 12 - EMA 26; EMA 9 do MACD; histograma MACD - sinal.\nComo ler este exemplo: Cruzar zero difere de cruzar a linha de sinal. O histograma mostra a distância entre as duas\nlinhas.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 68,
+    "pdf_page": 72,
+    "text": "MÉDIAS\n068 Média móvel ponderada por volume\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n72\nCÁLCULO DIDÁTICO\nO que é: A VWMA divide a soma de preço×volume pela soma do volume em uma janela móvel de N candles.\nCandles de maior volume pesam mais.\nExemplo: Preços 100 e 110 com volumes 1 e 3 geram VWMA=107,5.\nCuidado: Não confundir com VWAP ancorado: a VWMA descarta barras antigas conforme a janela avança.\nConfiguração do gráfico: Soma 20 de fechamento × volume / soma 20 de volume.\nComo ler este exemplo: A janela avança com o tempo; candles antigos são descartados, diferentemente de um VWAP\nancorado.\nDados necessários: Preço e volume\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 69,
+    "pdf_page": 73,
+    "text": "MOMENTUM\n069 Média Móvel Tripla (TRIX)\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n73\nCÁLCULO DIDÁTICO\nO que é: Apesar do nome traduzido, TRIX é a taxa de variação percentual de uma série suavizada por três EMAs\nsucessivas. Pode ter linha de sinal.\nExemplo: TRIX acima de zero indica crescimento da série triplamente suavizada.\nCuidado: Não é TEMA e não é uma média de preço diretamente sobreposta ao gráfico. A tripla suavização\naumenta o aquecimento necessário.\nConfiguração do gráfico: Variação percentual da terceira EMA 15; sinal EMA 9.\nComo ler este exemplo: É variação da série suavizada; a TEMA de preço é outro cálculo e aparece na ficha 112.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 70,
+    "pdf_page": 74,
+    "text": "VOLUME\n070 Negative volume index\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n74\nCÁLCULO DIDÁTICO\nO que é: O NVI atualiza um índice pela variação percentual do preço somente quando o volume cai em relação à\nbarra anterior.\nExemplo: Índice 1.000 e retorno de +2% em candle de volume menor resultam em NVI=1.020.\nCuidado: A interpretação tradicional sobre investidores informados é uma hipótese, não algo observado pelo\nindicador.\nConfiguração do gráfico: Atualização pelo retorno apenas quando V atual < V anterior.\nComo ler este exemplo: A linha pode ficar parada se o volume aumenta, mesmo quando o preço muda.\nDados necessários: Preço e volume\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 71,
+    "pdf_page": 75,
+    "text": "VOLUME\n071 Net volume\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n75\nCÁLCULO DIDÁTICO\nO que é: Atribui sinal positivo ou negativo ao volume conforme o preço sobe ou desce entre barras. Resume\nvolume associado à direção do fechamento.\nExemplo: Fechamento maior que o anterior com volume 500 gera contribuição positiva de 500.\nCuidado: Não é diferença exata entre compras e vendas agressoras. A regra para fechamento igual deve ser\ndefinida.\nConfiguração do gráfico: Sinal pela variação C-C anterior; volume com sinal; empates produzem zero.\nComo ler este exemplo: Uma pequena alta atribui sinal positivo a todo o volume da barra; isso não identifica o agressor\nde cada negócio.\nDados necessários: Preço e volume\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 72,
+    "pdf_page": 76,
+    "text": "TENDÊNCIA E ESTRUTURA\n072 Nuvem Ichimoku\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n76\nCÁLCULO DIDÁTICO\nO que é: Combina Tenkan, Kijun, duas linhas que formam a nuvem e uma linha de fechamento deslocada. Usa\npontos médios de amplitudes para organizar tendência e referências.\nExemplo: Preço acima da nuvem com Tenkan acima de Kijun é uma leitura tradicional de alinhamento positivo.\nCuidado: Linhas projetadas à direita são deslocamentos de cálculos atuais, não preços futuros. Evite vazamento\ntemporal ao implementar.\nConfiguração do gráfico: Ichimoku 9/26/52; nuvem deslocada 26 barras à direita; Chikou 26 à esquerda.\nComo ler este exemplo: A nuvem projetada é deslocamento de cálculos já conhecidos, sem usar preços futuros. A linha\nChikou apenas reposiciona o fechamento.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 73,
+    "pdf_page": 77,
+    "text": "VOLUME\n073 On-balance volume\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n77\nCÁLCULO DIDÁTICO\nO que é: O OBV acumula todo o volume quando o fechamento sobe e o subtrai quando cai; mantém o valor em\nempates na forma usual.\nExemplo: Volume 1.000 em alta e 700 em baixa produzem saldo acumulado +300.\nCuidado: Ignora a magnitude da variação: uma alta mínima recebe todo o volume. O nível absoluto depende do\nponto inicial.\nConfiguração do gráfico: Volume somado em altas de fechamento, subtraído em baixas, zero em empates.\nComo ler este exemplo: Observe a direção da linha, cuja escala absoluta depende do início escolhido.\nDados necessários: Preço e volume\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 74,
+    "pdf_page": 78,
+    "text": "DERIVATIVOS\n074 Open interest\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n78\nDADOS EXTERNOS SIMULADOS\nO que é: Mede contratos de derivativos ainda abertos. Abertura e encerramento de posições alteram o estoque de\ncontratos, diferentemente do volume negociado.\nExemplo: Preço e interesse em aberto subindo mostram aumento de exposição durante a alta, sem revelar quem\nvencerá.\nCuidado: BTCUSDT Spot não possui contratos em aberto próprios. É necessário escolher o contrato de futuros e\nsua fonte.\nConfiguração do gráfico: Série externa simulada de contratos de um derivativo; não calculada pelos candles Spot.\nComo ler este exemplo: Um aumento significa mais contratos ainda abertos. O gráfico não informa isoladamente se o\nresultado favorecerá comprados ou vendidos.\nDados necessários: Série externa de derivativos\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 75,
+    "pdf_page": 79,
+    "text": "VOLUME\n075 Percentage volume oscillator\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n79\nCÁLCULO DIDÁTICO\nO que é: O PVO é 100×(EMA rápida do volume-EMA lenta do volume)/EMA lenta do volume. Destaca atividade\nrecente acima ou abaixo de uma base.\nExemplo: EMAs de volume de 120 e 100 produzem PVO=20%.\nCuidado: Positivo significa volume relativo maior, sem direção de preço implícita. Não mede agressão\ncompradora.\nConfiguração do gráfico: Diferença percentual entre EMA 12 e EMA 26 do volume.\nComo ler este exemplo: Acima de zero indica volume recente relativamente maior, sem implicar direção positiva do\npreço.\nDados necessários: Volume\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 76,
+    "pdf_page": 80,
+    "text": "DESEMPENHO\n076 Performance\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n80\nCÁLCULO DIDÁTICO\nO que é: Mostra a variação percentual do preço em relação a referências de períodos escolhidos. Ajuda a\ncomparar retornos em diferentes horizontes.\nExemplo: Preço inicial 100 e atual 112 correspondem a desempenho de +12%.\nCuidado: Não representa lucro líquido de uma estratégia e não inclui automaticamente custos, posição ou\nreinvestimento.\nConfiguração do gráfico: Base fixa no primeiro fechamento; retorno simples do ativo.\nComo ler este exemplo: Não é resultado de uma estratégia: não existem posições, custos ou regras de negociação nesta\ncurva.\nDados necessários: Preço e calendário\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 77,
+    "pdf_page": 81,
+    "text": "ESTRUTURA\n077 Pivot points high low\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n81\nPIVÔS CALCULADOS; MARCAS RETROSPECTIVAS\nO que é: Marca máximas e mínimas locais confirmadas por um número de barras à esquerda e à direita. Localiza\npontos de oscilação.\nExemplo: Um topo com duas barras de cada lado só é confirmado após as duas barras posteriores fecharem.\nCuidado: A marca pode aparecer sobre o topo passado. No backtest, o sinal pertence à confirmação, não à data\nvisual do pivô.\nConfiguração do gráfico: Extremos estritos de OHLC com 3 barras à esquerda e 3 à direita; marcador colocado na barra\ncentral.\nComo ler este exemplo: O desenho aponta para a barra do extremo, mas o sinal só é conhecido 3 barras depois. A marca\nvisual não autoriza operar no extremo passado.\nDados necessários: OHLC; barras posteriores para confirmar\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 78,
+    "pdf_page": 82,
+    "text": "ESTRUTURA\n078 Pivot points standard\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n82\nCÁLCULO DIDÁTICO\nO que é: Calcula um pivô central e suportes/resistências a partir de OHLC do período anterior. Existem métodos\nTraditional, Fibonacci, Woodie, Classic, DM e Camarilla.\nExemplo: Na fórmula central tradicional, H=110, L=90 e C=100 dão P=(H+L+C)/3=100.\nCuidado: Métodos produzem níveis diferentes. Escolha o mesmo período e a mesma definição de sessão para\ncomparar resultados.\nConfiguração do gráfico: OHLC das 24 barras anteriores; P=(H+L+C)/3; R 1=2 P-L; S 1=2 P-H.\nComo ler este exemplo: As referências só usam o dia já fechado e ficam constantes ao longo do dia seguinte.\nDados necessários: OHLC agregado do período anterior\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 79,
+    "pdf_page": 83,
+    "text": "VOLUME\n079 Positive volume index\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n83\nCÁLCULO DIDÁTICO\nO que é: O PVI atualiza um índice pelo retorno do preço somente quando o volume aumenta em relação ao\nanterior.\nExemplo: Índice 1.000 e queda de 1% em candle de maior volume resultam em PVI=990.\nCuidado: Atividade maior não implica atuação de um tipo específico de investidor. O índice herda o retorno dos\ncandles selecionados.\nConfiguração do gráfico: Atualização pelo retorno apenas quando V atual > V anterior.\nComo ler este exemplo: A linha reage somente aos candles selecionados por aumento de volume.\nDados necessários: Preço e volume\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 80,
+    "pdf_page": 84,
+    "text": "MÉDIAS\n080 Preço médio ponderado por volume\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n84\nCÁLCULO DIDÁTICO\nO que é: O VWAP soma preço representativo×volume desde uma âncora e divide pelo volume acumulado.\nNormalmente reinicia por sessão ou outro período.\nExemplo: Negócios a 100 com volume 1 e a 110 com volume 3 dão VWAP exato de 107,5.\nCuidado: VWAP calculado com preço típico de candles é uma aproximação do VWAP por negócios. A âncora deve\nser explícita.\nConfiguração do gráfico: Âncora na barra 0; soma de preço típico × volume / soma do volume.\nComo ler este exemplo: É aproximação por candles. O preço médio exato dos negócios usa seu valor negociado e sua\nquantidade.\nDados necessários: OHLCV; negócios para valor exato\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 81,
+    "pdf_page": 85,
+    "text": "MOMENTUM\n081 Price momentum oscillator\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n85\nCÁLCULO DIDÁTICO\nO que é: O PMO suaviza a taxa de variação de um período em duas etapas e pode apresentar sinal por EMA. Busca\ncomparar impulso com menor ruído.\nExemplo: PMO crescente e acima do sinal descreve aceleração positiva no cálculo.\nCuidado: Não equivale ao MACD de preço. A forma específica de suavização e a escala precisam ser preservadas.\nConfiguração do gráfico: ROC 1; filtros exponenciais com alfa 2/35 e 2/20; fator 10; sinal EMA 10.\nComo ler este exemplo: O PMO suaviza variações percentuais, diferentemente do MACD que compara médias de preço.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 82,
+    "pdf_page": 86,
+    "text": "MOMENTUM\n082 Price oscillator\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n86\nCÁLCULO DIDÁTICO\nO que é: Na forma percentual PPO, calcula a diferença entre médias rápida e lenta dividida pela lenta, multiplicada\npor 100. Facilita comparação de distância relativa entre médias.\nExemplo: Média rápida 105 e lenta 100 produzem PPO=5%.\nCuidado: Confira se a versão escolhida é percentual ou absoluta. Não confundir com PVO, que aplica a lógica ao\nvolume.\nConfiguração do gráfico: Forma percentual: 100 × (EMA 12-EMA 26)/EMA 26.\nComo ler este exemplo: A normalização facilita leitura relativa; confira se o script escolhido usa a versão percentual ou\nabsoluta.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 83,
+    "pdf_page": 87,
+    "text": "PROJEÇÕES DE ANALISTAS\n083 Price target\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n87\nDADOS EXTERNOS HIPOTÉTICOS\nO que é: Exibe preços-alvo mínimo, médio e máximo de analistas para aproximadamente um ano, quando o\nprovedor disponibiliza esses dados.\nExemplo: Alvo médio 120 frente a preço de referência 100 representa expectativa publicada de +20%.\nCuidado: Não é previsão calculada por candles. Pode não existir para BTCUSDT Spot e pode mudar quando\nanalistas atualizam estimativas.\nConfiguração do gráfico: Três preços-alvo fictícios de analistas em horizonte aproximado de um ano; nenhum dado real\nde BTCUSDT.\nComo ler este exemplo: As linhas mostram estimativas publicadas externamente, sem cálculo de previsão a partir de\ncandles. O ativo pode não ter esses dados no TradingView.\nDados necessários: Projeções externas de analistas\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 84,
+    "pdf_page": 88,
+    "text": "VOLUME\n084 Price-volume trend\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n88\nCÁLCULO DIDÁTICO\nO que é: O PVT acumula retorno percentual de cada barra multiplicado pelo volume: PVT anterior + V×(C-C\nanterior)/C anterior.\nExemplo: Retorno de 2% com volume 1.000 adiciona 20 à série.\nCuidado: Não é entrada líquida de capital. Diferentemente do OBV, pondera o volume pelo tamanho relativo da\nvariação.\nConfiguração do gráfico: Soma de volume × retorno fracionário de cada barra.\nComo ler este exemplo: Ao contrário do OBV, o tamanho da variação percentual participa da contribuição de volume.\nDados necessários: Preço e volume\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 85,
+    "pdf_page": 89,
+    "text": "MOMENTUM\n085 Pring's special K\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n89\nCÁLCULO DIDÁTICO\nO que é: Combina taxas de variação suavizadas de vários horizontes para resumir ciclos de curto, médio e longo\nprazo em uma única série.\nExemplo: Vários componentes positivos podem sustentar o Special K enquanto oscilações curtas apenas reduzem\nsua inclinação.\nCuidado: É mais complexo que KST e pode exigir bastante histórico. Um cruzamento não é garantia de mudança\nestrutural.\nConfiguração do gráfico: Soma ponderada dos 12 ROCs suavizados da referência; 1.400 barras sintéticas; exibidas as\núltimas 400.\nComo ler este exemplo: O histórico longo fornece aquecimento para componentes que chegam a ROC 530 e SMA 195. O\nexemplo usa outra série, sem equivalência ao BTC real.\nDados necessários: Preço; histórico extenso\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 86,
+    "pdf_page": 90,
+    "text": "MOMENTUM\n086 Rank correlation index\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n90\nCÁLCULO DIDÁTICO\nO que é: O RCI compara a ordem dos preços com a ordem do tempo, usando correlação por postos e escala -100 a\n100.\nExemplo: Preços estritamente crescentes na janela aproximam o RCI de +100.\nCuidado: Não mede variação percentual nem correlação entre dois ativos. Empates de preço exigem política de\nranqueamento.\nConfiguração do gráfico: Correlação de Spearman entre ordem dos preços e ordem temporal em 14 barras; escala ×\n100.\nComo ler este exemplo: Sequências mais ordenadas se aproximam de ±100, mesmo quando a variação de preço é\npequena.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 87,
+    "pdf_page": 91,
+    "text": "MOMENTUM\n087 Rate of change\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n91\nCÁLCULO DIDÁTICO\nO que é: O ROC mede 100×(C/C de N períodos-1). Expressa a variação percentual dentro de um horizonte fixo.\nExemplo: Preço de 100 para 110 em dez barras gera ROC(10)=10%.\nCuidado: Não mede a regularidade do caminho. Um salto único e uma alta gradual podem terminar com o mesmo\nROC.\nConfiguração do gráfico: 100 × (C/C de dez barras atrás - 1).\nComo ler este exemplo: A curva mede retorno no horizonte fixo, sem revelar se o caminho foi suave ou irregular.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 88,
+    "pdf_page": 92,
+    "text": "MOMENTUM\n088 RCI ribbon\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n92\nCÁLCULO DIDÁTICO\nO que é: Exibe três RCIs de janelas diferentes para comparar alinhamento de curto, médio e longo prazo.\nExemplo: RCI curto voltando para cima enquanto os longos permanecem positivos pode sugerir retomada no\nmodelo.\nCuidado: Os três cálculos vêm do mesmo preço. Divergências entre horizontes precisam de regras e não\ngarantem reversão.\nConfiguração do gráfico: Três correlações por postos; períodos 9/26/52.\nComo ler este exemplo: A faixa compara a organização dos movimentos em três janelas da mesma série.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 89,
+    "pdf_page": 93,
+    "text": "MOMENTUM\n089 Relative strength index\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n93\nCÁLCULO DIDÁTICO\nO que é: O RSI compara médias suavizadas de ganhos e perdas e converte a relação para escala 0-100. O período\n14 é uma convenção popular.\nExemplo: Ganho médio 2 e perda média 1 produzem RS=2 e RSI≈66,7.\nCuidado: RSI acima de 70 pode persistir em alta forte. Sobrecompra e sobrevenda descrevem o cálculo, sem\nimpor venda ou compra.\nConfiguração do gráfico: Ganhos e perdas suavizados por Wilder; período 14.\nComo ler este exemplo: Estar acima de 70 ou abaixo de 30 não impõe reversão. Observe quanto tempo os extremos\npodem persistir.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 90,
+    "pdf_page": 94,
+    "text": "MOMENTUM\n090 Relative vigor index\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n94\nCÁLCULO DIDÁTICO\nO que é: O RVI relaciona fechamento menos abertura à amplitude máxima-mínima, usando suavizações e uma\nlinha de sinal. Busca captar a tendência de fechar na direção do movimento.\nExemplo: Fechamentos repetidamente acima da abertura tendem a favorecer valores positivos.\nCuidado: Não confundir com Relative Volatility Index, que compartilha a sigla RVI. Confira a ponderação das\nbarras na implementação.\nConfiguração do gráfico: Ponderação simétrica 1-2-2-1 de C-O e H-L, seguida de SMA 10 e razão; sinal simétrico 4.\nComo ler este exemplo: O fechamento frente à abertura é ponderado pela amplitude. A escala não é de volatilidade\nanualizada.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 91,
+    "pdf_page": 95,
+    "text": "VOLATILIDADE E MOMENTUM\n091 Relative volatility index\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n95\nCÁLCULO DIDÁTICO\nO que é: Aplica uma lógica semelhante ao RSI a medidas de desvio-padrão, separadas segundo a direção do\npreço. Oscila normalmente entre 0 e 100.\nExemplo: Leitura acima de 50 sugere maior contribuição de volatilidade associada a movimentos positivos.\nCuidado: Não é a volatilidade histórica anualizada e não é o Relative Vigor Index. A sigla compartilhada exige\ncuidado.\nConfiguração do gráfico: Desvio-padrão 10 separado pela direção C-C anterior; suavização Wilder 14; escala 0-100.\nComo ler este exemplo: Esta figura usa a variante de fechamento do Relative Volatility Index. Não é o Vigor da ficha 90;\noutras versões usam H/L.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 92,
+    "pdf_page": 96,
+    "text": "VOLUME\n092 Relative volume at time\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n96\nCÁLCULO DIDÁTICO\nO que é: Compara o volume atual com a média histórica observada na mesma posição temporal de períodos\nanteriores, em modo regular ou acumulado.\nExemplo: Volume de 200 às 10h frente à média de 100 nesse horário dá razão 2.\nCuidado: O horário, a âncora e o candle ainda aberto afetam a comparação. Em cripto, dias da semana podem ter\npadrões distintos.\nConfiguração do gráfico: Volume de cada hora / média da mesma hora em até cinco dias anteriores; modo não\nacumulado.\nComo ler este exemplo: As comparações respeitam a posição horária dentro do dia; não comparam simplesmente com a\nbarra anterior.\nDados necessários: OHLCV com timestamps e histórico comparável\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 93,
+    "pdf_page": 97,
+    "text": "ESTRUTURA\n093 Rob Booker - intraday pivot points\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n97\nESQUEMA DIDÁTICO\nO que é: Marca pivôs intradiários em períodos como 1, 4 ou 8 horas. No método de Booker, pivôs não tocados são\nobservados como possíveis alvos.\nExemplo: Um pivô de quatro horas sem interseção por candles pode permanecer como referência horizontal.\nCuidado: Não há obrigação de retorno ao pivô. A regra de toque e os limites temporais do período precisam ser\nexplícitos.\nConfiguração do gráfico: Pivô central(H+L+C)/3 do bloco anterior de 8 horas; seleção de até 8 níveis sem toque no bloco\nseguinte.\nComo ler este exemplo: A extensão mostra níveis não tocados no período observado. A identificação de que um período\ninteiro não tocou o pivô só existe após seu fechamento; não há obrigação de retorno.\nDados necessários: OHLC intradiário\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 94,
+    "pdf_page": 98,
+    "text": "DIVERGÊNCIA\n094 Rob Booker - Knoxville divergence\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n98\nESQUEMA DIDÁTICO\nO que é: Combina divergência entre preço e momentum com uma condição extrema de RSI para destacar\npossíveis reversões.\nExemplo: Preço fazendo máxima maior enquanto momentum cai e RSI está sobrecomprado pode gerar sinal de\nbaixa.\nCuidado: Divergências podem persistir. Identificação de extremos e confirmação devem ser consideradas antes\nde usar no backtest.\nConfiguração do gráfico: Preço e oscilador desenhados independentemente para mostrar uma divergência de baixa; não\nsão um sinal calculado do built-in.\nComo ler este exemplo: O segundo topo de preço é maior e o do oscilador é menor. No Knoxville há também filtro de RSI\nextremo; o esquema não replica filtros, pivôs e alertas do script.\nDados necessários: Preço; confirmação conforme o script\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 95,
+    "pdf_page": 99,
+    "text": "ESTRUTURA\n095 Rob Booker - missed pivot points\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n99\nESQUEMA DIDÁTICO\nO que é: Destaca pivôs de períodos anteriores que o preço não alcançou. Procura regiões de referência para\neventuais correções e alvos.\nExemplo: Vários pivôs não tocados próximos entre si formam uma faixa de interesse no gráfico.\nCuidado: Não são dívidas do mercado: o preço pode nunca retornar. A leitura depende dos períodos e do critério\nde toque.\nConfiguração do gráfico: Pivô central(H+L+C)/3 do bloco anterior de 24 horas; seleção de até 8 níveis sem toque no\nbloco seguinte.\nComo ler este exemplo: A extensão mostra níveis não tocados no período observado. A identificação de que um período\ninteiro não tocou o pivô só existe após seu fechamento; não há obrigação de retorno.\nDados necessários: OHLC agregado\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 96,
+    "pdf_page": 100,
+    "text": "REVERSÃO\n096 Rob Booker - reversal\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n100\nESQUEMA DIDÁTICO\nO que é: Combina MACD e Estocástico: marca condição quando MACD cruza zero enquanto %K ainda está além do\nnível extremo correspondente.\nExemplo: MACD cruza acima de zero com %K abaixo da sobrevenda e pode formar a marca verde, conforme\nparâmetros.\nCuidado: As duas condições podem ocorrer raramente. Não substitua a regra por um cruzamento MACD/sinal, que\né outro evento.\nConfiguração do gráfico: Duas séries de entrada hipotéticas para ilustrar a conjunção lógica do Rob Booker Reversal;\nlimites 20/80.\nComo ler este exemplo: O sinal exige que cruzamento de zero do MACD e extremo do Estocástico ocorram juntos. Não é\no cruzamento MACD/linha de sinal nem uma simulação de ordens.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 97,
+    "pdf_page": 101,
+    "text": "ESTRUTURA\n097 Rob Booker - Ziv ghost pivots\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n101\nCÁLCULO DIDÁTICO DE PROJEÇÃO DINÂMICA\nO que é: Projeta onde ficaria o pivô de um período futuro se os dados correntes fossem usados para encerrá-lo\nagora. É um nível provisório e dinâmico.\nExemplo: Durante a semana, a projeção do pivô da próxima semana muda à medida que H, L e C correntes\nmudam.\nCuidado: Não conhece os preços futuros. O nível muda antes do fechamento e não deve ser tratado como alvo\ngarantido.\nConfiguração do gráfico: P=(máxima até agora + mínima até agora + fechamento atual)/3 dentro de cada dia de 24\nbarras.\nComo ler este exemplo: É onde o próximo pivô ficaria se o dia terminasse neste instante. Ele muda enquanto o período\nainda está aberto; não usa preços do dia futuro.\nDados necessários: OHLC agregado do período em formação\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 98,
+    "pdf_page": 102,
+    "text": "DIVERGÊNCIA\n098 RSI divergence indicator\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n102\nESQUEMA DIDÁTICO\nO que é: Compara pivôs de preço e RSI para marcar divergências regulares e, conforme opções, ocultas. Avalia\ndesacordo entre movimento e impulso.\nExemplo: Preço faz fundo menor, RSI faz fundo maior: divergência regular de alta.\nCuidado: Pivôs exigem barras de confirmação. A marca desenhada no fundo passado não podia ser conhecida no\npróprio fundo.\nConfiguração do gráfico: Preço e oscilador desenhados independentemente para mostrar uma divergência de baixa; não\nsão um sinal calculado do built-in.\nComo ler este exemplo: O exemplo mostra divergência regular de baixa. Um detector real exige regras de pivô e\nconfirmação; não é possível conhecer o topo definitivo na própria barra central.\nDados necessários: OHLC; confirmação de pivôs\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 99,
+    "pdf_page": 103,
+    "text": "MOMENTUM\n099 RSI Estocástico\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n103\nCÁLCULO DIDÁTICO\nO que é: Aplica a fórmula do Estocástico aos valores do RSI: (RSI-mínimo RSI)/(máximo RSI-mínimo RSI), com\nlinhas suavizadas.\nExemplo: RSI atual próximo do maior RSI da janela faz o Stoch RSI se aproximar de 1, ou 100 na escala\npercentual.\nCuidado: É indicador de um indicador e pode ser muito sensível. Não confundir escala 0-1 com 0-100.\nConfiguração do gráfico: RSI 14; janela estocástica 14; %K SMA 3; escala 0-100.\nComo ler este exemplo: O fechamento no topo da sua própria faixa de RSI pode produzir leitura alta mesmo com RSI\nmoderado.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 100,
+    "pdf_page": 104,
+    "text": "SAÍDAS E TENDÊNCIA\n100 SAR Parabólico\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n104\nCÁLCULO DIDÁTICO\nO que é: O Parabolic SAR move pontos de referência usando extremos e fator de aceleração. Os pontos trocam de\nlado quando a regra de reversão é atingida.\nExemplo: Pontos abaixo do preço acompanham uma fase de alta no modelo; acima acompanham uma fase de\nbaixa.\nCuidado: Mercados laterais podem produzir muitas trocas. Ordens de stop ainda dependem de execução, gaps e\ncustos.\nConfiguração do gráfico: Fator de aceleração inicial/passo 0,02; máximo 0,20; inicialização comprada na primeira barra.\nComo ler este exemplo: A troca de lado indica reversão do estado do cálculo. A semente inicial e as regras de limite\ninfluenciam o início.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 101,
+    "pdf_page": 105,
+    "text": "CALENDÁRIO E DESEMPENHO\n101 Sazonalidade\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n105\nDADOS DE CALENDÁRIO SIMULADOS\nO que é: Agrupa o comportamento histórico por posições no calendário, buscando padrões recorrentes em meses\nou outros períodos configurados.\nExemplo: A média dos retornos de novembro em vários anos pode ser comparada com a média dos demais\nmeses.\nCuidado: Poucos anos, mudanças de regime e seleção de datas geram padrões enganosos. O passado agregado\nnão é previsão.\nConfiguração do gráfico: 120 retornos mensais sintéticos; médias e desvios por mês em 10 anos; padrão sazonal\ninserido artificialmente.\nComo ler este exemplo: O desenho explica a agregação por calendário. O padrão foi criado no exemplo e não é evidência\nde sazonalidade real do Bitcoin.\nDados necessários: Preço com calendário; vários anos preferencialmente\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 102,
+    "pdf_page": 106,
+    "text": "MÉDIAS\n102 Simple moving average\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n106\nCÁLCULO DIDÁTICO\nO que é: A SMA é a média aritmética dos últimos N valores da fonte escolhida. Suaviza flutuações e ajuda a\ndescrever tendência.\nExemplo: Fechamentos 100, 102 e 104 produzem SMA(3)=102.\nCuidado: Cada barra tem o mesmo peso. A retirada de uma barra antiga pode mudar a média mesmo com pouco\nmovimento atual.\nConfiguração do gráfico: Média aritmética dos últimos 20 fechamentos.\nComo ler este exemplo: Cada fechamento tem peso igual; a saída de uma barra antiga também altera a média.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 103,
+    "pdf_page": 107,
+    "text": "MOMENTUM\n103 SMI ergodic indicator\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n107\nCÁLCULO DIDÁTICO\nO que é: Divide variações de preço suavizadas duas vezes por variações absolutas também suavizadas e\nacrescenta uma linha de sinal. Pertence à família do True Strength Index.\nExemplo: Valor positivo acima do sinal descreve impulso líquido positivo em relação à oscilação total suavizada.\nCuidado: Não é o Stochastic Momentum Index baseado no centro da amplitude. Escala e parâmetros diferem\nentre implementações.\nConfiguração do gráfico: Dupla EMA 5/20 de variação / dupla EMA 5/20 de variação absoluta; escala em razão.\nComo ler este exemplo: É da família True Strength, não a distância ao centro da amplitude usada no Stochastic\nMomentum Index.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 104,
+    "pdf_page": 108,
+    "text": "MOMENTUM\n104 SMI ergodic oscillator\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n108\nCÁLCULO DIDÁTICO\nO que é: Mostra a diferença entre o SMI Ergodic e sua linha de sinal, geralmente como histograma. Destaca\naceleração relativa do impulso.\nExemplo: Histograma acima de zero indica SMI Ergodic acima de sua EMA de sinal.\nCuidado: Barras positivas diminuindo mostram perda de aceleração, sem necessariamente indicar queda do\npreço.\nConfiguração do gráfico: Mesmo SMI Ergodic 5/20 e sinal 5 da ficha 103; histograma da diferença.\nComo ler este exemplo: O histograma mede afastamento entre indicador e sinal, não o nível absoluto do impulso.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 105,
+    "pdf_page": 109,
+    "text": "MÉDIAS\n105 Smoothed moving average\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n109\nCÁLCULO DIDÁTICO\nO que é: A SMMA usa suavização recursiva lenta, usualmente com peso 1/N para o preço atual após inicialização\npor média simples.\nExemplo: Com N=10, média anterior 100 e preço 110, a atualização usual produz 101.\nCuidado: É mais lenta que EMA de mesmo período convencional. A semente inicial afeta o começo do histórico.\nConfiguração do gráfico: Semente por SMA 20; atualização (19 ×média anterior + C)/20.\nComo ler este exemplo: A suavização é lenta e o histórico de inicialização pode influenciar a comparação de valores.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 106,
+    "pdf_page": 110,
+    "text": "MOMENTUM\n106 Stochastic momentum index\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n110\nCÁLCULO DIDÁTICO\nO que é: O SMI mede a distância do fechamento ao centro da amplitude recente e a normaliza pela amplitude,\ncom dupla suavização. Pode exibir sua EMA como sinal.\nExemplo: Fechamento acima do centro da janela favorece SMI positivo; níveis ±40 são referências comuns.\nCuidado: Não é SMI Ergodic. A suavização reduz ruído e também atrasa mudanças; extremos não garantem\nreversão.\nConfiguração do gráfico: Amplitude 10; dupla EMA 3 para distância ao centro e amplitude; razão × 200; sinal 3.\nComo ler este exemplo: O sinal da curva localiza o fechamento em relação ao centro, após suavização. Não é SMI\nErgodic.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 107,
+    "pdf_page": 111,
+    "text": "SAÍDAS E TENDÊNCIA\n107 Supertrend\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n111\nCÁLCULO DIDÁTICO\nO que é: Constrói bandas a partir de preço médio e ATR e mantém uma linha de tendência segundo regras de\ncontinuidade e troca de lado.\nExemplo: Preço fechando acima da linha de resistência do modelo pode mudar o estado para alta.\nCuidado: Regras recursivas importam: apenas desenhar preço ±ATR não reproduz Supertrend. Lateralizações\npodem causar várias trocas.\nConfiguração do gráfico: ATR 10 de Wilder; multiplicador 3; continuidade das bandas e estado recursivo.\nComo ler este exemplo: A linha muda de lado conforme as regras de preço e banda. A figura não executa operações.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 108,
+    "pdf_page": 112,
+    "text": "INDICADOR COMPOSTO\n108 Technical ratings\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n112\nESQUEMA DIDÁTICO\nO que é: Combina classificações de 26 componentes, entre médias e osciladores, em pontuações normalizadas de\n-1 a 1. Exibe categorias de venda a compra forte.\nExemplo: Pontuação geral acima de 0,5 corresponde à categoria Strong Buy na documentação consultada.\nCuidado: É concordância de regras técnicas, não probabilidade de lucro. Muitos componentes são correlacionados\ne podem mudar intrabar.\nConfiguração do gráfico: 26 classificações fictícias(-1/0/+1), agrupadas em 15 médias e 11 osciladores. Pontuação geral\né a média dos dois grupos.\nComo ler este exemplo: O gráfico reproduz a agregação de categorias, sem calcular as 26 regras técnicas built-in.\nPontuação não é probabilidade de lucro nem recomendação individual.\nDados necessários: OHLCV; vários intervalos se habilitados\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 109,
+    "pdf_page": 113,
+    "text": "MÉDIAS\n109 Time-weighted average price\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n113\nCÁLCULO DIDÁTICO\nO que é: O TWAP calcula uma média de preço com peso temporal uniforme dentro de um período ancorado. Em\nbarras de duração igual, aproxima uma média dos preços amostrados.\nExemplo: Três intervalos iguais a 100, 110 e 120 geram referência temporal média de 110.\nCuidado: O indicador visual não executa uma ordem TWAP. Fonte, intervalo e reinício definem o resultado.\nConfiguração do gráfico: Fonte OHLC 4; média acumulada por barras de 1 hora; reinício a cada 24 barras.\nComo ler este exemplo: Amostras igualmente espaçadas têm peso temporal igual; o volume não altera o resultado.\nDados necessários: Preço, timestamps e âncora\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 110,
+    "pdf_page": 114,
+    "text": "CALENDÁRIO E VISUALIZAÇÃO\n110 Trading sessions\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n114\nESQUEMA DIDÁTICO\nO que é: Destaca sessões configuradas no gráfico, podendo mostrar faixas e estatísticas do período. Ajuda a\ncomparar atividade em diferentes horários.\nExemplo: Marcar janelas de Londres e Nova York permite observar sobreposição de atividade.\nCuidado: BTC Spot funciona 24/7; essas faixas são recortes de análise. Fuso e horário de verão precisam ser\ntratados.\nConfiguração do gráfico: Duas janelas horárias fictícias 07-15 e 13-21; fuso fixo; sem calendário de feriados ou horário\nde verão.\nComo ler este exemplo: As regiões mostram recortes de análise e sua sobreposição. São sessões ilustrativas, não\nhorários oficiais de bolsas; BTC Spot continua negociando fora delas.\nDados necessários: OHLC e calendário de sessões\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 111,
+    "pdf_page": 115,
+    "text": "TENDÊNCIA\n111 Trend strength index\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n115\nCÁLCULO DIDÁTICO\nO que é: Calcula a correlação de Pearson entre fechamento e índice temporal das barras. Oscila entre -1 e 1 e\nmede regularidade direcional.\nExemplo: Alta quase linear tende a +1; queda regular, a -1; ausência de relação linear, a zero.\nCuidado: Não confundir com True Strength Index, também abreviado TSI. Não mede magnitude percentual do\nretorno.\nConfiguração do gráfico: Pearson entre fechamento e índice da barra em 20 observações.\nComo ler este exemplo: Alta regular tende a+1; queda regular, a-1; não é o TSI por dupla suavização.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 112,
+    "pdf_page": 116,
+    "text": "MÉDIAS\n112 Triple exponential moving average\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n116\nCÁLCULO DIDÁTICO\nO que é: A TEMA combina três EMAs: 3×EMA1-3×EMA2+EMA3. Busca reduzir atraso mantendo suavização.\nExemplo: Após mudança de direção, pode reagir mais rápido que a EMA convencional de mesmo período.\nCuidado: Não é TRIX nem apenas a terceira EMA. A combinação pode amplificar oscilações ou apresentar\nultrapassagens.\nConfiguração do gráfico: 3 EMA 1 - 3 EMA 2 + EMA 3; todas com período 20.\nComo ler este exemplo: A combinação de médias é sobreposta ao preço e difere da variação percentual TRIX da ficha 69.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 113,
+    "pdf_page": 117,
+    "text": "MOMENTUM\n113 True strength index\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n117\nCÁLCULO DIDÁTICO\nO que é: O TSI normaliza a dupla EMA da variação do preço pela dupla EMA do valor absoluto dessa variação,\ngeralmente multiplicando por 100.\nExemplo: Mais variações positivas persistentes tendem a levar o TSI para cima e acima de zero.\nCuidado: É diferente do Trend Strength Index baseado em correlação. A dupla suavização exige histórico de\naquecimento.\nConfiguração do gráfico: Dupla EMA 25/13 de variação e variação absoluta; razão × 100; sinal 7.\nComo ler este exemplo: A curva normaliza impulso pelo movimento absoluto suavizado; não calcula correlação com o\ntempo.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 114,
+    "pdf_page": 118,
+    "text": "RISCO E DRAWDOWN\n114 Ulcer index\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n118\nCÁLCULO DIDÁTICO\nO que é: Calcula a raiz da média dos quadrados dos recuos percentuais em relação aos máximos de referência da\njanela. Enfatiza profundidade e persistência das quedas.\nExemplo: Recuos de 0%, -5% e -10% dão leitura quadrática de aproximadamente 6,45%, nessa janela ilustrativa.\nCuidado: Não é volatilidade simétrica: altas não são penalizadas como quedas. A janela define quais máximos são\nreferência.\nConfiguração do gráfico: Recuos percentuais de máximos móveis 14; raiz da média de 14 recuos ao quadrado.\nComo ler este exemplo: Recuos maiores e persistentes elevam o índice. É risco de queda do preço, não da curva de uma\nestratégia.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 115,
+    "pdf_page": 119,
+    "text": "MOMENTUM\n115 Ultimate oscillator\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n119\nCÁLCULO DIDÁTICO\nO que é: Combina pressão de compra relativa ao True Range em três janelas, tipicamente 7, 14 e 28, com pesos\n4, 2 e 1. Oscila em escala 0-100.\nExemplo: As três janelas positivas em conjunto podem sustentar o oscilador acima da região central.\nCuidado: A combinação reduz dependência de um único horizonte, sem eliminar sinais falsos. Divergências\nexigem confirmação.\nConfiguração do gráfico: Pressão C-min(L,C anterior); True Range; três razões ponderadas 4/2/1.\nComo ler este exemplo: A combinação de três horizontes ajuda a comparar impulso com menor dependência de uma\núnica janela.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 116,
+    "pdf_page": 120,
+    "text": "VOLUME\n116 Up/down volume\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n120\nESQUEMA COM VOLUMES INTRABAR HIPOTÉTICOS\nO que é: Separa volume de alta e baixa usando candles de intervalo menor dentro de cada barra principal.\nPermite observar a composição intrabar.\nExemplo: Em uma hora, intrabarras podem somar 600 de volume positivo e 400 negativo.\nCuidado: A classificação por direção de candle não é necessariamente agressão real. O total do candle principal\nnão permite reconstruir a separação exata.\nConfiguração do gráfico: Duas somas intrabar hipotéticas. Neste exemplo, os volumes são alocados por uma proporção\nsintética independente da direção do candle principal.\nComo ler este exemplo: As barras negativas servem para separar visualmente a parcela de baixa. Não são negócios\nnegativos nem medição real de agressão.\nDados necessários: OHLCV de intervalo inferior\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 117,
+    "pdf_page": 121,
+    "text": "VISUALIZAÇÃO\n117 Visible average price\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n121\nCÁLCULO DIDÁTICO\nO que é: Calcula a média da fonte de preço apenas nas barras visíveis na tela. Mover ou ampliar o gráfico altera a\namostra e recalcula a linha.\nExemplo: Mostrar só uma fase de alta pode elevar a média em comparação com uma janela visual mais longa.\nCuidado: É dependente da interface. Para backtest, substitua a área visível por uma regra temporal fixa e\ndocumentada.\nConfiguração do gráfico: Janela visual fixa hipotética entre barras 80 e 179; fonte fechamento.\nComo ler este exemplo: A média vale só para o trecho destacado. Mudar a área visível mudaria o cálculo.\nDados necessários: Preço e limites da área visível\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 118,
+    "pdf_page": 122,
+    "text": "SAÍDAS E RISCO\n118 Volatility stop\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n122\nCÁLCULO DIDÁTICO\nO que é: Mantém uma referência móvel de proteção baseada em ATR e no sentido vigente do movimento. Ajusta\na distância à volatilidade.\nExemplo: ATR maior pode afastar a proteção; continuidade de alta pode elevar a linha de acompanhamento.\nCuidado: As regras de continuidade diferem de outros stops com ATR. Não basta usar uma distância estática nem\npresumir execução no nível.\nConfiguração do gráfico: ATR 20 × 2; extremo de fechamento desde a mudança de estado; referência móvel com troca\nde lado.\nComo ler este exemplo: O nível segue o sentido vigente; a lógica de estado o distingue de uma simples banda estática.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 119,
+    "pdf_page": 123,
+    "text": "VOLUME\n119 Volume\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n123\nCÁLCULO DIDÁTICO\nO que é: Mostra a quantidade negociada em cada candle, eventualmente acompanhada de média. Em BTCUSDT,\nvolume-base normalmente é expresso em BTC.\nExemplo: Uma barra com 500 BTC significa essa quantidade negociada durante o intervalo.\nCuidado: Cada negócio tem comprador e vendedor. Barra verde não significa que todo o volume foi de compras\nagressoras.\nConfiguração do gráfico: Volume-base sintético; média simples 20; cores pela direção C-O.\nComo ler este exemplo: O volume conta quantidade negociada. A cor acompanha o candle e não identifica todos os\nnegócios como compradores ou vendedores.\nDados necessários: Volume por candle\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 120,
+    "pdf_page": 124,
+    "text": "FLUXO\n120 Volume delta\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n124\nCÁLCULO DIDÁTICO\nO que é: Mostra o saldo de volume comprador e vendedor por barra, com máxima e mínima intrabar quando\ndisponíveis. O TradingView pode estimar por intrabarras ou usar modo de ticks.\nExemplo: Compra agressora de 60 BTC e venda agressora de 40 BTC resultam em delta +20 BTC.\nCuidado: Saldo por agressor e estimativa por direção são métodos diferentes. Um kline final não recupera toda a\ntrajetória intrabar do delta.\nConfiguração do gráfico: Compras agressoras hipotéticas menos vendas agressoras hipotéticas em cada barra.\nComo ler este exemplo: A barra mostra o saldo do intervalo. Não reconstrói a trajetória intrabar e pode diferir do método\npadrão do TradingView.\nDados necessários: Intrabarras, ticks ou campos taker dos klines\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 121,
+    "pdf_page": 125,
+    "text": "TENDÊNCIA\n121 Vortex indicator\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n125\nCÁLCULO DIDÁTICO\nO que é: Compara deslocamentos entre máxima atual e mínima anterior, e mínima atual e máxima anterior,\nnormalizados pelo True Range. Exibe VI+ e VI-.\nExemplo: VI+ cruzando acima de VI- é uma leitura de ganho relativo de direção positiva.\nCuidado: Pode alternar frequentemente em lateralização. Magnitude e cruzamentos dependem da janela e da\nvolatilidade.\nConfiguração do gráfico: Somas 14 dos deslocamentos H-L anterior e L-H anterior; normalização pelo True Range.\nComo ler este exemplo: Cruzamentos mostram predomínio relativo entre dois movimentos normalizados.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 122,
+    "pdf_page": 126,
+    "text": "MÉDIAS\n122 VWAP auto-anchored\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n126\nCÁLCULO DIDÁTICO\nO que é: Calcula VWAP escolhendo automaticamente a âncora por regras de período ou evento, conforme as\nopções do script.\nExemplo: A âncora pode reiniciar em um novo período ou ser definida por um extremo recente configurado.\nCuidado: Quando a âncora depende de extremo móvel, ela pode mudar. Documente a regra e diferencie recálculo\nvisual de informação disponível na época.\nConfiguração do gráfico: Reinício determinístico a cada 72 barras (três dias); fonte preço típico.\nComo ler este exemplo: A opção de período ilustra a ancoragem automática. Não usa seleção por extremos móveis nem\neventos externos.\nDados necessários: OHLCV; eventos externos quando selecionados\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 123,
+    "pdf_page": 127,
+    "text": "MÉDIAS\n123 Weighted moving average\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n127\nCÁLCULO DIDÁTICO\nO que é: A WMA atribui pesos lineares maiores aos dados recentes e normaliza pela soma dos pesos.\nExemplo: Preços 100, 102 e 104, com pesos 1, 2 e 3, geram WMA≈102,67.\nCuidado: Não é ponderada por volume. Responde mais rápido que SMA equivalente, podendo acompanhar mais\nruído.\nConfiguração do gráfico: Pesos lineares 1 a 20; o maior peso corresponde ao fechamento mais recente.\nComo ler este exemplo: O peso é temporal e não depende do volume negociado.\nDados necessários: Preço\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 124,
+    "pdf_page": 128,
+    "text": "TENDÊNCIA\n124 Williams alligator\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n128\nCÁLCULO DIDÁTICO\nO que é: Combina três médias suavizadas e deslocadas, conhecidas como mandíbula, dentes e lábios. A\nseparação entre elas descreve alinhamento de tendência.\nExemplo: Linhas separadas e ordenadas para cima sugerem uma fase direcional; entrelaçadas sugerem\nindefinição.\nCuidado: Deslocamentos são gráficos, não previsões. No backtest, respeite o momento em que cada valor foi\ncalculado.\nConfiguração do gráfico: FonteHL 2; médias suavizadas 13/8/5 e deslocamentos positivos 8/5/3.\nComo ler este exemplo: Separação e ordem ajudam a descrever tendência; os deslocamentos apenas reposicionam\ncálculos passados.\nDados necessários: OHLC; fonte de preço médio usual\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 125,
+    "pdf_page": 129,
+    "text": "ESTRUTURA\n125 Williams fractal\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n129\nPIVÔS CALCULADOS; MARCAS RETROSPECTIVAS\nO que é: Marca um extremo local, classicamente um topo ou fundo central com duas barras de cada lado. É uma\nforma padronizada de pivô.\nExemplo: Um fundo só fica confirmado quando fecham as duas barras posteriores que preservam o padrão.\nCuidado: O marcador aparece na barra central passada. Usá-lo antes da confirmação gera vazamento de\ninformação futura.\nConfiguração do gráfico: Extremos estritos de OHLC com 2 barras à esquerda e 2 à direita; marcador colocado na barra\ncentral.\nComo ler este exemplo: O desenho aponta para a barra do extremo, mas o sinal só é conhecido 2 barras depois. A marca\nvisual não autoriza operar no extremo passado.\nDados necessários: OHLC; confirmação posterior\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 126,
+    "pdf_page": 130,
+    "text": "ESTRUTURA\n126 Zigzag\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n130\nESQUEMA DIDÁTICO\nO que é: Conecta pivôs alternados que atendem a critérios de desvio e profundidade, filtrando oscilações\nmenores. Ajuda a descrever a estrutura dos movimentos.\nExemplo: Um filtro de desvio percentual pode ignorar pequenas correções e conectar somente oscilações maiores.\nCuidado: A última perna é provisória e pode mudar. Um desenho limpo no passado não significa sinais disponíveis\nem tempo real.\nConfiguração do gráfico: Pivôs 3/3 alternados; troca de sentido exige desvio≥2%; substituição pelo extremo mais forte\ndo mesmo lado.\nComo ler este exemplo: A linha simplifica oscilações pequenas. Este algoritmo é didático e retrospectivo; a última perna\ne pivôs podem ser revisados, como em ferramentas Zigzag.\nDados necessários: OHLC; pivôs e desvio configurados\nDocumentação oficial do indicador | Voltar ao índice\n"
+  },
+  {
+    "id": 127,
+    "pdf_page": 131,
+    "text": "TENDÊNCIA\n127 Índice de movimento direcional\nCandleLab | Dados simulados nos gráficos | 23/11/2026\n131\nCÁLCULO DIDÁTICO\nO que é: O DMI apresenta +DI, -DI e normalmente ADX. As linhas direcionais derivam dos movimentos de\nmáximas e mínimas normalizados pelo True Range.\nExemplo: +DI acima de -DI com ADX crescente descreve predomínio positivo e tendência ganhando intensidade.\nCuidado: Cruzamentos com ADX baixo podem ser ruído. DMI informa direção relativa; ADX informa intensidade.\nConfiguração do gráfico: DMI 14; ATR e suavizações de Wilder; ADX 14.\nComo ler este exemplo: Compare +DI/-DI para direção e ADX para intensidade. Cruzamento com intensidade baixa pode\nser ruído.\nDados necessários: OHLC\nDocumentação oficial do indicador | Voltar ao índice\n"
+  }
+]

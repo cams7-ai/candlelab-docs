@@ -1,0 +1,1 @@
+{"id":24,"name":"Chaikin money flow","configuration":"Soma do volume ponderado pelo fechamento na amplitude / soma de volume; janela 20.","specific":{},"levels":[0],"units":"Razão CMF","status":"calculado","common_parameters_file":"parametros_comuns.json"}

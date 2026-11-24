@@ -1,0 +1,1 @@
+{"id":93,"name":"Rob Booker - intraday pivot points","configuration":"Pivô(H+L+C)/3 do blocoUTC anterior de8h; ausência de toque conhecida só ao fechar todo o bloco seguinte.","specific":{"block_hours":8,"missed_confirmation":"end of next complete block"},"levels":[],"units":"Índice","status":"adaptacao","common_parameters_file":"parametros_comuns.json"}

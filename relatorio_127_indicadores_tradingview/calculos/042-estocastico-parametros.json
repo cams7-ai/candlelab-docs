@@ -1,0 +1,1 @@
+{"id":42,"name":"Estocástico","configuration":"Amplitude14; %K suavizado por SMA3; %D=SMA3 de %K.","specific":{},"levels":[20,80],"units":"Escala 0-100","status":"calculado","common_parameters_file":"parametros_comuns.json"}

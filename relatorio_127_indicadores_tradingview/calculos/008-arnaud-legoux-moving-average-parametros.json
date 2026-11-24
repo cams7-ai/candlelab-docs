@@ -1,0 +1,1 @@
+{"id":8,"name":"Arnaud Legoux moving average","configuration":"Janela 20; offset 0,85; sigma 6; pesos gaussianos.","specific":{},"levels":[],"units":"Preço (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

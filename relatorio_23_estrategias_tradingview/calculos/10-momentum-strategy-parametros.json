@@ -1,0 +1,1 @@
+{"strategy":"Momentum strategy","specific":{"momentum_length":12,"acceleration_length":1,"tick_offset":1},"common":"parametros_comuns.json","rules":["Momentum12 e sua variação concordam no sinal.","Stop H+0,01 na compra / L−0,01 na venda; atualizar ou cancelar após cada fechamento."]}

@@ -1,0 +1,1 @@
+{"id":122,"name":"VWAP auto-anchored","configuration":"Reinício determinístico a cada72barras (três dias); fonte preço típico.","specific":{},"levels":[],"units":"Preço (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

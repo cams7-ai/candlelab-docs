@@ -1,0 +1,1 @@
+{"id":120,"name":"Volume delta","configuration":"Delta por polaridade dos candles reais de1m; abertura do candle deDelta=0; H/L do caminho acumulado intrahora.","specific":{"intrabar":"1m","tick_based":false,"open":0,"doji_equal_previous":"carry_last_sign"},"levels":[0],"units":"Delta (BTC)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

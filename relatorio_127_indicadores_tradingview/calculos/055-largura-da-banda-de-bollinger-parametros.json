@@ -1,0 +1,1 @@
+{"id":55,"name":"Largura da Banda de Bollinger","configuration":"100 × (banda superior - inferior)/SMA20; bandas de 2 desvios.","specific":{},"levels":[],"units":"Largura (%)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

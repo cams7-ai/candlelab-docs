@@ -1,0 +1,1 @@
+{"strategy":"Moving average crossover","specific":{"ma":"SMA","length":9,"confirm_bars":3},"common":"parametros_comuns.json","rules":["SMA9; três fechamentos consecutivos do mesmo lado.","Mercado na abertura seguinte à confirmação."]}

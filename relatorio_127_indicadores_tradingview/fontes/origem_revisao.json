@@ -1,0 +1,194 @@
+{
+  "retrieval_utc": "2026-11-24T17:41:41.299762+00:00",
+  "cutoff_closed_candle_ms": 1795535999999,
+  "archives": [
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BNBUSDT/1h/BNBUSDT-1h-2026-06.zip",
+      "file": "fontes/arquivos/BNBUSDT-1h-2026-06.zip",
+      "sha256": "0c3b052bd921899ca8216f86cbd2830a8f20bc5725bcf49611486267fb704997",
+      "verified": true,
+      "market": "Spot klines"
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BNBUSDT/1h/BNBUSDT-1h-2026-07.zip",
+      "file": "fontes/arquivos/BNBUSDT-1h-2026-07.zip",
+      "sha256": "7257a39b939fce6c29ba7f44ae42fbec4517d18dacc2b3d27c9c536881af7d10",
+      "verified": true,
+      "market": "Spot klines"
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BNBUSDT/1h/BNBUSDT-1h-2026-08.zip",
+      "file": "fontes/arquivos/BNBUSDT-1h-2026-08.zip",
+      "sha256": "420f85b0f1440f209d4ac1aaecf1b0d91e165a18f4edea3de11695589d5578c7",
+      "verified": true,
+      "market": "Spot klines"
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BNBUSDT/1h/BNBUSDT-1h-2026-09.zip",
+      "file": "fontes/arquivos/BNBUSDT-1h-2026-09.zip",
+      "sha256": "caccd0ca4bd8b63257f402381e3a869a358943fd17f98a13d0f00c88aab21050",
+      "verified": true,
+      "market": "Spot klines"
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BNBUSDT/1h/BNBUSDT-1h-2026-10.zip",
+      "file": "fontes/arquivos/BNBUSDT-1h-2026-10.zip",
+      "sha256": "77600e455a4a415628276c6a3560f25d9a34f89bdeefb0435477505087110478",
+      "verified": true,
+      "market": "Spot klines"
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/1h/SOLUSDT-1h-2026-06.zip",
+      "file": "fontes/arquivos/SOLUSDT-1h-2026-06.zip",
+      "sha256": "feb36f4d0a5bb0c13596b57d9477f60e7331cec8762b23102cb5ea188eddcdaf",
+      "verified": true,
+      "market": "Spot klines"
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/1h/SOLUSDT-1h-2026-07.zip",
+      "file": "fontes/arquivos/SOLUSDT-1h-2026-07.zip",
+      "sha256": "62abffc3fdbf438465dc44432d16a1806e6c140ab3e1824ffceb908d831f67e2",
+      "verified": true,
+      "market": "Spot klines"
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/1h/SOLUSDT-1h-2026-08.zip",
+      "file": "fontes/arquivos/SOLUSDT-1h-2026-08.zip",
+      "sha256": "fcec8b92044eb5a2cdcbfb038afce21bb8e02a06b18b1eaffc4ef88bacb1185e",
+      "verified": true,
+      "market": "Spot klines"
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/1h/SOLUSDT-1h-2026-09.zip",
+      "file": "fontes/arquivos/SOLUSDT-1h-2026-09.zip",
+      "sha256": "3253ecc95e95ccac49036d4efb297e40906df5e1516f91b5288121e20457e343",
+      "verified": true,
+      "market": "Spot klines"
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/1h/SOLUSDT-1h-2026-10.zip",
+      "file": "fontes/arquivos/SOLUSDT-1h-2026-10.zip",
+      "sha256": "3a69a17c4210265106863f63e1efeb2ea22d026efef97362a3a40c17e767a557",
+      "verified": true,
+      "market": "Spot klines"
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/XRPUSDT/1h/XRPUSDT-1h-2026-06.zip",
+      "file": "fontes/arquivos/XRPUSDT-1h-2026-06.zip",
+      "sha256": "1a923423f6574df3a2cf51c2ef44847d7df6b5d1a5ca8857d5eef75692143a77",
+      "verified": true,
+      "market": "Spot klines"
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/XRPUSDT/1h/XRPUSDT-1h-2026-07.zip",
+      "file": "fontes/arquivos/XRPUSDT-1h-2026-07.zip",
+      "sha256": "7517ae48bfaa5db2f61682a24124b3e4e74f8c39803355a226ec4959086dd2fd",
+      "verified": true,
+      "market": "Spot klines"
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/XRPUSDT/1h/XRPUSDT-1h-2026-08.zip",
+      "file": "fontes/arquivos/XRPUSDT-1h-2026-08.zip",
+      "sha256": "15a0e4239d81c22496a2a4845d32d76d4e657a3250ce9286d1fa757cda821c90",
+      "verified": true,
+      "market": "Spot klines"
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/XRPUSDT/1h/XRPUSDT-1h-2026-09.zip",
+      "file": "fontes/arquivos/XRPUSDT-1h-2026-09.zip",
+      "sha256": "fa67d293f03a74d5bb8eb9bb13b0f0b966e254c1d114ed75281d8bd21d242acb",
+      "verified": true,
+      "market": "Spot klines"
+    },
+    {
+      "url": "https://data.binance.vision/data/spot/monthly/klines/XRPUSDT/1h/XRPUSDT-1h-2026-10.zip",
+      "file": "fontes/arquivos/XRPUSDT-1h-2026-10.zip",
+      "sha256": "0d0c48c597ea792803206b4aa489730b6337685b84e3c03dd6679932b0af3e72",
+      "verified": true,
+      "market": "Spot klines"
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-11-14.zip",
+      "file": "fontes/arquivos/BTCUSDT-metrics-2026-11-14.zip",
+      "sha256": "b1a670b377fc1385cc1f732de0aec4ef28b439edca465b1cf43dd993a13a3fbf",
+      "verified": true,
+      "market": "USD-M Futures metrics"
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-11-15.zip",
+      "file": "fontes/arquivos/BTCUSDT-metrics-2026-11-15.zip",
+      "sha256": "de27b7c40a64886e894d3857415f7a6f98bd9681abac9a9f60c625e770a721ab",
+      "verified": true,
+      "market": "USD-M Futures metrics"
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-11-16.zip",
+      "file": "fontes/arquivos/BTCUSDT-metrics-2026-11-16.zip",
+      "sha256": "4728164efa969edbbe82169d8a37d2fb108a5170b0b3d5f8cc2e902f236945c4",
+      "verified": true,
+      "market": "USD-M Futures metrics"
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-11-17.zip",
+      "file": "fontes/arquivos/BTCUSDT-metrics-2026-11-17.zip",
+      "sha256": "0dbca725ec833b30eabe50d1aa48b82666bbb781d4c85cdb865d4662886c2aac",
+      "verified": true,
+      "market": "USD-M Futures metrics"
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-11-18.zip",
+      "file": "fontes/arquivos/BTCUSDT-metrics-2026-11-18.zip",
+      "sha256": "17ed96fc46135d0033c4fcb2756821ea61edc72cc1d008514820f49d219e1d58",
+      "verified": true,
+      "market": "USD-M Futures metrics"
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-11-19.zip",
+      "file": "fontes/arquivos/BTCUSDT-metrics-2026-11-19.zip",
+      "sha256": "c07582aa5421219bc49c4531718c45d2e88cb7e178d4e00a9282c92601bbb657",
+      "verified": true,
+      "market": "USD-M Futures metrics"
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-11-20.zip",
+      "file": "fontes/arquivos/BTCUSDT-metrics-2026-11-20.zip",
+      "sha256": "d0bf6ddf03b04e30c0577171d1b4a0cb6ccb930bb6313ce57788c16df595247b",
+      "verified": true,
+      "market": "USD-M Futures metrics"
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-11-21.zip",
+      "file": "fontes/arquivos/BTCUSDT-metrics-2026-11-21.zip",
+      "sha256": "c0465d2e8ac2325647220a0ef7685a779063dbf514c32cebb83114ccfb950ac4",
+      "verified": true,
+      "market": "USD-M Futures metrics"
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-11-22.zip",
+      "file": "fontes/arquivos/BTCUSDT-metrics-2026-11-22.zip",
+      "sha256": "ce80d6a14cf7931ffe9b2288b8ded46d30fbc06ddbb3eab1cc46859d226288cc",
+      "verified": true,
+      "market": "USD-M Futures metrics"
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-11-23.zip",
+      "file": "fontes/arquivos/BTCUSDT-metrics-2026-11-23.zip",
+      "sha256": "10f2ded61a83570ba7d69e46235bbbfd60aadb4e8dc4c2bbfa32e3e971c498a5",
+      "verified": true,
+      "market": "USD-M Futures metrics"
+    }
+  ],
+  "breadth_symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT",
+    "XRPUSDT"
+  ],
+  "breadth_definition": "fixed5-symbol Binance Spot universe, hourly changes; not all-market breadth",
+  "oi_market": "Binance USD-M BTCUSDT perpetual futures, not Spot",
+  "oi_api_error": null,
+  "oi_observations": 2896,
+  "oi_api_endpoint": "https://fapi.binance.com/futures/data/openInterestHist",
+  "spot_api_endpoint": "https://data-api.binance.vision/api/v3/klines"
+}

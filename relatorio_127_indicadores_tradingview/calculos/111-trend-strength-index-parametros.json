@@ -1,0 +1,1 @@
+{"id":111,"name":"Trend strength index","configuration":"Pearson entre fechamento e índice da barra em20observações.","specific":{},"levels":[-1,0,1],"units":"Correlação (-1 a 1)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

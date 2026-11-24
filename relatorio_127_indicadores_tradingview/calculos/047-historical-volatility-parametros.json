@@ -1,0 +1,1 @@
+{"id":47,"name":"Historical volatility","configuration":"Desvio-padrão de retornos logarítmicos horários em 30 barras; anualização √(365×24).","specific":{},"levels":[],"units":"Volatilidade (% a.a.)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

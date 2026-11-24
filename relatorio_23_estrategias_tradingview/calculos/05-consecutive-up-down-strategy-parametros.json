@@ -1,0 +1,1 @@
+{"strategy":"Consecutive up/down strategy","specific":{"up_bars":3,"down_bars":3},"common":"parametros_comuns.json","rules":["Três altas ou três baixas consecutivas dos fechamentos.","Mercado na abertura seguinte; não conta a cor do candle."]}

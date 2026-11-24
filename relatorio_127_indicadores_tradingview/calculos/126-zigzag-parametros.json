@@ -1,0 +1,1 @@
+{"id":126,"name":"Zigzag","configuration":"Pivôs3/3 alternados; reversão mínima2%; substitui pelo extremo mais forte do mesmo lado.","specific":{"left":3,"right":3,"minimum_reversal_pct":2,"repainting":true},"levels":[],"units":"Índice","status":"retrospectivo","common_parameters_file":"parametros_comuns.json"}

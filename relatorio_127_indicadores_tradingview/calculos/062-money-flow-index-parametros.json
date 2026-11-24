@@ -1,0 +1,1 @@
+{"id":62,"name":"Money flow index","configuration":"Preço típico × volume; fluxo separado pela direção do preço típico; janela14.","specific":{},"levels":[20,80],"units":"Escala 0-100","status":"calculado","common_parameters_file":"parametros_comuns.json"}

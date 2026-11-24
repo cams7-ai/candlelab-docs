@@ -1,0 +1,1 @@
+{"id":25,"name":"Chaikin oscillator","configuration":"EMA3 da ADL - EMA10 da ADL.","specific":{},"levels":[0],"units":"Diferença de ADL","status":"calculado","common_parameters_file":"parametros_comuns.json"}

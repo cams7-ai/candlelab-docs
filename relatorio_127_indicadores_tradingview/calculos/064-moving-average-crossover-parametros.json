@@ -1,0 +1,1 @@
+{"id":64,"name":"Moving average crossover","configuration":"Cruzamentos de duas médias simples, 9 e 21.","specific":{},"levels":[],"units":"Preço (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

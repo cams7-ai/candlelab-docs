@@ -1,0 +1,1 @@
+{"id":57,"name":"Linear regression channel","configuration":"RegressãoOLS das últimas120 barras; ±2 desvios populacionais dos resíduos; janela fixa.","specific":{"length":120,"residual_stddev_ddof":0,"multiplier":2,"retrospective":true},"levels":[],"units":"Índice","status":"retrospectivo","common_parameters_file":"parametros_comuns.json"}

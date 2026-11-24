@@ -1,0 +1,1 @@
+{"id":22,"name":"BBTrend","configuration":"Bandas curtas 20 e longas 50, ambas com 2 desvios-padrão.","specific":{},"levels":[0],"units":"Índice BBTrend","status":"calculado","common_parameters_file":"parametros_comuns.json"}

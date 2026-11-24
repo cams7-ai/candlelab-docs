@@ -1,0 +1,1 @@
+{"id":91,"name":"Relative volatility index","configuration":"Desvio-padrão10 separado pela direção C-C anterior; suavização Wilder14; escala0-100.","specific":{},"levels":[50],"units":"Escala 0-100","status":"calculado","common_parameters_file":"parametros_comuns.json"}

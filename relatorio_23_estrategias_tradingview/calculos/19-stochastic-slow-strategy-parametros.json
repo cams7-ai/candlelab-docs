@@ -1,0 +1,1 @@
+{"strategy":"Stochastic slow strategy","specific":{"length":14,"k_smoothing":3,"d_smoothing":3,"oversold":20,"overbought":80},"common":"parametros_comuns.json","rules":["Estocástico14, SMA3 K, SMA3 D; crossover comK<20 / crossunder comK>80.","Mercado na abertura seguinte."]}

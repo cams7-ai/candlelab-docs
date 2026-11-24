@@ -1,0 +1,1 @@
+{"id":9,"name":"Aroon","configuration":"25 intervalos entre extremos; janela de 26 barras; empate favorece o extremo mais recente.","specific":{},"levels":[30,70],"units":"Recência (0-100)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

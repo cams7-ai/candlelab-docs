@@ -1,0 +1,1 @@
+{"id":117,"name":"Visible average price","configuration":"Média aritmética dos240 fechamentos da janela gráfica fixa; cálculo retrospectivo.","specific":{"visible_bars":240,"source":"close","retrospective":true},"levels":[],"units":"Preço (USDT)","status":"retrospectivo","common_parameters_file":"parametros_comuns.json"}

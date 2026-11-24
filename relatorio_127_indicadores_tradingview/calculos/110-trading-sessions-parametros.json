@@ -1,0 +1,1 @@
+{"id":110,"name":"Trading sessions","configuration":"Recortes analíticos UTC07–15 e13–21, sobrepostos sobre preços reais; não são horários oficiais de bolsas.","specific":{"timezone":"UTC","sessions":[[7,15],[13,21]],"official_exchange_sessions":false},"levels":[],"units":"Índice","status":"recorte_horario","common_parameters_file":"parametros_comuns.json"}

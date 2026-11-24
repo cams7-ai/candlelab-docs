@@ -1,0 +1,1 @@
+{"id":82,"name":"Price oscillator","configuration":"Forma percentual: 100 × (EMA12-EMA26)/EMA26.","specific":{},"levels":[0],"units":"Distância relativa (%)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

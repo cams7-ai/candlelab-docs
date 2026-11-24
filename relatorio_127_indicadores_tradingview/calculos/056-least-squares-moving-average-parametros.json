@@ -1,0 +1,1 @@
+{"id":56,"name":"Least squares moving average","configuration":"Regressão linear em 25 barras; valor da reta no extremo direito; offset zero.","specific":{},"levels":[],"units":"Preço (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}

@@ -1,0 +1,1 @@
+{"id":59,"name":"McGinley dynamic","configuration":"MD = MD anterior + (C-MD anterior)/(14 × (C/MD anterior)^4); sem fator adicional k.","specific":{},"levels":[],"units":"Preço (USDT)","status":"calculado","common_parameters_file":"parametros_comuns.json"}
