@@ -1,6 +1,6 @@
 # Metodologia, dados e cálculos separados — Markdown + LaTeX
 
-As fórmulas usam LaTeX: `$...$` em linha e `$$...$$` em blocos. Para visualizá-las, use um leitor Markdown com suporte a MathJax ou KaTeX. Esta revisão amplia a documentação matemática da edição histórica; não regenera gráficos nem altera as séries numéricas.
+As fórmulas usam LaTeX: `$...$` em linha e blocos cercados por três crases com o identificador `math`. No GitHub, abra a aba **Preview** do arquivo para visualizar as fórmulas. Outros leitores Markdown precisam oferecer suporte a matemática. Esta revisão amplia a documentação matemática da edição histórica; não regenera gráficos nem altera as séries numéricas.
 
 ## Escopo da conversão
 
@@ -60,28 +60,28 @@ O código dos cálculos está em [calculos_base.py](scripts/calculos_base.py). A
 
 As fontes de preço e os extremos móveis são:
 
-$$
+```math
 TP_t=\frac{H_t+L_t+C_t}{3},\qquad HL2_t=\frac{H_t+L_t}{2},\qquad OHLC4_t=\frac{O_t+H_t+L_t+C_t}{4},
-$$
+```
 
-$$
+```math
 HH_{p,t}=\max_{0\leq i<p}H_{t-i},\qquad LL_{p,t}=\min_{0\leq i<p}L_{t-i}.
-$$
+```
 
 As janelas incluem a barra atual, salvo indicação explícita. Um cálculo com janela completa só fica disponível quando todas as observações exigidas existem. Para os exemplos comuns:
 
-$$
+```math
 t_{\text{cálculo}}=t_{\mathrm{local\ do\ exemplo}}+
 \operatorname{global\_indices\_in\_calculation}[0].
-$$
+```
 
 A fórmula acima vale para a janela consecutiva exportada; o mapeamento explícito em `global_indices_in_calculation` é a referência definitiva. A janela comum começa em $4\,000-240=3\,760$. A ficha 021 usa apenas as últimas $60$ barras.
 
 Para converter um timestamp público originalmente em microssegundos para milissegundos:
 
-$$
+```math
 T_{\mathrm{ms}}=\left\lfloor\frac{T_{\mu\mathrm{s}}}{1\,000}\right\rfloor.
-$$
+```
 
 Valores não finitos são serializados como `null`, não como zero. Uma divisão por zero não gera sinal de negociação. Quando a implementação possui tratamento especial — RSI, Fisher, Klinger ou eficiência da KAMA, por exemplo — ele é indicado na respectiva fórmula. O código não reinicializa automaticamente uma RMA quando uma ausência surge depois de sua semente.
 
@@ -89,88 +89,88 @@ Valores não finitos são serializados como `null`, não como zero. Uma divisão
 
 ### SMA, EMA, Wilder/RMA, WMA e HMA — 043, 048, 102, 105 e 123
 
-$$
+```math
 \operatorname{SMA}_{p,t}(x)=\frac{1}{p}\sum_{i=0}^{p-1}x_{t-i}.
-$$
+```
 
 A EMA usa a primeira observação válida, de índice $t_0$, como semente, sem ajuste retrospectivo de pesos (`adjust=False`):
 
-$$
+```math
 \alpha_p=\frac{2}{p+1},\qquad EMA_{p,t_0}(x)=x_{t_0},\qquad
 EMA_{p,t}(x)=\alpha_px_t+(1-\alpha_p)EMA_{p,t-1}(x).
-$$
+```
 
 A RMA usa a primeira janela completa de $p$ valores válidos, terminada em $t_\star$:
 
-$$
+```math
 RMA_{p,t_\star}(x)=SMA_{p,t_\star}(x),\qquad
 RMA_{p,t}(x)=\frac{(p-1)RMA_{p,t-1}(x)+x_t}{p}.
-$$
+```
 
 A WMA dá peso maior ao valor mais recente; a HMA arredonda metade e raiz do período para baixo:
 
-$$
+```math
 WMA_{p,t}(x)=\frac{\sum_{i=0}^{p-1}(p-i)x_{t-i}}{p(p+1)/2},
-$$
+```
 
-$$
+```math
 y_t=2WMA_{\lfloor p/2\rfloor,t}(C)-WMA_{p,t}(C),\qquad
 HMA_{p,t}=WMA_{\lfloor\sqrt p\rfloor,t}(y).
-$$
+```
 
 Essas definições atendem diretamente às fichas **043, 048, 102, 105 e 123**: EMA20, HMA20, SMA20, RMA20 e WMA20. Na HMA20, os períodos internos são $10$ e $20$, e o externo é $4$; na HMA9 do rating, são $4$, $9$ e $3$.
 
 ### True Range, ATR e dispersão — 007
 
-$$
+```math
 TR_t=\begin{cases}
 H_t-L_t,&t=0,\\
 \max(H_t-L_t,\lvert H_t-C_{t-1}\rvert,\lvert L_t-C_{t-1}\rvert),&t>0,
 \end{cases}
 \qquad ATR_{p,t}=RMA_{p,t}(TR).
-$$
+```
 
 A ficha **007** usa $p=14$. Para uma fonte $x$, a dispersão populacional é:
 
-$$
+```math
 \bar x_{p,t}=SMA_{p,t}(x),\qquad
 \sigma_{p,t}(x)=\sqrt{\frac{1}{p}\sum_{i=0}^{p-1}(x_{t-i}-\bar x_{p,t})^2}.
-$$
+```
 
 Essa convenção usa `ddof=0`. Na sazonalidade, o desvio amostral usa divisor $N-1$, como definido adiante.
 
 ### Variações, retornos, RSI e cruzamentos — 089
 
-$$
+```math
 \Delta C_t=C_t-C_{t-1},\qquad
 ROC_{p,t}=100\left(\frac{C_t}{C_{t-p}}-1\right),\qquad
 \ell_t=\ln\left(\frac{C_t}{C_{t-1}}\right).
-$$
+```
 
 Na base, algumas séries cumulativas e osciladores usam $\Delta C_0=0$; o RSI usa variação inicial ausente. Seus ganhos e perdas são:
 
-$$
+```math
 G_{p,t}=RMA_{p,t}(\max(\Delta C,0)),\qquad
 D_{p,t}=RMA_{p,t}(\max(-\Delta C,0)),
-$$
+```
 
-$$
+```math
 RSI_{p,t}=\begin{cases}
 50,&G_{p,t}=D_{p,t}=0,\\
 100,&G_{p,t}>0\ \text{e}\ D_{p,t}=0,\\
 100-\dfrac{100}{1+G_{p,t}/D_{p,t}},&D_{p,t}>0.
 \end{cases}
-$$
+```
 
 Antes das sementes válidas, o RSI fica ausente. A ficha **089** usa $p=14$; a função auxiliar de RSI também atende Connors e Knoxville.
 
-$$
+```math
 \operatorname{crossUp}_t(a,b)=(a_t>b_t)\land(a_{t-1}\leq b_{t-1}),
-$$
+```
 
-$$
+```math
 \operatorname{crossDown}_t(a,b)=(a_t<b_t)\land(a_{t-1}\geq b_{t-1}).
-$$
+```
 
 Uma permanência acima ou abaixo não é um novo cruzamento. As médias cumulativas, ADL, OBV, PVT e VWAP dependem da âncora declarada. As $3\,760$ barras anteriores à janela gráfica reduzem efeitos de inicialização, sem comprovar igualdade bit a bit com outra plataforma.
 
@@ -180,44 +180,44 @@ Uma permanência acima ou abaixo não é um novo cruzamento. As médias cumulati
 
 A ALMA20 usa posições $i=0,\ldots,19$ do valor mais antigo ao mais recente, offset $0{,}85$ e sigma de configuração $6$:
 
-$$
+```math
 m=0{,}85(20-1),\qquad s=\frac{20}{6},\qquad
 w_i=\exp\left(-\frac{(i-m)^2}{2s^2}\right),\qquad
 ALMA_t=\frac{\sum_{i=0}^{19}w_iC_{t-19+i}}{\sum_{i=0}^{19}w_i}.
-$$
+```
 
 Definindo $E^{(1)}=EMA_{20}(C)$, $E^{(2)}=EMA_{20}(E^{(1)})$ e $E^{(3)}=EMA_{20}(E^{(2)})$:
 
-$$
+```math
 DEMA_{20,t}=2E_t^{(1)}-E_t^{(2)},\qquad
 TEMA_{20,t}=3E_t^{(1)}-3E_t^{(2)}+E_t^{(3)}.
-$$
+```
 
 A ficha 064 marca cruzamentos entre SMA9 e SMA21. A ribbon 065 reúne SMA5, SMA10, SMA20 e SMA40. A VWMA20 é:
 
-$$
+```math
 VWMA_{20,t}=\frac{\sum_{i=0}^{19}C_{t-i}V_{t-i}}{\sum_{i=0}^{19}V_{t-i}}.
-$$
+```
 
 ### KAMA, McGinley e mediana — 051, 059 e 060
 
 A KAMA usa eficiência de $10$ barras e limites de suavização $2$ e $30$:
 
-$$
+```math
 ER_t=\frac{\lvert C_t-C_{t-10}\rvert}{\sum_{i=0}^{9}\lvert\Delta C_{t-i}\rvert},\qquad
 SC_t=\left[ER_t\left(\frac{2}{3}-\frac{2}{31}\right)+\frac{2}{31}\right]^2,
-$$
+```
 
-$$
+```math
 KAMA_{10}=C_{10},\qquad KAMA_t=KAMA_{t-1}+SC_t(C_t-KAMA_{t-1}),\quad t\geq11.
-$$
+```
 
 Se o denominador da eficiência for zero, não se inventa uma eficiência; a ausência pode propagar na recorrência. Na McGinley, a semente é o primeiro fechamento e não há fator adicional $k$:
 
-$$
+```math
 MD_0=C_0,\qquad
 MD_t=MD_{t-1}+\frac{C_t-MD_{t-1}}{14(C_t/MD_{t-1})^4}.
-$$
+```
 
 A ficha 060 usa $M_t=\operatorname{mediana}(HL2_{t-19},\ldots,HL2_t)$, sua EMA20 e as bandas $M_t\pm2ATR_{14,t}$. Para $20$ observações, a mediana é a média dos dois valores centrais ordenados.
 
@@ -225,43 +225,43 @@ A ficha 060 usa $M_t=\operatorname{mediana}(HL2_{t-19},\ldots,HL2_t)$, sua EMA20
 
 Para $p$ preços $y_i=C_{t-p+1+i}$ e abscissas $i=0,\ldots,p-1$:
 
-$$
+```math
 \widehat\beta=\frac{\sum_i(i-\bar i)(y_i-\bar y)}{\sum_i(i-\bar i)^2},\qquad
 \widehat\alpha=\bar y-\widehat\beta\bar i,\qquad
 LSMA_{p,t}=\widehat\alpha+\widehat\beta(p-1).
-$$
+```
 
 A LSMA usa $p=25$. O canal 057 ajusta uma única regressão às últimas $120$ barras e calcula resíduos $e_i=y_i-(\widehat\alpha+\widehat\beta i)$:
 
-$$
+```math
 \sigma_e=\sqrt{\frac{1}{120}\sum_i(e_i-\bar e)^2},\qquad
 \operatorname{Canal}_i^{\pm}=\widehat\alpha+\widehat\beta i\pm2\sigma_e.
-$$
+```
 
 Esse canal é retrospectivo. A média visível 117 também usa a janela inteira escolhida ao final:
 
-$$
+```math
 \overline C_{\text{visível}}=\frac{1}{240}\sum_{t=3760}^{3999}C_t.
-$$
+```
 
 Ela não estava disponível na primeira barra da área desenhada.
 
 ### Ichimoku e Alligator — 072 e 124
 
-$$
+```math
 T_t=\frac{HH_{9,t}+LL_{9,t}}{2},\quad
 K_t=\frac{HH_{26,t}+LL_{26,t}}{2},\quad
 S_{A,t}=\frac{T_t+K_t}{2},\quad
 S_{B,t}=\frac{HH_{52,t}+LL_{52,t}}{2}.
-$$
+```
 
 Os spans são desenhados $26$ barras à direita; Chikou desenha $C_t$ em $t-26$. Os JSONs mantêm spans no instante do cálculo e declaram os deslocamentos separadamente. No Alligator, os valores exibidos no índice $t$ são:
 
-$$
+```math
 J_t=RMA_{13,t-8}(HL2),\qquad
 D_t^{\mathrm{Alligator}}=RMA_{8,t-5}(HL2),\qquad
 L_t^{\mathrm{Alligator}}=RMA_{5,t-3}(HL2).
-$$
+```
 
 Deslocamentos gráficos reposicionam cálculos conhecidos, sem gerar previsões.
 
@@ -271,21 +271,21 @@ Deslocamentos gráficos reposicionam cálculos conhecidos, sem gerar previsões.
 
 Para as bandas de período $p$, sejam $M_{p,t}=SMA_{p,t}(C)$ e $B_{p,t}^{\pm}=M_{p,t}\pm2\sigma_{p,t}(C)$. A edição usa $p=20$ como configuração principal:
 
-$$
+```math
 \%B_t=\frac{C_t-B_{20,t}^{-}}{B_{20,t}^{+}-B_{20,t}^{-}},\qquad
 BBW_t=100\frac{B_{20,t}^{+}-B_{20,t}^{-}}{M_{20,t}},
-$$
+```
 
-$$
+```math
 BBTrend_t=100\frac{\lvert B_{20,t}^{-}-B_{50,t}^{-}\rvert-
 \lvert B_{20,t}^{+}-B_{50,t}^{+}\rvert}{M_{20,t}}.
-$$
+```
 
 A escala de %B é uma razão: $0$ e $1$ correspondem às bandas inferior e superior. O envelope usa $SMA_{20,t}(C)(1\pm0{,}02)$. O Keltner **deste pacote de indicadores** usa:
 
-$$
+```math
 KC_t^{\pm}=EMA_{20,t}(C)\pm2ATR_{14,t}.
-$$
+```
 
 Essa configuração difere de EMA20 com ATR10×1,5 do pacote das 23 estratégias; os dois estudos mantêm seus parâmetros próprios.
 
@@ -293,10 +293,10 @@ Essa configuração difere de EMA20 com ATR10×1,5 do pacote das 23 estratégias
 
 A janela exclui o candle atual, usando as vinte barras anteriores:
 
-$$
+```math
 DC_t^{+}=\max_{1\leq i\leq20}H_{t-i}=HH_{20,t-1},\qquad
 DC_t^{-}=\min_{1\leq i\leq20}L_{t-i}=LL_{20,t-1}.
-$$
+```
 
 Essa escolha permite comparar o preço atual com um canal já conhecido; difere da versão que inclui a própria barra atual.
 
@@ -304,41 +304,41 @@ Essa escolha permite comparar o preço atual com um canal já conhecido; difere 
 
 Se $d$ é o dia UTC atual, e $d_1,\ldots,d_5$ são os cinco dias UTC anteriores completos mais recentes disponíveis:
 
-$$
+```math
 H_d=\max_{t\in d}H_t,\quad L_d=\min_{t\in d}L_t,\qquad
 ADR_d=\frac{1}{5}\sum_{k=1}^{5}(H_{d_k}-L_{d_k}).
-$$
+```
 
 Um dia completo tem $24$ barras, começando à meia-noite UTC. O ADR não inclui a amplitude futura do dia atual. A volatilidade histórica usa $30$ retornos logarítmicos horários e ano de $365\times24$ horas:
 
-$$
+```math
 HV_t=100\sqrt{365\times24}\;\sigma_{30,t}(\ell).
-$$
+```
 
 O fator anualiza a dispersão observada; não calcula retorno anual nem previsão de volatilidade.
 
 ### CHOP, Chop Zone, Mass Index e Ulcer — 029, 030, 058 e 114
 
-$$
+```math
 CHOP_t=100\frac{\log_{10}\left(\dfrac{\sum_{i=0}^{13}TR_{t-i}}{HH_{14,t}-LL_{14,t}}\right)}{\log_{10}(14)},
-$$
+```
 
-$$
+```math
 Z_t^{\mathrm{Chop}}=\frac{EMA_{34,t}(C)-EMA_{34,t-1}(C)}{ATR_{14,t}}.
-$$
+```
 
 A adaptação Chop Zone classifica positivo acima de $0{,}10$, negativo abaixo de $-0{,}10$ e neutro entre os limiares.
 
-$$
+```math
 Mass_t=\sum_{i=0}^{24}\frac{EMA_{9,t-i}(H-L)}{EMA_{9,t-i}(EMA_9(H-L))}.
-$$
+```
 
 No Ulcer, o primeiro nível usa máximos móveis de **fechamentos**, não máximas intrabar:
 
-$$
+```math
 d_t=100\left(\frac{C_t}{\max_{0\leq i<14}C_{t-i}}-1\right),\qquad
 Ulcer_t=\sqrt{\frac{1}{14}\sum_{i=0}^{13}d_{t-i}^{2}}.
-$$
+```
 
 Essa sequência de duas janelas difere de calcular todos os recuos contra uma única máxima da janela final. Não é drawdown de uma carteira de estratégia.
 
@@ -348,138 +348,138 @@ Essa sequência de duas janelas difere de calcular todos os recuos contra uma ú
 
 Se $a_H$ e $a_L$ são as idades, em barras, da máxima e mínima mais recentes dentro das últimas $26$ observações, com $0\leq a_H,a_L\leq25$:
 
-$$
+```math
 Aroon_t^{+}=100\frac{25-a_H}{25},\qquad
 Aroon_t^{-}=100\frac{25-a_L}{25},\qquad
 AroonOsc_t=Aroon_t^{+}-Aroon_t^{-}.
-$$
+```
 
 Empates favorecem o extremo mais recente. No DMI:
 
-$$
+```math
 u_t=H_t-H_{t-1},\qquad d_t=L_{t-1}-L_t,
-$$
+```
 
-$$
+```math
 DM_t^{+}=\begin{cases}u_t,&u_t>d_t\ \text{e}\ u_t>0,\\0,&\text{caso contrário},\end{cases}
 \quad
 DM_t^{-}=\begin{cases}d_t,&d_t>u_t\ \text{e}\ d_t>0,\\0,&\text{caso contrário},\end{cases}
-$$
+```
 
-$$
+```math
 DI_t^{\pm}=100\frac{RMA_{14,t}(DM^{\pm})}{ATR_{14,t}},\qquad
 DX_t=100\frac{\lvert DI_t^{+}-DI_t^{-}\rvert}{DI_t^{+}+DI_t^{-}},\qquad
 ADX_t=RMA_{14,t}(DX).
-$$
+```
 
 Os dois DM começam em zero. Direção é representada por DI; ADX mede intensidade. Denominadores nulos deixam o resultado indefinido.
 
 ### Awesome, BOP, CCI, CMO, DPO e Elder — 017, 018, 023, 027, 031, 036 e 045
 
-$$
+```math
 AO_t=SMA_{5,t}(HL2)-SMA_{34,t}(HL2),\qquad
 BOP_t=SMA_{5,t}\left(\frac{C-O}{H-L}\right).
-$$
+```
 
 Para CCI, usa-se o desvio absoluto médio da mesma janela em relação à média dessa janela:
 
-$$
+```math
 \mu_{p,t}=SMA_{p,t}(TP),\qquad
 MAD_{p,t}=\frac{1}{p}\sum_{i=0}^{p-1}\lvert TP_{t-i}-\mu_{p,t}\rvert,\qquad
 CCI_{p,t}=\frac{TP_t-\mu_{p,t}}{0{,}015MAD_{p,t}}.
-$$
+```
 
 A ficha 031 usa $p=20$; Woodies usa CCI14 principal e CCI6 turbo, sem implementar todos os padrões do sistema.
 
-$$
+```math
 G_t^{\Sigma}=\sum_{i=0}^{13}\max(\Delta C_{t-i},0),\qquad
 D_t^{\Sigma}=\sum_{i=0}^{13}\max(-\Delta C_{t-i},0),\qquad
 CMO_t=100\frac{G_t^{\Sigma}-D_t^{\Sigma}}{G_t^{\Sigma}+D_t^{\Sigma}},
-$$
+```
 
-$$
+```math
 DPO_t=C_{t-11}-SMA_{20,t}(C),\qquad
 Bull_t=H_t-EMA_{13,t}(C),\quad Bear_t=L_t-EMA_{13,t}(C).
-$$
+```
 
 O DPO é exibido na barra de cálculo, sem centralização no passado.
 
 ### MACD, PPO, PVO, momentum, ROC, Coppock e TRIX — 032, 061, 067, 069, 075, 082 e 087
 
-$$
+```math
 MACD_t=EMA_{12,t}(C)-EMA_{26,t}(C),\qquad
 S_t^{\mathrm{MACD}}=EMA_{9,t}(MACD),\qquad Hist_t=MACD_t-S_t^{\mathrm{MACD}},
-$$
+```
 
-$$
+```math
 PPO_t=100\frac{EMA_{12,t}(C)-EMA_{26,t}(C)}{EMA_{26,t}(C)},\qquad
 PVO_t=100\frac{EMA_{12,t}(V)-EMA_{26,t}(V)}{EMA_{26,t}(V)}.
-$$
+```
 
 PPO e PVO usam sinal EMA9 da respectiva série. Momentum10 é $C_t-C_{t-10}$, enquanto ROC10 é percentual. Coppock usa barras horárias nesta edição:
 
-$$
+```math
 Coppock_t=WMA_{10,t}(ROC_{14}+ROC_{11}).
-$$
+```
 
 Se $T_t=EMA_{15,t}(EMA_{15}(EMA_{15}(C)))$:
 
-$$
+```math
 TRIX_t=100\left(\frac{T_t}{T_{t-1}}-1\right),\qquad S_t^{\mathrm{TRIX}}=EMA_{9,t}(TRIX).
-$$
+```
 
 ### Estocástico, Williams, Stoch RSI e Connors — 042, 049, 050 e 099
 
-$$
+```math
 K_t^{0}=100\frac{C_t-LL_{14,t}}{HH_{14,t}-LL_{14,t}},\qquad
 \%K_t=SMA_{3,t}(K^0),\qquad \%D_t=SMA_{3,t}(\%K),
-$$
+```
 
-$$
+```math
 \%R_t=-100\frac{HH_{14,t}-C_t}{HH_{14,t}-LL_{14,t}}.
-$$
+```
 
 O RSI estocástico normaliza o RSI14 por seus próprios extremos de $14$ barras:
 
-$$
+```math
 SR_t^{0}=100\frac{RSI_{14,t}-\min_{0\leq i<14}RSI_{14,t-i}}{\max_{0\leq i<14}RSI_{14,t-i}-\min_{0\leq i<14}RSI_{14,t-i}},\quad
 SR_t^K=SMA_{3,t}(SR^0),\quad SR_t^D=SMA_{3,t}(SR^K).
-$$
+```
 
 A sequência assinada de Connors começa em $q_0=0$:
 
-$$
+```math
 q_t=\begin{cases}\max(q_{t-1},0)+1,&\Delta C_t>0,\\\min(q_{t-1},0)-1,&\Delta C_t<0,\\0,&\Delta C_t=0.\end{cases}
-$$
+```
 
 O percent rank compara o retorno atual com os $100$ anteriores, contando apenas valores estritamente menores:
 
-$$
+```math
 PR_t=\frac{100}{100}\sum_{i=1}^{100}\mathbf{1}[ROC_{1,t-i}<ROC_{1,t}],\qquad
 CRSI_t=\frac{RSI_{3,t}(C)+RSI_{2,t}(q)+PR_t}{3}.
-$$
+```
 
 ### Fisher, KST, PMO e Special K — 044, 054, 081 e 085
 
 O Fisher normaliza HL2 em $10$ barras:
 
-$$
+```math
 z_t=2\left(\frac{HL2_t-\min_{0\leq i<10}HL2_{t-i}}{\max_{0\leq i<10}HL2_{t-i}-\min_{0\leq i<10}HL2_{t-i}}-\frac12\right).
-$$
+```
 
 Na recorrência, $z_t$ indefinido é substituído por zero, com $v_0=F_0=0$:
 
-$$
+```math
 v_t=\operatorname{clip}(0{,}33z_t+0{,}67v_{t-1},-0{,}999,0{,}999),\qquad
 F_t=\frac12\ln\left(\frac{1+v_t}{1-v_t}\right)+\frac12F_{t-1}.
-$$
+```
 
 O sinal é $F_{t-1}$. A operação clip limita o argumento aos extremos indicados.
 
-$$
+```math
 KST_t=\sum_{k=1}^{4}w_kSMA_{q_k,t}(ROC_{p_k}),\qquad
 S_t^{\mathrm{KST}}=SMA_{9,t}(KST).
-$$
+```
 
 | Componente | $p_k$ do ROC | $q_k$ da SMA | Peso $w_k$ |
 |---|---|---|---|
@@ -490,17 +490,17 @@ $$
 
 No PMO, $E_p^\star$ representa uma EMA com $\alpha=2/p$, diferente de $2/(p+1)$:
 
-$$
+```math
 PMO_t=E_{20,t}^{\star}\left(10E_{35}^{\star}(ROC_1)\right),\qquad
 S_t^{\mathrm{PMO}}=EMA_{10,t}(PMO).
-$$
+```
 
 O Special K soma $12$ componentes:
 
-$$
+```math
 SK_t=\sum_{k=1}^{12}w_kSMA_{q_k,t}(ROC_{p_k}),\qquad
 S_t^{\mathrm{SK}}=SMA_{100,t}(SMA_{100}(SK)).
-$$
+```
 
 | Componente | $p_k$ | $q_k$ | $w_k$ |
 |---|---|---|---|
@@ -514,61 +514,61 @@ Todos os componentes usam a mesma série real de $4\,000$ candles.
 
 Defina o filtro simétrico:
 
-$$
+```math
 \mathcal S_t(x)=\frac{x_t+2x_{t-1}+2x_{t-2}+x_{t-3}}{6}.
-$$
+```
 
 O Relative Vigor usa:
 
-$$
+```math
 Vigor_t=\frac{SMA_{10,t}(\mathcal S(C-O))}{SMA_{10,t}(\mathcal S(H-L))},\qquad
 S_t^{\mathrm{Vigor}}=\mathcal S_t(Vigor).
-$$
+```
 
 No Relative Volatility, seja $s_t=\sigma_{10,t}(C)$, $u_t=s_t\mathbf{1}[\Delta C_t\geq0]$ e $d_t=s_t\mathbf{1}[\Delta C_t<0]$:
 
-$$
+```math
 RVI_t=100\frac{RMA_{14,t}(u)}{RMA_{14,t}(u)+RMA_{14,t}(d)}.
-$$
+```
 
 A atribuição por direção é feita por seleção condicional no código; a componente não selecionada vale zero, inclusive durante o aquecimento da dispersão. Defina $\mathcal E_{a,b}(x)=EMA_b(EMA_a(x))$:
 
-$$
+```math
 Erg_t=\frac{\mathcal E_{5,20,t}(\Delta C)}{\mathcal E_{5,20,t}(\lvert\Delta C\rvert)},\quad
 S_t^{\mathrm{Erg}}=EMA_{5,t}(Erg),\quad
 Osc_t^{\mathrm{Erg}}=Erg_t-S_t^{\mathrm{Erg}},
-$$
+```
 
-$$
+```math
 TSI_t=100\frac{\mathcal E_{25,13,t}(\Delta C)}{\mathcal E_{25,13,t}(\lvert\Delta C\rvert)},\qquad
 S_t^{\mathrm{TSI}}=EMA_{7,t}(TSI).
-$$
+```
 
 O Stochastic Momentum Index é outro cálculo, baseado no centro da amplitude de $10$ barras:
 
-$$
+```math
 SMI_t=200\frac{\mathcal E_{3,3,t}(C-(HH_{10}+LL_{10})/2)}{\mathcal E_{3,3,t}(HH_{10}-LL_{10})},\qquad
 S_t^{\mathrm{SMI}}=EMA_{3,t}(SMI).
-$$
+```
 
 ### Ultimate e Vortex — 115 e 121
 
 Com $C_{-1}=C_0$ apenas para inicializar a primeira barra:
 
-$$
+```math
 BP_t=C_t-\min(L_t,C_{t-1}),\qquad
 TR_t^{\mathrm U}=\max(H_t,C_{t-1})-\min(L_t,C_{t-1}),\qquad
 A_{p,t}=\frac{\sum_{i=0}^{p-1}BP_{t-i}}{\sum_{i=0}^{p-1}TR_{t-i}^{\mathrm U}},
-$$
+```
 
-$$
+```math
 UO_t=\frac{100}{7}(4A_{7,t}+2A_{14,t}+A_{28,t}),
-$$
+```
 
-$$
+```math
 VI_t^{+}=\frac{\sum_{i=0}^{13}\lvert H_{t-i}-L_{t-i-1}\rvert}{\sum_{i=0}^{13}TR_{t-i}},\qquad
 VI_t^{-}=\frac{\sum_{i=0}^{13}\lvert L_{t-i}-H_{t-i-1}\rvert}{\sum_{i=0}^{13}TR_{t-i}}.
-$$
+```
 
 O Vortex requer preços anteriores reais para seus deslocamentos; não usa a convenção inicial do Ultimate.
 
@@ -576,50 +576,50 @@ O Vortex requer preços anteriores reais para seus deslocamentos; não usa a con
 
 ### Volume financeiro, ADL, razão de candles e Chaikin — 001, 002, 005, 024 e 025
 
-$$
+```math
 Volume24h_t=\sum_{i=0}^{23}W_{t-i},\qquad
 MFM_t=\frac{2C_t-H_t-L_t}{H_t-L_t},\qquad MFV_t=MFM_tV_t,
-$$
+```
 
-$$
+```math
 ADL_t=\sum_{j=0}^{t}MFV_j,\qquad
 CMF_t=\frac{\sum_{i=0}^{19}MFV_{t-i}}{\sum_{i=0}^{19}V_{t-i}},\qquad
 Chaikin_t=EMA_{3,t}(ADL)-EMA_{10,t}(ADL).
-$$
+```
 
 O volume financeiro usa o campo real em USDT, não $TP\times V$. A ADL tem âncora na primeira barra calculada; uma contribuição indefinida pode propagar na soma cumulativa. A razão de candles da ficha 005 é:
 
-$$
+```math
 R_t^{\mathrm{barras}}=\frac{\sum_{i=0}^{19}\mathbf{1}[C_{t-i}>O_{t-i}]}{\sum_{i=0}^{19}\mathbf{1}[C_{t-i}<O_{t-i}]}.
-$$
+```
 
 Dojis são excluídos das duas contagens. Não é a razão de ativos em alta/baixa de um universo.
 
 ### EOM, Force Index, MFI e Klinger — 039, 040, 053 e 062
 
-$$
+```math
 EOM_t^0=10\,000\frac{(HL2_t-HL2_{t-1})(H_t-L_t)}{V_t},\qquad
 EOM_t=SMA_{14,t}(EOM^0),\qquad EFI_t=EMA_{13,t}(\Delta C\,V).
-$$
+```
 
 Para MFI, seja $F_t=TP_tV_t$, $F_t^+=F_t\mathbf{1}[TP_t>TP_{t-1}]$ e $F_t^-=F_t\mathbf{1}[TP_t<TP_{t-1}]$:
 
-$$
+```math
 MFI_t=100-\frac{100}{1+\dfrac{\sum_{i=0}^{13}F_{t-i}^+}{\sum_{i=0}^{13}F_{t-i}^-}}.
-$$
+```
 
 A primeira comparação de TP é ausente e ambas as contribuições iniciais valem zero. Uma soma negativa nula com positiva maior que zero resulta em $100$; ambas nulas deixam MFI indefinido.
 
 No Klinger, a direção $T_t$ é $+1$ se $H_t+L_t+C_t$ superar o valor anterior e $-1$ caso contrário; empates e a semente inicial são negativos. Seja $dm_t=H_t-L_t$:
 
-$$
+```math
 cm_0=dm_0,\qquad cm_t=\begin{cases}cm_{t-1}+dm_t,&T_t=T_{t-1},\\dm_{t-1}+dm_t,&T_t\ne T_{t-1},\end{cases}
-$$
+```
 
-$$
+```math
 VF_t=2V_t\left(\frac{dm_t}{cm_t}-1\right)T_t\times100,\qquad
 KO_t=EMA_{34,t}(VF)-EMA_{55,t}(VF),\qquad S_t^{\mathrm{KO}}=EMA_{13,t}(KO).
-$$
+```
 
 Se $cm_t=0$, o código usa $dm_t/cm_t=1$ nessa expressão, produzindo $VF_t=0$. Não há força senoidal ou série independente inventada.
 
@@ -627,21 +627,21 @@ Se $cm_t=0$, o código usa $dm_t/cm_t=1$ nessa expressão, produzindo $VF_t=0$. 
 
 Com $\Delta C_0=0$:
 
-$$
+```math
 NV_t=\operatorname{sgn}(\Delta C_t)V_t,\qquad
 OBV_t=\sum_{j=0}^{t}NV_j,\qquad
 PVT_t=\sum_{j=1}^{t}V_j\left(\frac{C_j}{C_{j-1}}-1\right).
-$$
+```
 
 OBV e PVT começam em zero. NVI e PVI começam em $1\,000$:
 
-$$
+```math
 NVI_t=NVI_{t-1}\begin{cases}C_t/C_{t-1},&V_t<V_{t-1},\\1,&\text{caso contrário},\end{cases}
-$$
+```
 
-$$
+```math
 PVI_t=PVI_{t-1}\begin{cases}C_t/C_{t-1},&V_t>V_{t-1},\\1,&\text{caso contrário}.\end{cases}
-$$
+```
 
 A ficha 119 mostra $V_t$ e $SMA_{20,t}(V)$, com cor por $C_t-O_t$. A cor não identifica o agressor dos negócios.
 
@@ -649,15 +649,15 @@ A ficha 119 mostra $V_t$ e $SMA_{20,t}(V)$, com cor por $C_t-O_t$. A cor não id
 
 Para uma âncora $a$:
 
-$$
+```math
 VWAP_t^{(a)}=\frac{\sum_{j=a}^{t}TP_jV_j}{\sum_{j=a}^{t}V_j}.
-$$
+```
 
 Na ficha 080, $a=0$. Na 122, a âncora reinicia deterministicamente a cada $72$ barras:
 
-$$
+```math
 a(t)=72\left\lfloor\frac{t}{72}\right\rfloor.
-$$
+```
 
 São aproximações por preço típico de candles. O VWAP exato dos negócios exigiria valores financeiros e quantidades desses negócios; não se atribui essa exatidão ao produto $TP\times V$.
 
@@ -665,10 +665,10 @@ São aproximações por preço típico de candles. O VWAP exato dos negócios ex
 
 A implementação compara cada índice $t$ com os índices anteriores separados por $24$ barras, usando no máximo cinco observações:
 
-$$
+```math
 \mathcal H_t=\{t-24k:k\in\{1,\ldots,5\},\ t-24k\geq0\},\qquad
 RV_t=\frac{V_t}{\dfrac{1}{\#\mathcal H_t}\sum_{j\in\mathcal H_t}V_j},\quad t\geq24.
-$$
+```
 
 Como a janela é contínua e horária, isso compara a mesma hora UTC. Antes de $t=24$, o valor fica ausente. Usa até cinco dias anteriores, sem exigir cinco quando ainda não existem.
 
@@ -676,7 +676,7 @@ Como a janela é contínua e horária, isso compara a mesma hora UTC. Antes de $
 
 Para cada minuto $m$, sejam $o_m,c_m,v_m$ sua abertura, fechamento e volume. A polaridade do delta é recursiva, com semente positiva:
 
-$$
+```math
 \epsilon_m=\begin{cases}
 +1,&c_m>o_m,\\
 -1,&c_m<o_m,\\
@@ -684,43 +684,43 @@ $$
 -1,&c_m=o_m\ \text{e}\ c_m<c_{m-1},\\
 \epsilon_{m-1},&c_m=o_m=c_{m-1}.
 \end{cases}
-$$
+```
 
 No primeiro doji sem fechamento anterior, mantém-se a semente. Essa classificação continua entre horas e dias; apenas o acumulador do CVD reinicia diariamente. Para Up/Down, a regra é diferente:
 
-$$
+```math
 \eta_m=\begin{cases}
 +1,&c_m>o_m\ \text{ou}\ (c_m=o_m\ \text{e}\ c_m\geq c_{m-1}),\\
 -1,&\text{caso contrário}.
 \end{cases}
-$$
+```
 
 Um primeiro doji sem fechamento anterior é classificado como alta. Para os $60$ minutos da hora $t$:
 
-$$
+```math
 Up_t=\sum_{m\in t}v_m\mathbf{1}[\eta_m=+1],\qquad
 Down_t=\sum_{m\in t}v_m\mathbf{1}[\eta_m=-1],\qquad Up_t+Down_t=V_t.
-$$
+```
 
 O gráfico desenha Down com sinal negativo apenas para separar as barras. Defina o percurso do delta, na ordem temporal dos minutos, por:
 
-$$
+```math
 D_{t,0}=0,\qquad D_{t,k}=\sum_{m=1}^{k}\epsilon_m v_m,\quad k=1,\ldots,60.
-$$
+```
 
 Os OHLC do delta horário são:
 
-$$
+```math
 O_t^\Delta=0,\quad H_t^\Delta=\max_{0\leq k\leq60}D_{t,k},\quad
 L_t^\Delta=\min_{0\leq k\leq60}D_{t,k},\quad C_t^\Delta=D_{t,60}.
-$$
+```
 
 Se $A_t$ é o CVD acumulado antes da hora, reiniciado em zero no primeiro bloco disponível de cada dia UTC:
 
-$$
+```math
 (O_t^{CVD},H_t^{CVD},L_t^{CVD},C_t^{CVD})
 =(A_t,A_t+H_t^\Delta,A_t+L_t^\Delta,A_t+C_t^\Delta).
-$$
+```
 
 Na hora seguinte do mesmo dia, $A_{t+1}=C_t^{CVD}$. O cálculo exige $60$ minutos consecutivos e confere o volume contra o candle horário com tolerância absoluta de $10^{-4}$ BTC. Horas sem cobertura ficam ausentes. A divisão Up/Down e o delta podem discordar por causa das duas regras de doji; em geral não se deve substituir $C_t^\Delta$ por $Up_t-Down_t$. Nenhum desses cálculos identifica agressores por negócio.
 
@@ -730,22 +730,22 @@ Na hora seguinte do mesmo dia, $A_{t+1}=C_t^{CVD}$. O cálculo exige $60$ minuto
 
 Para o universo $\mathcal U=\{BTCUSDT,ETHUSDT,BNBUSDT,SOLUSDT,XRPUSDT\}$, sejam $C_{a,t}$ o fechamento e $W_{a,t}$ o volume financeiro em USDT de cada par:
 
-$$
+```math
 A_t=\sum_{a\in\mathcal U}\mathbf{1}[C_{a,t}>C_{a,t-1}],\qquad
 D_t=\sum_{a\in\mathcal U}\mathbf{1}[C_{a,t}<C_{a,t-1}],
-$$
+```
 
-$$
+```math
 AD_t^{\mathrm{linha}}=\sum_{j=1}^{t}(A_j-D_j),\qquad
 AD_t^{\text{razão}}=\frac{A_t}{D_t},
-$$
+```
 
-$$
+```math
 CVI_t=\sum_{j=1}^{t}\left(
 \sum_{a\in\mathcal U}W_{a,j}\mathbf{1}[C_{a,j}>C_{a,j-1}]
 -\sum_{a\in\mathcal U}W_{a,j}\mathbf{1}[C_{a,j}<C_{a,j-1}]
 \right).
-$$
+```
 
 A primeira comparação é ausente; as linhas cumulativas começam em zero. Ativos estáveis não entram em alta nem baixa. Se $D_t=0$, a razão fica ausente. Não se somam volumes-base de moedas distintas.
 
@@ -753,23 +753,23 @@ A primeira comparação é ausente; as linhas cumulativas começam em zero. Ativ
 
 Para duas séries alinhadas numa janela de $p$ valores, a correlação de Pearson é:
 
-$$
+```math
 \rho_p(x,y)=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}
 {\sqrt{\sum_i(x_i-\bar x)^2\sum_i(y_i-\bar y)^2}}.
-$$
+```
 
 A ficha 033 usa $p=30$ e retornos percentuais horários de BTC e ETH. Variância nula torna a correlação indefinida. RCI é Pearson entre postos dos preços e ordem temporal, com postos médios nos empates:
 
-$$
+```math
 RCI_{p,t}=100\rho_p\left(\operatorname{rank}(C_{t-p+1:t}),\ (0,\ldots,p-1)\right).
-$$
+```
 
 A ficha 086 usa $p=14$ e a ribbon 088 usa $9$, $26$ e $52$. A fórmula simplificada de Spearman baseada em diferenças de postos sem correção não deve substituir esta definição quando houver empates.
 
-$$
+```math
 TrendStrength_t=\rho_{20}(C,\text{índice temporal}),\qquad
 Performance_t=100\left(\frac{C_t}{C_0}-1\right).
-$$
+```
 
 Trend Strength não é o TSI de dupla suavização. Performance é a variação do ativo desde a âncora, sem posições ou custos de uma estratégia.
 
@@ -777,16 +777,16 @@ Trend Strength não é o TSI de dupla suavização. Performance é a variação 
 
 Para cada mês UTC completo e sem horas ausentes:
 
-$$
+```math
 r_{y,m}=100\left(\frac{C_{\text{última hora},y,m}}{O_{\mathrm{primeira\ hora},y,m}}-1\right).
-$$
+```
 
 Se $N_m$ é a quantidade de meses válidos de mesmo número no calendário:
 
-$$
+```math
 \bar r_m=\frac{1}{N_m}\sum_y r_{y,m},\qquad
 s_m=\sqrt{\frac{1}{N_m-1}\sum_y(r_{y,m}-\bar r_m)^2},\quad N_m>1.
-$$
+```
 
 Exigem-se $24\times\operatorname{diasNoMes}(y,m)$ barras consecutivas e início à meia-noite do primeiro dia. Mês atual, agosto de 2017 parcial e meses com lacunas são excluídos. Com uma só observação, o desvio amostral é ausente. As contagens e amostras são preservadas; a média não é uma previsão.
 
@@ -794,20 +794,20 @@ Exigem-se $24\times\operatorname{diasNoMes}(y,m)$ barras consecutivas e início 
 
 A fração iluminada $f_t$ e o ângulo eclíptico de fase vêm de efemérides geocêntricas Astronomy Engine 2.1.19, no horário UTC da abertura real do candle:
 
-$$
+```math
 I_t=100f_t,\qquad
 \theta_{\mathrm{nova}}=0^\circ,\quad\theta_{\mathrm{crescente}}=90^\circ,\quad
 \theta_{\mathrm{cheia}}=180^\circ,\quad\theta_{\mathrm{minguante}}=270^\circ.
-$$
+```
 
 O percentual iluminado é o fornecido pela biblioteca, não uma onda periódica estimada a partir dos candles. O ângulo de fase não deve ser confundido com o ângulo de iluminação.
 
 Para Open Interest, seja $\mathcal O_t$ o conjunto de observações de futuros realmente obtidas dentro da hora $t$:
 
-$$
+```math
 u_t^\star=\max_{u\in\mathcal O_t}u,\qquad
 OI_t=OI(u_t^\star).
-$$
+```
 
 Se não houver observação na hora, $OI_t$ fica ausente; não se faz interpolação nem preenchimento para a frente. O dado pertence ao BTCUSDT perpétuo USD-M, com quantidade na unidade original de `sum_open_interest` e valor nocional USDT separado. Não se calcula OI Spot a partir de candles.
 
@@ -817,22 +817,22 @@ Price Target depende de consenso externo de analistas, com publicação e horizo
 
 Se $\mathcal D_t$ contém as barras do dia UTC atual já observadas até $t$:
 
-$$
+```math
 TWAP_t=\frac{1}{\#\mathcal D_t}\sum_{j\in\mathcal D_t}OHLC4_j.
-$$
+```
 
 Para o dia anterior completo, com máxima $H_{d-1}$, mínima $L_{d-1}$ e fechamento $C_{d-1}$:
 
-$$
+```math
 P_d=\frac{H_{d-1}+L_{d-1}+C_{d-1}}{3},\qquad
 R1_d=2P_d-L_{d-1},\qquad S1_d=2P_d-H_{d-1}.
-$$
+```
 
 A projeção em formação usa somente dados do dia atual já conhecidos:
 
-$$
+```math
 \widetilde P_t=\frac{\max_{j\in\mathcal D_t}H_j+\min_{j\in\mathcal D_t}L_j+C_t}{3}.
-$$
+```
 
 Ela pode mudar durante o dia e não é o pivô definitivo de um dia futuro.
 
@@ -842,17 +842,17 @@ Ela pode mudar durante o dia e não é o pivô definitivo de um dia futuro.
 
 Um pivô de máxima no índice $j$, com $a$ barras à esquerda e $b$ à direita, só fica disponível em $j+b$:
 
-$$
+```math
 H_j=\max_{j-a\leq i\leq j+b}H_i\quad\Longrightarrow\quad
 PH_{j+b}=H_j.
-$$
+```
 
 Para a mínima, substituem-se máxima e $H$ por mínima e $L$. Empates são aceitos. A ficha 077 usa $a=b=3$; a 125 usa $a=b=2$. Os arquivos separam `pivot_index` e `confirmation_index`.
 
-$$
+```math
 Gap_t^{\mathrm{alta}}:\ L_t>H_{t-1},\qquad
 Gap_t^{\mathrm{baixa}}:\ H_t<L_{t-1}.
-$$
+```
 
 As zonas são $[H_{t-1},L_t]$ e $[H_t,L_{t-1}]$, respectivamente. Isso é falta de sobreposição de preços, não falta de dados.
 
@@ -862,27 +862,27 @@ A ficha 021 é uma representação de OHLC reais com pavios largos, não outra f
 
 Sejam $A=(i_A,P_A)$, $B=(i_B,P_B)$ e $C=(i_C,P_C)$ as últimas três âncoras alternadas de pivôs 3/3 confirmados, selecionadas para o exemplo:
 
-$$
+```math
 Ext_r=P_C+r(P_B-P_A),\quad r\in\{1,1{,}272,1{,}618\},
-$$
+```
 
-$$
+```math
 Ret_r=P_C-r(P_C-P_B),\quad r\in\{0{,}382,0{,}5,0{,}618\}.
-$$
+```
 
 No pitchfork, o ponto médio de BC e a inclinação comum são:
 
-$$
+```math
 M=\left(\frac{i_B+i_C}{2},\frac{P_B+P_C}{2}\right),\qquad
 \beta=\frac{M_y-P_A}{M_x-i_A},\qquad
 L_t^{(Q)}=P_Q+\beta(t-i_Q),\quad Q\in\{A,B,C\}.
-$$
+```
 
 As três linhas e os níveis de Fibonacci começam após confirmar C. A trendline usa os dois últimos fundos confirmados $A,B$:
 
-$$
+```math
 L_t=P_A+\frac{P_B-P_A}{i_B-i_A}(t-i_A),
-$$
+```
 
 com desenho a partir da confirmação de B. Seleção de âncoras e filtros são independentes dos built-ins; não se usam os níveis antes de sua disponibilidade.
 
@@ -890,23 +890,23 @@ com desenho a partir da confirmação de B. Seleção de âncoras e filtros são
 
 No dia UTC anterior completo, cada candle de um minuto atribui todo seu volume ao seu preço típico. Com $24$ faixas uniformes de bordas $e_0,\ldots,e_{24}$:
 
-$$
+```math
 e_k=L_d+\frac{k}{24}(H_d-L_d),\qquad
 v_k=\sum_{m\in d}v_m\mathbf{1}[TP_m\in\mathcal B_k].
-$$
+```
 
 As faixas são fechadas à esquerda e abertas à direita, exceto a última, que inclui o extremo superior. O POC usa a primeira faixa de maior volume em caso de empate:
 
-$$
+```math
 k^\star=\operatorname*{arg\,max}_k v_k,\qquad
 POC=\frac{e_{k^\star}+e_{k^\star+1}}{2}.
-$$
+```
 
 A área começa no POC e expande uma faixa contígua por vez, escolhendo o lado de maior volume adjacente; empate favorece a esquerda. Para limites finais $a,b$:
 
-$$
+```math
 \sum_{k=a}^{b}v_k\geq0{,}70\sum_{k=0}^{23}v_k,\qquad VAL=e_a,\qquad VAH=e_{b+1}.
-$$
+```
 
 São referências aproximadas baseadas em candles, não distribuição dos negócios por preço.
 
@@ -914,25 +914,25 @@ São referências aproximadas baseadas em candles, não distribuição dos negó
 
 As fichas 093 e 095 usam blocos UTC de $8$ e $24$ horas, respectivamente. Calculam $P=($H+L+C$)/3$ do bloco anterior completo e só confirmam ausência de toque ao fim do bloco seguinte completo:
 
-$$
+```math
 \nexists\,t\ \text{no bloco observado tal que}\ L_t\leq P\leq H_t.
-$$
+```
 
 A ficha 093 também desenha o pivô do bloco anterior. Nas divergências, $q<j$ são dois pivôs consecutivos do mesmo tipo, com $5\leq j-q\leq60$, ambos detectados por janelas 5/5:
 
-$$
+```math
 \operatorname{Bearish}:\ H_j>H_q\ \land\ Osc_j<Osc_q,\qquad
 \operatorname{Bullish}:\ L_j<L_q\ \land\ Osc_j>Osc_q.
-$$
+```
 
 A ficha 098 usa RSI14. A Knoxville 094 usa Momentum20 e exige adicionalmente $\max_{q\leq i\leq j}RSI_{21,i}\geq70$ na divergência de baixa ou $\min_{q\leq i\leq j}RSI_{21,i}\leq30$ na de alta. O evento só fica disponível em $j+5$.
 
 Na adaptação Reversal 096:
 
-$$
+```math
 Alta_t=\operatorname{crossUp}_t(MACD,0)\land\%K_t<20,\qquad
 Baixa_t=\operatorname{crossDown}_t(MACD,0)\land\%K_t>80.
-$$
+```
 
 Usa MACD12/26 e estocástico 14/3, sem cruzamento MACD/sinal e sem obrigação de ocorrer evento na janela.
 
@@ -940,9 +940,9 @@ Usa MACD12/26 e estocástico 14/3, sem cruzamento MACD/sinal e sem obrigação d
 
 O detector parte de pivôs 3/3 confirmados. Um pivô do mesmo lado substitui o anterior apenas se for mais extremo. Um pivô oposto é aceito quando:
 
-$$
+```math
 \left\lvert\frac{P_{\mathrm{novo}}}{P_{\text{último}}}-1\right\rvert\geq0{,}02.
-$$
+```
 
 A linha une os extremos selecionados e é retrospectiva; sua última perna pode mudar. A confirmação dos extremos permanece registrada separadamente.
 
@@ -950,15 +950,15 @@ A linha une os extremos selecionados e é retrospectiva; sua última perna pode 
 
 ### Chande Kroll e Chandelier — 026 e 028
 
-$$
+```math
 CK_t^{\mathrm{long}}=\max_{0\leq i<9}(HH_{10,t-i}-ATR_{10,t-i}),\qquad
 CK_t^{\mathrm{short}}=\min_{0\leq i<9}(LL_{10,t-i}+ATR_{10,t-i}),
-$$
+```
 
-$$
+```math
 Chandelier_t^{\mathrm{long}}=HH_{22,t}-3ATR_{22,t},\qquad
 Chandelier_t^{\mathrm{short}}=LL_{22,t}+3ATR_{22,t}.
-$$
+```
 
 São níveis brutos de acompanhamento. Não incorporam posição, tamanho de ordem ou preenchimento.
 
@@ -966,9 +966,9 @@ São níveis brutos de acompanhamento. Não incorporam posição, tamanho de ord
 
 A semente é comprada: $SAR_0=L_0$, $EP_0=H_0$ e $a_0=0{,}02$. O candidato é:
 
-$$
+```math
 \widetilde{SAR}_t=SAR_{t-1}+a_{t-1}(EP_{t-1}-SAR_{t-1}).
-$$
+```
 
 Se o estado anterior é comprado, limita-se o candidato pelo mínimo de $L_{t-1}$ e $L_{\max(0,t-2)}$; se vendido, pelo máximo de $H_{t-1}$ e $H_{\max(0,t-2)}$. Seja $q_t$ o candidato limitado. Há reversão se $L_t<q_t$ no comprado ou $H_t>q_t$ no vendido. Na reversão, $SAR_t=EP_{t-1}$, redefine-se EP para o extremo atual do novo lado e $a_t=0{,}02$.
 
@@ -978,24 +978,24 @@ Sem reversão, $SAR_t=q_t$. Um novo extremo favorável atualiza EP e $a_t=\min(0
 
 As bandas básicas usam $ATR10$ e multiplicador $3$:
 
-$$
+```math
 U_t^0=HL2_t+3ATR_{10,t},\qquad L_t^0=HL2_t-3ATR_{10,t}.
-$$
+```
 
 Na primeira ATR válida, $t=9$, as bandas finais recebem as básicas e o estado é vendedor, $z_9=-1$. Depois:
 
-$$
+```math
 U_t=\begin{cases}\min(U_t^0,U_{t-1}),&C_{t-1}\leq U_{t-1},\\U_t^0,&C_{t-1}>U_{t-1},\end{cases}
-$$
+```
 
-$$
+```math
 D_t=\begin{cases}\max(L_t^0,D_{t-1}),&C_{t-1}\geq D_{t-1},\\L_t^0,&C_{t-1}<D_{t-1},\end{cases}
-$$
+```
 
-$$
+```math
 z_t=\begin{cases}+1,&z_{t-1}=-1\ \text{e}\ C_t>U_t,\\-1,&z_{t-1}=+1\ \text{e}\ C_t<D_t,\\z_{t-1},&\text{caso contrário},\end{cases}
 \qquad ST_t=\begin{cases}D_t,&z_t=+1,\\U_t,&z_t=-1.\end{cases}
-$$
+```
 
 Aqui $D_t$ é a banda inferior final, distinta da mínima do candle. A linha fica ausente antes da primeira ATR válida; o estado auxiliar interno anterior a ela não constitui sinal utilizável.
 
@@ -1003,9 +1003,9 @@ Aqui $D_t$ é a banda inferior final, distinta da mínima do candle. A linha fic
 
 Usa-se $a_t=2ATR_{20,t}$. Em $t=19$, o estado começa comprado, os extremos de fechamento são $M_{19}=m_{19}=C_{19}$ e $S_{19}=C_{19}-a_{19}$. Atualizam-se $M_t=\max(M_{t-1},C_t)$ e $m_t=\min(m_{t-1},C_t)$:
 
-$$
+```math
 q_t=\begin{cases}\max(S_{t-1},M_t-a_t),&\text{estado anterior comprado},\\\min(S_{t-1},m_t+a_t),&\text{estado anterior vendido}.\end{cases}
-$$
+```
 
 O novo estado é comprado se $C_t\geq q_t$. Se não mudar, $S_t=q_t$; se mudar, reinicializam-se os dois extremos em $C_t$ e o stop fica $C_t-a_t$ no comprado ou $C_t+a_t$ no vendido. É uma recorrência de estado, não uma simples banda.
 
@@ -1013,13 +1013,13 @@ O novo estado é comprado se $C_t\geq q_t$. Se não mudar, $S_t=q_t$; se mudar, 
 
 Para cada média $m_{k,t}$, o voto é $v_{k,t}=\operatorname{sgn}(C_t-m_{k,t})$. São $14$ médias: SMA/EMA nos períodos $10$, $20$, $30$, $50$, $100$ e $200$, HMA9 e VWMA20. O voto Ichimoku usa linhas calculadas sem deslocamento:
 
-$$
+```math
 v_{I,t}=\begin{cases}+1,&C_t>T_t>K_t>S_{A,t}>S_{B,t},\\-1,&C_t<T_t<K_t<S_{A,t}<S_{B,t},\\0,&\text{caso contrário, com linhas válidas},\end{cases}
-$$
+```
 
-$$
+```math
 Rating_t^{\mathrm{MAs}}=\frac{\sum_{k=1}^{14}v_{k,t}+v_{I,t}}{15}.
-$$
+```
 
 O resultado exige os $15$ votos válidos; não se divide apenas pela quantidade disponível. A ficha marca os limiares $-0{,}5$, $-0{,}1$, $0{,}1$ e $0{,}5$. Não há grupo de $11$ osciladores nem rating All de $26$ componentes neste estudo.
 
@@ -1173,9 +1173,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Volume24h=\sum_{j=3976}^{3999}W_j\approx 1323131192{,}8914392.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1193,15 +1193,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Um candle com H=110, L=100, C=108 e V=1.000 acrescenta 600 à ADL.
 
-$$
+```math
 \frac{2\times108-110-100}{110-100}\times1000=600.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 ADL=30898{,}52319838+\frac{2\times59721{,}61-60534{,}01-59609{,}55}{60534{,}01-59609{,}55}\times1152{,}19416\approx 30025{,}65940977.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1219,15 +1219,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Com 70 ativos em alta e 30 em baixa, acrescenta 40 à linha.
 
-$$
+```math
 70-30=40.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 AD=(-60)+0-5\approx (-65).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1245,15 +1245,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Sessenta ativos em alta e vinte em baixa produzem razão 3.
 
-$$
+```math
 60/20=3.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 ADratio=0/5\approx 0.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1271,15 +1271,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Em nove candles, seis de alta e três de baixa resultam em razão 2.
 
-$$
+```math
 6/3=2.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 R=9/11\approx 0{,}81818182.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1297,17 +1297,17 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Amplitudes diárias de 100, 120 e 80 dão ADR de 100 unidades.
 
-$$
+```math
 (100+120+80)/3=100.
-$$
+```
 
 A conta didática usa três dias; o gráfico histórico usa cinco dias completos anteriores.
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 ADR_5=\frac{2652{,}54+4861{,}17+5866+2901{,}48+4217{,}12}{5}\approx 4099{,}662.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1325,15 +1325,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** ATR=500 USDT e multiplicador 2 correspondem a uma distância ilustrativa de 1.000 USDT.
 
-$$
+```math
 500\times2=1000.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 ATR_{14}=\frac{13\times642{,}1339151+924{,}46}{14}\approx 662{,}30006402.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1353,9 +1353,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 ALMA_{20}=\frac{424185{,}6917309}{7{,}04749777}\approx 60189{,}54610958.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1375,13 +1375,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Aroon^+=100(25-25)/25\approx 0.
-$$
+```
 
-$$
+```math
 Aroon^-=100(25-5)/25\approx 80.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1400,15 +1400,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Up=90 e Down=20 geram oscilador 70, favorecendo a leitura de altas recentes.
 
-$$
+```math
 90-20=70.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 AroonOsc=0-80\approx (-80).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1426,25 +1426,25 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Um impulso de 100 a 120 e correção a 110 permite projetar 110+1,618×20=142,36.
 
-$$
+```math
 110+1{,}618(120-100)=142{,}36.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
 Âncoras do gráfico (índice do extremo, confirmação, preço): $3979, 3982, 60763{,}39$; $3985, 3988, 61682{,}01$; $3994, 3997, 59390{,}86$.
 
-$$
+```math
 L_{1}=59390{,}86+1(61682{,}01-60763{,}39)\approx 60309{,}48.
-$$
+```
 
-$$
+```math
 L_{1{,}272}=59390{,}86+1{,}272(61682{,}01-60763{,}39)\approx 60559{,}34464.
-$$
+```
 
-$$
+```math
 L_{1{,}618}=59390{,}86+1{,}618(61682{,}01-60763{,}39)\approx 60877{,}18716.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1464,25 +1464,25 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Na alta de 100 a 120, retração de 50% fica em 110; de 61,8%, em 107,64.
 
-$$
+```math
 120-0{,}5(120-100)=110,\quad120-0{,}618(120-100)=107{,}64.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
 Âncoras do gráfico (índice do extremo, confirmação, preço): $3979, 3982, 60763{,}39$; $3985, 3988, 61682{,}01$; $3994, 3997, 59390{,}86$.
 
-$$
+```math
 L_{0{,}382}=59390{,}86-0{,}382(59390{,}86-61682{,}01)\approx 60266{,}0793.
-$$
+```
 
-$$
+```math
 L_{0{,}5}=59390{,}86-0{,}5(59390{,}86-61682{,}01)\approx 60536{,}435.
-$$
+```
 
-$$
+```math
 L_{0{,}618}=59390{,}86-0{,}618(59390{,}86-61682{,}01)\approx 60806{,}7907.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1504,21 +1504,21 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 POC=(61264{,}56666667+61440{,}28)/2\approx 61352{,}42333333.
-$$
+```
 
-$$
+```math
 VAL=e_{0}\approx 60386.
-$$
+```
 
-$$
+```math
 VAH=e_{15}\approx 63021{,}7.
-$$
+```
 
-$$
+```math
 \frac{\sum_{k=0}^{14}v_k}{\sum_{k=0}^{23}v_k}=\frac{19749{,}32007}{27493{,}88421}\approx0{,}71831684\geq0{,}70.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1544,21 +1544,21 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 Âncoras do gráfico (índice do extremo, confirmação, preço): $3979, 3982, 60763{,}39$; $3985, 3988, 61682{,}01$; $3994, 3997, 59390{,}86$.
 
-$$
+```math
 \beta=\frac{60536{,}435-60763{,}39}{3989{,}5-3979}\approx(-21{,}6147619).
-$$
+```
 
-$$
+```math
 L_{1,3999}=60763{,}39+(-21{,}6147619)(3999-3979)\approx 60331{,}0947619.
-$$
+```
 
-$$
+```math
 L_{2,3999}=61682{,}01+(-21{,}6147619)(3999-3985)\approx 61379{,}40333333.
-$$
+```
 
-$$
+```math
 L_{3,3999}=59390{,}86+(-21{,}6147619)(3999-3994)\approx 59282{,}78619048.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1582,13 +1582,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 Âncoras do gráfico (índice do extremo, confirmação, preço): $3987, 3990, 59455{,}31$; $3994, 3997, 59390{,}86$.
 
-$$
+```math
 \beta=\frac{59390{,}86-59455{,}31}{3994-3987}\approx(-9{,}20714286).
-$$
+```
 
-$$
+```math
 L_{1,3999}=59455{,}31+(-9{,}20714286)(3999-3987)\approx 59344{,}82428571.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1608,17 +1608,17 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 DI^+=100\times113{,}390413/662{,}30006402\approx 17{,}1207009.
-$$
+```
 
-$$
+```math
 DI^-=100\times183{,}21164032/662{,}30006402\approx 27{,}66293562.
-$$
+```
 
-$$
+```math
 ADX=(13\times19{,}59851365+23{,}54037221)/14\approx 19{,}88007498.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1638,9 +1638,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 AO=60192{,}509-61105{,}26588235\approx (-912{,}75688235).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1658,15 +1658,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** O=100, C=108, H=110 e L=90 produzem BOP=0,4.
 
-$$
+```math
 (108-100)/(110-90)=0{,}4.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 BOP=\frac{0{,}68244003+0{,}12726661+(-0{,}55751268)+0{,}60490281+(-0{,}77806503)}{5}\approx 0{,}01580635.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1684,19 +1684,19 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Média 100 e desvio 3 dão bandas em 94 e 106. A largura cresce quando a dispersão aumenta.
 
-$$
+```math
 100\pm2\times3\quad\Longrightarrow\quad94\ \text{e}\ 106.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 BB^+=60548{,}5065+2\times515{,}86020107\approx 61580{,}22690214.
-$$
+```
 
-$$
+```math
 BB^-=60548{,}5065-2\times515{,}86020107\approx 59516{,}78609786.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1716,15 +1716,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Bandas 90 e 110 com preço 105 geram %B=0,75.
 
-$$
+```math
 (105-90)/(110-90)=0{,}75.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 \%B=(59721{,}61-59516{,}78609786)/(61580{,}22690214-59516{,}78609786)\approx 0{,}09926328.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1744,9 +1744,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 (O,H,L,C)=(60440{,}9,60534{,}01,59609{,}55,59721{,}61),\quad |C-O|=719{,}29,\quad H-L=924{,}46.
-$$
+```
 
 É o candle de índice $3999$, apresentado com largura visual maior nos pavios. Não existe uma banda estatística adicional a calcular.
 Esta ficha não publica uma série escalar na seção “Valores do exemplo”; o desenvolvimento usa os candles, eventos ou detalhes estruturados disponíveis.
@@ -1761,9 +1761,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 BBTrend=100\frac{\lvert59516{,}78609786-59551{,}42038888\rvert-\lvert61580{,}22690214-62607{,}01561112\rvert}{60548{,}5065}\approx (-1{,}63861088).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1783,13 +1783,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 CCI_{14}=\frac{59955{,}05666667-60249{,}8997619}{0{,}015\times210{,}57170068}\approx (-93{,}34685661).
-$$
+```
 
-$$
+```math
 CCI_{6}=\frac{59955{,}05666667-60126{,}23055556}{0{,}015\times185{,}43722222}\approx (-61{,}53884563).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1810,9 +1810,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 CMF=332{,}09707107/17319{,}95432\approx 0{,}01917425.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1832,9 +1832,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Chaikin=30399{,}27581238-30373{,}85903171\approx 25{,}41678067.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1854,13 +1854,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 CK_{long}=\max(61085{,}77243477,61096{,}91419129,61105{,}89177217,61094{,}25959495,60497{,}68163545,60160{,}88047191,60137{,}28442472,60130{,}08498225,60020{,}45648402)\approx 61105{,}89177217.
-$$
+```
 
-$$
+```math
 CK_{short}=\min(60051{,}54756523,60040{,}40580871,60031{,}42822783,59978{,}61040505,60013{,}17836455,59998{,}53952809,60022{,}13557528,60029{,}33501775,60057{,}93351598)\approx 59978{,}61040505.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1879,15 +1879,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Altas somadas de 15 e baixas de 5 produzem CMO=50.
 
-$$
+```math
 100(15-5)/(15+5)=50.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 CMO=100(1677{,}07-3046{,}3)/(1677{,}07+3046{,}3)\approx (-28{,}98841293).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1905,19 +1905,19 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Máxima de 110, ATR=2 e fator 3 geram referência em 104.
 
-$$
+```math
 110-3\times2=104.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 CE_{long}=61770{,}01-3\times659{,}56818757\approx 59791{,}30543729.
-$$
+```
 
-$$
+```math
 CE_{short}=59390{,}86+3\times659{,}56818757\approx 61369{,}56456271.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1938,9 +1938,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 ChopZone=(60705{,}68048343-60765{,}32111879)/662{,}30006402\approx (-0{,}09005078).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1960,9 +1960,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 CHOP=100\log_{10}(8995{,}35/1729{,}14)/\log_{10}14\approx 62{,}48760054.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -1982,9 +1982,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 CCI_{20}=\frac{59955{,}05666667-60557{,}6405}{0{,}015\times432{,}40765}\approx (-92{,}90366522).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2004,9 +2004,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Coppock=(-157{,}64862188)/55\approx (-2{,}86633858).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2026,9 +2026,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 \rho_{30}=31{,}37153327/32{,}81916063\approx 0{,}95589079.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2046,19 +2046,19 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Deltas de +20, -5 e +10 somam CVD=25 após a âncora.
 
-$$
+```math
 20-5+10=25.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 CVD_C=(-1199{,}07746)+(-63{,}09894)\approx (-1262{,}1764).
-$$
+```
 
-$$
+```math
 (O,H,L,C)_{3999}=((-1199{,}07746),(-1199{,}07746),(-1414{,}03335),(-1262{,}1764)).
-$$
+```
 
 O fechamento é a soma das contribuições de um minuto. Máxima e mínima são os extremos do percurso acumulado, incluindo a abertura; não são extremos do preço de BTC.
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
@@ -2077,15 +2077,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Volume dos ativos em alta de 10 milhões e dos em baixa de 7 milhões acrescenta 3 milhões.
 
-$$
+```math
 10\,000\,000-7\,000\,000=3\,000\,000.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 CVI=(-8898940557{,}0908165)+0-139530509{,}5408009\approx (-9038471066{,}63161659).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2105,9 +2105,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 DPO=60379{,}66-60548{,}5065\approx (-168{,}8465).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2125,19 +2125,19 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Máxima dos últimos 20 candles em 110 e mínima em 90 formam canal com centro 100.
 
-$$
+```math
 (110+90)/2=100.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 DC^+=\max_{3979\leq j\leq3998}H_j\approx 61770{,}01.
-$$
+```
 
-$$
+```math
 DC^-=\min_{3979\leq j\leq3998}L_j\approx 59390{,}86.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2158,9 +2158,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 DEMA=2\times60518{,}76810567-60938{,}28437371\approx 60099{,}25183762.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2180,9 +2180,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 EOM_{14}=\frac{(-6053527{,}4754162)}{14}\approx (-432394{,}81967259).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2200,15 +2200,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Alta de 2 unidades com volume 1.000 gera força bruta +2.000.
 
-$$
+```math
 2\times1000=2000.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 EFI_{13}=0{,}14285714\times (-827724{,}7626024)+0{,}85714286\times (-26148{,}07351786)\approx (-140659{,}02910136).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2226,19 +2226,19 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Média 100 com envelope de 2% produz linhas em 98 e 102.
 
-$$
+```math
 100(1\pm0{,}02)\quad\Longrightarrow\quad98\ \text{e}\ 102.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Env^+=60548{,}5065\times1{,}02\approx 61759{,}47663.
-$$
+```
 
-$$
+```math
 Env^-=60548{,}5065\times0{,}98\approx 59337{,}53637.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2257,19 +2257,19 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Máxima 110, mínima 90 e fechamento 106 geram %K bruto=80.
 
-$$
+```math
 100(106-90)/(110-90)=80.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 \%K=\frac{27{,}2238832+45{,}79097833+19{,}12800583}{3}\approx 30{,}71428912.
-$$
+```
 
-$$
+```math
 \%D=\frac{110{,}99871688}{3}\approx 36{,}99957229.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2288,17 +2288,17 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Com EMA anterior 100, preço 110 e alfa 0,2, a nova média fica em 102.
 
-$$
+```math
 0{,}2\times110+0{,}8\times100=102.
-$$
+```
 
 O alfa didático é 0,2; a EMA20 histórica usa alfa 2/21.
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 EMA_{20}=0{,}0952381\times 59721{,}61+0{,}9047619\times 60602{,}67948521\approx 60518{,}76810567.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2318,13 +2318,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Fisher=0{,}5\ln\frac{1+0{,}01328714}{1-0{,}01328714}+0{,}5\times(-0{,}20475128)\approx (-0{,}08908772).
-$$
+```
 
-$$
+```math
 Sinal=F_{3998}=(-0{,}20475128)\approx (-0{,}20475128).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2343,19 +2343,19 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** EMA=100, H=105 e L=98 dão Bull Power=5 e Bear Power=-2.
 
-$$
+```math
 105-100=5,\qquad98-100=-2.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Bull=60534{,}01-60332{,}25329087\approx 201{,}75670913.
-$$
+```
 
-$$
+```math
 Bear=59609{,}55-60332{,}25329087\approx (-722{,}70329087).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2374,15 +2374,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Se a máxima anterior é 100 e a mínima seguinte é 103, existe uma faixa sem sobreposição entre 100 e 103.
 
-$$
+```math
 103>100,\qquad\text{amplitude do gap}=103-100=3.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 N_{gaps}=\sum_{j=1}^{3999}\mathbf1[L_j>H_{j-1}\lor H_j<L_{j-1}]=1.
-$$
+```
 
 A janela gráfica contém 0 eventos. A inexistência de evento é preservada, sem criar um gap ilustrativo nos candles reais.
 Esta ficha não publica uma série escalar na seção “Valores do exemplo”; o desenvolvimento usa os candles, eventos ou detalhes estruturados disponíveis.
@@ -2395,17 +2395,17 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Desvio diário de 2% resulta em cerca de 38,2% ao multiplicar por raiz de 365, em convenção cripto diária.
 
-$$
+```math
 2\%\sqrt{365}\approx38{,}21\%.
-$$
+```
 
 O exemplo didático usa retornos diários; o histórico usa retornos horários e anualização por raiz de 8.760.
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 HV=100\sqrt{8760}\times0{,}00963269\approx 90{,}15699749.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2423,17 +2423,17 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Uma HMA de 16 usa uma combinação de WMA de 8 e 16, suavizada por WMA de 4.
 
-$$
+```math
 \lfloor16/2\rfloor=8,\qquad\lfloor\sqrt{16}\rfloor=4.
-$$
+```
 
 O exemplo didático usa HMA16; a configuração histórica é HMA20.
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 HMA_{20}=600323{,}9017316/10\approx 60032{,}39017316.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2453,9 +2453,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 CRSI=(30{,}29301344+34{,}78298737+5)/3\approx 23{,}35866694.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2473,15 +2473,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Máxima 110, mínima 90 e fechamento 106 resultam em %R=-20.
 
-$$
+```math
 -100(110-106)/(110-90)=-20.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 \%R=-100(61120-59721{,}61)/(61120-59390{,}86)\approx (-80{,}87199417).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2501,9 +2501,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 KAMA=60425{,}56643454+0{,}05654226(59721{,}61-60425{,}56643454)\approx 60385{,}76314452.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2521,19 +2521,19 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** EMA=100, ATR=2 e fator 2 produzem canal entre 96 e 104.
 
-$$
+```math
 100\pm2\times2\quad\Longrightarrow\quad96\ \text{e}\ 104.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 KC^+=60518{,}76810567+2\times662{,}30006402\approx 61843{,}36823371.
-$$
+```
 
-$$
+```math
 KC^-=60518{,}76810567-2\times662{,}30006402\approx 59194{,}16797762.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2554,17 +2554,17 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 VF=2\times1152{,}19416(924{,}46/1627{,}73-1)\times(-1)\times100\approx 99562{,}40738982.
-$$
+```
 
-$$
+```math
 KO=27770{,}40315427-19684{,}34272672\approx 8086{,}06042755.
-$$
+```
 
-$$
+```math
 Sinal=0{,}14285714\times 8086{,}06042755+0{,}85714286\times 9433{,}43922235\approx 9240{,}95653738.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2585,13 +2585,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 KST=(-1{,}12957741)+(-4{,}48970954)+(-8{,}81597207)+(-5{,}82634274)\approx (-20{,}26160176).
-$$
+```
 
-$$
+```math
 Sinal=\frac{(-147{,}74311579)}{9}\approx (-16{,}41590175).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2610,15 +2610,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Bandas 106 e 94 com média 100 produzem BBW=12%.
 
-$$
+```math
 100(106-94)/100=12\%.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 BBW=100(61580{,}22690214-59516{,}78609786)/60548{,}5065\approx 3{,}40791363.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2638,9 +2638,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 LSMA_{25}=61916{,}13966154+(-91{,}59083846)\times24\approx 59717{,}95953846.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2660,17 +2660,17 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Reg_{0}=53005{,}25708329+1{,}91686485\times3999+0\times1411{,}29997684\approx 60670{,}79962534.
-$$
+```
 
-$$
+```math
 Reg_{2}=53005{,}25708329+1{,}91686485\times3999+2\times1411{,}29997684\approx 63493{,}39957903.
-$$
+```
 
-$$
+```math
 Reg_{-2}=53005{,}25708329+1{,}91686485\times3999+-2\times1411{,}29997684\approx 57848{,}19967166.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2692,9 +2692,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Mass=\sum_{j=3975}^{3999}EMA_{9,j}(H-L)/EMA_{9,j}(EMA_9(H-L))\approx 24{,}60237523.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2714,9 +2714,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 MD=60671{,}45710704+\frac{59721{,}61-60671{,}45710704}{14(59721{,}61/60671{,}45710704)^4}\approx 60599{,}19055385.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2736,21 +2736,21 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Mediana=(60428{,}415+60486{,}51)/2\approx 60457{,}4625.
-$$
+```
 
-$$
+```math
 Med^+=60457{,}4625+2\times662{,}30006402\approx 61782{,}06262804.
-$$
+```
 
-$$
+```math
 Med^-=60457{,}4625-2\times662{,}30006402\approx 59132{,}86237196.
-$$
+```
 
-$$
+```math
 EMA_{mediana}=0{,}0952381\times 60457{,}4625+0{,}9047619\times 61056{,}75496845\approx 60999{,}67949527.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2771,15 +2771,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Preço atual 110 e preço de dez barras atrás 100 geram momentum +10.
 
-$$
+```math
 110-100=10.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Momentum_{10}=59721{,}61-60628{,}99\approx (-907{,}38).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2799,9 +2799,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 MFI=100-100/(1+229141828{,}97433129/602930216{,}5400995)\approx 27{,}53870055.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2821,9 +2821,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Iluminacao=100\times0{,}99813854\approx 99{,}81385384.
-$$
+```
 
 Ângulo eclíptico da fase na abertura: $180{,}05776148^\circ$. Eventos na janela: 2. São efemérides registradas, não uma periodicidade inferida de preços.
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
@@ -2844,13 +2844,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 SMA_{9}=\frac{541551{,}18}{9}\approx 60172{,}35333333.
-$$
+```
 
-$$
+```math
 SMA_{21}=\frac{1272227{,}9}{21}\approx 60582{,}28095238.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2871,21 +2871,21 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 SMA_{5}=\frac{301085{,}53}{5}\approx 60217{,}106.
-$$
+```
 
-$$
+```math
 SMA_{10}=\frac{602027{,}41}{10}\approx 60202{,}741.
-$$
+```
 
-$$
+```math
 SMA_{20}=\frac{1210970{,}13}{20}\approx 60548{,}5065.
-$$
+```
 
-$$
+```math
 SMA_{40}=\frac{2444293{,}62}{40}\approx 61107{,}3405.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2910,9 +2910,9 @@ A referência didática menciona candles de 15 minutos; o exemplo histórico agr
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 (O,H,L,C)_{dia}=(61270{,}92,61682{,}01,59390{,}86,59721{,}61).
-$$
+```
 
 O dia atual contém 16 barras observadas e é parcial. A caixa acompanha os dados até $t=3999$.
 Esta ficha não publica uma série escalar na seção “Valores do exemplo”; o desenvolvimento usa os candles, eventos ou detalhes estruturados disponíveis.
@@ -2927,17 +2927,17 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 MACD=60301{,}88707341-60626{,}17832109\approx (-324{,}29124769).
-$$
+```
 
-$$
+```math
 Hist=(-324{,}29124769)-(-278{,}0193584)\approx (-46{,}27188929).
-$$
+```
 
-$$
+```math
 Sinal=0{,}2\times (-324{,}29124769)+0{,}8\times (-266{,}45138608)\approx (-278{,}0193584).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2957,15 +2957,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Preços 100 e 110 com volumes 1 e 3 geram VWMA=107,5.
 
-$$
+```math
 (100\times1+110\times3)/(1+3)=107{,}5.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 VWMA=1046334166{,}0948745/17319{,}95432\approx 60412{,}06268579.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -2985,13 +2985,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 TRIX=100(61092{,}87892485/61135{,}90611729-1)\approx (-0{,}07037958).
-$$
+```
 
-$$
+```math
 Sinal=0{,}2\times (-0{,}07037958)+0{,}8\times (-0{,}04159437)\approx (-0{,}04735141).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3010,19 +3010,19 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Índice 1.000 e retorno de +2% em candle de volume menor resultam em NVI=1.020.
 
-$$
+```math
 1000(1+0{,}02)=1020.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 V_{3999}=1152{,}19416,\quad V_{3998}=1083{,}72991.
-$$
+```
 
-$$
+```math
 NVI=1185{,}9638276\times1\approx 1185{,}9638276.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3040,15 +3040,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Fechamento maior que o anterior com volume 500 gera contribuição positiva de 500.
 
-$$
+```math
 (+1)\times500=500.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 NetVolume=\operatorname{sgn}(59721{,}61-60440)\times1152{,}19416\approx (-1152{,}19416).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3068,21 +3068,21 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Tenkan=(60687{,}53+59390{,}86)/2\approx 60039{,}195.
-$$
+```
 
-$$
+```math
 Kijun=(64603{,}12+59390{,}86)/2\approx 61996{,}99.
-$$
+```
 
-$$
+```math
 SpanA=(60039{,}195+61996{,}99)/2\approx 61018{,}0925.
-$$
+```
 
-$$
+```math
 SpanB=(64603{,}12+59390{,}86)/2\approx 61996{,}99.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3103,15 +3103,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Volume 1.000 em alta e 700 em baixa produzem saldo acumulado +300.
 
-$$
+```math
 1000-700=300.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 OBV=(-91411{,}30421)+\operatorname{sgn}((-718{,}39))\times1152{,}19416\approx (-92563{,}49837).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3131,9 +3131,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 OI_{3999}=97289{,}23,\qquad Valor_{USDT}=5879891894{,}33000946.
-$$
+```
 
 Última observação efetiva dentro da hora escolhida: **2026-11-24T15:00:00+00:00**. Quantidade de futuros na unidade original Binance; o valor nocional é campo externo separado, não uma multiplicação pelo preço Spot.
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
@@ -3152,19 +3152,19 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** EMAs de volume de 120 e 100 produzem PVO=20%.
 
-$$
+```math
 100(120-100)/100=20\%.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 PVO=100(999{,}26962036-1007{,}48524952)/1007{,}48524952\approx (-0{,}815459).
-$$
+```
 
-$$
+```math
 Sinal=0{,}2\times (-0{,}815459)+0{,}8\times (-6{,}16798579)\approx (-5{,}09748044).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3183,15 +3183,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Preço inicial 100 e atual 112 correspondem a desempenho de +12%.
 
-$$
+```math
 100(112/100-1)=12\%.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Performance=100(59721{,}61/61812-1)\approx (-3{,}38185142).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3213,13 +3213,13 @@ O texto didático menciona duas barras à direita; a ficha histórica 077 usa pi
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 j_{extremo}=3985,\quad j_{confirmacao}=3985+3=3988,\quad P=61682{,}01.
-$$
+```
 
-$$
+```math
 j_{extremo}=3994,\quad j_{confirmacao}=3994+3=3997,\quad P=59390{,}86.
-$$
+```
 
 Topo e fundo da tabela podem pertencer a candles de confirmação diferentes; não são preços simultâneos do último candle.
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
@@ -3239,23 +3239,23 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Na fórmula central tradicional, H=110, L=90 e C=100 dão P=(H+L+C)/3=100.
 
-$$
+```math
 (110+90+100)/3=100.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 P=(64603{,}12+60386+61270{,}93)/3\approx 62086{,}68333333.
-$$
+```
 
-$$
+```math
 R1=2\times62086{,}68333333-60386\approx 63787{,}36666667.
-$$
+```
 
-$$
+```math
 S1=2\times62086{,}68333333-64603{,}12\approx 59570{,}24666667.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3275,19 +3275,19 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Índice 1.000 e queda de 1% em candle de maior volume resultam em PVI=990.
 
-$$
+```math
 1000(1-0{,}01)=990.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 V_{3999}=1152{,}19416,\quad V_{3998}=1083{,}72991.
-$$
+```
 
-$$
+```math
 PVI=824{,}48017382\times0{,}988114\approx 814{,}68040029.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3305,15 +3305,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Negócios a 100 com volume 1 e a 110 com volume 3 dão VWAP exato de 107,5.
 
-$$
+```math
 (100\times1+110\times3)/(1+3)=107{,}5.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 VWAP=\frac{\sum_{j=0}^{3999}TP_jV_j}{\sum_{j=0}^{3999}V_j}=\frac{195181675185{,}57855225}{2730002{,}83783}\approx 71495{,}04479663.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3333,13 +3333,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 PMO=(2/20)\times10\times(-0{,}09532734)+(1-2/20)\times(-0{,}36314439)\approx (-0{,}42215729).
-$$
+```
 
-$$
+```math
 Sinal=0{,}18181818\times (-0{,}42215729)+0{,}81818182\times (-0{,}20180886)\approx (-0{,}24187221).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3358,19 +3358,19 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Média rápida 105 e lenta 100 produzem PPO=5%.
 
-$$
+```math
 100(105-100)/100=5\%.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 PPO=100(60301{,}88707341-60626{,}17832109)/60626{,}17832109\approx (-0{,}534903).
-$$
+```
 
-$$
+```math
 Sinal=0{,}2\times (-0{,}534903)+0{,}8\times (-0{,}43828221)\approx (-0{,}45760636).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3389,9 +3389,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Alvo médio 120 frente a preço de referência 100 representa expectativa publicada de +20%.
 
-$$
+```math
 100(120/100-1)=20\%.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
@@ -3406,15 +3406,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Retorno de 2% com volume 1.000 adiciona 20 à série.
 
-$$
+```math
 0{,}02\times1000=20.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 PVT=(-128{,}37267582)+1152{,}19416(59721{,}61/60440-1)\approx (-142{,}06765865).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3434,13 +3434,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 SpecialK=(-1{,}12957741)+(-4{,}48970954)+(-8{,}81597207)+(-5{,}82634274)+2{,}42603462+0{,}51653989+(-3{,}1520744)+(-21{,}69171301)+(-11{,}4385446)+(-34{,}79318132)+(-63{,}56365267)+(-87{,}35990569)\approx (-239{,}31809893).
-$$
+```
 
-$$
+```math
 Sinal=\frac{(-24101{,}44985799)}{100}\approx (-241{,}01449858).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3461,9 +3461,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 RCI_{14}=100\times(-46{,}5)/227{,}5\approx (-20{,}43956044).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3481,15 +3481,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Preço de 100 para 110 em dez barras gera ROC(10)=10%.
 
-$$
+```math
 100(110/100-1)=10\%.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 ROC_{10}=100(59721{,}61/60628{,}99-1)\approx (-1{,}49661078).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3509,17 +3509,17 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 RCI_{9}=100\times(-6)/60\approx (-10).
-$$
+```
 
-$$
+```math
 RCI_{26}=100\times(-1255{,}5)/1462{,}5\approx (-85{,}84615385).
-$$
+```
 
-$$
+```math
 RCI_{52}=100\times(-4384)/11713\approx (-37{,}42849825).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3539,15 +3539,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Ganho médio 2 e perda média 1 produzem RS=2 e RSI≈66,7.
 
-$$
+```math
 RS=2/1=2,\qquad RSI=100-100/(1+2)\approx66{,}6667.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 RSI_{14}=100-100/(1+127{,}13289719/197{,}74528874)\approx 39{,}13248186.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3567,13 +3567,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Vigor=(-17{,}08266667)/561{,}10866667\approx (-0{,}03044449).
-$$
+```
 
-$$
+```math
 Sinal=((-0{,}03044449)+2\times(-0{,}01298048)+2\times(-0{,}06979561)+(-0{,}15400912))/6\approx (-0{,}0583343).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3594,9 +3594,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 RVI=100\times166{,}36368771/(166{,}36368771+259{,}55261791)\approx 39{,}06018284.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3614,15 +3614,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Volume de 200 às 10h frente à média de 100 nesse horário dá razão 2.
 
-$$
+```math
 200/100=2.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 RV=1152{,}19416/(1751{,}89312+457{,}87684+1811{,}40397+5996{,}14161+1213{,}38723)\times5\approx 0{,}51296619.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3644,17 +3644,17 @@ A ilustração original menciona quatro horas; a configuração histórica desta
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 P=(60996+57381{,}45+59943{,}7)/3\approx59440{,}38333333,\quad t_{confirmacao}=3935.
-$$
+```
 
-$$
+```math
 \sum_{j=3928}^{3935}\mathbf1[L_j\leq 59440{,}38333333\leq H_j]=0.
-$$
+```
 
-$$
+```math
 P_{ultimo}=(61682{,}01+59455{,}31+60436{,}01)/3\approx 60524{,}44333333.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3674,9 +3674,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Momentum_{20}=59721{,}61-61257{,}77\approx (-1536{,}16).
-$$
+```
 
 Nenhuma divergência foi confirmada dentro da janela gráfica. A série do oscilador continua disponível; não se desloca um evento antigo para o exemplo recente.
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
@@ -3697,13 +3697,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 P=(71514{,}01+67568+68314)/3\approx69132{,}00333333,\quad t_{confirmacao}=3767.
-$$
+```
 
-$$
+```math
 \sum_{j=3744}^{3767}\mathbf1[L_j\leq 69132{,}00333333\leq H_j]=0.
-$$
+```
 
 Esta ficha não publica uma série escalar na seção “Valores do exemplo”; o desenvolvimento usa os candles, eventos ou detalhes estruturados disponíveis.
 
@@ -3717,9 +3717,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 MACD_{3998}=(-291{,}15179094),\quad MACD_{3999}=(-324{,}29124769),\quad \%K_{3999}=30{,}71428912.
-$$
+```
 
 Condições de alta e baixa no candle final: $0$ e $0$. Eventos na janela: 0.
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
@@ -3743,9 +3743,9 @@ A descrição original é semanal; o exemplo histórico usa projeção diária U
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 \widetilde P=(61682{,}01+59390{,}86+59721{,}61)/3\approx 60264{,}82666667.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3765,13 +3765,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 RSI_{14}=100-100/(1+127{,}13289719/197{,}74528874)\approx 39{,}13248186.
-$$
+```
 
-$$
+```math
 P_{3963}=61959{,}93>61669{,}99=P_{3948},\quad Osc_{3963}=59{,}00361514<60{,}3914827=Osc_{3948},\quad t_{confirmacao}=3963+5=3968.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3791,13 +3791,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 StochRSI_K=\frac{41{,}59925493+100+39{,}1468706}{3}\approx 60{,}24870851.
-$$
+```
 
-$$
+```math
 StochRSI_D=\frac{64{,}8683201+73{,}73756851+60{,}24870851}{3}\approx 66{,}28486571.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3818,13 +3818,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 \widetilde{SAR}_{3999}=60855{,}17655522+0{,}1(59390{,}86-60855{,}17655522)\approx60708{,}7448997.
-$$
+```
 
-$$
+```math
 SAR_{3999}=60708{,}7448997\approx 60708{,}7448997.
-$$
+```
 
 O candidato passa pelas restrições das duas barras anteriores e pela regra de reversão; os números acima preservam o estado da recorrência.
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
@@ -3845,13 +3845,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 \bar r_{nov}=(52{,}2351849+(-7{,}09504646)+(-16{,}23709051)+8{,}90357849+37{,}15355415+(-17{,}56076951))/6\approx 9{,}56656851.
-$$
+```
 
-$$
+```math
 s_{nov}=\sqrt{4261{,}42285741/(6-1)}\approx 29{,}19391326.
-$$
+```
 
 A ficha é mensal, não uma leitura do último candle. Contagens e estatísticas dos doze meses aparecem no quadro abaixo.
 
@@ -3879,15 +3879,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Fechamentos 100, 102 e 104 produzem SMA(3)=102.
 
-$$
+```math
 (100+102+104)/3=102.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 SMA_{20}=\frac{1210970{,}13}{20}\approx 60548{,}5065.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3907,13 +3907,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Ergodic=(-56{,}03513821)/298{,}55814626\approx (-0{,}18768585).
-$$
+```
 
-$$
+```math
 Sinal=0{,}33333333\times (-0{,}18768585)+0{,}66666667\times (-0{,}19908708)\approx (-0{,}19528667).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3934,9 +3934,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 ErgodicOsc=(-0{,}18768585)-(-0{,}19528667)\approx 0{,}00760082.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3954,17 +3954,17 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Com N=10, média anterior 100 e preço 110, a atualização usual produz 101.
 
-$$
+```math
 (9\times100+110)/10=101.
-$$
+```
 
 A conta didática usa período 10; o histórico usa RMA20.
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 RMA_{20}=(19\times60785{,}11736078+59721{,}61)/20\approx 60731{,}94199274.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -3984,13 +3984,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 SMI=200\times3{,}49065227/1481{,}24828827\approx 0{,}47131224.
-$$
+```
 
-$$
+```math
 Sinal=0{,}5\times 0{,}47131224+0{,}5\times (-2{,}25099054)\approx (-0{,}88983915).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -4011,13 +4011,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 U_{3999}=61500{,}33121515,\quad D_{3999}=58639{,}70230432,\quad z_{3999}=-1,\quad C_{3999}=59721{,}61.
-$$
+```
 
-$$
+```math
 Supertrend=U_{3999}\approx 61500{,}33121515.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -4039,9 +4039,9 @@ A referência original à pontuação geral não muda a configuração históric
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Rating_{MAs}=(0-14+0\times1)/15\approx (-0{,}93333333).
-$$
+```
 
 Votos por componente: SMA10: $-1$, EMA10: $-1$, SMA20: $-1$, EMA20: $-1$, SMA30: $-1$, EMA30: $-1$, SMA50: $-1$, EMA50: $-1$, SMA100: $-1$, EMA100: $-1$, SMA200: $-1$, EMA200: $-1$, HMA9: $-1$, VWMA20: $-1$, Ichimoku9/26/52: $0$.
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
@@ -4060,15 +4060,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Três intervalos iguais a 100, 110 e 120 geram referência temporal média de 110.
 
-$$
+```math
 (100+110+120)/3=110.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 TWAP=966378{,}1675/16\approx 60398{,}63546875.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -4088,9 +4088,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 h_{UTC}=15,\quad\mathbf1[7\leq h<15]=0,\quad\mathbf1[13\leq h<21]=1.
-$$
+```
 
 O candle final pertence somente ao recorte UTC 13–21. São recortes analíticos, sem calendário oficial de bolsas.
 Esta ficha não publica uma série escalar na seção “Valores do exemplo”; o desenvolvimento usa os candles, eventos ou detalhes estruturados disponíveis.
@@ -4105,9 +4105,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 TrendStrength=(-47777{,}825)/59491{,}90058993\approx (-0{,}80309798).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -4127,9 +4127,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 TEMA=3\times60518{,}76810567-3\times60938{,}28437371+61098{,}13485436\approx 59839{,}58605023.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -4149,13 +4149,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 TSI=100\times(-46{,}55634961)/291{,}23590365\approx (-15{,}98578645).
-$$
+```
 
-$$
+```math
 Sinal=0{,}25\times (-15{,}98578645)+0{,}75\times (-14{,}26690138)\approx (-14{,}69662265).
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -4174,15 +4174,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Recuos de 0%, -5% e -10% dão leitura quadrática de aproximadamente 6,45%, nessa janela ilustrativa.
 
-$$
+```math
 \sqrt{(0^2+(-5)^2+(-10)^2)/3}\approx6{,}4550\%.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Ulcer=\sqrt{106{,}68654255/14}\approx 2{,}76051939.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -4202,9 +4202,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 UO=100(4\times0{,}53056828+2\times0{,}49177964+0{,}49074937)/7\approx 51{,}37973943.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -4222,15 +4222,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Em uma hora, intrabarras podem somar 600 de volume positivo e 400 negativo.
 
-$$
+```math
 600+400=1000.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Volume=544{,}54761+607{,}64655\approx 1152{,}19416.
-$$
+```
 
 O segundo componente é exibido como negativo apenas no gráfico; a soma de conservação usa sua magnitude positiva.
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
@@ -4252,9 +4252,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Media_{visivel}=\frac{14992676{,}98}{240}\approx 62469{,}48741667.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -4274,13 +4274,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 ATR_{20}=659{,}87579848,\quad S_{3998}=61037{,}75351916,\quad M=62250{,}41,\quad m=59721{,}61.
-$$
+```
 
-$$
+```math
 VStop=\min(61037{,}75351916,61041{,}36159696)\approx 61037{,}75351916.
-$$
+```
 
 O valor final aplica a recorrência de extremos de fechamento e eventual reinicialização na mudança de estado.
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
@@ -4299,19 +4299,19 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Uma barra com 500 BTC significa essa quantidade negociada durante o intervalo.
 
-$$
+```math
 V=500\ \mathrm{BTC}.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Volume=1152{,}19416\approx 1152{,}19416.
-$$
+```
 
-$$
+```math
 SMA_{20}(V)=\frac{17319{,}95432}{20}\approx 865{,}997716.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -4330,21 +4330,21 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Compra agressora de 60 BTC e venda agressora de 40 BTC resultam em delta +20 BTC.
 
-$$
+```math
 60-40=20\ \mathrm{BTC}.
-$$
+```
 
 O exemplo didático usa agressão por negócio. O histórico estima delta por direção de candles de um minuto; os métodos não são equivalentes.
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 \Delta_C=544{,}54761-607{,}64655\approx (-63{,}09894).
-$$
+```
 
-$$
+```math
 (O,H,L,C)_{3999}=(0,0,(-214{,}95589),(-63{,}09894)).
-$$
+```
 
 O fechamento é a soma das contribuições de um minuto. Máxima e mínima são os extremos do percurso acumulado, incluindo a abertura; não são extremos do preço de BTC.
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
@@ -4365,13 +4365,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 VI^+=7534{,}31/8995{,}35\approx 0{,}8375783.
-$$
+```
 
-$$
+```math
 VI^-=10143{,}35/8995{,}35\approx 1{,}12762149.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -4394,9 +4394,9 @@ A descrição admite outras âncoras; o exemplo histórico reinicia a cada 72 ba
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 VWAP=\frac{\sum_{j=3960}^{3999}TP_jV_j}{\sum_{j=3960}^{3999}V_j}=\frac{2631543053{,}66682339}{42780{,}15891}\approx 61513{,}16686792.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -4414,15 +4414,15 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Exemplo didático do texto original.** Preços 100, 102 e 104, com pesos 1, 2 e 3, geram WMA≈102,67.
 
-$$
+```math
 (1\times100+2\times102+3\times104)/(1+2+3)\approx102{,}6667.
-$$
+```
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 WMA_{20}=12667408{,}54/210\approx 60320{,}99304762.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -4442,17 +4442,17 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 Alligator_{13}=((13-1)\times61110{,}00377539+60428{,}415)/13\approx 61057{,}57386959.
-$$
+```
 
-$$
+```math
 Alligator_{8}=((8-1)\times60736{,}77352696+59737{,}08)/8\approx 60611{,}81183609.
-$$
+```
 
-$$
+```math
 Alligator_{5}=((5-1)\times60275{,}83452088+60404{,}885)/5\approx 60301{,}6446167.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
@@ -4474,13 +4474,13 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 j_{extremo}=3989,\quad j_{confirmacao}=3989+2=3991,\quad P=60768{,}56.
-$$
+```
 
-$$
+```math
 j_{extremo}=3994,\quad j_{confirmacao}=3994+2=3996,\quad P=59390{,}86.
-$$
+```
 
 Topo e fundo da tabela podem pertencer a candles de confirmação diferentes; não são preços simultâneos do último candle.
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
@@ -4502,9 +4502,9 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 \left|59390{,}86/64603{,}12-1\right|\approx0{,}08068124\geq0{,}02.
-$$
+```
 
 Últimos extremos selecionados: $3974$ e $3994$, confirmados em $3977$ e $3997$. A conexão é retrospectiva e a perna mais recente pode mudar.
 Esta ficha não publica uma série escalar na seção “Valores do exemplo”; o desenvolvimento usa os candles, eventos ou detalhes estruturados disponíveis.
@@ -4519,17 +4519,17 @@ Fontes: [ficha do relatório](relatorio_127_indicadores_tradingview.md#indicador
 
 **Desenvolvimento do exemplo histórico.**
 
-$$
+```math
 DI^+=100\times113{,}390413/662{,}30006402\approx 17{,}1207009.
-$$
+```
 
-$$
+```math
 DI^-=100\times183{,}21164032/662{,}30006402\approx 27{,}66293562.
-$$
+```
 
-$$
+```math
 ADX=(13\times19{,}59851365+23{,}54037221)/14\approx 19{,}88007498.
-$$
+```
 
 **Valores publicados no exemplo, com maior precisão.** Cada linha usa a última observação válida de sua própria série dentro da janela.
 
