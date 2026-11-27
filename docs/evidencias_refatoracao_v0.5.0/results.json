@@ -1,0 +1,49 @@
+{
+  "mock_diagnostic": [
+    "MOCK_PRICE_TARGET:indicador_1"
+  ],
+  "mtf_table": "Timeframe\tTodos\tMédias\tOsciladores\tÚltimo fechamento UTC\n1h\t-0,603\t-0,9333\t-0,2727\t2026-11-24 15:59:59.999 UTC\n4h\t-0,5121\t-0,9333\t-0,0909\t2026-11-24 15:59:59.999 UTC\n1d\tIndisponível\tIndisponível\t0,00\t2026-11-23 23:59:59.999 UTC",
+  "quarterly_sessions": 2,
+  "summaries": [
+    {
+      "initial_cash": "1000",
+      "final_cash": "998.52220630878",
+      "final_position_qty": "0",
+      "final_position_value": "0",
+      "initial_equity": "1000",
+      "final_equity": "998.52220630878",
+      "total_fees": "1.99850465122",
+      "realized_pnl": "-1.47779369122",
+      "unrealized_pnl": "0",
+      "return_pct": "-0.147779369122",
+      "buy_fills": 1,
+      "sell_fills": 1,
+      "closed_trades": 1,
+      "win_rate_pct": "0",
+      "max_drawdown_pct": "0.20368572043759359681092067198123406141191494502333018061905131494778221976006887680027053042560328816191999394687763641"
+    },
+    {
+      "initial_cash": "1000",
+      "final_cash": "971.77128413881",
+      "final_position_qty": "0",
+      "final_position_value": "0",
+      "initial_equity": "1000",
+      "final_equity": "971.77128413881",
+      "total_fees": "1.97162881119",
+      "realized_pnl": "-28.22871586119",
+      "unrealized_pnl": "0",
+      "return_pct": "-2.822871586119",
+      "buy_fills": 1,
+      "sell_fills": 1,
+      "closed_trades": 1,
+      "win_rate_pct": "0",
+      "max_drawdown_pct": "2.822871586119"
+    }
+  ],
+  "pdf_exported": true,
+  "viewports": [
+    1440,
+    390
+  ],
+  "errors": []
+}

@@ -1,5 +1,7 @@
 # Cobertura dos 127 indicadores do TradingView no CandleLab
 
+Registro histórico da versão 0.3.0. As classificações e contagens abaixo refletem essa base. Consulte o [estado atual da expansão 0.5.0](expansao_v0.5.0.md), com análise independente, exportação e novos indicadores; as equivalências parciais de CVD/delta continuam explicitadas.
+
 **Data da análise:** 24 de novembro de 2026.
 
 **Referência:** [Relatório dos 127 indicadores do TradingView — edição Markdown com exemplos históricos](../relatorio_127_indicadores_tradingview/relatorio_127_indicadores_tradingview.md), sua [metodologia](../relatorio_127_indicadores_tradingview/metodologia_calculos.md), parâmetros e anexos numéricos completos. Foi considerada a revisão que inclui amplitude de cinco pares, efemérides lunares e Open Interest real de futuros.

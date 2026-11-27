@@ -1,0 +1,47 @@
+{
+  "version": "0.5.0",
+  "browser": "158.0.8127.88",
+  "annex_comparisons": 1200,
+  "studies": [
+    "SMA@1",
+    "BREADTH_LINE@1",
+    "BREADTH_RATIO@1",
+    "BREADTH_CVI@1",
+    "MOON_PHASES@1",
+    "OPEN_INTEREST@1",
+    "ANALYST_PRICE_TARGET@1",
+    "TECHNICAL_RATINGS@2"
+  ],
+  "external_diagnostics": [
+    "NO_VALID_VALUES:indicador_7"
+  ],
+  "export_pages": 12,
+  "geometry_run": "0a9deb84524441439a034807878793b3",
+  "viewports": [
+    1440,
+    390
+  ],
+  "pdf_view_exported": true,
+  "profile_summary": {
+    "initial_cash": "1000",
+    "final_cash": "975.20873063437138608775",
+    "final_position_qty": "0",
+    "final_position_value": "0",
+    "initial_equity": "1000",
+    "final_equity": "975.20873063437138608775",
+    "total_fees": "7.50257369910477616225",
+    "realized_pnl": "-24.79126936562861391225",
+    "unrealized_pnl": "0",
+    "return_pct": "-2.479126936562861391225",
+    "buy_fills": 4,
+    "sell_fills": 4,
+    "closed_trades": 4,
+    "win_rate_pct": "0",
+    "max_drawdown_pct": "2.479126936562861391225"
+  },
+  "intrabar_snapshot": "9aa070a1746054fcdf72839afe7e609d0c90be3658e6b624a8d01ed0ec943243",
+  "quarterly_sessions": 1,
+  "quarterly_liquidated": true,
+  "volume_ohlc_run": "3fd1710ff7ca428e9d50239421658165",
+  "errors": []
+}

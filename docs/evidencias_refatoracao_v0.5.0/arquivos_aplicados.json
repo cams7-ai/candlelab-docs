@@ -1,0 +1,122 @@
+[
+  {
+    "path": "candlelab-api/README.md",
+    "before": "9dd2c82de85a7aa9f26e8a04a9575846273ee537fc5613e900dd01eb4a1d85be",
+    "after": "85594ac670722c9dfc3ea54be24aa71172d0a25200c29fef3567ef3b72e75597"
+  },
+  {
+    "path": "candlelab-api/docs/manutencao_codigo.md",
+    "before": null,
+    "after": "3c3c2f231c10b94713924afbbd8dc55f4d5bb322af17696a12c96c0743168aee"
+  },
+  {
+    "path": "candlelab-api/candlelab/worker.py",
+    "before": "d9dd1c39ad340a03033889406b3b12e905139c7d4144d0f756e925dca2141b43",
+    "after": "3f368382c941c3fbbea0cb20a9188f51cce0b1430196d838eeb77daca83ec8b2"
+  },
+  {
+    "path": "candlelab-api/candlelab/api.py",
+    "before": "23e339f46400605a36a57acb4f85a80501ecda86e474e92a4ad37122fae1fa42",
+    "after": "ff7877bbb533cec3719d9cbac209d09b6264274da2386fb31f5636f8610d3375"
+  },
+  {
+    "path": "candlelab-api/candlelab/application/quarterly.py",
+    "before": null,
+    "after": "cbf940e4972a6426c824bbee776b5b1ea1d4bfdc22ad63e4f240b9ce26565077"
+  },
+  {
+    "path": "candlelab-api/candlelab/application/run_selection.py",
+    "before": null,
+    "after": "ce9b6c0d39ae85989795769a076adb077f1752513abbf43fb833d0bcff4cc93c"
+  },
+  {
+    "path": "candlelab-api/candlelab/application/analysis_sources.py",
+    "before": null,
+    "after": "b42cf75554da0397345ddbcd70ad4d0a946f47e05fdde787458b82c5de4e997d"
+  },
+  {
+    "path": "candlelab-api/candlelab/application/service.py",
+    "before": "5ecb506ac46255271ba57a89e488dc9ffee5c21f23fda57c468a38b862b2bd1b",
+    "after": "ec75d963887bcb19fde7763bfd4b9b75bbd856b801e7e72fa01510f15c5f414e"
+  },
+  {
+    "path": "candlelab-api/candlelab/domain/auxiliary_sources.py",
+    "before": null,
+    "after": "916249058c80fc4e47d69740fa3d103aa01a4476c4f76c316e344f19061cccde"
+  },
+  {
+    "path": "candlelab-api/candlelab/domain/run_policies.py",
+    "before": null,
+    "after": "36bf2ad3edfef5d426b4faa37a407ce3c42615cabd8f7237e01399231a22b5c2"
+  },
+  {
+    "path": "candlelab-api/candlelab/domain/quarterly.py",
+    "before": "4593bfe83684c14ee39bf39b6b7ecd1e09a317643d809bd5456a987ba49bd838",
+    "after": "dec0e394517e294e3fe516648486bea39a663b2cf4d2a911a24a187c754d2b78"
+  },
+  {
+    "path": "candlelab-web/README.md",
+    "before": "1807d37f64520ea2defb73e514cc40d9ccbd85f5d70546be6e36109044b4aa6e",
+    "after": "f5fc449a6782979cfb1534eca42bcede7c1544ad29b1a3430f79806e640a268b"
+  },
+  {
+    "path": "candlelab-web/docs/manutencao_codigo.md",
+    "before": null,
+    "after": "afeb76b683bcb9e4c90d6b9bd532d4448f4e044899396f9cde19a21e15de4117"
+  },
+  {
+    "path": "candlelab-web/src/datasetQueries.ts",
+    "before": null,
+    "after": "348f896aae5c5da32d569ea0f939f73586c30b7f41e7b2e5b86d3b8c0a309067"
+  },
+  {
+    "path": "candlelab-web/src/execution.ts",
+    "before": null,
+    "after": "7a2ace49317858f17cfdf92c49af6cf8729367dc3ed3ce24ca9ec14b5317ba25"
+  },
+  {
+    "path": "candlelab-web/src/analysis.ts",
+    "before": "b1a0add4ac2d8de45b937832fe87a7db96b4f1c0022420b99555421a61086b5c",
+    "after": "2de294dad16e800db7f8adff7f79dba308a45f41e80cbbf0da6110400b9309eb"
+  },
+  {
+    "path": "candlelab-web/src/api.ts",
+    "before": "7b29788114bfcf4d44edc7fb62e302c4061dd615d39970baf4374a8736dbde90",
+    "after": "e62da02d1aa6f59c581ff6277561e78522383973dbc47310a95de2930f124de1"
+  },
+  {
+    "path": "candlelab-web/src/reportScene.ts",
+    "before": "4d228d7e013d208825d503b5c99c15620090322f71c4f4786258e06a8bda86a5",
+    "after": "ec4895ebf7b26d0cd325635fbb43f9ac48ff8731c56dcd0664151af003882446"
+  },
+  {
+    "path": "candlelab-web/src/seasonality.ts",
+    "before": "f2dc1bb225cc0ef94ab995d6fb58c9f896f78bb109666d510d5f8a3bebad41d4",
+    "after": "84e29ab18d70bd6c47f41554f8e69b8bdcf7fd708aa4d890d3939eb464982478"
+  },
+  {
+    "path": "candlelab-web/src/components/NewRun.tsx",
+    "before": "deb99fa9a0c9470854d314031b62c738ed12a9c156f0662e94c00b9dc427216c",
+    "after": "827174f397773a3d9e58ea65d117c6d266ca7ee33c515397722b1dced7ecbe34"
+  },
+  {
+    "path": "candlelab-web/src/components/RatingsTimeframesTable.tsx",
+    "before": "5d8cc96a762daf55fd9abafe0946193d87a8c985eb2d9efd0b325677f4aba937",
+    "after": "7eb12346c47c7444fa2eb703123d38209d3477c2108f90a206f96fc80ca89485"
+  },
+  {
+    "path": "candlelab-web/src/components/ExecutionSettings.tsx",
+    "before": "e26052f51469ad707517bfe98726afc89e5cc74d8a6ea0efc85d48f578afba89",
+    "after": "726284ca5a064ea145b006c09e425a16ae663a8ad2e8fe29ba7a7e636dd7c348"
+  },
+  {
+    "path": "candlelab-web/src/components/DatasetSources.tsx",
+    "before": "5b10c164a10dcea61b873ea7676f2f2ba1d769086fbb4a6612c9a24c6a0facb2",
+    "after": "6574f492c6899aaa89ae0958b6d2c10c097afe81a06b5cef7ae411957f8b2e7b"
+  },
+  {
+    "path": "candlelab-web/src/test/refactoring.test.tsx",
+    "before": null,
+    "after": "00153591ef917553d84436ea119a79fc5cd871504316d0eecf7ff1d5750fc48d"
+  }
+]
