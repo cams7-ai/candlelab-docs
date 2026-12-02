@@ -1,4 +1,4 @@
-# Validação da entrega consolidada 0.5.0
+# Validação da entrega consolidada 0.4.0
 
 26/11/2026. Testes executados sobre a árvore preparada em `/tmp/candlelab-v050-consolidated`, antes da aplicação com conferência SHA-256.
 

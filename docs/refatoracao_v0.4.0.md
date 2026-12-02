@@ -1,6 +1,6 @@
-# Refatoração de manutenção — CandleLab 0.5.0
+# Refatoração de manutenção — CandleLab 0.4.0
 
-26/11/2026. Revisão da API e da web solicitada para reduzir duplicação, melhorar a legibilidade e facilitar a evolução do código. A versão permanece 0.5.0.
+26/11/2026. Revisão da API e da web solicitada para reduzir duplicação, melhorar a legibilidade e facilitar a evolução do código. A versão permanece 0.4.0.
 
 ## Alterações
 
@@ -42,6 +42,6 @@ Para novos fluxos, reutilize a resolução de configurações, a validação de 
 
 **1.603 testes gerais da API, 14 integrações e 301 testes web aprovados**, com dois HTTP web opt-in ignorados. Ruff, Prettier, TypeScript e builds conectado/demo aprovados. Os 24 arquivos aplicados foram conferidos por hash nos projetos reais.
 
-Resultados finais e evidências estão em [validação da refatoração](evidencias_refatoracao_v0.5.0/validacao.md), [comparação de compatibilidade](evidencias_refatoracao_v0.5.0/compatibility.json) e [navegador](evidencias_refatoracao_v0.5.0/results.json).
+Resultados finais e evidências estão em [validação da refatoração](evidencias_refatoracao_v0.4.0/validacao.md), [comparação de compatibilidade](evidencias_refatoracao_v0.4.0/compatibility.json) e [navegador](evidencias_refatoracao_v0.4.0/results.json).
 
 Sem dependências novas, migração de dados, limpeza de volumes Docker, commit ou deploy. Alterações anteriores dos repositórios foram preservadas; a aplicação usa preflight de hashes e backup.

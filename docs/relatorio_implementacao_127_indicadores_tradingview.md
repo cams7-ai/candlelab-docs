@@ -1,8 +1,10 @@
 # Cobertura dos 127 indicadores do TradingView no CandleLab
 
-Registro histórico da versão 0.3.0. As classificações e contagens abaixo refletem essa base. Consulte o [estado atual da expansão 0.5.0](expansao_v0.5.0.md), com análise independente, exportação e novos indicadores; as equivalências parciais de CVD/delta continuam explicitadas.
+Registro histórico da versão 0.3.0. As classificações e contagens abaixo refletem essa base. Consulte o [estado atual da expansão 0.4.0](expansao_v0.4.0.md), com análise independente, exportação e novos indicadores; as equivalências parciais de CVD/delta continuam explicitadas.
 
 **Data da análise:** 24 de novembro de 2026.
+
+**Consulta dos códigos atuais (02/12/2026):** o [índice dos 127 indicadores](../relatorio_127_indicadores_tradingview/relatorio_127_indicadores_tradingview.md#indice) e cada ficha agora informam os IDs versionados cadastrados na aplicação 0.4.0, conferidos no catálogo local da API (137 registros). As fichas 021, 066 e 117 são visualizações web sem ID de cálculo. Consulte também o [mapa de cobertura](cobertura_v0.4.0.json). A matriz e as contagens deste documento continuam sendo o registro histórico da 0.3.0.
 
 **Referência:** [Relatório dos 127 indicadores do TradingView — edição Markdown com exemplos históricos](../relatorio_127_indicadores_tradingview/relatorio_127_indicadores_tradingview.md), sua [metodologia](../relatorio_127_indicadores_tradingview/metodologia_calculos.md), parâmetros e anexos numéricos completos. Foi considerada a revisão que inclui amplitude de cinco pares, efemérides lunares e Open Interest real de futuros.
 

@@ -15,22 +15,22 @@
     "after": "9bb4259d0616ec563acfd4194433eb21a24214a83e78d68ef9b346487e061699"
   },
   {
-    "path": "candlelab-api/docs/fechamento_pendencias_v0.5.0.md",
+    "path": "candlelab-api/docs/fechamento_pendencias_v0.4.0.md",
     "before": null,
     "after": "da21b8d2a02bc4a60ce256f3410c4f4f9c4de253f4dfce924122ab3cc123067f"
   },
   {
-    "path": "candlelab-api/docs/cobertura_v0.5.0.json",
+    "path": "candlelab-api/docs/cobertura_v0.4.0.json",
     "before": "345d00659f7d0f909ce45d0254ce194c59daad65354c6328f797bb6e0024fdf2",
     "after": "fa36d58f0e17bdaf2aee62c421c734a0ee6615de32b2b0fb0c1a7ef3425b8ba9"
   },
   {
-    "path": "candlelab-api/docs/entrega_consolidada_v0.5.0.md",
+    "path": "candlelab-api/docs/entrega_consolidada_v0.4.0.md",
     "before": "57124babf00429df2afca0062bbd67954655a89d6361258dd04b4983642904e4",
     "after": "a7925bca388793fb64020b51ddd066b4cdc4c1558dacbca89e913a4bb6ef1920"
   },
   {
-    "path": "candlelab-api/docs/expansao_v0.5.0.md",
+    "path": "candlelab-api/docs/expansao_v0.4.0.md",
     "before": "6cdb7aad59eb310e8aabd47247171861ab5a820d9ad6765ecb1e66aac4c8c0ca",
     "after": "9b7c398505bc080d892dffa15f60b202aa14dfed041fa0230e09c28cdd88678f"
   },
@@ -85,17 +85,17 @@
     "after": "1807d37f64520ea2defb73e514cc40d9ccbd85f5d70546be6e36109044b4aa6e"
   },
   {
-    "path": "candlelab-web/docs/fechamento_pendencias_v0.5.0.md",
+    "path": "candlelab-web/docs/fechamento_pendencias_v0.4.0.md",
     "before": null,
     "after": "da21b8d2a02bc4a60ce256f3410c4f4f9c4de253f4dfce924122ab3cc123067f"
   },
   {
-    "path": "candlelab-web/docs/entrega_consolidada_v0.5.0.md",
+    "path": "candlelab-web/docs/entrega_consolidada_v0.4.0.md",
     "before": "57124babf00429df2afca0062bbd67954655a89d6361258dd04b4983642904e4",
     "after": "a7925bca388793fb64020b51ddd066b4cdc4c1558dacbca89e913a4bb6ef1920"
   },
   {
-    "path": "candlelab-web/docs/expansao_v0.5.0.md",
+    "path": "candlelab-web/docs/expansao_v0.4.0.md",
     "before": "f76ecaaf3df77a4ceacad8333c700f1e590dee69eecdfb82ea9d1fca5ae86f7d",
     "after": "6d9e3482753036f5a97bb6464e937bdb2a278bc7c15411f422a2d91326ed8c84"
   },

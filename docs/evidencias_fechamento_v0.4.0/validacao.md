@@ -1,4 +1,4 @@
-# Validação do fechamento 0.5.0
+# Validação do fechamento 0.4.0
 
 26/11/2026. Alterações preparadas em `/tmp/candlelab-v050-remaining`, aplicadas em API/web com backup em `/tmp/candlelab-v050-remaining-backup` e conferência dos hashes finais.
 

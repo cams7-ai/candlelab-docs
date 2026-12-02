@@ -1,10 +1,10 @@
-# Entrega consolidada — CandleLab 0.5.0
+# Entrega consolidada — CandleLab 0.4.0
 
 Atualização: **26/11/2026**. Escopo: código local de `candlelab-api` e `candlelab-web`, comparado às **127 fichas de indicadores e 23 fichas de estratégias** dos relatórios. Esta entrega substitui as listas de pendências técnicas das etapas anteriores, que ficam como histórico. Não inclui commit ou deploy.
 
 ## Fechamento complementar
 
-Veja o [fechamento das pendências](fechamento_pendencias_v0.5.0.md): mock identificado, tabela Ratings MTF, recortes auxiliares automáticos e MongoDB original validado. Evidências e contagens abaixo da entrega inicial permanecem históricas quando indicadas.
+Veja o [fechamento das pendências](fechamento_pendencias_v0.4.0.md): mock identificado, tabela Ratings MTF, recortes auxiliares automáticos e MongoDB original validado. Evidências e contagens abaixo da entrega inicial permanecem históricas quando indicadas.
 
 ## Resultado e contagem correta
 
@@ -235,14 +235,14 @@ Todas têm executor; as condições são as adaptações locais do relatório. C
 - Capturas inspecionadas em larguras **1440 e 390**, sem overflow; PDF renderizado e inspecionado. Nenhum erro HTTP/JavaScript nessa validação.
 - MongoDB de teste isolado foi necessário porque a instância original respondia ao ping mas travava operações DDL. Os testes aprovados não demonstram a saúde operacional da instância original; ela não foi reiniciada ou alterada pelo agente.
 
-Artefatos: [validação](evidencias_entrega_v0.5.0/validacao.md), [compatibilidade](evidencias_entrega_v0.5.0/compatibility.json), [navegador](evidencias_entrega_v0.5.0/results.json), [desktop](evidencias_entrega_v0.5.0/consolidated-1440.png), [celular](evidencias_entrega_v0.5.0/consolidated-390.png), [PDF renderizado](evidencias_entrega_v0.5.0/chart-view-final.png) e [mapa estruturado de cobertura](cobertura_v0.5.0.json).
+Artefatos: [validação](evidencias_entrega_v0.4.0/validacao.md), [compatibilidade](evidencias_entrega_v0.4.0/compatibility.json), [navegador](evidencias_entrega_v0.4.0/results.json), [desktop](evidencias_entrega_v0.4.0/consolidated-1440.png), [celular](evidencias_entrega_v0.4.0/consolidated-390.png), [PDF renderizado](evidencias_entrega_v0.4.0/chart-view-final.png) e [mapa estruturado de cobertura](cobertura_v0.4.0.json).
 
 ## Instalação e arquitetura
 
-Mantida a versão **0.5.0** e o prefixo HTTP `/api/v1`. Nova dependência Python fixada: **astronomy-engine==2.1.19**, incluída nos locks. Não há nova dependência JS nem migração destrutiva. Para instalar em outros ambientes, sincronize as dependências do backend e reconstrua os serviços; o demo usa catálogo gerado da API.
+Mantida a versão **0.4.0** e o prefixo HTTP `/api/v1`. Nova dependência Python fixada: **astronomy-engine==2.1.19**, incluída nos locks. Não há nova dependência JS nem migração destrutiva. Para instalar em outros ambientes, sincronize as dependências do backend e reconstrua os serviços; o demo usa catálogo gerado da API.
 
 Módulos novos separados: `external_snapshots`, `external_registry`, `lunar`, `full_ratings`, `calendar_variants`, `execution_profile`, `order_composition` e `quarterly` na API; `DatasetSources`, `ExecutionSettings`, `reportScene`, `sceneIndex`, `gapRegions`, `periodBoxes`, `volumeCandles`, `SeasonalityBars` e `chartViewPdf` na web. Metadados e esquemas alimentam a interface, evitando formulários duplicados por estudo. Versões antigas continuam reproduzíveis.
 
-Documentação de uso nos projetos: [API](../../candlelab-api/docs/entrega_consolidada_v0.5.0.md) e [web](../../candlelab-web/docs/entrega_consolidada_v0.5.0.md).
+Documentação de uso nos projetos: [API](../../candlelab-api/docs/entrega_consolidada_v0.4.0.md) e [web](../../candlelab-web/docs/entrega_consolidada_v0.4.0.md).
 
 Fontes técnicas: [Astronomy Engine](https://github.com/cosinekitty/astronomy), [exemplo oficial de fases lunares](https://github.com/cosinekitty/astronomy/blob/master/demo/python/moonphase.py) e [condições públicas do Technical Ratings](https://www.tradingview.com/support/solutions/43000614331-technical-ratings/). A implementação usa convenções locais declaradas quando a especificação pública é incompleta.

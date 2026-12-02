@@ -52,141 +52,173 @@ Arquivos `.json.gz` e `.csv.gz` podem ser abertos por gzip/Python ou pelo script
 
 **Para análise por IA:** a referência a uma imagem não comprova leitura de seus pixels. Use os JSONs e CSV correspondentes para conferir os valores. Os campos`status`, `series`, `events` e`details` distinguem falta de dados, valores do indicador e confirmações temporais.
 
+## Códigos dos indicadores cadastrados no CandleLab
+
+**Cadastro conferido em 02/12/2026**, no código local da aplicação 0.4.0. A data e os dados históricos dos exemplos acima permanecem os do estudo original.
+
+O índice abaixo e o início de cada ficha informam os identificadores versionados do catálogo da aplicação, no formato `CÓDIGO@VERSÃO` (por exemplo, `SMA@1`). Esse é o valor de `id` retornado pelo endpoint `/indicators` sob o prefixo configurado da API. O número da ficha (`001` a `127`) identifica a posição neste relatório; o sufixo `@1` ou `@2` identifica a versão do contrato de cálculo, não o período do indicador nem a versão da aplicação.
+
+A conferência cruzou o [mapa de cobertura 0.4.0](../docs/cobertura_v0.4.0.json) com os **137 registros de cálculo** retornados por [`indicator_catalog()`](../../candlelab-api/candlelab/domain/indicators/runtime.py). Todos os códigos de cálculo citados no mapa existem nesse catálogo. Essa verificação consulta o código local, sem atestar o catálogo de uma implantação remota.
+
+As **127 fichas** não correspondem a 127 IDs distintos: há componentes compartilhados, versões e variantes adicionais. As fichas **021, 066 e 117** são visualizações da web e não possuem ID de cálculo na API; seus arquivos de implementação são vinculados nas respectivas fichas. Quando há mais de um código, as opções representam contratos distintos, cujas fontes, parâmetros e saídas devem ser consultados antes do uso.
+
+O cadastro não certifica equivalência integral com os indicadores proprietários do TradingView. Permanecem as adaptações e limites descritos no [fechamento 0.4.0](../docs/fechamento_pendencias_v0.4.0.md). Em particular, `ANALYST_PRICE_TARGET@1` aceita importação externa e um mock explicitamente fictício; o estudo original da ficha 083 continua sem consenso real de analistas.
+
+### Outros códigos presentes no catálogo da API
+
+Além dos códigos associados às fichas pelo mapa de cobertura, o catálogo contém os nove registros abaixo. São contratos adicionais ou anteriores; não representam novas fichas do relatório e não devem ser substituídos automaticamente pelas variantes de nome semelhante.
+
+| Código cadastrado | Nome no catálogo da API |
+|---|---|
+| `EMA@1` | Média exponencial |
+| `VOLATILITY@1` | ATR e ADX Wilder |
+| `MACD@1` | MACD 12/26/9 |
+| `DONCHIAN@1` | Canal de extremos anteriores |
+| `VOLUME_MEAN@1` | Média de volume anterior |
+| `VWAP@1` | VWAP diário UTC |
+| `TRUE_RANGE_MEAN@1` | Média simples do True Range |
+| `TAKER_VOLUME@1` | Volume agressor comprador/vendedor e delta |
+| `CVD@1` | Delta acumulado por agressor Binance |
+
+`CVD@1` usa delta por agressor Binance; a ficha 034 aponta para `CVD_INTRABAR@1`, baseado em intrabarras. A existência de ambos não torna suas fontes ou seus resultados intercambiáveis.
+
 <a id="indice"></a>
 ## Índice dos 127 indicadores
 
-| Nº | Indicador | Família | Natureza do exemplo novo |
-|---|---|---|---|
-| 001 | [24-hour volume](#indicador-001) | Volume | Cálculo sobre dados reais |
-| 002 | [Accumulation/distribution](#indicador-002) | Volume | Cálculo sobre dados reais |
-| 003 | [Advance-decline line](#indicador-003) | Amplitude de mercado | Universo real definido: 5 pares Binance Spot |
-| 004 | [Advance-decline ratio](#indicador-004) | Amplitude de mercado | Universo real definido: 5 pares Binance Spot |
-| 005 | [Advance-decline ratio (bars)](#indicador-005) | Momentum | Cálculo sobre dados reais |
-| 006 | [Amplitude média diária](#indicador-006) | Volatilidade | Cálculo sobre dados reais |
-| 007 | [Amplitude média verdadeira](#indicador-007) | Volatilidade | Cálculo sobre dados reais |
-| 008 | [Arnaud Legoux moving average](#indicador-008) | Médias | Cálculo sobre dados reais |
-| 009 | [Aroon](#indicador-009) | Tendência | Cálculo sobre dados reais |
-| 010 | [Aroon oscillator](#indicador-010) | Tendência | Cálculo sobre dados reais |
-| 011 | [Auto fib extension](#indicador-011) | Estrutura | Adaptação explícita sobre dados reais |
-| 012 | [Auto fib retracement](#indicador-012) | Estrutura | Adaptação explícita sobre dados reais |
-| 013 | [Auto key levels - BETA](#indicador-013) | Estrutura e volume | Aproximação sobre dados reais |
-| 014 | [Auto pitchfork](#indicador-014) | Estrutura | Adaptação explícita sobre dados reais |
-| 015 | [Auto trendlines - BETA](#indicador-015) | Estrutura | Adaptação explícita sobre dados reais |
-| 016 | [Average directional index](#indicador-016) | Tendência | Cálculo sobre dados reais |
-| 017 | [Awesome oscillator](#indicador-017) | Momentum | Cálculo sobre dados reais |
-| 018 | [Balance of power](#indicador-018) | Momentum | Cálculo sobre dados reais |
-| 019 | [Bandas de Bollinger](#indicador-019) | Volatilidade | Cálculo sobre dados reais |
-| 020 | [Bandas de Bollinger %B](#indicador-020) | Momentum e volatilidade | Cálculo sobre dados reais |
-| 021 | [Barras de Bollinger](#indicador-021) | Visualização | Cálculo sobre dados reais |
-| 022 | [BBTrend](#indicador-022) | Tendência | Cálculo sobre dados reais |
-| 023 | [CCI Woodies](#indicador-023) | Momentum | Aproximação sobre dados reais |
-| 024 | [Chaikin money flow](#indicador-024) | Volume | Cálculo sobre dados reais |
-| 025 | [Chaikin oscillator](#indicador-025) | Volume | Cálculo sobre dados reais |
-| 026 | [Chande Kroll stop](#indicador-026) | Saídas e risco | Aproximação sobre dados reais |
-| 027 | [Chande momentum oscillator](#indicador-027) | Momentum | Cálculo sobre dados reais |
-| 028 | [Chandelier exit](#indicador-028) | Saídas e risco | Aproximação sobre dados reais |
-| 029 | [Chop zone](#indicador-029) | Regime de mercado | Adaptação explícita sobre dados reais |
-| 030 | [Choppiness index](#indicador-030) | Regime de mercado | Cálculo sobre dados reais |
-| 031 | [Commodity channel index](#indicador-031) | Momentum | Cálculo sobre dados reais |
-| 032 | [Coppock curve](#indicador-032) | Momentum | Cálculo sobre dados reais |
-| 033 | [Correlation coefficient](#indicador-033) | Relação entre séries | Cálculo sobre dados reais |
-| 034 | [Cumulative volume delta](#indicador-034) | Fluxo | Cálculo sobre dados reais |
-| 035 | [Cumulative volume index](#indicador-035) | Amplitude de mercado | Universo real definido: 5 pares Binance Spot |
-| 036 | [Detrended price oscillator](#indicador-036) | Ciclos | Cálculo sobre dados reais |
-| 037 | [Donchian channels](#indicador-037) | Estrutura e tendência | Cálculo sobre dados reais |
-| 038 | [Double exponential moving average](#indicador-038) | Médias | Cálculo sobre dados reais |
-| 039 | [Ease of movement](#indicador-039) | Volume | Cálculo sobre dados reais |
-| 040 | [Elder's force index](#indicador-040) | Volume | Cálculo sobre dados reais |
-| 041 | [Envelope](#indicador-041) | Volatilidade e tendência | Cálculo sobre dados reais |
-| 042 | [Estocástico](#indicador-042) | Momentum | Cálculo sobre dados reais |
-| 043 | [Exponential moving average](#indicador-043) | Médias | Cálculo sobre dados reais |
-| 044 | [Fisher transform](#indicador-044) | Momentum | Cálculo sobre dados reais |
-| 045 | [Força Altista Baixista](#indicador-045) | Momentum | Cálculo sobre dados reais |
-| 046 | [Gaps](#indicador-046) | Estrutura | Cálculo sobre dados reais |
-| 047 | [Historical volatility](#indicador-047) | Volatilidade | Cálculo sobre dados reais |
-| 048 | [Hull moving average](#indicador-048) | Médias | Cálculo sobre dados reais |
-| 049 | [IFR de Connors](#indicador-049) | Momentum | Cálculo sobre dados reais |
-| 050 | [Intervalo percentual de Williams](#indicador-050) | Momentum | Cálculo sobre dados reais |
-| 051 | [Kaufman's adaptive moving average](#indicador-051) | Médias | Cálculo sobre dados reais |
-| 052 | [Keltner channels](#indicador-052) | Volatilidade | Cálculo sobre dados reais |
-| 053 | [Klinger oscillator](#indicador-053) | Volume | Adaptação explícita sobre dados reais |
-| 054 | [Know sure thing](#indicador-054) | Momentum | Cálculo sobre dados reais |
-| 055 | [Largura da Banda de Bollinger](#indicador-055) | Volatilidade | Cálculo sobre dados reais |
-| 056 | [Least squares moving average](#indicador-056) | Médias | Cálculo sobre dados reais |
-| 057 | [Linear regression channel](#indicador-057) | Estrutura | Visualização retrospectiva sobre dados reais |
-| 058 | [Mass index](#indicador-058) | Volatilidade | Cálculo sobre dados reais |
-| 059 | [McGinley dynamic](#indicador-059) | Médias | Cálculo sobre dados reais |
-| 060 | [Mediana](#indicador-060) | Tendência e volatilidade | Cálculo sobre dados reais |
-| 061 | [Momentum](#indicador-061) | Momentum | Cálculo sobre dados reais |
-| 062 | [Money flow index](#indicador-062) | Volume e momentum | Cálculo sobre dados reais |
-| 063 | [Moon phases](#indicador-063) | Calendário | Calendário lunar calculado pelas datas UTC reais |
-| 064 | [Moving average crossover](#indicador-064) | Tendência | Cálculo sobre dados reais |
-| 065 | [Moving average ribbon](#indicador-065) | Médias | Cálculo sobre dados reais |
-| 066 | [Multi-time period charts](#indicador-066) | Visualização | Visualização retrospectiva sobre dados reais |
-| 067 | [Média móvel convergente e divergente](#indicador-067) | Momentum | Cálculo sobre dados reais |
-| 068 | [Média móvel ponderada por volume](#indicador-068) | Médias | Cálculo sobre dados reais |
-| 069 | [Média Móvel Tripla (TRIX)](#indicador-069) | Momentum | Cálculo sobre dados reais |
-| 070 | [Negative volume index](#indicador-070) | Volume | Cálculo sobre dados reais |
-| 071 | [Net volume](#indicador-071) | Volume | Cálculo sobre dados reais |
-| 072 | [Nuvem Ichimoku](#indicador-072) | Tendência e estrutura | Cálculo sobre dados reais |
-| 073 | [On-balance volume](#indicador-073) | Volume | Cálculo sobre dados reais |
-| 074 | [Open interest](#indicador-074) | Derivativos | Exemplo real de futuros · separado do mercado Spot |
-| 075 | [Percentage volume oscillator](#indicador-075) | Volume | Cálculo sobre dados reais |
-| 076 | [Performance](#indicador-076) | Desempenho | Cálculo sobre dados reais |
-| 077 | [Pivot points high low](#indicador-077) | Estrutura | Adaptação explícita sobre dados reais |
-| 078 | [Pivot points standard](#indicador-078) | Estrutura | Cálculo sobre dados reais |
-| 079 | [Positive volume index](#indicador-079) | Volume | Cálculo sobre dados reais |
-| 080 | [Preço médio ponderado por volume](#indicador-080) | Médias | Cálculo sobre dados reais |
-| 081 | [Price momentum oscillator](#indicador-081) | Momentum | Cálculo sobre dados reais |
-| 082 | [Price oscillator](#indicador-082) | Momentum | Cálculo sobre dados reais |
-| 083 | [Price target](#indicador-083) | Projeções de analistas | Consenso de analistas não disponível neste estudo |
-| 084 | [Price-volume trend](#indicador-084) | Volume | Cálculo sobre dados reais |
-| 085 | [Pring's special K](#indicador-085) | Momentum | Cálculo sobre dados reais |
-| 086 | [Rank correlation index](#indicador-086) | Momentum | Cálculo sobre dados reais |
-| 087 | [Rate of change](#indicador-087) | Momentum | Cálculo sobre dados reais |
-| 088 | [RCI ribbon](#indicador-088) | Momentum | Cálculo sobre dados reais |
-| 089 | [Relative strength index](#indicador-089) | Momentum | Cálculo sobre dados reais |
-| 090 | [Relative vigor index](#indicador-090) | Momentum | Cálculo sobre dados reais |
-| 091 | [Relative volatility index](#indicador-091) | Volatilidade e momentum | Cálculo sobre dados reais |
-| 092 | [Relative volume at time](#indicador-092) | Volume | Cálculo sobre dados reais |
-| 093 | [Rob Booker - intraday pivot points](#indicador-093) | Estrutura | Adaptação explícita sobre dados reais |
-| 094 | [Rob Booker - Knoxville divergence](#indicador-094) | Divergência | Adaptação explícita sobre dados reais |
-| 095 | [Rob Booker - missed pivot points](#indicador-095) | Estrutura | Adaptação explícita sobre dados reais |
-| 096 | [Rob Booker - reversal](#indicador-096) | Reversão | Adaptação explícita sobre dados reais |
-| 097 | [Rob Booker - Ziv ghost pivots](#indicador-097) | Estrutura | Cálculo sobre dados reais |
-| 098 | [RSI divergence indicator](#indicador-098) | Divergência | Adaptação explícita sobre dados reais |
-| 099 | [RSI Estocástico](#indicador-099) | Momentum | Cálculo sobre dados reais |
-| 100 | [SAR Parabólico](#indicador-100) | Saídas e tendência | Cálculo sobre dados reais |
-| 101 | [Sazonalidade](#indicador-101) | Calendário e desempenho | Cálculo sobre dados reais |
-| 102 | [Simple moving average](#indicador-102) | Médias | Cálculo sobre dados reais |
-| 103 | [SMI ergodic indicator](#indicador-103) | Momentum | Cálculo sobre dados reais |
-| 104 | [SMI ergodic oscillator](#indicador-104) | Momentum | Cálculo sobre dados reais |
-| 105 | [Smoothed moving average](#indicador-105) | Médias | Cálculo sobre dados reais |
-| 106 | [Stochastic momentum index](#indicador-106) | Momentum | Cálculo sobre dados reais |
-| 107 | [Supertrend](#indicador-107) | Saídas e tendência | Cálculo sobre dados reais |
-| 108 | [Technical ratings](#indicador-108) | Indicador composto | Technical Ratings · opção Médias (15 componentes) |
-| 109 | [Time-weighted average price](#indicador-109) | Médias | Cálculo sobre dados reais |
-| 110 | [Trading sessions](#indicador-110) | Calendário e visualização | Recorte horário ilustrativo sobre preços reais |
-| 111 | [Trend strength index](#indicador-111) | Tendência | Cálculo sobre dados reais |
-| 112 | [Triple exponential moving average](#indicador-112) | Médias | Cálculo sobre dados reais |
-| 113 | [True strength index](#indicador-113) | Momentum | Cálculo sobre dados reais |
-| 114 | [Ulcer index](#indicador-114) | Risco e drawdown | Cálculo sobre dados reais |
-| 115 | [Ultimate oscillator](#indicador-115) | Momentum | Cálculo sobre dados reais |
-| 116 | [Up/down volume](#indicador-116) | Volume | Cálculo sobre dados reais |
-| 117 | [Visible average price](#indicador-117) | Visualização | Visualização retrospectiva sobre dados reais |
-| 118 | [Volatility stop](#indicador-118) | Saídas e risco | Adaptação explícita sobre dados reais |
-| 119 | [Volume](#indicador-119) | Volume | Cálculo sobre dados reais |
-| 120 | [Volume delta](#indicador-120) | Fluxo | Cálculo sobre dados reais |
-| 121 | [Vortex indicator](#indicador-121) | Tendência | Cálculo sobre dados reais |
-| 122 | [VWAP auto-anchored](#indicador-122) | Médias | Cálculo sobre dados reais |
-| 123 | [Weighted moving average](#indicador-123) | Médias | Cálculo sobre dados reais |
-| 124 | [Williams alligator](#indicador-124) | Tendência | Cálculo sobre dados reais |
-| 125 | [Williams fractal](#indicador-125) | Estrutura | Adaptação explícita sobre dados reais |
-| 126 | [Zigzag](#indicador-126) | Estrutura | Visualização retrospectiva sobre dados reais |
-| 127 | [Índice de movimento direcional](#indicador-127) | Tendência | Cálculo sobre dados reais |
+| Nº | Indicador | Código cadastrado no CandleLab | Família | Natureza do exemplo novo |
+|---|---|---|---|---|
+| 001 | [24-hour volume](#indicador-001) | `VOLUME_24H@1` | Volume | Cálculo sobre dados reais |
+| 002 | [Accumulation/distribution](#indicador-002) | `ADL@1` | Volume | Cálculo sobre dados reais |
+| 003 | [Advance-decline line](#indicador-003) | `BREADTH_LINE@1` | Amplitude de mercado | Universo real definido: 5 pares Binance Spot |
+| 004 | [Advance-decline ratio](#indicador-004) | `BREADTH_RATIO@1` | Amplitude de mercado | Universo real definido: 5 pares Binance Spot |
+| 005 | [Advance-decline ratio (bars)](#indicador-005) | `ADVANCE_DECLINE_BARS@1` | Momentum | Cálculo sobre dados reais |
+| 006 | [Amplitude média diária](#indicador-006) | `DAILY_ADR@1` | Volatilidade | Cálculo sobre dados reais |
+| 007 | [Amplitude média verdadeira](#indicador-007) | `ATR@2` | Volatilidade | Cálculo sobre dados reais |
+| 008 | [Arnaud Legoux moving average](#indicador-008) | `ALMA@1` | Médias | Cálculo sobre dados reais |
+| 009 | [Aroon](#indicador-009) | `AROON@1` | Tendência | Cálculo sobre dados reais |
+| 010 | [Aroon oscillator](#indicador-010) | `AROON@1` | Tendência | Cálculo sobre dados reais |
+| 011 | [Auto fib extension](#indicador-011) | `PIVOT_FIB_EXTENSION@1` | Estrutura | Adaptação explícita sobre dados reais |
+| 012 | [Auto fib retracement](#indicador-012) | `PIVOT_FIB_RETRACEMENT@1` | Estrutura | Adaptação explícita sobre dados reais |
+| 013 | [Auto key levels - BETA](#indicador-013) | `PRIOR_DAY_VOLUME_PROFILE@1` | Estrutura e volume | Aproximação sobre dados reais |
+| 014 | [Auto pitchfork](#indicador-014) | `PIVOT_PITCHFORK@1` | Estrutura | Adaptação explícita sobre dados reais |
+| 015 | [Auto trendlines - BETA](#indicador-015) | `PIVOT_TRENDLINE@1` | Estrutura | Adaptação explícita sobre dados reais |
+| 016 | [Average directional index](#indicador-016) | `DMI@1` | Tendência | Cálculo sobre dados reais |
+| 017 | [Awesome oscillator](#indicador-017) | `AWESOME_OSCILLATOR@1` | Momentum | Cálculo sobre dados reais |
+| 018 | [Balance of power](#indicador-018) | `BALANCE_OF_POWER@1` | Momentum | Cálculo sobre dados reais |
+| 019 | [Bandas de Bollinger](#indicador-019) | `BOLLINGER@1` | Volatilidade | Cálculo sobre dados reais |
+| 020 | [Bandas de Bollinger %B](#indicador-020) | `BOLLINGER_METRICS@1` | Momentum e volatilidade | Cálculo sobre dados reais |
+| 021 | [Barras de Bollinger](#indicador-021) | Sem ID na API — visualização web | Visualização | Cálculo sobre dados reais |
+| 022 | [BBTrend](#indicador-022) | `BBTREND@1` | Tendência | Cálculo sobre dados reais |
+| 023 | [CCI Woodies](#indicador-023) | `WOODIES_CCI@1` | Momentum | Aproximação sobre dados reais |
+| 024 | [Chaikin money flow](#indicador-024) | `CMF@1` | Volume | Cálculo sobre dados reais |
+| 025 | [Chaikin oscillator](#indicador-025) | `CHAIKIN_OSCILLATOR@1` | Volume | Cálculo sobre dados reais |
+| 026 | [Chande Kroll stop](#indicador-026) | `CHANDE_KROLL@1` | Saídas e risco | Aproximação sobre dados reais |
+| 027 | [Chande momentum oscillator](#indicador-027) | `CMO@1` | Momentum | Cálculo sobre dados reais |
+| 028 | [Chandelier exit](#indicador-028) | `CHANDELIER_EXIT@1` | Saídas e risco | Aproximação sobre dados reais |
+| 029 | [Chop zone](#indicador-029) | `CHOP_ZONE@1` | Regime de mercado | Adaptação explícita sobre dados reais |
+| 030 | [Choppiness index](#indicador-030) | `CHOPPINESS@1` | Regime de mercado | Cálculo sobre dados reais |
+| 031 | [Commodity channel index](#indicador-031) | `CCI@1` | Momentum | Cálculo sobre dados reais |
+| 032 | [Coppock curve](#indicador-032) | `COPPOCK@1` | Momentum | Cálculo sobre dados reais |
+| 033 | [Correlation coefficient](#indicador-033) | `RETURN_CORRELATION@1`, `CORRELATION@2` | Relação entre séries | Cálculo sobre dados reais |
+| 034 | [Cumulative volume delta](#indicador-034) | `CVD_INTRABAR@1` | Fluxo | Cálculo sobre dados reais |
+| 035 | [Cumulative volume index](#indicador-035) | `BREADTH_CVI@1` | Amplitude de mercado | Universo real definido: 5 pares Binance Spot |
+| 036 | [Detrended price oscillator](#indicador-036) | `DPO@1` | Ciclos | Cálculo sobre dados reais |
+| 037 | [Donchian channels](#indicador-037) | `DONCHIAN@2` | Estrutura e tendência | Cálculo sobre dados reais |
+| 038 | [Double exponential moving average](#indicador-038) | `DEMA@1` | Médias | Cálculo sobre dados reais |
+| 039 | [Ease of movement](#indicador-039) | `EASE_OF_MOVEMENT@1` | Volume | Cálculo sobre dados reais |
+| 040 | [Elder's force index](#indicador-040) | `ELDER_FORCE@1` | Volume | Cálculo sobre dados reais |
+| 041 | [Envelope](#indicador-041) | `ENVELOPE@1` | Volatilidade e tendência | Cálculo sobre dados reais |
+| 042 | [Estocástico](#indicador-042) | `STOCHASTIC@1` | Momentum | Cálculo sobre dados reais |
+| 043 | [Exponential moving average](#indicador-043) | `EMA@2` | Médias | Cálculo sobre dados reais |
+| 044 | [Fisher transform](#indicador-044) | `FISHER@1` | Momentum | Cálculo sobre dados reais |
+| 045 | [Força Altista Baixista](#indicador-045) | `BULL_BEAR_POWER@1` | Momentum | Cálculo sobre dados reais |
+| 046 | [Gaps](#indicador-046) | `RANGE_GAPS@1` | Estrutura | Cálculo sobre dados reais |
+| 047 | [Historical volatility](#indicador-047) | `HISTORICAL_VOLATILITY@1` | Volatilidade | Cálculo sobre dados reais |
+| 048 | [Hull moving average](#indicador-048) | `HMA@1` | Médias | Cálculo sobre dados reais |
+| 049 | [IFR de Connors](#indicador-049) | `CONNORS_RSI@1` | Momentum | Cálculo sobre dados reais |
+| 050 | [Intervalo percentual de Williams](#indicador-050) | `WILLIAMS_R@1` | Momentum | Cálculo sobre dados reais |
+| 051 | [Kaufman's adaptive moving average](#indicador-051) | `KAMA@1` | Médias | Cálculo sobre dados reais |
+| 052 | [Keltner channels](#indicador-052) | `KELTNER@1` | Volatilidade | Cálculo sobre dados reais |
+| 053 | [Klinger oscillator](#indicador-053) | `KLINGER@1` | Volume | Adaptação explícita sobre dados reais |
+| 054 | [Know sure thing](#indicador-054) | `KST@1` | Momentum | Cálculo sobre dados reais |
+| 055 | [Largura da Banda de Bollinger](#indicador-055) | `BOLLINGER_METRICS@1` | Volatilidade | Cálculo sobre dados reais |
+| 056 | [Least squares moving average](#indicador-056) | `LSMA@1` | Médias | Cálculo sobre dados reais |
+| 057 | [Linear regression channel](#indicador-057) | `ROLLING_REGRESSION_CHANNEL@1` | Estrutura | Visualização retrospectiva sobre dados reais |
+| 058 | [Mass index](#indicador-058) | `MASS_INDEX@1` | Volatilidade | Cálculo sobre dados reais |
+| 059 | [McGinley dynamic](#indicador-059) | `MCGINLEY@1` | Médias | Cálculo sobre dados reais |
+| 060 | [Mediana](#indicador-060) | `MEDIAN_BANDS@1` | Tendência e volatilidade | Cálculo sobre dados reais |
+| 061 | [Momentum](#indicador-061) | `MOMENTUM@1` | Momentum | Cálculo sobre dados reais |
+| 062 | [Money flow index](#indicador-062) | `MFI@1` | Volume e momentum | Cálculo sobre dados reais |
+| 063 | [Moon phases](#indicador-063) | `MOON_PHASES@1` | Calendário | Calendário lunar calculado pelas datas UTC reais |
+| 064 | [Moving average crossover](#indicador-064) | `MA_CROSS@1` | Tendência | Cálculo sobre dados reais |
+| 065 | [Moving average ribbon](#indicador-065) | `MA_RIBBON@1`, `MA_RIBBON@2` | Médias | Cálculo sobre dados reais |
+| 066 | [Multi-time period charts](#indicador-066) | Sem ID na API — visualização web | Visualização | Visualização retrospectiva sobre dados reais |
+| 067 | [Média móvel convergente e divergente](#indicador-067) | `MACD@2` | Momentum | Cálculo sobre dados reais |
+| 068 | [Média móvel ponderada por volume](#indicador-068) | `VWMA@1` | Médias | Cálculo sobre dados reais |
+| 069 | [Média Móvel Tripla (TRIX)](#indicador-069) | `TRIX@1` | Momentum | Cálculo sobre dados reais |
+| 070 | [Negative volume index](#indicador-070) | `NVI@1` | Volume | Cálculo sobre dados reais |
+| 071 | [Net volume](#indicador-071) | `NET_VOLUME@1` | Volume | Cálculo sobre dados reais |
+| 072 | [Nuvem Ichimoku](#indicador-072) | `ICHIMOKU@1` | Tendência e estrutura | Cálculo sobre dados reais |
+| 073 | [On-balance volume](#indicador-073) | `OBV@1` | Volume | Cálculo sobre dados reais |
+| 074 | [Open interest](#indicador-074) | `OPEN_INTEREST@1` | Derivativos | Exemplo real de futuros · separado do mercado Spot |
+| 075 | [Percentage volume oscillator](#indicador-075) | `PVO@1` | Volume | Cálculo sobre dados reais |
+| 076 | [Performance](#indicador-076) | `PERFORMANCE@1` | Desempenho | Cálculo sobre dados reais |
+| 077 | [Pivot points high low](#indicador-077) | `PIVOTS@1` | Estrutura | Adaptação explícita sobre dados reais |
+| 078 | [Pivot points standard](#indicador-078) | `PIVOTS_STANDARD@1`, `PIVOTS_STANDARD@2` | Estrutura | Cálculo sobre dados reais |
+| 079 | [Positive volume index](#indicador-079) | `PVI@1` | Volume | Cálculo sobre dados reais |
+| 080 | [Preço médio ponderado por volume](#indicador-080) | `ANCHORED_VWAP@1`, `ANCHORED_VWAP@2` | Médias | Cálculo sobre dados reais |
+| 081 | [Price momentum oscillator](#indicador-081) | `PMO@1` | Momentum | Cálculo sobre dados reais |
+| 082 | [Price oscillator](#indicador-082) | `PPO@1` | Momentum | Cálculo sobre dados reais |
+| 083 | [Price target](#indicador-083) | `ANALYST_PRICE_TARGET@1` | Projeções de analistas | Consenso de analistas não disponível neste estudo |
+| 084 | [Price-volume trend](#indicador-084) | `PVT@1` | Volume | Cálculo sobre dados reais |
+| 085 | [Pring's special K](#indicador-085) | `SPECIAL_K@1` | Momentum | Cálculo sobre dados reais |
+| 086 | [Rank correlation index](#indicador-086) | `RCI@1` | Momentum | Cálculo sobre dados reais |
+| 087 | [Rate of change](#indicador-087) | `ROC@1` | Momentum | Cálculo sobre dados reais |
+| 088 | [RCI ribbon](#indicador-088) | `RCI_RIBBON@1` | Momentum | Cálculo sobre dados reais |
+| 089 | [Relative strength index](#indicador-089) | `RSI@1` | Momentum | Cálculo sobre dados reais |
+| 090 | [Relative vigor index](#indicador-090) | `RELATIVE_VIGOR@1` | Momentum | Cálculo sobre dados reais |
+| 091 | [Relative volatility index](#indicador-091) | `RELATIVE_VOLATILITY@1` | Volatilidade e momentum | Cálculo sobre dados reais |
+| 092 | [Relative volume at time](#indicador-092) | `RELATIVE_VOLUME_TIME@1` | Volume | Cálculo sobre dados reais |
+| 093 | [Rob Booker - intraday pivot points](#indicador-093) | `UTC_BLOCK_PIVOT@1` | Estrutura | Adaptação explícita sobre dados reais |
+| 094 | [Rob Booker - Knoxville divergence](#indicador-094) | `KNOXVILLE_DIVERGENCE@1` | Divergência | Adaptação explícita sobre dados reais |
+| 095 | [Rob Booker - missed pivot points](#indicador-095) | `MISSED_PIVOT@1` | Estrutura | Adaptação explícita sobre dados reais |
+| 096 | [Rob Booker - reversal](#indicador-096) | `ROB_BOOKER_REVERSAL@1` | Reversão | Adaptação explícita sobre dados reais |
+| 097 | [Rob Booker - Ziv ghost pivots](#indicador-097) | `DEVELOPING_PIVOT@1` | Estrutura | Cálculo sobre dados reais |
+| 098 | [RSI divergence indicator](#indicador-098) | `RSI_DIVERGENCE@1` | Divergência | Adaptação explícita sobre dados reais |
+| 099 | [RSI Estocástico](#indicador-099) | `STOCH_RSI@1` | Momentum | Cálculo sobre dados reais |
+| 100 | [SAR Parabólico](#indicador-100) | `PARABOLIC_SAR@1` | Saídas e tendência | Cálculo sobre dados reais |
+| 101 | [Sazonalidade](#indicador-101) | `SEASONALITY_MONTH@1`, `SEASONALITY_CALENDAR@1` | Calendário e desempenho | Cálculo sobre dados reais |
+| 102 | [Simple moving average](#indicador-102) | `SMA@1` | Médias | Cálculo sobre dados reais |
+| 103 | [SMI ergodic indicator](#indicador-103) | `SMI_ERGODIC@1` | Momentum | Cálculo sobre dados reais |
+| 104 | [SMI ergodic oscillator](#indicador-104) | `SMI_ERGODIC@1` | Momentum | Cálculo sobre dados reais |
+| 105 | [Smoothed moving average](#indicador-105) | `SMMA@1` | Médias | Cálculo sobre dados reais |
+| 106 | [Stochastic momentum index](#indicador-106) | `STOCHASTIC_MOMENTUM@1` | Momentum | Cálculo sobre dados reais |
+| 107 | [Supertrend](#indicador-107) | `SUPERTREND@1` | Saídas e tendência | Cálculo sobre dados reais |
+| 108 | [Technical ratings](#indicador-108) | `TECHNICAL_RATINGS_MA@1`, `TECHNICAL_RATINGS@2`, `TECHNICAL_RATINGS_MTF@1` | Indicador composto | Technical Ratings · opção Médias (15 componentes) |
+| 109 | [Time-weighted average price](#indicador-109) | `DAILY_TWAP@1`, `TWAP@2` | Médias | Cálculo sobre dados reais |
+| 110 | [Trading sessions](#indicador-110) | `UTC_SESSIONS@1` | Calendário e visualização | Recorte horário ilustrativo sobre preços reais |
+| 111 | [Trend strength index](#indicador-111) | `TREND_STRENGTH@1` | Tendência | Cálculo sobre dados reais |
+| 112 | [Triple exponential moving average](#indicador-112) | `TEMA@1` | Médias | Cálculo sobre dados reais |
+| 113 | [True strength index](#indicador-113) | `TRUE_STRENGTH@1` | Momentum | Cálculo sobre dados reais |
+| 114 | [Ulcer index](#indicador-114) | `ULCER_INDEX@1` | Risco e drawdown | Cálculo sobre dados reais |
+| 115 | [Ultimate oscillator](#indicador-115) | `ULTIMATE_OSCILLATOR@1` | Momentum | Cálculo sobre dados reais |
+| 116 | [Up/down volume](#indicador-116) | `UP_DOWN_INTRABAR@1` | Volume | Cálculo sobre dados reais |
+| 117 | [Visible average price](#indicador-117) | Sem ID na API — visualização web | Visualização | Visualização retrospectiva sobre dados reais |
+| 118 | [Volatility stop](#indicador-118) | `VOLATILITY_STOP@1` | Saídas e risco | Adaptação explícita sobre dados reais |
+| 119 | [Volume](#indicador-119) | `VOLUME@1` | Volume | Cálculo sobre dados reais |
+| 120 | [Volume delta](#indicador-120) | `VOLUME_DELTA_INTRABAR@1` | Fluxo | Cálculo sobre dados reais |
+| 121 | [Vortex indicator](#indicador-121) | `VORTEX@1` | Tendência | Cálculo sobre dados reais |
+| 122 | [VWAP auto-anchored](#indicador-122) | `VWAP_PERIODIC@1`, `ANCHORED_VWAP@2` | Médias | Cálculo sobre dados reais |
+| 123 | [Weighted moving average](#indicador-123) | `WMA@1` | Médias | Cálculo sobre dados reais |
+| 124 | [Williams alligator](#indicador-124) | `WILLIAMS_ALLIGATOR@1` | Tendência | Cálculo sobre dados reais |
+| 125 | [Williams fractal](#indicador-125) | `WILLIAMS_FRACTAL@1` | Estrutura | Adaptação explícita sobre dados reais |
+| 126 | [Zigzag](#indicador-126) | `ZIGZAG_CONFIRMED@1` | Estrutura | Visualização retrospectiva sobre dados reais |
+| 127 | [Índice de movimento direcional](#indicador-127) | `DMI@1` | Tendência | Cálculo sobre dados reais |
 
 <a id="indicador-001"></a>
 ## 001 — 24-hour volume
+
+**Código cadastrado no CandleLab:** `VOLUME_24H@1`.
 
 **Família:** Volume · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -240,6 +272,8 @@ A ficha corresponde à **página 5 do PDF original**. O gráfico original é pre
 <a id="indicador-002"></a>
 ## 002 — Accumulation/distribution
 
+**Código cadastrado no CandleLab:** `ADL@1`.
+
 **Família:** Volume · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -288,6 +322,8 @@ A ficha corresponde à **página 6 do PDF original**. O gráfico original é pre
 
 <a id="indicador-003"></a>
 ## 003 — Advance-decline line
+
+**Código cadastrado no CandleLab:** `BREADTH_LINE@1`.
 
 **Família:** Amplitude de mercado · **Natureza do exemplo novo:** Universo real definido: 5 pares Binance Spot.
 
@@ -345,6 +381,8 @@ A ficha corresponde à **página 7 do PDF original**. O gráfico original é pre
 
 <a id="indicador-004"></a>
 ## 004 — Advance-decline ratio
+
+**Código cadastrado no CandleLab:** `BREADTH_RATIO@1`.
 
 **Família:** Amplitude de mercado · **Natureza do exemplo novo:** Universo real definido: 5 pares Binance Spot.
 
@@ -404,6 +442,8 @@ A ficha corresponde à **página 8 do PDF original**. O gráfico original é pre
 <a id="indicador-005"></a>
 ## 005 — Advance-decline ratio (bars)
 
+**Código cadastrado no CandleLab:** `ADVANCE_DECLINE_BARS@1`.
+
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -452,6 +492,8 @@ A ficha corresponde à **página 9 do PDF original**. O gráfico original é pre
 
 <a id="indicador-006"></a>
 ## 006 — Amplitude média diária
+
+**Código cadastrado no CandleLab:** `DAILY_ADR@1`.
 
 **Família:** Volatilidade · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -505,6 +547,8 @@ A ficha corresponde à **página 10 do PDF original**. O gráfico original é pr
 <a id="indicador-007"></a>
 ## 007 — Amplitude média verdadeira
 
+**Código cadastrado no CandleLab:** `ATR@2`.
+
 **Família:** Volatilidade · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -554,6 +598,8 @@ A ficha corresponde à **página 11 do PDF original**. O gráfico original é pr
 <a id="indicador-008"></a>
 ## 008 — Arnaud Legoux moving average
 
+**Código cadastrado no CandleLab:** `ALMA@1`.
+
 **Família:** Médias · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -602,6 +648,8 @@ A ficha corresponde à **página 12 do PDF original**. O gráfico original é pr
 
 <a id="indicador-009"></a>
 ## 009 — Aroon
+
+**Código cadastrado no CandleLab:** `AROON@1`.
 
 **Família:** Tendência · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -654,6 +702,8 @@ A ficha corresponde à **página 13 do PDF original**. O gráfico original é pr
 <a id="indicador-010"></a>
 ## 010 — Aroon oscillator
 
+**Código cadastrado no CandleLab:** `AROON@1`.
+
 **Família:** Tendência · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -702,6 +752,8 @@ A ficha corresponde à **página 14 do PDF original**. O gráfico original é pr
 
 <a id="indicador-011"></a>
 ## 011 — Auto fib extension
+
+**Código cadastrado no CandleLab:** `PIVOT_FIB_EXTENSION@1`.
 
 **Família:** Estrutura · **Natureza do exemplo novo:** Adaptação explícita sobre dados reais.
 
@@ -761,6 +813,8 @@ A ficha corresponde à **página 15 do PDF original**. O gráfico original é pr
 <a id="indicador-012"></a>
 ## 012 — Auto fib retracement
 
+**Código cadastrado no CandleLab:** `PIVOT_FIB_RETRACEMENT@1`.
+
 **Família:** Estrutura · **Natureza do exemplo novo:** Adaptação explícita sobre dados reais.
 
 ### O que é e como interpretar
@@ -818,6 +872,8 @@ A ficha corresponde à **página 16 do PDF original**. O gráfico original é pr
 
 <a id="indicador-013"></a>
 ## 013 — Auto key levels - BETA
+
+**Código cadastrado no CandleLab:** `PRIOR_DAY_VOLUME_PROFILE@1`.
 
 **Família:** Estrutura e volume · **Natureza do exemplo novo:** Aproximação sobre dados reais.
 
@@ -881,6 +937,8 @@ A ficha corresponde à **página 17 do PDF original**. O gráfico original é pr
 <a id="indicador-014"></a>
 ## 014 — Auto pitchfork
 
+**Código cadastrado no CandleLab:** `PIVOT_PITCHFORK@1`.
+
 **Família:** Estrutura · **Natureza do exemplo novo:** Adaptação explícita sobre dados reais.
 
 ### O que é e como interpretar
@@ -938,6 +996,8 @@ A ficha corresponde à **página 18 do PDF original**. O gráfico original é pr
 <a id="indicador-015"></a>
 ## 015 — Auto trendlines - BETA
 
+**Código cadastrado no CandleLab:** `PIVOT_TRENDLINE@1`.
+
 **Família:** Estrutura · **Natureza do exemplo novo:** Adaptação explícita sobre dados reais.
 
 ### O que é e como interpretar
@@ -990,6 +1050,8 @@ A ficha corresponde à **página 19 do PDF original**. O gráfico original é pr
 <a id="indicador-016"></a>
 ## 016 — Average directional index
 
+**Código cadastrado no CandleLab:** `DMI@1`.
+
 **Família:** Tendência · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -1038,6 +1100,8 @@ A ficha corresponde à **página 20 do PDF original**. O gráfico original é pr
 
 <a id="indicador-017"></a>
 ## 017 — Awesome oscillator
+
+**Código cadastrado no CandleLab:** `AWESOME_OSCILLATOR@1`.
 
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -1088,6 +1152,8 @@ A ficha corresponde à **página 21 do PDF original**. O gráfico original é pr
 <a id="indicador-018"></a>
 ## 018 — Balance of power
 
+**Código cadastrado no CandleLab:** `BALANCE_OF_POWER@1`.
+
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -1136,6 +1202,8 @@ A ficha corresponde à **página 22 do PDF original**. O gráfico original é pr
 
 <a id="indicador-019"></a>
 ## 019 — Bandas de Bollinger
+
+**Código cadastrado no CandleLab:** `BOLLINGER@1`.
 
 **Família:** Volatilidade · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -1190,6 +1258,8 @@ A ficha corresponde à **página 23 do PDF original**. O gráfico original é pr
 <a id="indicador-020"></a>
 ## 020 — Bandas de Bollinger %B
 
+**Código cadastrado no CandleLab:** `BOLLINGER_METRICS@1`.
+
 **Família:** Momentum e volatilidade · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -1238,6 +1308,8 @@ A ficha corresponde à **página 24 do PDF original**. O gráfico original é pr
 
 <a id="indicador-021"></a>
 ## 021 — Barras de Bollinger
+
+**Cadastro no CandleLab:** visualização na web, sem ID de cálculo no catálogo da API. Implementação: [bollingerBars.ts](../../candlelab-web/src/bollingerBars.ts).
 
 **Família:** Visualização · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -1290,6 +1362,8 @@ A ficha corresponde à **página 25 do PDF original**. O gráfico original é pr
 <a id="indicador-022"></a>
 ## 022 — BBTrend
 
+**Código cadastrado no CandleLab:** `BBTREND@1`.
+
 **Família:** Tendência · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -1338,6 +1412,8 @@ A ficha corresponde à **página 26 do PDF original**. O gráfico original é pr
 
 <a id="indicador-023"></a>
 ## 023 — CCI Woodies
+
+**Código cadastrado no CandleLab:** `WOODIES_CCI@1`.
 
 **Família:** Momentum · **Natureza do exemplo novo:** Aproximação sobre dados reais.
 
@@ -1390,6 +1466,8 @@ A ficha corresponde à **página 27 do PDF original**. O gráfico original é pr
 <a id="indicador-024"></a>
 ## 024 — Chaikin money flow
 
+**Código cadastrado no CandleLab:** `CMF@1`.
+
 **Família:** Volume · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -1439,6 +1517,8 @@ A ficha corresponde à **página 28 do PDF original**. O gráfico original é pr
 <a id="indicador-025"></a>
 ## 025 — Chaikin oscillator
 
+**Código cadastrado no CandleLab:** `CHAIKIN_OSCILLATOR@1`.
+
 **Família:** Volume · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -1487,6 +1567,8 @@ A ficha corresponde à **página 29 do PDF original**. O gráfico original é pr
 
 <a id="indicador-026"></a>
 ## 026 — Chande Kroll stop
+
+**Código cadastrado no CandleLab:** `CHANDE_KROLL@1`.
 
 **Família:** Saídas e risco · **Natureza do exemplo novo:** Aproximação sobre dados reais.
 
@@ -1539,6 +1621,8 @@ A ficha corresponde à **página 30 do PDF original**. O gráfico original é pr
 <a id="indicador-027"></a>
 ## 027 — Chande momentum oscillator
 
+**Código cadastrado no CandleLab:** `CMO@1`.
+
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -1587,6 +1671,8 @@ A ficha corresponde à **página 31 do PDF original**. O gráfico original é pr
 
 <a id="indicador-028"></a>
 ## 028 — Chandelier exit
+
+**Código cadastrado no CandleLab:** `CHANDELIER_EXIT@1`.
 
 **Família:** Saídas e risco · **Natureza do exemplo novo:** Aproximação sobre dados reais.
 
@@ -1638,6 +1724,8 @@ A ficha corresponde à **página 32 do PDF original**. O gráfico original é pr
 
 <a id="indicador-029"></a>
 ## 029 — Chop zone
+
+**Código cadastrado no CandleLab:** `CHOP_ZONE@1`.
 
 **Família:** Regime de mercado · **Natureza do exemplo novo:** Adaptação explícita sobre dados reais.
 
@@ -1691,6 +1779,8 @@ A ficha corresponde à **página 33 do PDF original**. O gráfico original é pr
 <a id="indicador-030"></a>
 ## 030 — Choppiness index
 
+**Código cadastrado no CandleLab:** `CHOPPINESS@1`.
+
 **Família:** Regime de mercado · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -1739,6 +1829,8 @@ A ficha corresponde à **página 34 do PDF original**. O gráfico original é pr
 
 <a id="indicador-031"></a>
 ## 031 — Commodity channel index
+
+**Código cadastrado no CandleLab:** `CCI@1`.
 
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -1789,6 +1881,8 @@ A ficha corresponde à **página 35 do PDF original**. O gráfico original é pr
 <a id="indicador-032"></a>
 ## 032 — Coppock curve
 
+**Código cadastrado no CandleLab:** `COPPOCK@1`.
+
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -1837,6 +1931,8 @@ A ficha corresponde à **página 36 do PDF original**. O gráfico original é pr
 
 <a id="indicador-033"></a>
 ## 033 — Correlation coefficient
+
+**Código cadastrado no CandleLab:** `RETURN_CORRELATION@1`, `CORRELATION@2`.
 
 **Família:** Relação entre séries · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -1891,6 +1987,8 @@ A ficha corresponde à **página 37 do PDF original**. O gráfico original é pr
 <a id="indicador-034"></a>
 ## 034 — Cumulative volume delta
 
+**Código cadastrado no CandleLab:** `CVD_INTRABAR@1`.
+
 **Família:** Fluxo · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -1944,6 +2042,8 @@ A ficha corresponde à **página 38 do PDF original**. O gráfico original é pr
 
 <a id="indicador-035"></a>
 ## 035 — Cumulative volume index
+
+**Código cadastrado no CandleLab:** `BREADTH_CVI@1`.
 
 **Família:** Amplitude de mercado · **Natureza do exemplo novo:** Universo real definido: 5 pares Binance Spot.
 
@@ -2004,6 +2104,8 @@ A ficha corresponde à **página 39 do PDF original**. O gráfico original é pr
 <a id="indicador-036"></a>
 ## 036 — Detrended price oscillator
 
+**Código cadastrado no CandleLab:** `DPO@1`.
+
 **Família:** Ciclos · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -2052,6 +2154,8 @@ A ficha corresponde à **página 40 do PDF original**. O gráfico original é pr
 
 <a id="indicador-037"></a>
 ## 037 — Donchian channels
+
+**Código cadastrado no CandleLab:** `DONCHIAN@2`.
 
 **Família:** Estrutura e tendência · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -2104,6 +2208,8 @@ A ficha corresponde à **página 41 do PDF original**. O gráfico original é pr
 <a id="indicador-038"></a>
 ## 038 — Double exponential moving average
 
+**Código cadastrado no CandleLab:** `DEMA@1`.
+
 **Família:** Médias · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -2152,6 +2258,8 @@ A ficha corresponde à **página 42 do PDF original**. O gráfico original é pr
 
 <a id="indicador-039"></a>
 ## 039 — Ease of movement
+
+**Código cadastrado no CandleLab:** `EASE_OF_MOVEMENT@1`.
 
 **Família:** Volume · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -2202,6 +2310,8 @@ A ficha corresponde à **página 43 do PDF original**. O gráfico original é pr
 <a id="indicador-040"></a>
 ## 040 — Elder's force index
 
+**Código cadastrado no CandleLab:** `ELDER_FORCE@1`.
+
 **Família:** Volume · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -2250,6 +2360,8 @@ A ficha corresponde à **página 44 do PDF original**. O gráfico original é pr
 
 <a id="indicador-041"></a>
 ## 041 — Envelope
+
+**Código cadastrado no CandleLab:** `ENVELOPE@1`.
 
 **Família:** Volatilidade e tendência · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -2302,6 +2414,8 @@ A ficha corresponde à **página 45 do PDF original**. O gráfico original é pr
 <a id="indicador-042"></a>
 ## 042 — Estocástico
 
+**Código cadastrado no CandleLab:** `STOCHASTIC@1`.
+
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -2353,6 +2467,8 @@ A ficha corresponde à **página 46 do PDF original**. O gráfico original é pr
 <a id="indicador-043"></a>
 ## 043 — Exponential moving average
 
+**Código cadastrado no CandleLab:** `EMA@2`.
+
 **Família:** Médias · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -2401,6 +2517,8 @@ A ficha corresponde à **página 47 do PDF original**. O gráfico original é pr
 
 <a id="indicador-044"></a>
 ## 044 — Fisher transform
+
+**Código cadastrado no CandleLab:** `FISHER@1`.
 
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -2453,6 +2571,8 @@ A ficha corresponde à **página 48 do PDF original**. O gráfico original é pr
 <a id="indicador-045"></a>
 ## 045 — Força Altista Baixista
 
+**Código cadastrado no CandleLab:** `BULL_BEAR_POWER@1`.
+
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -2503,6 +2623,8 @@ A ficha corresponde à **página 49 do PDF original**. O gráfico original é pr
 
 <a id="indicador-046"></a>
 ## 046 — Gaps
+
+**Código cadastrado no CandleLab:** `RANGE_GAPS@1`.
 
 **Família:** Estrutura · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -2555,6 +2677,8 @@ A ficha corresponde à **página 50 do PDF original**. O gráfico original é pr
 <a id="indicador-047"></a>
 ## 047 — Historical volatility
 
+**Código cadastrado no CandleLab:** `HISTORICAL_VOLATILITY@1`.
+
 **Família:** Volatilidade · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -2603,6 +2727,8 @@ A ficha corresponde à **página 51 do PDF original**. O gráfico original é pr
 
 <a id="indicador-048"></a>
 ## 048 — Hull moving average
+
+**Código cadastrado no CandleLab:** `HMA@1`.
 
 **Família:** Médias · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -2653,6 +2779,8 @@ A ficha corresponde à **página 52 do PDF original**. O gráfico original é pr
 <a id="indicador-049"></a>
 ## 049 — IFR de Connors
 
+**Código cadastrado no CandleLab:** `CONNORS_RSI@1`.
+
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -2701,6 +2829,8 @@ A ficha corresponde à **página 53 do PDF original**. O gráfico original é pr
 
 <a id="indicador-050"></a>
 ## 050 — Intervalo percentual de Williams
+
+**Código cadastrado no CandleLab:** `WILLIAMS_R@1`.
 
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -2751,6 +2881,8 @@ A ficha corresponde à **página 54 do PDF original**. O gráfico original é pr
 <a id="indicador-051"></a>
 ## 051 — Kaufman's adaptive moving average
 
+**Código cadastrado no CandleLab:** `KAMA@1`.
+
 **Família:** Médias · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -2799,6 +2931,8 @@ A ficha corresponde à **página 55 do PDF original**. O gráfico original é pr
 
 <a id="indicador-052"></a>
 ## 052 — Keltner channels
+
+**Código cadastrado no CandleLab:** `KELTNER@1`.
 
 **Família:** Volatilidade · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -2850,6 +2984,8 @@ A ficha corresponde à **página 56 do PDF original**. O gráfico original é pr
 
 <a id="indicador-053"></a>
 ## 053 — Klinger oscillator
+
+**Código cadastrado no CandleLab:** `KLINGER@1`.
 
 **Família:** Volume · **Natureza do exemplo novo:** Adaptação explícita sobre dados reais.
 
@@ -2907,6 +3043,8 @@ A ficha corresponde à **página 57 do PDF original**. O gráfico original é pr
 <a id="indicador-054"></a>
 ## 054 — Know sure thing
 
+**Código cadastrado no CandleLab:** `KST@1`.
+
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -2958,6 +3096,8 @@ A ficha corresponde à **página 58 do PDF original**. O gráfico original é pr
 <a id="indicador-055"></a>
 ## 055 — Largura da Banda de Bollinger
 
+**Código cadastrado no CandleLab:** `BOLLINGER_METRICS@1`.
+
 **Família:** Volatilidade · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -3007,6 +3147,8 @@ A ficha corresponde à **página 59 do PDF original**. O gráfico original é pr
 <a id="indicador-056"></a>
 ## 056 — Least squares moving average
 
+**Código cadastrado no CandleLab:** `LSMA@1`.
+
 **Família:** Médias · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -3055,6 +3197,8 @@ A ficha corresponde à **página 60 do PDF original**. O gráfico original é pr
 
 <a id="indicador-057"></a>
 ## 057 — Linear regression channel
+
+**Código cadastrado no CandleLab:** `ROLLING_REGRESSION_CHANNEL@1`.
 
 **Família:** Estrutura · **Natureza do exemplo novo:** Visualização retrospectiva sobre dados reais.
 
@@ -3113,6 +3257,8 @@ A ficha corresponde à **página 61 do PDF original**. O gráfico original é pr
 <a id="indicador-058"></a>
 ## 058 — Mass index
 
+**Código cadastrado no CandleLab:** `MASS_INDEX@1`.
+
 **Família:** Volatilidade · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -3162,6 +3308,8 @@ A ficha corresponde à **página 62 do PDF original**. O gráfico original é pr
 <a id="indicador-059"></a>
 ## 059 — McGinley dynamic
 
+**Código cadastrado no CandleLab:** `MCGINLEY@1`.
+
 **Família:** Médias · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -3210,6 +3358,8 @@ A ficha corresponde à **página 63 do PDF original**. O gráfico original é pr
 
 <a id="indicador-060"></a>
 ## 060 — Mediana
+
+**Código cadastrado no CandleLab:** `MEDIAN_BANDS@1`.
 
 **Família:** Tendência e volatilidade · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -3266,6 +3416,8 @@ A ficha corresponde à **página 64 do PDF original**. O gráfico original é pr
 <a id="indicador-061"></a>
 ## 061 — Momentum
 
+**Código cadastrado no CandleLab:** `MOMENTUM@1`.
+
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -3315,6 +3467,8 @@ A ficha corresponde à **página 65 do PDF original**. O gráfico original é pr
 <a id="indicador-062"></a>
 ## 062 — Money flow index
 
+**Código cadastrado no CandleLab:** `MFI@1`.
+
 **Família:** Volume e momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -3363,6 +3517,8 @@ A ficha corresponde à **página 66 do PDF original**. O gráfico original é pr
 
 <a id="indicador-063"></a>
 ## 063 — Moon phases
+
+**Código cadastrado no CandleLab:** `MOON_PHASES@1`.
 
 **Família:** Calendário · **Natureza do exemplo novo:** Calendário lunar calculado pelas datas UTC reais.
 
@@ -3418,6 +3574,8 @@ A ficha corresponde à **página 67 do PDF original**. O gráfico original é pr
 <a id="indicador-064"></a>
 ## 064 — Moving average crossover
 
+**Código cadastrado no CandleLab:** `MA_CROSS@1`.
+
 **Família:** Tendência · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -3468,6 +3626,8 @@ A ficha corresponde à **página 68 do PDF original**. O gráfico original é pr
 
 <a id="indicador-065"></a>
 ## 065 — Moving average ribbon
+
+**Código cadastrado no CandleLab:** `MA_RIBBON@1`, `MA_RIBBON@2`.
 
 **Família:** Médias · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -3524,6 +3684,8 @@ A ficha corresponde à **página 69 do PDF original**. O gráfico original é pr
 <a id="indicador-066"></a>
 ## 066 — Multi-time period charts
 
+**Cadastro no CandleLab:** visualização na web, sem ID de cálculo no catálogo da API. Implementação: [periodBoxes.ts](../../candlelab-web/src/periodBoxes.ts).
+
 **Família:** Visualização · **Natureza do exemplo novo:** Visualização retrospectiva sobre dados reais.
 
 ### O que é e como interpretar
@@ -3575,6 +3737,8 @@ A ficha corresponde à **página 70 do PDF original**. O gráfico original é pr
 
 <a id="indicador-067"></a>
 ## 067 — Média móvel convergente e divergente
+
+**Código cadastrado no CandleLab:** `MACD@2`.
 
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -3629,6 +3793,8 @@ A ficha corresponde à **página 71 do PDF original**. O gráfico original é pr
 <a id="indicador-068"></a>
 ## 068 — Média móvel ponderada por volume
 
+**Código cadastrado no CandleLab:** `VWMA@1`.
+
 **Família:** Médias · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -3677,6 +3843,8 @@ A ficha corresponde à **página 72 do PDF original**. O gráfico original é pr
 
 <a id="indicador-069"></a>
 ## 069 — Média Móvel Tripla (TRIX)
+
+**Código cadastrado no CandleLab:** `TRIX@1`.
 
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -3729,6 +3897,8 @@ A ficha corresponde à **página 73 do PDF original**. O gráfico original é pr
 <a id="indicador-070"></a>
 ## 070 — Negative volume index
 
+**Código cadastrado no CandleLab:** `NVI@1`.
+
 **Família:** Volume · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -3778,6 +3948,8 @@ A ficha corresponde à **página 74 do PDF original**. O gráfico original é pr
 <a id="indicador-071"></a>
 ## 071 — Net volume
 
+**Código cadastrado no CandleLab:** `NET_VOLUME@1`.
+
 **Família:** Volume · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -3826,6 +3998,8 @@ A ficha corresponde à **página 75 do PDF original**. O gráfico original é pr
 
 <a id="indicador-072"></a>
 ## 072 — Nuvem Ichimoku
+
+**Código cadastrado no CandleLab:** `ICHIMOKU@1`.
 
 **Família:** Tendência e estrutura · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -3882,6 +4056,8 @@ A ficha corresponde à **página 76 do PDF original**. O gráfico original é pr
 <a id="indicador-073"></a>
 ## 073 — On-balance volume
 
+**Código cadastrado no CandleLab:** `OBV@1`.
+
 **Família:** Volume · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -3930,6 +4106,8 @@ A ficha corresponde à **página 77 do PDF original**. O gráfico original é pr
 
 <a id="indicador-074"></a>
 ## 074 — Open interest
+
+**Código cadastrado no CandleLab:** `OPEN_INTEREST@1`.
 
 **Família:** Derivativos · **Natureza do exemplo novo:** Exemplo real de futuros · separado do mercado Spot.
 
@@ -3986,6 +4164,8 @@ A ficha corresponde à **página 78 do PDF original**. O gráfico original é pr
 <a id="indicador-075"></a>
 ## 075 — Percentage volume oscillator
 
+**Código cadastrado no CandleLab:** `PVO@1`.
+
 **Família:** Volume · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -4037,6 +4217,8 @@ A ficha corresponde à **página 79 do PDF original**. O gráfico original é pr
 <a id="indicador-076"></a>
 ## 076 — Performance
 
+**Código cadastrado no CandleLab:** `PERFORMANCE@1`.
+
 **Família:** Desempenho · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -4085,6 +4267,8 @@ A ficha corresponde à **página 80 do PDF original**. O gráfico original é pr
 
 <a id="indicador-077"></a>
 ## 077 — Pivot points high low
+
+**Código cadastrado no CandleLab:** `PIVOTS@1`.
 
 **Família:** Estrutura · **Natureza do exemplo novo:** Adaptação explícita sobre dados reais.
 
@@ -4140,6 +4324,8 @@ A ficha corresponde à **página 81 do PDF original**. O gráfico original é pr
 
 <a id="indicador-078"></a>
 ## 078 — Pivot points standard
+
+**Código cadastrado no CandleLab:** `PIVOTS_STANDARD@1`, `PIVOTS_STANDARD@2`.
 
 **Família:** Estrutura · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -4198,6 +4384,8 @@ A ficha corresponde à **página 82 do PDF original**. O gráfico original é pr
 <a id="indicador-079"></a>
 ## 079 — Positive volume index
 
+**Código cadastrado no CandleLab:** `PVI@1`.
+
 **Família:** Volume · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -4247,6 +4435,8 @@ A ficha corresponde à **página 83 do PDF original**. O gráfico original é pr
 <a id="indicador-080"></a>
 ## 080 — Preço médio ponderado por volume
 
+**Código cadastrado no CandleLab:** `ANCHORED_VWAP@1`, `ANCHORED_VWAP@2`.
+
 **Família:** Médias · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -4295,6 +4485,8 @@ A ficha corresponde à **página 84 do PDF original**. O gráfico original é pr
 
 <a id="indicador-081"></a>
 ## 081 — Price momentum oscillator
+
+**Código cadastrado no CandleLab:** `PMO@1`.
 
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -4347,6 +4539,8 @@ A ficha corresponde à **página 85 do PDF original**. O gráfico original é pr
 <a id="indicador-082"></a>
 ## 082 — Price oscillator
 
+**Código cadastrado no CandleLab:** `PPO@1`.
+
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -4397,6 +4591,8 @@ A ficha corresponde à **página 86 do PDF original**. O gráfico original é pr
 
 <a id="indicador-083"></a>
 ## 083 — Price target
+
+**Código cadastrado no CandleLab:** `ANALYST_PRICE_TARGET@1`.
 
 **Família:** Projeções de analistas · **Natureza do exemplo novo:** Consenso de analistas não disponível neste estudo.
 
@@ -4451,6 +4647,8 @@ A ficha corresponde à **página 87 do PDF original**. O gráfico original é pr
 <a id="indicador-084"></a>
 ## 084 — Price-volume trend
 
+**Código cadastrado no CandleLab:** `PVT@1`.
+
 **Família:** Volume · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -4499,6 +4697,8 @@ A ficha corresponde à **página 88 do PDF original**. O gráfico original é pr
 
 <a id="indicador-085"></a>
 ## 085 — Pring's special K
+
+**Código cadastrado no CandleLab:** `SPECIAL_K@1`.
 
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -4555,6 +4755,8 @@ A ficha corresponde à **página 89 do PDF original**. O gráfico original é pr
 <a id="indicador-086"></a>
 ## 086 — Rank correlation index
 
+**Código cadastrado no CandleLab:** `RCI@1`.
+
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -4604,6 +4806,8 @@ A ficha corresponde à **página 90 do PDF original**. O gráfico original é pr
 <a id="indicador-087"></a>
 ## 087 — Rate of change
 
+**Código cadastrado no CandleLab:** `ROC@1`.
+
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -4652,6 +4856,8 @@ A ficha corresponde à **página 91 do PDF original**. O gráfico original é pr
 
 <a id="indicador-088"></a>
 ## 088 — RCI ribbon
+
+**Código cadastrado no CandleLab:** `RCI_RIBBON@1`.
 
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -4706,6 +4912,8 @@ A ficha corresponde à **página 92 do PDF original**. O gráfico original é pr
 <a id="indicador-089"></a>
 ## 089 — Relative strength index
 
+**Código cadastrado no CandleLab:** `RSI@1`.
+
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -4754,6 +4962,8 @@ A ficha corresponde à **página 93 do PDF original**. O gráfico original é pr
 
 <a id="indicador-090"></a>
 ## 090 — Relative vigor index
+
+**Código cadastrado no CandleLab:** `RELATIVE_VIGOR@1`.
 
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -4806,6 +5016,8 @@ A ficha corresponde à **página 94 do PDF original**. O gráfico original é pr
 <a id="indicador-091"></a>
 ## 091 — Relative volatility index
 
+**Código cadastrado no CandleLab:** `RELATIVE_VOLATILITY@1`.
+
 **Família:** Volatilidade e momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -4855,6 +5067,8 @@ A ficha corresponde à **página 95 do PDF original**. O gráfico original é pr
 <a id="indicador-092"></a>
 ## 092 — Relative volume at time
 
+**Código cadastrado no CandleLab:** `RELATIVE_VOLUME_TIME@1`.
+
 **Família:** Volume · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -4903,6 +5117,8 @@ A ficha corresponde à **página 96 do PDF original**. O gráfico original é pr
 
 <a id="indicador-093"></a>
 ## 093 — Rob Booker - intraday pivot points
+
+**Código cadastrado no CandleLab:** `UTC_BLOCK_PIVOT@1`.
 
 **Família:** Estrutura · **Natureza do exemplo novo:** Adaptação explícita sobre dados reais.
 
@@ -4954,6 +5170,8 @@ A ficha corresponde à **página 97 do PDF original**. O gráfico original é pr
 
 <a id="indicador-094"></a>
 ## 094 — Rob Booker - Knoxville divergence
+
+**Código cadastrado no CandleLab:** `KNOXVILLE_DIVERGENCE@1`.
 
 **Família:** Divergência · **Natureza do exemplo novo:** Adaptação explícita sobre dados reais.
 
@@ -5010,6 +5228,8 @@ A ficha corresponde à **página 98 do PDF original**. O gráfico original é pr
 <a id="indicador-095"></a>
 ## 095 — Rob Booker - missed pivot points
 
+**Código cadastrado no CandleLab:** `MISSED_PIVOT@1`.
+
 **Família:** Estrutura · **Natureza do exemplo novo:** Adaptação explícita sobre dados reais.
 
 ### O que é e como interpretar
@@ -5060,6 +5280,8 @@ A ficha corresponde à **página 99 do PDF original**. O gráfico original é pr
 
 <a id="indicador-096"></a>
 ## 096 — Rob Booker - reversal
+
+**Código cadastrado no CandleLab:** `ROB_BOOKER_REVERSAL@1`.
 
 **Família:** Reversão · **Natureza do exemplo novo:** Adaptação explícita sobre dados reais.
 
@@ -5117,6 +5339,8 @@ A ficha corresponde à **página 100 do PDF original**. O gráfico original é p
 <a id="indicador-097"></a>
 ## 097 — Rob Booker - Ziv ghost pivots
 
+**Código cadastrado no CandleLab:** `DEVELOPING_PIVOT@1`.
+
 **Família:** Estrutura · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -5167,6 +5391,8 @@ A ficha corresponde à **página 101 do PDF original**. O gráfico original é p
 
 <a id="indicador-098"></a>
 ## 098 — RSI divergence indicator
+
+**Código cadastrado no CandleLab:** `RSI_DIVERGENCE@1`.
 
 **Família:** Divergência · **Natureza do exemplo novo:** Adaptação explícita sobre dados reais.
 
@@ -5223,6 +5449,8 @@ A ficha corresponde à **página 102 do PDF original**. O gráfico original é p
 <a id="indicador-099"></a>
 ## 099 — RSI Estocástico
 
+**Código cadastrado no CandleLab:** `STOCH_RSI@1`.
+
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -5274,6 +5502,8 @@ A ficha corresponde à **página 103 do PDF original**. O gráfico original é p
 <a id="indicador-100"></a>
 ## 100 — SAR Parabólico
 
+**Código cadastrado no CandleLab:** `PARABOLIC_SAR@1`.
+
 **Família:** Saídas e tendência · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -5322,6 +5552,8 @@ A ficha corresponde à **página 104 do PDF original**. O gráfico original é p
 
 <a id="indicador-101"></a>
 ## 101 — Sazonalidade
+
+**Código cadastrado no CandleLab:** `SEASONALITY_MONTH@1`, `SEASONALITY_CALENDAR@1`.
 
 **Família:** Calendário e desempenho · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -5376,6 +5608,8 @@ A ficha corresponde à **página 105 do PDF original**. O gráfico original é p
 <a id="indicador-102"></a>
 ## 102 — Simple moving average
 
+**Código cadastrado no CandleLab:** `SMA@1`.
+
 **Família:** Médias · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -5424,6 +5658,8 @@ A ficha corresponde à **página 106 do PDF original**. O gráfico original é p
 
 <a id="indicador-103"></a>
 ## 103 — SMI ergodic indicator
+
+**Código cadastrado no CandleLab:** `SMI_ERGODIC@1`.
 
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -5476,6 +5712,8 @@ A ficha corresponde à **página 107 do PDF original**. O gráfico original é p
 <a id="indicador-104"></a>
 ## 104 — SMI ergodic oscillator
 
+**Código cadastrado no CandleLab:** `SMI_ERGODIC@1`.
+
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -5525,6 +5763,8 @@ A ficha corresponde à **página 108 do PDF original**. O gráfico original é p
 <a id="indicador-105"></a>
 ## 105 — Smoothed moving average
 
+**Código cadastrado no CandleLab:** `SMMA@1`.
+
 **Família:** Médias · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -5573,6 +5813,8 @@ A ficha corresponde à **página 109 do PDF original**. O gráfico original é p
 
 <a id="indicador-106"></a>
 ## 106 — Stochastic momentum index
+
+**Código cadastrado no CandleLab:** `STOCHASTIC_MOMENTUM@1`.
 
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -5625,6 +5867,8 @@ A ficha corresponde à **página 110 do PDF original**. O gráfico original é p
 <a id="indicador-107"></a>
 ## 107 — Supertrend
 
+**Código cadastrado no CandleLab:** `SUPERTREND@1`.
+
 **Família:** Saídas e tendência · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -5673,6 +5917,8 @@ A ficha corresponde à **página 111 do PDF original**. O gráfico original é p
 
 <a id="indicador-108"></a>
 ## 108 — Technical ratings
+
+**Código cadastrado no CandleLab:** `TECHNICAL_RATINGS_MA@1`, `TECHNICAL_RATINGS@2`, `TECHNICAL_RATINGS_MTF@1`.
 
 **Família:** Indicador composto · **Natureza do exemplo novo:** Technical Ratings · opção Médias (15 componentes).
 
@@ -5731,6 +5977,8 @@ A ficha corresponde à **página 112 do PDF original**. O gráfico original é p
 <a id="indicador-109"></a>
 ## 109 — Time-weighted average price
 
+**Código cadastrado no CandleLab:** `DAILY_TWAP@1`, `TWAP@2`.
+
 **Família:** Médias · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -5781,6 +6029,8 @@ A ficha corresponde à **página 113 do PDF original**. O gráfico original é p
 
 <a id="indicador-110"></a>
 ## 110 — Trading sessions
+
+**Código cadastrado no CandleLab:** `UTC_SESSIONS@1`.
 
 **Família:** Calendário e visualização · **Natureza do exemplo novo:** Recorte horário ilustrativo sobre preços reais.
 
@@ -5834,6 +6084,8 @@ A ficha corresponde à **página 114 do PDF original**. O gráfico original é p
 <a id="indicador-111"></a>
 ## 111 — Trend strength index
 
+**Código cadastrado no CandleLab:** `TREND_STRENGTH@1`.
+
 **Família:** Tendência · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -5883,6 +6135,8 @@ A ficha corresponde à **página 115 do PDF original**. O gráfico original é p
 <a id="indicador-112"></a>
 ## 112 — Triple exponential moving average
 
+**Código cadastrado no CandleLab:** `TEMA@1`.
+
 **Família:** Médias · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -5931,6 +6185,8 @@ A ficha corresponde à **página 116 do PDF original**. O gráfico original é p
 
 <a id="indicador-113"></a>
 ## 113 — True strength index
+
+**Código cadastrado no CandleLab:** `TRUE_STRENGTH@1`.
 
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -5983,6 +6239,8 @@ A ficha corresponde à **página 117 do PDF original**. O gráfico original é p
 <a id="indicador-114"></a>
 ## 114 — Ulcer index
 
+**Código cadastrado no CandleLab:** `ULCER_INDEX@1`.
+
 **Família:** Risco e drawdown · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -6032,6 +6290,8 @@ A ficha corresponde à **página 118 do PDF original**. O gráfico original é p
 <a id="indicador-115"></a>
 ## 115 — Ultimate oscillator
 
+**Código cadastrado no CandleLab:** `ULTIMATE_OSCILLATOR@1`.
+
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -6080,6 +6340,8 @@ A ficha corresponde à **página 119 do PDF original**. O gráfico original é p
 
 <a id="indicador-116"></a>
 ## 116 — Up/down volume
+
+**Código cadastrado no CandleLab:** `UP_DOWN_INTRABAR@1`.
 
 **Família:** Volume · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -6134,6 +6396,8 @@ A ficha corresponde à **página 120 do PDF original**. O gráfico original é p
 <a id="indicador-117"></a>
 ## 117 — Visible average price
 
+**Cadastro no CandleLab:** visualização na web, sem ID de cálculo no catálogo da API. Implementação: [visibleAverage.ts](../../candlelab-web/src/visibleAverage.ts).
+
 **Família:** Visualização · **Natureza do exemplo novo:** Visualização retrospectiva sobre dados reais.
 
 ### O que é e como interpretar
@@ -6186,6 +6450,8 @@ A ficha corresponde à **página 121 do PDF original**. O gráfico original é p
 <a id="indicador-118"></a>
 ## 118 — Volatility stop
 
+**Código cadastrado no CandleLab:** `VOLATILITY_STOP@1`.
+
 **Família:** Saídas e risco · **Natureza do exemplo novo:** Adaptação explícita sobre dados reais.
 
 ### O que é e como interpretar
@@ -6234,6 +6500,8 @@ A ficha corresponde à **página 122 do PDF original**. O gráfico original é p
 
 <a id="indicador-119"></a>
 ## 119 — Volume
+
+**Código cadastrado no CandleLab:** `VOLUME@1`.
 
 **Família:** Volume · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -6285,6 +6553,8 @@ A ficha corresponde à **página 123 do PDF original**. O gráfico original é p
 
 <a id="indicador-120"></a>
 ## 120 — Volume delta
+
+**Código cadastrado no CandleLab:** `VOLUME_DELTA_INTRABAR@1`.
 
 **Família:** Fluxo · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -6339,6 +6609,8 @@ A ficha corresponde à **página 124 do PDF original**. O gráfico original é p
 <a id="indicador-121"></a>
 ## 121 — Vortex indicator
 
+**Código cadastrado no CandleLab:** `VORTEX@1`.
+
 **Família:** Tendência · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -6390,6 +6662,8 @@ A ficha corresponde à **página 125 do PDF original**. O gráfico original é p
 <a id="indicador-122"></a>
 ## 122 — VWAP auto-anchored
 
+**Código cadastrado no CandleLab:** `VWAP_PERIODIC@1`, `ANCHORED_VWAP@2`.
+
 **Família:** Médias · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -6439,6 +6713,8 @@ A ficha corresponde à **página 126 do PDF original**. O gráfico original é p
 <a id="indicador-123"></a>
 ## 123 — Weighted moving average
 
+**Código cadastrado no CandleLab:** `WMA@1`.
+
 **Família:** Médias · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -6487,6 +6763,8 @@ A ficha corresponde à **página 127 do PDF original**. O gráfico original é p
 
 <a id="indicador-124"></a>
 ## 124 — Williams alligator
+
+**Código cadastrado no CandleLab:** `WILLIAMS_ALLIGATOR@1`.
 
 **Família:** Tendência · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -6540,6 +6818,8 @@ A ficha corresponde à **página 128 do PDF original**. O gráfico original é p
 
 <a id="indicador-125"></a>
 ## 125 — Williams fractal
+
+**Código cadastrado no CandleLab:** `WILLIAMS_FRACTAL@1`.
 
 **Família:** Estrutura · **Natureza do exemplo novo:** Adaptação explícita sobre dados reais.
 
@@ -6596,6 +6876,8 @@ A ficha corresponde à **página 129 do PDF original**. O gráfico original é p
 <a id="indicador-126"></a>
 ## 126 — Zigzag
 
+**Código cadastrado no CandleLab:** `ZIGZAG_CONFIRMED@1`.
+
 **Família:** Estrutura · **Natureza do exemplo novo:** Visualização retrospectiva sobre dados reais.
 
 ### O que é e como interpretar
@@ -6648,6 +6930,8 @@ A ficha corresponde à **página 130 do PDF original**. O gráfico original é p
 
 <a id="indicador-127"></a>
 ## 127 — Índice de movimento direcional
+
+**Código cadastrado no CandleLab:** `DMI@1`.
 
 **Família:** Tendência · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 

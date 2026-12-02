@@ -90,17 +90,17 @@
     "after": "44f5c37059c065739c373537cdd177e8a3e6ba7953ec45182aa8d0dbb33108ae"
   },
   {
-    "path": "candlelab-api/docs/entrega_consolidada_v0.5.0.md",
+    "path": "candlelab-api/docs/entrega_consolidada_v0.4.0.md",
     "before": null,
     "after": "57124babf00429df2afca0062bbd67954655a89d6361258dd04b4983642904e4"
   },
   {
-    "path": "candlelab-api/docs/cobertura_v0.5.0.json",
+    "path": "candlelab-api/docs/cobertura_v0.4.0.json",
     "before": null,
     "after": "345d00659f7d0f909ce45d0254ce194c59daad65354c6328f797bb6e0024fdf2"
   },
   {
-    "path": "candlelab-api/docs/expansao_v0.5.0.md",
+    "path": "candlelab-api/docs/expansao_v0.4.0.md",
     "before": "d0374d584ba873765ab20fbab3bcaf342fadc12cfa01bad7bb72ba863a069214",
     "after": "6cdb7aad59eb310e8aabd47247171861ab5a820d9ad6765ecb1e66aac4c8c0ca"
   },
@@ -255,12 +255,12 @@
     "after": "5077676cebcfd9196487d1f509ebcf43487bd79cd8ec768e272f049e2a4d0150"
   },
   {
-    "path": "candlelab-web/docs/entrega_consolidada_v0.5.0.md",
+    "path": "candlelab-web/docs/entrega_consolidada_v0.4.0.md",
     "before": null,
     "after": "57124babf00429df2afca0062bbd67954655a89d6361258dd04b4983642904e4"
   },
   {
-    "path": "candlelab-web/docs/expansao_v0.5.0.md",
+    "path": "candlelab-web/docs/expansao_v0.4.0.md",
     "before": "175f7504a806df9918437d3d3d322e3b68eda4044c3c2a0424a64f87424da1cd",
     "after": "f76ecaaf3df77a4ceacad8333c700f1e590dee69eecdfb82ea9d1fca5ae86f7d"
   },

@@ -1,4 +1,4 @@
-# Fechamento das pendências — CandleLab 0.5.0
+# Fechamento das pendências — CandleLab 0.4.0
 
 Atualização: **26/11/2026**. Implementação complementar à entrega consolidada, solicitada para concluir as pendências técnicas restantes. O usuário autorizou limpeza de recursos MongoDB se necessária e, em seguida, escolheu um **mock de Price Target** para testar esse recurso.
 
@@ -32,6 +32,6 @@ A liquidação terminal é uma convenção de encerramento da simulação ao fec
 - Ruff e Prettier aprovados; TypeScript e builds conectado/demo aprovados. O build informa chunk principal pouco acima de 500 kB; é aviso de tamanho, sem falha funcional. Permanece aviso de depreciação AnyIO/Starlette na suíte Python.
 - Chrome com API/worker reais: formulário do mock, diagnóstico persistido, tabela MTF, exportação PDF e sessões auxiliares trimestrais liquidadas. Desktop 1440 e celular 390 sem overflow da página; tabelas permitem rolagem interna quando necessário. PDF renderizado e inspecionado.
 
-Sem dependências novas, alteração da versão 0.5.0, commit ou deploy. Nenhum volume Docker foi apagado. Bancos UUID e processos temporários desta validação são removidos ao terminar.
+Sem dependências novas, alteração da versão 0.4.0, commit ou deploy. Nenhum volume Docker foi apagado. Bancos UUID e processos temporários desta validação são removidos ao terminar.
 
-[Relatório geral com todas as fichas](entrega_consolidada_v0.5.0.md) · [evidências](evidencias_fechamento_v0.5.0/validacao.md) · [mapa de cobertura](cobertura_v0.5.0.json).
+[Relatório geral com todas as fichas](entrega_consolidada_v0.4.0.md) · [evidências](evidencias_fechamento_v0.4.0/validacao.md) · [mapa de cobertura](cobertura_v0.4.0.json).

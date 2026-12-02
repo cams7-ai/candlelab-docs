@@ -49,39 +49,53 @@ Os arquivos `.json.gz` e `.csv.gz` são anexos completos compactados com gzip. O
 
 Para análise por IA, use o JSON e os dados numéricos correspondentes; o link para uma imagem não significa que o modelo tenha lido seus pixels. Preços dos candles e preços simulados de execução são campos diferentes.
 
+## Códigos das estratégias cadastradas no CandleLab
+
+**Cadastro conferido em 02/12/2026**, no código local da aplicação 0.4.0. Os dados, parâmetros e resultados históricos deste relatório continuam sendo os da edição de 24/11/2026; a inclusão dos códigos não recalcula as operações.
+
+O índice e o início de cada ficha informam o identificador versionado do executor cadastrado, como `TV_MACD@1`. Esse é o valor de `id` retornado por `GET /api/v1/strategies`, usado como `strategy_id` na aplicação. O número da ficha (`01` a `23`) identifica sua posição no relatório; o sufixo `@1` ou `@2` identifica a versão do contrato da estratégia, não o período dos indicadores nem a versão da aplicação.
+
+A conferência cruzou o [mapa de cobertura 0.4.0](../docs/cobertura_v0.4.0.json) com [`catalog()` da API](../../candlelab-api/candlelab/domain/strategies.py): **todos os 24 códigos associados às 23 fichas existem no catálogo local**, que contém **64 estratégias/componentes**. Os demais registros pertencem a outros recursos da aplicação e não são fichas adicionais deste relatório. A conferência não consulta uma implantação remota.
+
+A ficha **21 — Technical Ratings** possui duas versões cadastradas: `TV_TECHNICAL_RATINGS@1` usa as 15 médias da edição local; `TV_TECHNICAL_RATINGS@2` reúne 15 médias e 11 osciladores, com seleção de grupo. As versões têm contratos próprios; seus resultados não devem ser tratados como intercambiáveis.
+
+Os códigos de estratégia identificam executores de negociação. Os [códigos dos indicadores](../relatorio_127_indicadores_tradingview/relatorio_127_indicadores_tradingview.md#indice), como `MACD@2`, identificam cálculos utilizados por esses executores. Ao reproduzir um exemplo, confira também os parâmetros, aquecimento, custos e regras de execução: selecionar o código por si só não garante os mesmos resultados. Consulte a [entrega consolidada](../docs/entrega_consolidada_v0.4.0.md) e o [fechamento 0.4.0](../docs/fechamento_pendencias_v0.4.0.md) para os contratos e limites implementados.
+
 <a id="indice"></a>
 ## Índice dos exemplos
 
 Os valores abaixo pertencem exclusivamente às operações selecionadas, após custos. Não são o retorno total das estratégias.
 
-| Nº | Estratégia | Candle da saída mais recente (UTC) | Lucro líquido do exemplo (USDT) |
-|---|---|---|---|
-| 01 | [Bar up/down strategy](#estrategia-01) | 2026-11-22 13:00 | +115.1647 |
-| 02 | [Bollinger Bands strategy](#estrategia-02) | 2026-11-04 18:00 | +436.6710 |
-| 03 | [Bollinger Bands strategy directed](#estrategia-03) | 2026-11-04 18:00 | +436.6710 |
-| 04 | [Channel breakout strategy](#estrategia-04) | 2026-11-23 02:00 | +118.2246 |
-| 05 | [Consecutive up/down strategy](#estrategia-05) | 2026-11-23 12:00 | +14.7115 |
-| 06 | [Greedy strategy](#estrategia-06) | Não encontrado | — |
-| 07 | [Inside bar strategy](#estrategia-07) | 2026-11-22 11:00 | +312.7482 |
-| 08 | [Keltner channels strategy](#estrategia-08) | 2026-10-22 03:00 | +59.9013 |
-| 09 | [MACD strategy](#estrategia-09) | 2026-11-22 04:00 | +155.9209 |
-| 10 | [Momentum strategy](#estrategia-10) | 2026-11-23 19:00 | +1.9349 |
-| 11 | [Moving average crossover](#estrategia-11) | 2026-11-22 03:00 | +196.6016 |
-| 12 | [Outside bar strategy](#estrategia-12) | 2026-11-23 12:00 | +42.4076 |
-| 13 | [Parabolic SAR strategy](#estrategia-13) | 2026-11-23 18:00 | +45.3458 |
-| 14 | [Pivot extension strategy](#estrategia-14) | 2026-11-23 06:00 | +24.7895 |
-| 15 | [Pivot reversal strategy](#estrategia-15) | 2026-11-22 02:00 | +156.6261 |
-| 16 | [Price channel strategy](#estrategia-16) | 2026-11-24 02:00 | +128.0225 |
-| 17 | [Rob Booker — ADX breakout](#estrategia-17) | 2026-09-27 23:00 | +829.1941 |
-| 18 | [RSI strategy](#estrategia-18) | 2026-09-30 14:00 | +194.0100 |
-| 19 | [Stochastic slow strategy](#estrategia-19) | 2026-11-22 13:00 | +201.4036 |
-| 20 | [Supertrend strategy](#estrategia-20) | 2026-11-24 02:00 | +270.0933 |
-| 21 | [Technical ratings strategy](#estrategia-21) | 2026-11-23 15:00 | +193.7523 |
-| 22 | [Two moving averages crossover](#estrategia-22) | 2026-11-24 00:00 | +39.2674 |
-| 23 | [Volatility expansion-close strategy](#estrategia-23) | 2026-11-23 14:00 | +140.8886 |
+| Nº | Estratégia | Código cadastrado no CandleLab | Candle da saída mais recente (UTC) | Lucro líquido do exemplo (USDT) |
+|---|---|---|---|---|
+| 01 | [Bar up/down strategy](#estrategia-01) | `TV_BAR_UP_DOWN@1` | 2026-11-22 13:00 | +115.1647 |
+| 02 | [Bollinger Bands strategy](#estrategia-02) | `TV_BOLLINGER_STOP@1` | 2026-11-04 18:00 | +436.6710 |
+| 03 | [Bollinger Bands strategy directed](#estrategia-03) | `TV_BOLLINGER_DIRECTED_STOP@1` | 2026-11-04 18:00 | +436.6710 |
+| 04 | [Channel breakout strategy](#estrategia-04) | `TV_CHANNEL_BREAKOUT@1` | 2026-11-23 02:00 | +118.2246 |
+| 05 | [Consecutive up/down strategy](#estrategia-05) | `TV_CONSECUTIVE_UP_DOWN@1` | 2026-11-23 12:00 | +14.7115 |
+| 06 | [Greedy strategy](#estrategia-06) | `TV_GREEDY@1` | Não encontrado | — |
+| 07 | [Inside bar strategy](#estrategia-07) | `TV_INSIDE_BAR@1` | 2026-11-22 11:00 | +312.7482 |
+| 08 | [Keltner channels strategy](#estrategia-08) | `TV_KELTNER@1` | 2026-10-22 03:00 | +59.9013 |
+| 09 | [MACD strategy](#estrategia-09) | `TV_MACD@1` | 2026-11-22 04:00 | +155.9209 |
+| 10 | [Momentum strategy](#estrategia-10) | `TV_MOMENTUM_STOP@1` | 2026-11-23 19:00 | +1.9349 |
+| 11 | [Moving average crossover](#estrategia-11) | `TV_MA_CONFIRMATION@1` | 2026-11-22 03:00 | +196.6016 |
+| 12 | [Outside bar strategy](#estrategia-12) | `TV_OUTSIDE_BAR@1` | 2026-11-23 12:00 | +42.4076 |
+| 13 | [Parabolic SAR strategy](#estrategia-13) | `TV_PARABOLIC_SAR@1` | 2026-11-23 18:00 | +45.3458 |
+| 14 | [Pivot extension strategy](#estrategia-14) | `TV_PIVOT_EXTENSION@1` | 2026-11-23 06:00 | +24.7895 |
+| 15 | [Pivot reversal strategy](#estrategia-15) | `TV_PIVOT_REVERSAL@1` | 2026-11-22 02:00 | +156.6261 |
+| 16 | [Price channel strategy](#estrategia-16) | `TV_PRICE_CHANNEL@1` | 2026-11-24 02:00 | +128.0225 |
+| 17 | [Rob Booker — ADX breakout](#estrategia-17) | `TV_ADX_BREAKOUT@1` | 2026-09-27 23:00 | +829.1941 |
+| 18 | [RSI strategy](#estrategia-18) | `TV_RSI@1` | 2026-09-30 14:00 | +194.0100 |
+| 19 | [Stochastic slow strategy](#estrategia-19) | `TV_STOCHASTIC_SLOW@1` | 2026-11-22 13:00 | +201.4036 |
+| 20 | [Supertrend strategy](#estrategia-20) | `TV_SUPERTREND@1` | 2026-11-24 02:00 | +270.0933 |
+| 21 | [Technical ratings strategy](#estrategia-21) | `TV_TECHNICAL_RATINGS@1`, `TV_TECHNICAL_RATINGS@2` | 2026-11-23 15:00 | +193.7523 |
+| 22 | [Two moving averages crossover](#estrategia-22) | `TV_TWO_MA_CROSS@1` | 2026-11-24 00:00 | +39.2674 |
+| 23 | [Volatility expansion-close strategy](#estrategia-23) | `TV_VOLATILITY_EXPANSION@1` | 2026-11-23 14:00 | +140.8886 |
 
 <a id="estrategia-01"></a>
 ## 01 — Bar up/down strategy
+
+**Código cadastrado no CandleLab:** `TV_BAR_UP_DOWN@1`.
 
 **Categoria:** Direção do candle e abertura · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
@@ -135,6 +149,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 <a id="estrategia-02"></a>
 ## 02 — Bollinger Bands strategy
 
+**Código cadastrado no CandleLab:** `TV_BOLLINGER_STOP@1`.
+
 **Categoria:** Retorno à faixa de Bollinger · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
 ### Ideia e regras de referência
@@ -187,6 +203,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 
 <a id="estrategia-03"></a>
 ## 03 — Bollinger Bands strategy directed
+
+**Código cadastrado no CandleLab:** `TV_BOLLINGER_DIRECTED_STOP@1`.
 
 **Categoria:** Bollinger com restrição de direção · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
@@ -242,6 +260,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 <a id="estrategia-04"></a>
 ## 04 — Channel breakout strategy
 
+**Código cadastrado no CandleLab:** `TV_CHANNEL_BREAKOUT@1`.
+
 **Categoria:** Rompimento de canal · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
 ### Ideia e regras de referência
@@ -294,6 +314,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 <a id="estrategia-05"></a>
 ## 05 — Consecutive up/down strategy
 
+**Código cadastrado no CandleLab:** `TV_CONSECUTIVE_UP_DOWN@1`.
+
 **Categoria:** Persistência dos fechamentos · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
 ### Ideia e regras de referência
@@ -345,6 +367,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 
 <a id="estrategia-06"></a>
 ## 06 — Greedy strategy
+
+**Código cadastrado no CandleLab:** `TV_GREEDY@1`.
 
 **Categoria:** Gap e aumento de exposição · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
@@ -403,6 +427,8 @@ Não há sessão com exemplo vencedor; as sessões examinadas constam no JSON da
 <a id="estrategia-07"></a>
 ## 07 — Inside bar strategy
 
+**Código cadastrado no CandleLab:** `TV_INSIDE_BAR@1`.
+
 **Categoria:** Candle dentro da amplitude anterior · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
 ### Ideia e regras de referência
@@ -454,6 +480,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 
 <a id="estrategia-08"></a>
 ## 08 — Keltner channels strategy
+
+**Código cadastrado no CandleLab:** `TV_KELTNER@1`.
 
 **Categoria:** Rompimento de canal de volatilidade · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
@@ -510,6 +538,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 <a id="estrategia-09"></a>
 ## 09 — MACD strategy
 
+**Código cadastrado no CandleLab:** `TV_MACD@1`.
+
 **Categoria:** Cruzamento de impulso suavizado · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
 ### Ideia e regras de referência
@@ -565,6 +595,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 <a id="estrategia-10"></a>
 ## 10 — Momentum strategy
 
+**Código cadastrado no CandleLab:** `TV_MOMENTUM_STOP@1`.
+
 **Categoria:** Impulso e sua aceleração · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
 ### Ideia e regras de referência
@@ -617,6 +649,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 
 <a id="estrategia-11"></a>
 ## 11 — Moving average crossover
+
+**Código cadastrado no CandleLab:** `TV_MA_CONFIRMATION@1`.
 
 **Categoria:** Preço versus uma média · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
@@ -671,6 +705,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 <a id="estrategia-12"></a>
 ## 12 — Outside bar strategy
 
+**Código cadastrado no CandleLab:** `TV_OUTSIDE_BAR@1`.
+
 **Categoria:** Expansão da amplitude do candle · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
 ### Ideia e regras de referência
@@ -722,6 +758,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 
 <a id="estrategia-13"></a>
 ## 13 — Parabolic SAR strategy
+
+**Código cadastrado no CandleLab:** `TV_PARABOLIC_SAR@1`.
 
 **Categoria:** Mudança de estado do SAR · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
@@ -778,6 +816,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 <a id="estrategia-14"></a>
 ## 14 — Pivot extension strategy
 
+**Código cadastrado no CandleLab:** `TV_PIVOT_EXTENSION@1`.
+
 **Categoria:** Reação à confirmação do pivô · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
 ### Ideia e regras de referência
@@ -830,6 +870,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 
 <a id="estrategia-15"></a>
 ## 15 — Pivot reversal strategy
+
+**Código cadastrado no CandleLab:** `TV_PIVOT_REVERSAL@1`.
 
 **Categoria:** Rompimento de pivô confirmado · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
@@ -885,6 +927,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 <a id="estrategia-16"></a>
 ## 16 — Price channel strategy
 
+**Código cadastrado no CandleLab:** `TV_PRICE_CHANNEL@1`.
+
 **Categoria:** Entrada nos extremos do canal · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
 ### Ideia e regras de referência
@@ -936,6 +980,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 
 <a id="estrategia-17"></a>
 ## 17 — Rob Booker — ADX breakout
+
+**Código cadastrado no CandleLab:** `TV_ADX_BREAKOUT@1`.
 
 **Categoria:** Consolidação seguida de rompimento · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
@@ -994,6 +1040,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 <a id="estrategia-18"></a>
 ## 18 — RSI strategy
 
+**Código cadastrado no CandleLab:** `TV_RSI@1`.
+
 **Categoria:** Saída de uma região extrema · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
 ### Ideia e regras de referência
@@ -1047,6 +1095,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 
 <a id="estrategia-19"></a>
 ## 19 — Stochastic slow strategy
+
+**Código cadastrado no CandleLab:** `TV_STOCHASTIC_SLOW@1`.
 
 **Categoria:** Cruzamento do Estocástico em extremos · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
@@ -1103,6 +1153,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 <a id="estrategia-20"></a>
 ## 20 — Supertrend strategy
 
+**Código cadastrado no CandleLab:** `TV_SUPERTREND@1`.
+
 **Categoria:** Mudança de lado da linha ATR · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
 ### Ideia e regras de referência
@@ -1155,6 +1207,10 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 
 <a id="estrategia-21"></a>
 ## 21 — Technical ratings strategy
+
+**Código cadastrado no CandleLab:** `TV_TECHNICAL_RATINGS@1`, `TV_TECHNICAL_RATINGS@2`.
+
+`TV_TECHNICAL_RATINGS@1` usa o grupo de 15 médias da edição local; `TV_TECHNICAL_RATINGS@2` acrescenta 11 osciladores e permite selecionar o grupo. A variante adicional não altera os resultados históricos apresentados nesta ficha.
 
 **Categoria:** Pontuação técnica e gestão ATR · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
@@ -1223,6 +1279,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 <a id="estrategia-22"></a>
 ## 22 — Two moving averages crossover
 
+**Código cadastrado no CandleLab:** `TV_TWO_MA_CROSS@1`.
+
 **Categoria:** Cruzamento entre duas médias · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
 ### Ideia e regras de referência
@@ -1274,6 +1332,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 
 <a id="estrategia-23"></a>
 ## 23 — Volatility expansion-close strategy
+
+**Código cadastrado no CandleLab:** `TV_VOLATILITY_EXPANSION@1`.
 
 **Categoria:** Expansão além de faixa do fechamento · **Dados:** BTC/USDT Spot, 1h, Binance real.
 

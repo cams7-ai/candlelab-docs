@@ -1,4 +1,4 @@
-# Validação da refatoração 0.5.0
+# Validação da refatoração 0.4.0
 
 26/11/2026. Árvore preparada em `/tmp/candlelab-v050-refactor` e aplicada nos projetos reais com backup em `/tmp/candlelab-v050-refactor-backup`.
 
