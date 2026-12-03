@@ -983,6 +983,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 
 **Código cadastrado no CandleLab:** `TV_ADX_BREAKOUT@1`.
 
+**Relação com os indicadores:** a ficha [016 — ADX](../relatorio_127_indicadores_tradingview/relatorio_127_indicadores_tradingview.md#indicador-016) e a ficha [127 — DMI](../relatorio_127_indicadores_tradingview/relatorio_127_indicadores_tradingview.md#indicador-127) compartilham `DMI@1`. Esta estratégia usa ADX para identificar consolidação e os limites da caixa para decidir rompimentos; não usa cruzamento de +DI/−DI como sinal. A referência ao DMI descreve a base de cálculo do ADX, não um segundo indicador independente a adicionar.
+
 **Categoria:** Consolidação seguida de rompimento · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
 ### Ideia e regras de referência

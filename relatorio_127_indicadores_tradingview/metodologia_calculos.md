@@ -346,6 +346,8 @@ Essa sequência de duas janelas difere de calcular todos os recuos contra uma ú
 
 ### Aroon, DMI e ADX — 009, 010, 016 e 127
 
+**Mapeamento no CandleLab:** as fichas [016 — ADX](relatorio_127_indicadores_tradingview.md#indicador-016) e [127 — DMI](relatorio_127_indicadores_tradingview.md#indicador-127) compartilham `DMI@1`. Para a ficha 016, exiba apenas `adx`; para a ficha 127, exiba `plus_di`, `minus_di` e `adx`. O código também disponibiliza `atr` como saída auxiliar. Essa seleção altera as séries apresentadas, não a fórmula do ADX. Os 127 itens são fichas do documento de origem, não necessariamente 127 códigos distintos. As fórmulas e os valores dos exemplos históricos permanecem os mesmos.
+
 Se $a_H$ e $a_L$ são as idades, em barras, da máxima e mínima mais recentes dentro das últimas $26$ observações, com $0\leq a_H,a_L\leq25$:
 
 ```math

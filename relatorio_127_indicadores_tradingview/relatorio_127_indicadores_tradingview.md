@@ -85,6 +85,8 @@ Além dos códigos associados às fichas pelo mapa de cobertura, o catálogo con
 <a id="indice"></a>
 ## Índice dos 127 indicadores
 
+**Fichas e códigos não têm correspondência um a um.** Os 127 itens preservam a organização do relatório original; um mesmo código do CandleLab pode atender a mais de uma ficha por meio de saídas diferentes. As fichas [016 — ADX](#indicador-016) e [127 — DMI](#indicador-127), por exemplo, usam `DMI@1`: a primeira apresenta `adx`; a segunda apresenta `plus_di`, `minus_di` e `adx`. `atr` é uma saída auxiliar desse código.
+
 | Nº | Indicador | Código cadastrado no CandleLab | Família | Natureza do exemplo novo |
 |---|---|---|---|---|
 | 001 | [24-hour volume](#indicador-001) | `VOLUME_24H@1` | Volume | Cálculo sobre dados reais |
@@ -102,7 +104,7 @@ Além dos códigos associados às fichas pelo mapa de cobertura, o catálogo con
 | 013 | [Auto key levels - BETA](#indicador-013) | `PRIOR_DAY_VOLUME_PROFILE@1` | Estrutura e volume | Aproximação sobre dados reais |
 | 014 | [Auto pitchfork](#indicador-014) | `PIVOT_PITCHFORK@1` | Estrutura | Adaptação explícita sobre dados reais |
 | 015 | [Auto trendlines - BETA](#indicador-015) | `PIVOT_TRENDLINE@1` | Estrutura | Adaptação explícita sobre dados reais |
-| 016 | [Average directional index](#indicador-016) | `DMI@1` | Tendência | Cálculo sobre dados reais |
+| 016 | [Average directional index](#indicador-016) | `DMI@1` — saída `adx` | Tendência | Cálculo sobre dados reais |
 | 017 | [Awesome oscillator](#indicador-017) | `AWESOME_OSCILLATOR@1` | Momentum | Cálculo sobre dados reais |
 | 018 | [Balance of power](#indicador-018) | `BALANCE_OF_POWER@1` | Momentum | Cálculo sobre dados reais |
 | 019 | [Bandas de Bollinger](#indicador-019) | `BOLLINGER@1` | Volatilidade | Cálculo sobre dados reais |
@@ -213,7 +215,7 @@ Além dos códigos associados às fichas pelo mapa de cobertura, o catálogo con
 | 124 | [Williams alligator](#indicador-124) | `WILLIAMS_ALLIGATOR@1` | Tendência | Cálculo sobre dados reais |
 | 125 | [Williams fractal](#indicador-125) | `WILLIAMS_FRACTAL@1` | Estrutura | Adaptação explícita sobre dados reais |
 | 126 | [Zigzag](#indicador-126) | `ZIGZAG_CONFIRMED@1` | Estrutura | Visualização retrospectiva sobre dados reais |
-| 127 | [Índice de movimento direcional](#indicador-127) | `DMI@1` | Tendência | Cálculo sobre dados reais |
+| 127 | [Índice de movimento direcional](#indicador-127) | `DMI@1` — saídas `plus_di`, `minus_di` e `adx` | Tendência | Cálculo sobre dados reais |
 
 <a id="indicador-001"></a>
 ## 001 — 24-hour volume
@@ -1051,6 +1053,8 @@ A ficha corresponde à **página 19 do PDF original**. O gráfico original é pr
 ## 016 — Average directional index
 
 **Código cadastrado no CandleLab:** `DMI@1`.
+
+**Uso no CandleLab:** selecione `DMI@1` e mantenha apenas a saída `adx` para reproduzir a apresentação de ADX desta ficha. O código também fornece `plus_di`, `minus_di` e `atr`; essas séries não são necessárias para exibir somente ADX. A ficha [127 — Índice de movimento direcional](#indicador-127) utiliza a mesma implementação para apresentar as linhas direcionais junto com o ADX; não é um segundo cálculo independente.
 
 **Família:** Tendência · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -6932,6 +6936,8 @@ A ficha corresponde à **página 130 do PDF original**. O gráfico original é p
 ## 127 — Índice de movimento direcional
 
 **Código cadastrado no CandleLab:** `DMI@1`.
+
+**Uso no CandleLab:** selecione `DMI@1` e mantenha as saídas `plus_di` (+DI), `minus_di` (−DI) e `adx` para reproduzir a apresentação de DMI desta ficha. A saída `atr` é auxiliar e pode ser omitida dessa apresentação. A ficha [016 — Average directional index](#indicador-016) usa somente `adx` do mesmo código. Com os mesmos candles, parâmetros e inicialização, a série ADX é a mesma nas duas apresentações.
 
 **Família:** Tendência · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 

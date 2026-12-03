@@ -1,0 +1,6242 @@
+[
+  {
+    "open_time_ms": 1794672000000,
+    "close_time_ms": 1794675599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65349.01000000",
+        "quote_volume": "114325436.09606330"
+      },
+      "ETHUSDT": {
+        "close": "1825.88000000",
+        "quote_volume": "63037011.25893900"
+      },
+      "BNBUSDT": {
+        "close": "586.66000000",
+        "quote_volume": "22561317.71307000"
+      },
+      "SOLUSDT": {
+        "close": "72.42000000",
+        "quote_volume": "23803096.15633000"
+      },
+      "XRPUSDT": {
+        "close": "0.95680000",
+        "quote_volume": "13598054.23460000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794675600000,
+    "close_time_ms": 1794679199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65901.60000000",
+        "quote_volume": "84251087.76400900"
+      },
+      "ETHUSDT": {
+        "close": "1843.28000000",
+        "quote_volume": "39869514.09762900"
+      },
+      "BNBUSDT": {
+        "close": "590.41000000",
+        "quote_volume": "7571367.68339000"
+      },
+      "SOLUSDT": {
+        "close": "72.86000000",
+        "quote_volume": "12652822.00485000"
+      },
+      "XRPUSDT": {
+        "close": "0.96010000",
+        "quote_volume": "14857017.97802000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794679200000,
+    "close_time_ms": 1794682799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65565.84000000",
+        "quote_volume": "55647243.00689180"
+      },
+      "ETHUSDT": {
+        "close": "1830.98000000",
+        "quote_volume": "28790351.20797200"
+      },
+      "BNBUSDT": {
+        "close": "588.75000000",
+        "quote_volume": "3071875.56130000"
+      },
+      "SOLUSDT": {
+        "close": "72.24000000",
+        "quote_volume": "11171988.74287000"
+      },
+      "XRPUSDT": {
+        "close": "0.95490000",
+        "quote_volume": "9441803.86936000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794682800000,
+    "close_time_ms": 1794686399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65727.61000000",
+        "quote_volume": "44229787.84719650"
+      },
+      "ETHUSDT": {
+        "close": "1835.09000000",
+        "quote_volume": "20642726.80291900"
+      },
+      "BNBUSDT": {
+        "close": "590.29000000",
+        "quote_volume": "2508607.53461000"
+      },
+      "SOLUSDT": {
+        "close": "72.24000000",
+        "quote_volume": "10258744.59378000"
+      },
+      "XRPUSDT": {
+        "close": "0.95340000",
+        "quote_volume": "7741670.38601000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794686400000,
+    "close_time_ms": 1794689999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64768.39000000",
+        "quote_volume": "106460342.20420110"
+      },
+      "ETHUSDT": {
+        "close": "1783.80000000",
+        "quote_volume": "72115554.42866001"
+      },
+      "BNBUSDT": {
+        "close": "582.31000000",
+        "quote_volume": "8195696.88330000"
+      },
+      "SOLUSDT": {
+        "close": "70.53000000",
+        "quote_volume": "18403045.54527000"
+      },
+      "XRPUSDT": {
+        "close": "0.92740000",
+        "quote_volume": "25793670.62607000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794690000000,
+    "close_time_ms": 1794693599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64455.78000000",
+        "quote_volume": "160747552.32893190"
+      },
+      "ETHUSDT": {
+        "close": "1773.75000000",
+        "quote_volume": "65669339.54555700"
+      },
+      "BNBUSDT": {
+        "close": "578.40000000",
+        "quote_volume": "10189461.62078000"
+      },
+      "SOLUSDT": {
+        "close": "69.91000000",
+        "quote_volume": "32308941.98141000"
+      },
+      "XRPUSDT": {
+        "close": "0.91040000",
+        "quote_volume": "23186489.16149000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794693600000,
+    "close_time_ms": 1794697199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63545.03000000",
+        "quote_volume": "194653254.50324840"
+      },
+      "ETHUSDT": {
+        "close": "1745.03000000",
+        "quote_volume": "65152291.73672500"
+      },
+      "BNBUSDT": {
+        "close": "574.79000000",
+        "quote_volume": "11263749.71901000"
+      },
+      "SOLUSDT": {
+        "close": "69.13000000",
+        "quote_volume": "22820159.23358000"
+      },
+      "XRPUSDT": {
+        "close": "0.89860000",
+        "quote_volume": "21499974.78764000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794697200000,
+    "close_time_ms": 1794700799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64150.00000000",
+        "quote_volume": "112835586.59858220"
+      },
+      "ETHUSDT": {
+        "close": "1769.20000000",
+        "quote_volume": "40126194.05350500"
+      },
+      "BNBUSDT": {
+        "close": "581.90000000",
+        "quote_volume": "4930024.78251000"
+      },
+      "SOLUSDT": {
+        "close": "70.28000000",
+        "quote_volume": "14749589.21380000"
+      },
+      "XRPUSDT": {
+        "close": "0.91440000",
+        "quote_volume": "10841282.55930000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794700800000,
+    "close_time_ms": 1794704399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63425.31000000",
+        "quote_volume": "97758733.58121730"
+      },
+      "ETHUSDT": {
+        "close": "1740.77000000",
+        "quote_volume": "72197739.48678499"
+      },
+      "BNBUSDT": {
+        "close": "576.13000000",
+        "quote_volume": "5569794.92264000"
+      },
+      "SOLUSDT": {
+        "close": "69.40000000",
+        "quote_volume": "18657028.75576000"
+      },
+      "XRPUSDT": {
+        "close": "0.92230000",
+        "quote_volume": "17865935.57788000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794704400000,
+    "close_time_ms": 1794707999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62625.00000000",
+        "quote_volume": "279519788.36953440"
+      },
+      "ETHUSDT": {
+        "close": "1730.61000000",
+        "quote_volume": "77320890.46208900"
+      },
+      "BNBUSDT": {
+        "close": "571.54000000",
+        "quote_volume": "8820873.37030000"
+      },
+      "SOLUSDT": {
+        "close": "67.86000000",
+        "quote_volume": "31402100.86100000"
+      },
+      "XRPUSDT": {
+        "close": "0.90730000",
+        "quote_volume": "11841268.70214000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794708000000,
+    "close_time_ms": 1794711599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64900.00000000",
+        "quote_volume": "223936364.06183790"
+      },
+      "ETHUSDT": {
+        "close": "1815.36000000",
+        "quote_volume": "92170107.60343499"
+      },
+      "BNBUSDT": {
+        "close": "593.93000000",
+        "quote_volume": "11340607.95391000"
+      },
+      "SOLUSDT": {
+        "close": "71.34000000",
+        "quote_volume": "37942799.12256000"
+      },
+      "XRPUSDT": {
+        "close": "0.95400000",
+        "quote_volume": "17219705.31652000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794711600000,
+    "close_time_ms": 1794715199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64825.99000000",
+        "quote_volume": "128927527.57238610"
+      },
+      "ETHUSDT": {
+        "close": "1818.81000000",
+        "quote_volume": "40540699.48415000"
+      },
+      "BNBUSDT": {
+        "close": "594.32000000",
+        "quote_volume": "8156919.54573000"
+      },
+      "SOLUSDT": {
+        "close": "71.37000000",
+        "quote_volume": "17493531.37159000"
+      },
+      "XRPUSDT": {
+        "close": "0.96710000",
+        "quote_volume": "14257891.48346000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794715200000,
+    "close_time_ms": 1794718799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64934.20000000",
+        "quote_volume": "47933955.09457240"
+      },
+      "ETHUSDT": {
+        "close": "1813.11000000",
+        "quote_volume": "27029525.33274700"
+      },
+      "BNBUSDT": {
+        "close": "595.27000000",
+        "quote_volume": "2469056.15446000"
+      },
+      "SOLUSDT": {
+        "close": "70.91000000",
+        "quote_volume": "23511633.54980000"
+      },
+      "XRPUSDT": {
+        "close": "0.97270000",
+        "quote_volume": "10504025.49656000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794718800000,
+    "close_time_ms": 1794722399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64515.67000000",
+        "quote_volume": "39196606.37920350"
+      },
+      "ETHUSDT": {
+        "close": "1800.65000000",
+        "quote_volume": "19533985.82885200"
+      },
+      "BNBUSDT": {
+        "close": "593.04000000",
+        "quote_volume": "2563740.54087000"
+      },
+      "SOLUSDT": {
+        "close": "70.80000000",
+        "quote_volume": "10115869.12426000"
+      },
+      "XRPUSDT": {
+        "close": "0.95900000",
+        "quote_volume": "5533562.64055000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794722400000,
+    "close_time_ms": 1794725999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64463.38000000",
+        "quote_volume": "49361351.12744690"
+      },
+      "ETHUSDT": {
+        "close": "1792.58000000",
+        "quote_volume": "33034433.78582900"
+      },
+      "BNBUSDT": {
+        "close": "590.75000000",
+        "quote_volume": "2923716.48384000"
+      },
+      "SOLUSDT": {
+        "close": "70.46000000",
+        "quote_volume": "21084369.98223000"
+      },
+      "XRPUSDT": {
+        "close": "0.95880000",
+        "quote_volume": "5760191.93531000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794726000000,
+    "close_time_ms": 1794729599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64012.60000000",
+        "quote_volume": "76377508.35018730"
+      },
+      "ETHUSDT": {
+        "close": "1782.25000000",
+        "quote_volume": "20104273.96020400"
+      },
+      "BNBUSDT": {
+        "close": "586.78000000",
+        "quote_volume": "2831154.54684000"
+      },
+      "SOLUSDT": {
+        "close": "69.96000000",
+        "quote_volume": "9869687.25924000"
+      },
+      "XRPUSDT": {
+        "close": "0.94780000",
+        "quote_volume": "5184241.84104000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794729600000,
+    "close_time_ms": 1794733199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65216.00000000",
+        "quote_volume": "111558977.96169100"
+      },
+      "ETHUSDT": {
+        "close": "1811.42000000",
+        "quote_volume": "29273040.68139500"
+      },
+      "BNBUSDT": {
+        "close": "592.18000000",
+        "quote_volume": "2945514.55867000"
+      },
+      "SOLUSDT": {
+        "close": "71.11000000",
+        "quote_volume": "10791389.32119000"
+      },
+      "XRPUSDT": {
+        "close": "0.95680000",
+        "quote_volume": "4964282.54705000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794733200000,
+    "close_time_ms": 1794736799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65350.51000000",
+        "quote_volume": "126066104.93901170"
+      },
+      "ETHUSDT": {
+        "close": "1822.50000000",
+        "quote_volume": "59116809.02710200"
+      },
+      "BNBUSDT": {
+        "close": "595.68000000",
+        "quote_volume": "5687572.37765000"
+      },
+      "SOLUSDT": {
+        "close": "71.72000000",
+        "quote_volume": "19959154.26682000"
+      },
+      "XRPUSDT": {
+        "close": "0.96350000",
+        "quote_volume": "7467758.68049000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794736800000,
+    "close_time_ms": 1794740399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65599.48000000",
+        "quote_volume": "57445843.72635740"
+      },
+      "ETHUSDT": {
+        "close": "1831.64000000",
+        "quote_volume": "20155223.99722200"
+      },
+      "BNBUSDT": {
+        "close": "598.22000000",
+        "quote_volume": "2012869.24298000"
+      },
+      "SOLUSDT": {
+        "close": "72.18000000",
+        "quote_volume": "8054141.69622000"
+      },
+      "XRPUSDT": {
+        "close": "0.96540000",
+        "quote_volume": "2900314.89043000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794740400000,
+    "close_time_ms": 1794743999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65351.00000000",
+        "quote_volume": "47556668.12921100"
+      },
+      "ETHUSDT": {
+        "close": "1823.69000000",
+        "quote_volume": "22777700.25826400"
+      },
+      "BNBUSDT": {
+        "close": "595.87000000",
+        "quote_volume": "2131021.10180000"
+      },
+      "SOLUSDT": {
+        "close": "72.32000000",
+        "quote_volume": "8225193.52827000"
+      },
+      "XRPUSDT": {
+        "close": "0.96300000",
+        "quote_volume": "2411725.61076000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794744000000,
+    "close_time_ms": 1794747599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65509.24000000",
+        "quote_volume": "46604853.96370770"
+      },
+      "ETHUSDT": {
+        "close": "1835.93000000",
+        "quote_volume": "25167007.96493100"
+      },
+      "BNBUSDT": {
+        "close": "597.94000000",
+        "quote_volume": "1735931.96330000"
+      },
+      "SOLUSDT": {
+        "close": "72.88000000",
+        "quote_volume": "9224838.21713000"
+      },
+      "XRPUSDT": {
+        "close": "0.96810000",
+        "quote_volume": "4216470.72354000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794747600000,
+    "close_time_ms": 1794751199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65442.01000000",
+        "quote_volume": "45175526.55224950"
+      },
+      "ETHUSDT": {
+        "close": "1830.76000000",
+        "quote_volume": "16872852.43012000"
+      },
+      "BNBUSDT": {
+        "close": "596.69000000",
+        "quote_volume": "1737803.05118000"
+      },
+      "SOLUSDT": {
+        "close": "72.60000000",
+        "quote_volume": "10736509.08855000"
+      },
+      "XRPUSDT": {
+        "close": "0.96930000",
+        "quote_volume": "3460940.39370000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794751200000,
+    "close_time_ms": 1794754799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64766.08000000",
+        "quote_volume": "70896735.80630350"
+      },
+      "ETHUSDT": {
+        "close": "1806.99000000",
+        "quote_volume": "41493295.60602400"
+      },
+      "BNBUSDT": {
+        "close": "590.14000000",
+        "quote_volume": "4138214.12454000"
+      },
+      "SOLUSDT": {
+        "close": "71.30000000",
+        "quote_volume": "12556864.27734000"
+      },
+      "XRPUSDT": {
+        "close": "0.95630000",
+        "quote_volume": "5368757.95303000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794754800000,
+    "close_time_ms": 1794758399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64748.30000000",
+        "quote_volume": "46560074.56104710"
+      },
+      "ETHUSDT": {
+        "close": "1810.73000000",
+        "quote_volume": "20441951.74930900"
+      },
+      "BNBUSDT": {
+        "close": "590.59000000",
+        "quote_volume": "1960281.42036000"
+      },
+      "SOLUSDT": {
+        "close": "71.24000000",
+        "quote_volume": "8375296.71957000"
+      },
+      "XRPUSDT": {
+        "close": "0.95800000",
+        "quote_volume": "3722872.48798000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794758400000,
+    "close_time_ms": 1794761999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64706.01000000",
+        "quote_volume": "43365453.69847740"
+      },
+      "ETHUSDT": {
+        "close": "1815.01000000",
+        "quote_volume": "32081950.42514500"
+      },
+      "BNBUSDT": {
+        "close": "591.74000000",
+        "quote_volume": "2641191.81755000"
+      },
+      "SOLUSDT": {
+        "close": "71.42000000",
+        "quote_volume": "12847980.49923000"
+      },
+      "XRPUSDT": {
+        "close": "0.95170000",
+        "quote_volume": "4485685.02715000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794762000000,
+    "close_time_ms": 1794765599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64556.99000000",
+        "quote_volume": "70836498.35597780"
+      },
+      "ETHUSDT": {
+        "close": "1814.27000000",
+        "quote_volume": "37153966.58243000"
+      },
+      "BNBUSDT": {
+        "close": "591.05000000",
+        "quote_volume": "3639208.20661000"
+      },
+      "SOLUSDT": {
+        "close": "71.45000000",
+        "quote_volume": "8516672.38809000"
+      },
+      "XRPUSDT": {
+        "close": "0.95010000",
+        "quote_volume": "8912090.71221000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794765600000,
+    "close_time_ms": 1794769199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64729.10000000",
+        "quote_volume": "31794736.94609540"
+      },
+      "ETHUSDT": {
+        "close": "1815.68000000",
+        "quote_volume": "20633710.23784000"
+      },
+      "BNBUSDT": {
+        "close": "591.33000000",
+        "quote_volume": "1021708.86142000"
+      },
+      "SOLUSDT": {
+        "close": "71.14000000",
+        "quote_volume": "17916821.89296000"
+      },
+      "XRPUSDT": {
+        "close": "0.95300000",
+        "quote_volume": "2844940.01653000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794769200000,
+    "close_time_ms": 1794772799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64947.43000000",
+        "quote_volume": "55049075.65086120"
+      },
+      "ETHUSDT": {
+        "close": "1824.37000000",
+        "quote_volume": "17351764.93194700"
+      },
+      "BNBUSDT": {
+        "close": "591.49000000",
+        "quote_volume": "3013890.57990000"
+      },
+      "SOLUSDT": {
+        "close": "71.70000000",
+        "quote_volume": "10668944.83995000"
+      },
+      "XRPUSDT": {
+        "close": "0.96130000",
+        "quote_volume": "2558606.31141000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794772800000,
+    "close_time_ms": 1794776399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65134.01000000",
+        "quote_volume": "50494030.96515570"
+      },
+      "ETHUSDT": {
+        "close": "1826.17000000",
+        "quote_volume": "16187144.89145200"
+      },
+      "BNBUSDT": {
+        "close": "594.96000000",
+        "quote_volume": "2696864.55103000"
+      },
+      "SOLUSDT": {
+        "close": "71.91000000",
+        "quote_volume": "6562062.81893000"
+      },
+      "XRPUSDT": {
+        "close": "0.96090000",
+        "quote_volume": "2854030.30732000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794776400000,
+    "close_time_ms": 1794779999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65016.00000000",
+        "quote_volume": "52339915.11069910"
+      },
+      "ETHUSDT": {
+        "close": "1819.37000000",
+        "quote_volume": "20077018.80637200"
+      },
+      "BNBUSDT": {
+        "close": "593.44000000",
+        "quote_volume": "2418272.93652000"
+      },
+      "SOLUSDT": {
+        "close": "71.96000000",
+        "quote_volume": "5692974.25300000"
+      },
+      "XRPUSDT": {
+        "close": "0.96410000",
+        "quote_volume": "2426908.83731000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794780000000,
+    "close_time_ms": 1794783599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65224.87000000",
+        "quote_volume": "28465168.20728770"
+      },
+      "ETHUSDT": {
+        "close": "1827.34000000",
+        "quote_volume": "11737844.80192900"
+      },
+      "BNBUSDT": {
+        "close": "595.78000000",
+        "quote_volume": "1387814.29973000"
+      },
+      "SOLUSDT": {
+        "close": "72.43000000",
+        "quote_volume": "4478379.94586000"
+      },
+      "XRPUSDT": {
+        "close": "0.97090000",
+        "quote_volume": "3308807.79860000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794783600000,
+    "close_time_ms": 1794787199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65351.05000000",
+        "quote_volume": "57136481.64513930"
+      },
+      "ETHUSDT": {
+        "close": "1835.35000000",
+        "quote_volume": "36705992.25768900"
+      },
+      "BNBUSDT": {
+        "close": "596.79000000",
+        "quote_volume": "2196860.70116000"
+      },
+      "SOLUSDT": {
+        "close": "72.77000000",
+        "quote_volume": "10356907.05968000"
+      },
+      "XRPUSDT": {
+        "close": "0.97420000",
+        "quote_volume": "6368786.26703000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794787200000,
+    "close_time_ms": 1794790799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64924.01000000",
+        "quote_volume": "101036888.02354460"
+      },
+      "ETHUSDT": {
+        "close": "1814.42000000",
+        "quote_volume": "25074030.62011100"
+      },
+      "BNBUSDT": {
+        "close": "594.35000000",
+        "quote_volume": "1834391.59457000"
+      },
+      "SOLUSDT": {
+        "close": "71.91000000",
+        "quote_volume": "8030522.36759000"
+      },
+      "XRPUSDT": {
+        "close": "0.96380000",
+        "quote_volume": "4007551.17529000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794790800000,
+    "close_time_ms": 1794794399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64570.73000000",
+        "quote_volume": "42143881.80375180"
+      },
+      "ETHUSDT": {
+        "close": "1805.59000000",
+        "quote_volume": "15193974.26070700"
+      },
+      "BNBUSDT": {
+        "close": "590.29000000",
+        "quote_volume": "2533990.74356000"
+      },
+      "SOLUSDT": {
+        "close": "71.34000000",
+        "quote_volume": "7130829.17986000"
+      },
+      "XRPUSDT": {
+        "close": "0.95810000",
+        "quote_volume": "3541449.10456000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794794400000,
+    "close_time_ms": 1794797999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65188.01000000",
+        "quote_volume": "62293769.11662680"
+      },
+      "ETHUSDT": {
+        "close": "1825.47000000",
+        "quote_volume": "22096344.26538700"
+      },
+      "BNBUSDT": {
+        "close": "595.12000000",
+        "quote_volume": "2353202.70393000"
+      },
+      "SOLUSDT": {
+        "close": "72.24000000",
+        "quote_volume": "12927812.65119000"
+      },
+      "XRPUSDT": {
+        "close": "0.96660000",
+        "quote_volume": "4445446.23205000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794798000000,
+    "close_time_ms": 1794801599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65113.92000000",
+        "quote_volume": "42500704.66327050"
+      },
+      "ETHUSDT": {
+        "close": "1827.77000000",
+        "quote_volume": "13393379.90325100"
+      },
+      "BNBUSDT": {
+        "close": "594.14000000",
+        "quote_volume": "2160287.37341000"
+      },
+      "SOLUSDT": {
+        "close": "72.17000000",
+        "quote_volume": "6424961.08714000"
+      },
+      "XRPUSDT": {
+        "close": "0.96370000",
+        "quote_volume": "4430065.77683000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794801600000,
+    "close_time_ms": 1794805199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64821.73000000",
+        "quote_volume": "41203937.34987890"
+      },
+      "ETHUSDT": {
+        "close": "1818.67000000",
+        "quote_volume": "9124927.91252500"
+      },
+      "BNBUSDT": {
+        "close": "590.08000000",
+        "quote_volume": "2787207.83063000"
+      },
+      "SOLUSDT": {
+        "close": "71.60000000",
+        "quote_volume": "4644292.00202000"
+      },
+      "XRPUSDT": {
+        "close": "0.95830000",
+        "quote_volume": "2510629.23855000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794805200000,
+    "close_time_ms": 1794808799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64474.70000000",
+        "quote_volume": "61133975.96867480"
+      },
+      "ETHUSDT": {
+        "close": "1813.41000000",
+        "quote_volume": "16509208.32723800"
+      },
+      "BNBUSDT": {
+        "close": "589.97000000",
+        "quote_volume": "5381464.59510000"
+      },
+      "SOLUSDT": {
+        "close": "71.23000000",
+        "quote_volume": "12906191.21883000"
+      },
+      "XRPUSDT": {
+        "close": "0.95290000",
+        "quote_volume": "5987413.52239000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794808800000,
+    "close_time_ms": 1794812399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64709.81000000",
+        "quote_volume": "48468137.41212490"
+      },
+      "ETHUSDT": {
+        "close": "1817.30000000",
+        "quote_volume": "15799629.33330800"
+      },
+      "BNBUSDT": {
+        "close": "591.67000000",
+        "quote_volume": "3257637.36842000"
+      },
+      "SOLUSDT": {
+        "close": "71.25000000",
+        "quote_volume": "13224895.32058000"
+      },
+      "XRPUSDT": {
+        "close": "0.95550000",
+        "quote_volume": "4739028.53480000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794812400000,
+    "close_time_ms": 1794815999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64995.12000000",
+        "quote_volume": "46761365.85457200"
+      },
+      "ETHUSDT": {
+        "close": "1821.50000000",
+        "quote_volume": "21809031.36772900"
+      },
+      "BNBUSDT": {
+        "close": "592.81000000",
+        "quote_volume": "2568987.62111000"
+      },
+      "SOLUSDT": {
+        "close": "71.38000000",
+        "quote_volume": "9475724.53552000"
+      },
+      "XRPUSDT": {
+        "close": "0.96000000",
+        "quote_volume": "4518392.97921000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794816000000,
+    "close_time_ms": 1794819599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64464.95000000",
+        "quote_volume": "33789114.86169730"
+      },
+      "ETHUSDT": {
+        "close": "1806.06000000",
+        "quote_volume": "20958803.76918800"
+      },
+      "BNBUSDT": {
+        "close": "589.79000000",
+        "quote_volume": "3352036.99186000"
+      },
+      "SOLUSDT": {
+        "close": "70.87000000",
+        "quote_volume": "5398680.54963000"
+      },
+      "XRPUSDT": {
+        "close": "0.95230000",
+        "quote_volume": "3898729.17040000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794819600000,
+    "close_time_ms": 1794823199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64327.77000000",
+        "quote_volume": "54118280.44726720"
+      },
+      "ETHUSDT": {
+        "close": "1798.04000000",
+        "quote_volume": "22745245.62953600"
+      },
+      "BNBUSDT": {
+        "close": "589.24000000",
+        "quote_volume": "2082826.47018000"
+      },
+      "SOLUSDT": {
+        "close": "70.86000000",
+        "quote_volume": "5329300.31764000"
+      },
+      "XRPUSDT": {
+        "close": "0.94380000",
+        "quote_volume": "4640752.95547000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794823200000,
+    "close_time_ms": 1794826799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64574.83000000",
+        "quote_volume": "47109145.24333640"
+      },
+      "ETHUSDT": {
+        "close": "1808.88000000",
+        "quote_volume": "14059284.33914100"
+      },
+      "BNBUSDT": {
+        "close": "591.40000000",
+        "quote_volume": "2346719.75303000"
+      },
+      "SOLUSDT": {
+        "close": "71.67000000",
+        "quote_volume": "3725200.30530000"
+      },
+      "XRPUSDT": {
+        "close": "0.95420000",
+        "quote_volume": "4610521.38401000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794826800000,
+    "close_time_ms": 1794830399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64448.32000000",
+        "quote_volume": "69404722.55804650"
+      },
+      "ETHUSDT": {
+        "close": "1806.14000000",
+        "quote_volume": "13042023.65306100"
+      },
+      "BNBUSDT": {
+        "close": "589.93000000",
+        "quote_volume": "2085756.45310000"
+      },
+      "SOLUSDT": {
+        "close": "71.38000000",
+        "quote_volume": "5463021.00204000"
+      },
+      "XRPUSDT": {
+        "close": "0.95600000",
+        "quote_volume": "3785916.71611000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794830400000,
+    "close_time_ms": 1794833999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64169.58000000",
+        "quote_volume": "59087399.22856070"
+      },
+      "ETHUSDT": {
+        "close": "1800.11000000",
+        "quote_volume": "22933366.09432800"
+      },
+      "BNBUSDT": {
+        "close": "587.39000000",
+        "quote_volume": "3316701.32474000"
+      },
+      "SOLUSDT": {
+        "close": "70.71000000",
+        "quote_volume": "7689401.36754000"
+      },
+      "XRPUSDT": {
+        "close": "0.94970000",
+        "quote_volume": "4607435.08820000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794834000000,
+    "close_time_ms": 1794837599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64186.27000000",
+        "quote_volume": "64466554.64239500"
+      },
+      "ETHUSDT": {
+        "close": "1803.78000000",
+        "quote_volume": "21858349.86209900"
+      },
+      "BNBUSDT": {
+        "close": "587.76000000",
+        "quote_volume": "2363243.31167000"
+      },
+      "SOLUSDT": {
+        "close": "70.84000000",
+        "quote_volume": "7967176.09058000"
+      },
+      "XRPUSDT": {
+        "close": "0.95100000",
+        "quote_volume": "5179798.40360000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794837600000,
+    "close_time_ms": 1794841199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65166.33000000",
+        "quote_volume": "107797184.35912630"
+      },
+      "ETHUSDT": {
+        "close": "1846.46000000",
+        "quote_volume": "75379501.56864700"
+      },
+      "BNBUSDT": {
+        "close": "592.36000000",
+        "quote_volume": "9073467.98227000"
+      },
+      "SOLUSDT": {
+        "close": "71.82000000",
+        "quote_volume": "18634346.76988000"
+      },
+      "XRPUSDT": {
+        "close": "0.96390000",
+        "quote_volume": "13929979.32364000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794841200000,
+    "close_time_ms": 1794844799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64467.00000000",
+        "quote_volume": "82621623.40172030"
+      },
+      "ETHUSDT": {
+        "close": "1820.00000000",
+        "quote_volume": "52971401.28292500"
+      },
+      "BNBUSDT": {
+        "close": "587.09000000",
+        "quote_volume": "6000348.25652000"
+      },
+      "SOLUSDT": {
+        "close": "70.79000000",
+        "quote_volume": "19055933.38532000"
+      },
+      "XRPUSDT": {
+        "close": "0.95260000",
+        "quote_volume": "11433173.04198000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794844800000,
+    "close_time_ms": 1794848399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64927.22000000",
+        "quote_volume": "60857130.39496450"
+      },
+      "ETHUSDT": {
+        "close": "1828.82000000",
+        "quote_volume": "28463530.90105600"
+      },
+      "BNBUSDT": {
+        "close": "591.22000000",
+        "quote_volume": "3005024.98344000"
+      },
+      "SOLUSDT": {
+        "close": "71.39000000",
+        "quote_volume": "9863844.37686000"
+      },
+      "XRPUSDT": {
+        "close": "0.96060000",
+        "quote_volume": "3099143.94615000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794848400000,
+    "close_time_ms": 1794851999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64912.62000000",
+        "quote_volume": "42605578.24405260"
+      },
+      "ETHUSDT": {
+        "close": "1821.29000000",
+        "quote_volume": "34459894.83490100"
+      },
+      "BNBUSDT": {
+        "close": "589.78000000",
+        "quote_volume": "1654304.07889000"
+      },
+      "SOLUSDT": {
+        "close": "71.23000000",
+        "quote_volume": "7417571.86223000"
+      },
+      "XRPUSDT": {
+        "close": "0.95720000",
+        "quote_volume": "4281716.02586000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794852000000,
+    "close_time_ms": 1794855599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65052.00000000",
+        "quote_volume": "56505843.96608520"
+      },
+      "ETHUSDT": {
+        "close": "1821.29000000",
+        "quote_volume": "28125262.84630500"
+      },
+      "BNBUSDT": {
+        "close": "591.22000000",
+        "quote_volume": "1425393.61724000"
+      },
+      "SOLUSDT": {
+        "close": "71.45000000",
+        "quote_volume": "8395583.14141000"
+      },
+      "XRPUSDT": {
+        "close": "0.96010000",
+        "quote_volume": "3784650.57408000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794855600000,
+    "close_time_ms": 1794859199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65068.01000000",
+        "quote_volume": "99529211.28772420"
+      },
+      "ETHUSDT": {
+        "close": "1823.79000000",
+        "quote_volume": "12884678.24982600"
+      },
+      "BNBUSDT": {
+        "close": "592.28000000",
+        "quote_volume": "884575.26136000"
+      },
+      "SOLUSDT": {
+        "close": "71.55000000",
+        "quote_volume": "5005573.22143000"
+      },
+      "XRPUSDT": {
+        "close": "0.96030000",
+        "quote_volume": "2653979.77812000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794859200000,
+    "close_time_ms": 1794862799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65068.57000000",
+        "quote_volume": "50909937.62489130"
+      },
+      "ETHUSDT": {
+        "close": "1821.06000000",
+        "quote_volume": "18003566.40163000"
+      },
+      "BNBUSDT": {
+        "close": "592.02000000",
+        "quote_volume": "1284476.31778000"
+      },
+      "SOLUSDT": {
+        "close": "71.41000000",
+        "quote_volume": "5020946.54735000"
+      },
+      "XRPUSDT": {
+        "close": "0.95610000",
+        "quote_volume": "3911887.60307000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794862800000,
+    "close_time_ms": 1794866399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65302.46000000",
+        "quote_volume": "36211639.23551430"
+      },
+      "ETHUSDT": {
+        "close": "1829.40000000",
+        "quote_volume": "15779162.50618500"
+      },
+      "BNBUSDT": {
+        "close": "593.86000000",
+        "quote_volume": "1226836.11654000"
+      },
+      "SOLUSDT": {
+        "close": "71.92000000",
+        "quote_volume": "4929533.34641000"
+      },
+      "XRPUSDT": {
+        "close": "0.95880000",
+        "quote_volume": "2973284.24063000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794866400000,
+    "close_time_ms": 1794869999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65319.65000000",
+        "quote_volume": "51279598.09675920"
+      },
+      "ETHUSDT": {
+        "close": "1828.18000000",
+        "quote_volume": "12182180.11243400"
+      },
+      "BNBUSDT": {
+        "close": "593.69000000",
+        "quote_volume": "894425.27620000"
+      },
+      "SOLUSDT": {
+        "close": "71.72000000",
+        "quote_volume": "6042677.16995000"
+      },
+      "XRPUSDT": {
+        "close": "0.95860000",
+        "quote_volume": "3603195.93247000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794870000000,
+    "close_time_ms": 1794873599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64882.87000000",
+        "quote_volume": "58933671.43459260"
+      },
+      "ETHUSDT": {
+        "close": "1820.67000000",
+        "quote_volume": "17860219.82577300"
+      },
+      "BNBUSDT": {
+        "close": "591.23000000",
+        "quote_volume": "1485000.74197000"
+      },
+      "SOLUSDT": {
+        "close": "71.58000000",
+        "quote_volume": "7461525.56361000"
+      },
+      "XRPUSDT": {
+        "close": "0.95530000",
+        "quote_volume": "3594930.99495000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794873600000,
+    "close_time_ms": 1794877199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64632.25000000",
+        "quote_volume": "61020356.95463320"
+      },
+      "ETHUSDT": {
+        "close": "1814.72000000",
+        "quote_volume": "16382463.33951700"
+      },
+      "BNBUSDT": {
+        "close": "590.58000000",
+        "quote_volume": "1531712.35169000"
+      },
+      "SOLUSDT": {
+        "close": "71.49000000",
+        "quote_volume": "5715209.82290000"
+      },
+      "XRPUSDT": {
+        "close": "0.95380000",
+        "quote_volume": "2500270.73363000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794877200000,
+    "close_time_ms": 1794880799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64746.72000000",
+        "quote_volume": "67803867.78571110"
+      },
+      "ETHUSDT": {
+        "close": "1820.47000000",
+        "quote_volume": "17287245.99594800"
+      },
+      "BNBUSDT": {
+        "close": "592.73000000",
+        "quote_volume": "2072974.43088000"
+      },
+      "SOLUSDT": {
+        "close": "71.83000000",
+        "quote_volume": "9726491.84021000"
+      },
+      "XRPUSDT": {
+        "close": "0.95810000",
+        "quote_volume": "3630079.92278000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794880800000,
+    "close_time_ms": 1794884399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64503.63000000",
+        "quote_volume": "43906254.07298850"
+      },
+      "ETHUSDT": {
+        "close": "1814.62000000",
+        "quote_volume": "16875172.27183400"
+      },
+      "BNBUSDT": {
+        "close": "590.63000000",
+        "quote_volume": "1720796.92877000"
+      },
+      "SOLUSDT": {
+        "close": "71.77000000",
+        "quote_volume": "8671693.32827000"
+      },
+      "XRPUSDT": {
+        "close": "0.95590000",
+        "quote_volume": "2706730.20151000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794884400000,
+    "close_time_ms": 1794887999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65056.52000000",
+        "quote_volume": "42000716.44322230"
+      },
+      "ETHUSDT": {
+        "close": "1832.77000000",
+        "quote_volume": "25221892.28206300"
+      },
+      "BNBUSDT": {
+        "close": "594.48000000",
+        "quote_volume": "2411202.71701000"
+      },
+      "SOLUSDT": {
+        "close": "72.83000000",
+        "quote_volume": "11637618.86183000"
+      },
+      "XRPUSDT": {
+        "close": "0.96760000",
+        "quote_volume": "3691289.68052000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794888000000,
+    "close_time_ms": 1794891599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65046.17000000",
+        "quote_volume": "138414108.52571120"
+      },
+      "ETHUSDT": {
+        "close": "1835.01000000",
+        "quote_volume": "13891006.45198400"
+      },
+      "BNBUSDT": {
+        "close": "595.16000000",
+        "quote_volume": "1313780.62197000"
+      },
+      "SOLUSDT": {
+        "close": "73.03000000",
+        "quote_volume": "7980948.49259000"
+      },
+      "XRPUSDT": {
+        "close": "0.96670000",
+        "quote_volume": "3921663.04396000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794891600000,
+    "close_time_ms": 1794895199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64814.01000000",
+        "quote_volume": "74134937.72373560"
+      },
+      "ETHUSDT": {
+        "close": "1834.15000000",
+        "quote_volume": "13471096.44451800"
+      },
+      "BNBUSDT": {
+        "close": "593.75000000",
+        "quote_volume": "2290331.03804000"
+      },
+      "SOLUSDT": {
+        "close": "72.67000000",
+        "quote_volume": "5739588.89621000"
+      },
+      "XRPUSDT": {
+        "close": "0.96310000",
+        "quote_volume": "2675711.06480000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794895200000,
+    "close_time_ms": 1794898799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64555.58000000",
+        "quote_volume": "58375290.59650320"
+      },
+      "ETHUSDT": {
+        "close": "1826.20000000",
+        "quote_volume": "15133201.10366900"
+      },
+      "BNBUSDT": {
+        "close": "592.73000000",
+        "quote_volume": "3182394.68502000"
+      },
+      "SOLUSDT": {
+        "close": "72.66000000",
+        "quote_volume": "7229296.34778000"
+      },
+      "XRPUSDT": {
+        "close": "0.95890000",
+        "quote_volume": "2940841.50034000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794898800000,
+    "close_time_ms": 1794902399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64740.14000000",
+        "quote_volume": "36612099.63318930"
+      },
+      "ETHUSDT": {
+        "close": "1832.12000000",
+        "quote_volume": "12895465.94508600"
+      },
+      "BNBUSDT": {
+        "close": "593.48000000",
+        "quote_volume": "2389024.72926000"
+      },
+      "SOLUSDT": {
+        "close": "72.96000000",
+        "quote_volume": "7708137.73833000"
+      },
+      "XRPUSDT": {
+        "close": "0.96250000",
+        "quote_volume": "2549202.94798000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794902400000,
+    "close_time_ms": 1794905999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64339.20000000",
+        "quote_volume": "104419569.93976060"
+      },
+      "ETHUSDT": {
+        "close": "1820.08000000",
+        "quote_volume": "11174874.24226100"
+      },
+      "BNBUSDT": {
+        "close": "591.80000000",
+        "quote_volume": "2386451.27066000"
+      },
+      "SOLUSDT": {
+        "close": "72.43000000",
+        "quote_volume": "5392623.84216000"
+      },
+      "XRPUSDT": {
+        "close": "0.95740000",
+        "quote_volume": "2356369.07960000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794906000000,
+    "close_time_ms": 1794909599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64365.48000000",
+        "quote_volume": "145378002.39162640"
+      },
+      "ETHUSDT": {
+        "close": "1812.16000000",
+        "quote_volume": "30847634.11815200"
+      },
+      "BNBUSDT": {
+        "close": "590.73000000",
+        "quote_volume": "3745233.90785000"
+      },
+      "SOLUSDT": {
+        "close": "72.73000000",
+        "quote_volume": "7608933.94761000"
+      },
+      "XRPUSDT": {
+        "close": "0.96010000",
+        "quote_volume": "2993577.96608000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794909600000,
+    "close_time_ms": 1794913199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64116.52000000",
+        "quote_volume": "78711315.31123420"
+      },
+      "ETHUSDT": {
+        "close": "1788.93000000",
+        "quote_volume": "48093398.72474400"
+      },
+      "BNBUSDT": {
+        "close": "587.31000000",
+        "quote_volume": "1701497.12045000"
+      },
+      "SOLUSDT": {
+        "close": "72.13000000",
+        "quote_volume": "10050133.44637000"
+      },
+      "XRPUSDT": {
+        "close": "0.95660000",
+        "quote_volume": "1944264.85349000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794913200000,
+    "close_time_ms": 1794916799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64995.54000000",
+        "quote_volume": "92440356.27155790"
+      },
+      "ETHUSDT": {
+        "close": "1822.29000000",
+        "quote_volume": "34878833.37916100"
+      },
+      "BNBUSDT": {
+        "close": "594.59000000",
+        "quote_volume": "3712025.13926000"
+      },
+      "SOLUSDT": {
+        "close": "73.50000000",
+        "quote_volume": "11726428.10075000"
+      },
+      "XRPUSDT": {
+        "close": "0.97120000",
+        "quote_volume": "5135647.59762000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794916800000,
+    "close_time_ms": 1794920399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65064.00000000",
+        "quote_volume": "48581228.54334830"
+      },
+      "ETHUSDT": {
+        "close": "1823.48000000",
+        "quote_volume": "22859372.96339100"
+      },
+      "BNBUSDT": {
+        "close": "594.19000000",
+        "quote_volume": "5024393.99901000"
+      },
+      "SOLUSDT": {
+        "close": "73.67000000",
+        "quote_volume": "10917015.33022000"
+      },
+      "XRPUSDT": {
+        "close": "0.97200000",
+        "quote_volume": "4051013.40230000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794920400000,
+    "close_time_ms": 1794923999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65144.87000000",
+        "quote_volume": "81353776.11195190"
+      },
+      "ETHUSDT": {
+        "close": "1829.12000000",
+        "quote_volume": "28558699.86456500"
+      },
+      "BNBUSDT": {
+        "close": "593.09000000",
+        "quote_volume": "3768932.22737000"
+      },
+      "SOLUSDT": {
+        "close": "73.79000000",
+        "quote_volume": "14405247.75113000"
+      },
+      "XRPUSDT": {
+        "close": "0.97720000",
+        "quote_volume": "6246067.52730000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794924000000,
+    "close_time_ms": 1794927599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "65018.01000000",
+        "quote_volume": "111276858.15169520"
+      },
+      "ETHUSDT": {
+        "close": "1815.20000000",
+        "quote_volume": "36918580.29680200"
+      },
+      "BNBUSDT": {
+        "close": "592.23000000",
+        "quote_volume": "3401407.62376000"
+      },
+      "SOLUSDT": {
+        "close": "73.80000000",
+        "quote_volume": "12645359.99573000"
+      },
+      "XRPUSDT": {
+        "close": "0.97260000",
+        "quote_volume": "6365768.56209000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794927600000,
+    "close_time_ms": 1794931199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64115.09000000",
+        "quote_volume": "151836564.28496270"
+      },
+      "ETHUSDT": {
+        "close": "1785.45000000",
+        "quote_volume": "79806447.25216500"
+      },
+      "BNBUSDT": {
+        "close": "587.61000000",
+        "quote_volume": "12931162.77236000"
+      },
+      "SOLUSDT": {
+        "close": "72.47000000",
+        "quote_volume": "32648798.24475000"
+      },
+      "XRPUSDT": {
+        "close": "0.96080000",
+        "quote_volume": "8854474.33177000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794931200000,
+    "close_time_ms": 1794934799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63747.09000000",
+        "quote_volume": "96108134.24524830"
+      },
+      "ETHUSDT": {
+        "close": "1778.52000000",
+        "quote_volume": "53372148.73276000"
+      },
+      "BNBUSDT": {
+        "close": "584.73000000",
+        "quote_volume": "3449913.38213000"
+      },
+      "SOLUSDT": {
+        "close": "72.05000000",
+        "quote_volume": "13608093.70213000"
+      },
+      "XRPUSDT": {
+        "close": "0.95680000",
+        "quote_volume": "6345615.89626000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794934800000,
+    "close_time_ms": 1794938399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63827.64000000",
+        "quote_volume": "63715181.10772640"
+      },
+      "ETHUSDT": {
+        "close": "1787.94000000",
+        "quote_volume": "30611531.90993500"
+      },
+      "BNBUSDT": {
+        "close": "586.91000000",
+        "quote_volume": "2063912.41084000"
+      },
+      "SOLUSDT": {
+        "close": "72.38000000",
+        "quote_volume": "7934866.10641000"
+      },
+      "XRPUSDT": {
+        "close": "0.95890000",
+        "quote_volume": "4107998.94690000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794938400000,
+    "close_time_ms": 1794941999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63774.53000000",
+        "quote_volume": "51271131.30828320"
+      },
+      "ETHUSDT": {
+        "close": "1790.11000000",
+        "quote_volume": "24677308.25528400"
+      },
+      "BNBUSDT": {
+        "close": "587.52000000",
+        "quote_volume": "1188689.53747000"
+      },
+      "SOLUSDT": {
+        "close": "72.47000000",
+        "quote_volume": "5577504.08002000"
+      },
+      "XRPUSDT": {
+        "close": "0.95820000",
+        "quote_volume": "1832033.34550000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794942000000,
+    "close_time_ms": 1794945599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63753.75000000",
+        "quote_volume": "26377184.79546190"
+      },
+      "ETHUSDT": {
+        "close": "1791.14000000",
+        "quote_volume": "15229301.50856600"
+      },
+      "BNBUSDT": {
+        "close": "587.91000000",
+        "quote_volume": "1305985.77851000"
+      },
+      "SOLUSDT": {
+        "close": "72.83000000",
+        "quote_volume": "4352737.98955000"
+      },
+      "XRPUSDT": {
+        "close": "0.96560000",
+        "quote_volume": "1971427.15014000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794945600000,
+    "close_time_ms": 1794949199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63997.13000000",
+        "quote_volume": "114744081.91473230"
+      },
+      "ETHUSDT": {
+        "close": "1800.72000000",
+        "quote_volume": "26151654.93140200"
+      },
+      "BNBUSDT": {
+        "close": "589.68000000",
+        "quote_volume": "1726163.23318000"
+      },
+      "SOLUSDT": {
+        "close": "73.12000000",
+        "quote_volume": "7128509.40099000"
+      },
+      "XRPUSDT": {
+        "close": "0.96860000",
+        "quote_volume": "2850121.46469000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794949200000,
+    "close_time_ms": 1794952799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64358.42000000",
+        "quote_volume": "49879384.87526220"
+      },
+      "ETHUSDT": {
+        "close": "1806.20000000",
+        "quote_volume": "30558707.22778900"
+      },
+      "BNBUSDT": {
+        "close": "591.18000000",
+        "quote_volume": "4097159.93554000"
+      },
+      "SOLUSDT": {
+        "close": "73.51000000",
+        "quote_volume": "8470768.22856000"
+      },
+      "XRPUSDT": {
+        "close": "0.97030000",
+        "quote_volume": "4835910.74384000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794952800000,
+    "close_time_ms": 1794956399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64731.92000000",
+        "quote_volume": "45727102.23096290"
+      },
+      "ETHUSDT": {
+        "close": "1814.52000000",
+        "quote_volume": "17057668.34071200"
+      },
+      "BNBUSDT": {
+        "close": "593.25000000",
+        "quote_volume": "2753512.39401000"
+      },
+      "SOLUSDT": {
+        "close": "74.07000000",
+        "quote_volume": "5522884.78505000"
+      },
+      "XRPUSDT": {
+        "close": "0.97390000",
+        "quote_volume": "3825760.44035000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794956400000,
+    "close_time_ms": 1794959999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64947.35000000",
+        "quote_volume": "42122459.85763320"
+      },
+      "ETHUSDT": {
+        "close": "1824.88000000",
+        "quote_volume": "35091647.43716700"
+      },
+      "BNBUSDT": {
+        "close": "597.47000000",
+        "quote_volume": "7903058.53106000"
+      },
+      "SOLUSDT": {
+        "close": "75.19000000",
+        "quote_volume": "14229388.37084000"
+      },
+      "XRPUSDT": {
+        "close": "0.98370000",
+        "quote_volume": "7026877.57052000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794960000000,
+    "close_time_ms": 1794963599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64790.78000000",
+        "quote_volume": "30433438.97714080"
+      },
+      "ETHUSDT": {
+        "close": "1820.65000000",
+        "quote_volume": "11147252.77289800"
+      },
+      "BNBUSDT": {
+        "close": "595.88000000",
+        "quote_volume": "2380410.41061000"
+      },
+      "SOLUSDT": {
+        "close": "74.97000000",
+        "quote_volume": "4900819.37357000"
+      },
+      "XRPUSDT": {
+        "close": "0.97810000",
+        "quote_volume": "3509765.79804000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794963600000,
+    "close_time_ms": 1794967199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64303.68000000",
+        "quote_volume": "50202160.62673610"
+      },
+      "ETHUSDT": {
+        "close": "1803.16000000",
+        "quote_volume": "15477156.95985300"
+      },
+      "BNBUSDT": {
+        "close": "591.65000000",
+        "quote_volume": "2884539.59598000"
+      },
+      "SOLUSDT": {
+        "close": "74.21000000",
+        "quote_volume": "5590639.57544000"
+      },
+      "XRPUSDT": {
+        "close": "0.97370000",
+        "quote_volume": "4515148.83761000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794967200000,
+    "close_time_ms": 1794970799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64325.49000000",
+        "quote_volume": "56065182.68456930"
+      },
+      "ETHUSDT": {
+        "close": "1803.94000000",
+        "quote_volume": "19473055.07298200"
+      },
+      "BNBUSDT": {
+        "close": "591.83000000",
+        "quote_volume": "4362169.09592000"
+      },
+      "SOLUSDT": {
+        "close": "74.55000000",
+        "quote_volume": "6093837.89715000"
+      },
+      "XRPUSDT": {
+        "close": "0.97430000",
+        "quote_volume": "2924272.34461000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794970800000,
+    "close_time_ms": 1794974399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64457.96000000",
+        "quote_volume": "21960404.52488070"
+      },
+      "ETHUSDT": {
+        "close": "1805.16000000",
+        "quote_volume": "9443218.32851800"
+      },
+      "BNBUSDT": {
+        "close": "591.81000000",
+        "quote_volume": "1450877.36937000"
+      },
+      "SOLUSDT": {
+        "close": "74.80000000",
+        "quote_volume": "5144059.02460000"
+      },
+      "XRPUSDT": {
+        "close": "0.97720000",
+        "quote_volume": "1758432.12666000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794974400000,
+    "close_time_ms": 1794977999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64425.17000000",
+        "quote_volume": "42784725.78837410"
+      },
+      "ETHUSDT": {
+        "close": "1804.24000000",
+        "quote_volume": "10673334.83426500"
+      },
+      "BNBUSDT": {
+        "close": "592.11000000",
+        "quote_volume": "3368185.39715000"
+      },
+      "SOLUSDT": {
+        "close": "74.94000000",
+        "quote_volume": "6987145.90315000"
+      },
+      "XRPUSDT": {
+        "close": "0.98050000",
+        "quote_volume": "1668703.23953000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794978000000,
+    "close_time_ms": 1794981599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64680.15000000",
+        "quote_volume": "31608381.98769840"
+      },
+      "ETHUSDT": {
+        "close": "1811.71000000",
+        "quote_volume": "13357676.70811800"
+      },
+      "BNBUSDT": {
+        "close": "592.31000000",
+        "quote_volume": "4041930.89357000"
+      },
+      "SOLUSDT": {
+        "close": "75.14000000",
+        "quote_volume": "6234765.73853000"
+      },
+      "XRPUSDT": {
+        "close": "0.98540000",
+        "quote_volume": "3311369.93595000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794981600000,
+    "close_time_ms": 1794985199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64608.01000000",
+        "quote_volume": "24176359.87537780"
+      },
+      "ETHUSDT": {
+        "close": "1809.52000000",
+        "quote_volume": "20850150.38849400"
+      },
+      "BNBUSDT": {
+        "close": "592.36000000",
+        "quote_volume": "2169281.50027000"
+      },
+      "SOLUSDT": {
+        "close": "74.67000000",
+        "quote_volume": "4034132.27351000"
+      },
+      "XRPUSDT": {
+        "close": "0.98590000",
+        "quote_volume": "2467429.04080000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794985200000,
+    "close_time_ms": 1794988799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64884.01000000",
+        "quote_volume": "34497861.15310480"
+      },
+      "ETHUSDT": {
+        "close": "1817.24000000",
+        "quote_volume": "17094548.24895300"
+      },
+      "BNBUSDT": {
+        "close": "593.73000000",
+        "quote_volume": "3410053.50739000"
+      },
+      "SOLUSDT": {
+        "close": "75.19000000",
+        "quote_volume": "6081530.18670000"
+      },
+      "XRPUSDT": {
+        "close": "1.00210000",
+        "quote_volume": "11112395.29762000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794988800000,
+    "close_time_ms": 1794992399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64685.33000000",
+        "quote_volume": "28351562.60980590"
+      },
+      "ETHUSDT": {
+        "close": "1811.90000000",
+        "quote_volume": "12557850.78132700"
+      },
+      "BNBUSDT": {
+        "close": "591.67000000",
+        "quote_volume": "3642401.88756000"
+      },
+      "SOLUSDT": {
+        "close": "74.79000000",
+        "quote_volume": "3908014.52142000"
+      },
+      "XRPUSDT": {
+        "close": "0.99960000",
+        "quote_volume": "6353593.56480000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794992400000,
+    "close_time_ms": 1794995999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64650.84000000",
+        "quote_volume": "25332926.37510590"
+      },
+      "ETHUSDT": {
+        "close": "1813.73000000",
+        "quote_volume": "11815379.25837900"
+      },
+      "BNBUSDT": {
+        "close": "591.85000000",
+        "quote_volume": "1314365.73789000"
+      },
+      "SOLUSDT": {
+        "close": "75.20000000",
+        "quote_volume": "5490702.79585000"
+      },
+      "XRPUSDT": {
+        "close": "1.00040000",
+        "quote_volume": "3279638.43815000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794996000000,
+    "close_time_ms": 1794999599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64373.18000000",
+        "quote_volume": "35002052.86792850"
+      },
+      "ETHUSDT": {
+        "close": "1806.93000000",
+        "quote_volume": "17964496.07749100"
+      },
+      "BNBUSDT": {
+        "close": "590.36000000",
+        "quote_volume": "2854199.40449000"
+      },
+      "SOLUSDT": {
+        "close": "74.71000000",
+        "quote_volume": "7124147.79303000"
+      },
+      "XRPUSDT": {
+        "close": "0.99910000",
+        "quote_volume": "5655815.04494000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1794999600000,
+    "close_time_ms": 1795003199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64231.52000000",
+        "quote_volume": "34077612.81473080"
+      },
+      "ETHUSDT": {
+        "close": "1801.22000000",
+        "quote_volume": "16382345.45666900"
+      },
+      "BNBUSDT": {
+        "close": "589.80000000",
+        "quote_volume": "2099859.31421000"
+      },
+      "SOLUSDT": {
+        "close": "74.45000000",
+        "quote_volume": "4762870.58463000"
+      },
+      "XRPUSDT": {
+        "close": "0.98800000",
+        "quote_volume": "6107886.00379000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795003200000,
+    "close_time_ms": 1795006799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64088.45000000",
+        "quote_volume": "35062703.07185620"
+      },
+      "ETHUSDT": {
+        "close": "1795.34000000",
+        "quote_volume": "16302775.17471700"
+      },
+      "BNBUSDT": {
+        "close": "589.38000000",
+        "quote_volume": "2631888.03914000"
+      },
+      "SOLUSDT": {
+        "close": "74.29000000",
+        "quote_volume": "4062451.81313000"
+      },
+      "XRPUSDT": {
+        "close": "0.98300000",
+        "quote_volume": "4225500.98916000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795006800000,
+    "close_time_ms": 1795010399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63944.13000000",
+        "quote_volume": "35552342.60659840"
+      },
+      "ETHUSDT": {
+        "close": "1790.37000000",
+        "quote_volume": "15388418.74594400"
+      },
+      "BNBUSDT": {
+        "close": "588.86000000",
+        "quote_volume": "1295250.61060000"
+      },
+      "SOLUSDT": {
+        "close": "74.22000000",
+        "quote_volume": "4126345.05930000"
+      },
+      "XRPUSDT": {
+        "close": "0.98740000",
+        "quote_volume": "2942455.81219000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795010400000,
+    "close_time_ms": 1795013999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63675.47000000",
+        "quote_volume": "120589273.94350360"
+      },
+      "ETHUSDT": {
+        "close": "1776.20000000",
+        "quote_volume": "50917026.65597200"
+      },
+      "BNBUSDT": {
+        "close": "587.57000000",
+        "quote_volume": "6269199.07052000"
+      },
+      "SOLUSDT": {
+        "close": "74.15000000",
+        "quote_volume": "18886053.55462000"
+      },
+      "XRPUSDT": {
+        "close": "0.98620000",
+        "quote_volume": "6652842.01697000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795014000000,
+    "close_time_ms": 1795017599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63122.53000000",
+        "quote_volume": "93461168.92487660"
+      },
+      "ETHUSDT": {
+        "close": "1768.59000000",
+        "quote_volume": "40368663.14990300"
+      },
+      "BNBUSDT": {
+        "close": "582.37000000",
+        "quote_volume": "2828636.95050000"
+      },
+      "SOLUSDT": {
+        "close": "73.49000000",
+        "quote_volume": "10669025.43984000"
+      },
+      "XRPUSDT": {
+        "close": "0.97670000",
+        "quote_volume": "6498034.88636000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795017600000,
+    "close_time_ms": 1795021199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62760.01000000",
+        "quote_volume": "148935992.51223900"
+      },
+      "ETHUSDT": {
+        "close": "1749.30000000",
+        "quote_volume": "62156199.41298800"
+      },
+      "BNBUSDT": {
+        "close": "579.89000000",
+        "quote_volume": "8055193.19774000"
+      },
+      "SOLUSDT": {
+        "close": "72.84000000",
+        "quote_volume": "16023950.26230000"
+      },
+      "XRPUSDT": {
+        "close": "0.97070000",
+        "quote_volume": "5884659.45032000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795021200000,
+    "close_time_ms": 1795024799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63109.73000000",
+        "quote_volume": "75863929.18384880"
+      },
+      "ETHUSDT": {
+        "close": "1768.48000000",
+        "quote_volume": "44636769.52205500"
+      },
+      "BNBUSDT": {
+        "close": "583.27000000",
+        "quote_volume": "2692114.46481000"
+      },
+      "SOLUSDT": {
+        "close": "73.56000000",
+        "quote_volume": "11848006.77626000"
+      },
+      "XRPUSDT": {
+        "close": "0.97860000",
+        "quote_volume": "4168762.50955000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795024800000,
+    "close_time_ms": 1795028399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63168.31000000",
+        "quote_volume": "26894025.68184270"
+      },
+      "ETHUSDT": {
+        "close": "1770.36000000",
+        "quote_volume": "16069402.65288400"
+      },
+      "BNBUSDT": {
+        "close": "584.38000000",
+        "quote_volume": "2024703.32269000"
+      },
+      "SOLUSDT": {
+        "close": "73.91000000",
+        "quote_volume": "5109124.39090000"
+      },
+      "XRPUSDT": {
+        "close": "0.98030000",
+        "quote_volume": "2340445.92413000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795028400000,
+    "close_time_ms": 1795031999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62747.22000000",
+        "quote_volume": "43885253.07435710"
+      },
+      "ETHUSDT": {
+        "close": "1756.02000000",
+        "quote_volume": "19552780.19233600"
+      },
+      "BNBUSDT": {
+        "close": "579.07000000",
+        "quote_volume": "2079077.19210000"
+      },
+      "SOLUSDT": {
+        "close": "73.12000000",
+        "quote_volume": "4485492.23259000"
+      },
+      "XRPUSDT": {
+        "close": "0.96700000",
+        "quote_volume": "2006367.45491000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795032000000,
+    "close_time_ms": 1795035599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62628.01000000",
+        "quote_volume": "53546838.31839100"
+      },
+      "ETHUSDT": {
+        "close": "1754.22000000",
+        "quote_volume": "22564101.99273600"
+      },
+      "BNBUSDT": {
+        "close": "578.93000000",
+        "quote_volume": "1542335.59335000"
+      },
+      "SOLUSDT": {
+        "close": "73.07000000",
+        "quote_volume": "6529922.16680000"
+      },
+      "XRPUSDT": {
+        "close": "0.96800000",
+        "quote_volume": "3891110.74818000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795035600000,
+    "close_time_ms": 1795039199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62352.30000000",
+        "quote_volume": "40494431.44000230"
+      },
+      "ETHUSDT": {
+        "close": "1764.87000000",
+        "quote_volume": "13477520.11733900"
+      },
+      "BNBUSDT": {
+        "close": "577.19000000",
+        "quote_volume": "1639030.52149000"
+      },
+      "SOLUSDT": {
+        "close": "72.97000000",
+        "quote_volume": "3182401.91260000"
+      },
+      "XRPUSDT": {
+        "close": "0.96700000",
+        "quote_volume": "2200958.04595000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795039200000,
+    "close_time_ms": 1795042799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62254.71000000",
+        "quote_volume": "49712439.76950900"
+      },
+      "ETHUSDT": {
+        "close": "1757.67000000",
+        "quote_volume": "18106010.01759500"
+      },
+      "BNBUSDT": {
+        "close": "577.01000000",
+        "quote_volume": "2390927.72967000"
+      },
+      "SOLUSDT": {
+        "close": "72.57000000",
+        "quote_volume": "5923408.41578000"
+      },
+      "XRPUSDT": {
+        "close": "0.95970000",
+        "quote_volume": "4975790.25287000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795042800000,
+    "close_time_ms": 1795046399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63068.22000000",
+        "quote_volume": "50364296.33338780"
+      },
+      "ETHUSDT": {
+        "close": "1777.19000000",
+        "quote_volume": "26327887.40796600"
+      },
+      "BNBUSDT": {
+        "close": "582.71000000",
+        "quote_volume": "1871854.29962000"
+      },
+      "SOLUSDT": {
+        "close": "73.64000000",
+        "quote_volume": "5381793.58731000"
+      },
+      "XRPUSDT": {
+        "close": "0.96770000",
+        "quote_volume": "2034716.20964000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795046400000,
+    "close_time_ms": 1795049999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63188.00000000",
+        "quote_volume": "44781909.27395040"
+      },
+      "ETHUSDT": {
+        "close": "1784.87000000",
+        "quote_volume": "17405696.73065100"
+      },
+      "BNBUSDT": {
+        "close": "584.44000000",
+        "quote_volume": "1666540.95767000"
+      },
+      "SOLUSDT": {
+        "close": "73.71000000",
+        "quote_volume": "7283316.92405000"
+      },
+      "XRPUSDT": {
+        "close": "0.96830000",
+        "quote_volume": "3022746.10173000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795050000000,
+    "close_time_ms": 1795053599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62854.01000000",
+        "quote_volume": "55246911.68791960"
+      },
+      "ETHUSDT": {
+        "close": "1778.99000000",
+        "quote_volume": "15921814.68488600"
+      },
+      "BNBUSDT": {
+        "close": "582.13000000",
+        "quote_volume": "2414275.45289000"
+      },
+      "SOLUSDT": {
+        "close": "73.53000000",
+        "quote_volume": "6846356.96428000"
+      },
+      "XRPUSDT": {
+        "close": "0.96320000",
+        "quote_volume": "3035790.51291000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795053600000,
+    "close_time_ms": 1795057199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62596.11000000",
+        "quote_volume": "32638233.80517190"
+      },
+      "ETHUSDT": {
+        "close": "1770.10000000",
+        "quote_volume": "10901758.10401100"
+      },
+      "BNBUSDT": {
+        "close": "579.87000000",
+        "quote_volume": "2510715.57252000"
+      },
+      "SOLUSDT": {
+        "close": "73.18000000",
+        "quote_volume": "3745255.99257000"
+      },
+      "XRPUSDT": {
+        "close": "0.96140000",
+        "quote_volume": "7621896.77679000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795057200000,
+    "close_time_ms": 1795060799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63205.64000000",
+        "quote_volume": "48973612.32161070"
+      },
+      "ETHUSDT": {
+        "close": "1793.88000000",
+        "quote_volume": "20518227.52107900"
+      },
+      "BNBUSDT": {
+        "close": "584.05000000",
+        "quote_volume": "2326989.23317000"
+      },
+      "SOLUSDT": {
+        "close": "74.24000000",
+        "quote_volume": "4603293.31233000"
+      },
+      "XRPUSDT": {
+        "close": "0.96920000",
+        "quote_volume": "4693341.05830000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795060800000,
+    "close_time_ms": 1795064399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63584.71000000",
+        "quote_volume": "37679712.40823040"
+      },
+      "ETHUSDT": {
+        "close": "1800.60000000",
+        "quote_volume": "24751113.09151200"
+      },
+      "BNBUSDT": {
+        "close": "587.50000000",
+        "quote_volume": "2753817.59385000"
+      },
+      "SOLUSDT": {
+        "close": "74.61000000",
+        "quote_volume": "6705798.02452000"
+      },
+      "XRPUSDT": {
+        "close": "0.97690000",
+        "quote_volume": "3977262.74388000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795064400000,
+    "close_time_ms": 1795067999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63359.28000000",
+        "quote_volume": "21814255.30621800"
+      },
+      "ETHUSDT": {
+        "close": "1800.11000000",
+        "quote_volume": "11799243.27796000"
+      },
+      "BNBUSDT": {
+        "close": "586.97000000",
+        "quote_volume": "1033049.60394000"
+      },
+      "SOLUSDT": {
+        "close": "74.65000000",
+        "quote_volume": "2756881.82946000"
+      },
+      "XRPUSDT": {
+        "close": "0.97390000",
+        "quote_volume": "3477189.19712000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795068000000,
+    "close_time_ms": 1795071599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63752.34000000",
+        "quote_volume": "34555208.05890100"
+      },
+      "ETHUSDT": {
+        "close": "1807.87000000",
+        "quote_volume": "12384494.88444000"
+      },
+      "BNBUSDT": {
+        "close": "589.97000000",
+        "quote_volume": "2305576.24996000"
+      },
+      "SOLUSDT": {
+        "close": "75.15000000",
+        "quote_volume": "3557717.94501000"
+      },
+      "XRPUSDT": {
+        "close": "0.98410000",
+        "quote_volume": "2763233.05409000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795071600000,
+    "close_time_ms": 1795075199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63737.63000000",
+        "quote_volume": "41249650.58411420"
+      },
+      "ETHUSDT": {
+        "close": "1804.28000000",
+        "quote_volume": "13630100.15088300"
+      },
+      "BNBUSDT": {
+        "close": "589.73000000",
+        "quote_volume": "2030375.12382000"
+      },
+      "SOLUSDT": {
+        "close": "74.94000000",
+        "quote_volume": "3636349.89564000"
+      },
+      "XRPUSDT": {
+        "close": "0.98320000",
+        "quote_volume": "1978759.32030000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795075200000,
+    "close_time_ms": 1795078799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63735.83000000",
+        "quote_volume": "23950634.26446070"
+      },
+      "ETHUSDT": {
+        "close": "1803.07000000",
+        "quote_volume": "14423485.73691200"
+      },
+      "BNBUSDT": {
+        "close": "590.31000000",
+        "quote_volume": "2255154.59125000"
+      },
+      "SOLUSDT": {
+        "close": "74.56000000",
+        "quote_volume": "3340068.72615000"
+      },
+      "XRPUSDT": {
+        "close": "0.98390000",
+        "quote_volume": "1592625.10955000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795078800000,
+    "close_time_ms": 1795082399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63857.89000000",
+        "quote_volume": "43636654.13183880"
+      },
+      "ETHUSDT": {
+        "close": "1806.61000000",
+        "quote_volume": "12286147.56836700"
+      },
+      "BNBUSDT": {
+        "close": "589.97000000",
+        "quote_volume": "2388688.37667000"
+      },
+      "SOLUSDT": {
+        "close": "74.55000000",
+        "quote_volume": "3000270.72869000"
+      },
+      "XRPUSDT": {
+        "close": "0.98610000",
+        "quote_volume": "2050294.02618000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795082400000,
+    "close_time_ms": 1795085999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63794.14000000",
+        "quote_volume": "28186613.48528950"
+      },
+      "ETHUSDT": {
+        "close": "1803.46000000",
+        "quote_volume": "14667910.91562000"
+      },
+      "BNBUSDT": {
+        "close": "592.20000000",
+        "quote_volume": "2522249.28437000"
+      },
+      "SOLUSDT": {
+        "close": "74.45000000",
+        "quote_volume": "3413561.64285000"
+      },
+      "XRPUSDT": {
+        "close": "0.98200000",
+        "quote_volume": "2152055.60640000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795086000000,
+    "close_time_ms": 1795089599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63947.59000000",
+        "quote_volume": "38816022.65384260"
+      },
+      "ETHUSDT": {
+        "close": "1807.34000000",
+        "quote_volume": "13743230.96079800"
+      },
+      "BNBUSDT": {
+        "close": "592.49000000",
+        "quote_volume": "4029930.39201000"
+      },
+      "SOLUSDT": {
+        "close": "74.85000000",
+        "quote_volume": "3082922.25148000"
+      },
+      "XRPUSDT": {
+        "close": "0.98920000",
+        "quote_volume": "3023862.64697000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795089600000,
+    "close_time_ms": 1795093199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63878.21000000",
+        "quote_volume": "65950063.98151210"
+      },
+      "ETHUSDT": {
+        "close": "1806.26000000",
+        "quote_volume": "40445482.44542900"
+      },
+      "BNBUSDT": {
+        "close": "592.52000000",
+        "quote_volume": "2023631.69769000"
+      },
+      "SOLUSDT": {
+        "close": "74.86000000",
+        "quote_volume": "8313609.32250000"
+      },
+      "XRPUSDT": {
+        "close": "0.98970000",
+        "quote_volume": "5922918.61511000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795093200000,
+    "close_time_ms": 1795096799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "64038.01000000",
+        "quote_volume": "31213589.84275050"
+      },
+      "ETHUSDT": {
+        "close": "1813.60000000",
+        "quote_volume": "14872100.74309600"
+      },
+      "BNBUSDT": {
+        "close": "593.35000000",
+        "quote_volume": "2414902.19976000"
+      },
+      "SOLUSDT": {
+        "close": "75.17000000",
+        "quote_volume": "5750026.07028000"
+      },
+      "XRPUSDT": {
+        "close": "0.99320000",
+        "quote_volume": "6068038.31429000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795096800000,
+    "close_time_ms": 1795100399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63558.01000000",
+        "quote_volume": "52305773.15375530"
+      },
+      "ETHUSDT": {
+        "close": "1798.55000000",
+        "quote_volume": "22760345.18827400"
+      },
+      "BNBUSDT": {
+        "close": "590.88000000",
+        "quote_volume": "3792697.40636000"
+      },
+      "SOLUSDT": {
+        "close": "74.95000000",
+        "quote_volume": "11329254.48541000"
+      },
+      "XRPUSDT": {
+        "close": "0.98720000",
+        "quote_volume": "13696205.80634000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795100400000,
+    "close_time_ms": 1795103999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63103.30000000",
+        "quote_volume": "76724531.04007310"
+      },
+      "ETHUSDT": {
+        "close": "1781.89000000",
+        "quote_volume": "52417049.96114700"
+      },
+      "BNBUSDT": {
+        "close": "586.52000000",
+        "quote_volume": "4848585.16682000"
+      },
+      "SOLUSDT": {
+        "close": "73.57000000",
+        "quote_volume": "13919880.63435000"
+      },
+      "XRPUSDT": {
+        "close": "0.96960000",
+        "quote_volume": "12983043.45319000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795104000000,
+    "close_time_ms": 1795107599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62778.08000000",
+        "quote_volume": "73755558.68402900"
+      },
+      "ETHUSDT": {
+        "close": "1768.28000000",
+        "quote_volume": "33697687.85260300"
+      },
+      "BNBUSDT": {
+        "close": "584.46000000",
+        "quote_volume": "2970766.69482000"
+      },
+      "SOLUSDT": {
+        "close": "73.23000000",
+        "quote_volume": "13167337.58439000"
+      },
+      "XRPUSDT": {
+        "close": "0.96930000",
+        "quote_volume": "3942465.98704000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795107600000,
+    "close_time_ms": 1795111199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62748.96000000",
+        "quote_volume": "92493577.49092800"
+      },
+      "ETHUSDT": {
+        "close": "1771.28000000",
+        "quote_volume": "44351323.31973600"
+      },
+      "BNBUSDT": {
+        "close": "585.11000000",
+        "quote_volume": "4012689.41473000"
+      },
+      "SOLUSDT": {
+        "close": "73.83000000",
+        "quote_volume": "13604059.51303000"
+      },
+      "XRPUSDT": {
+        "close": "0.96950000",
+        "quote_volume": "7120219.80901000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795111200000,
+    "close_time_ms": 1795114799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62885.68000000",
+        "quote_volume": "51918090.22000250"
+      },
+      "ETHUSDT": {
+        "close": "1777.71000000",
+        "quote_volume": "20478149.49137800"
+      },
+      "BNBUSDT": {
+        "close": "586.65000000",
+        "quote_volume": "1450736.14886000"
+      },
+      "SOLUSDT": {
+        "close": "74.08000000",
+        "quote_volume": "6428526.59812000"
+      },
+      "XRPUSDT": {
+        "close": "0.97400000",
+        "quote_volume": "4037791.48896000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795114800000,
+    "close_time_ms": 1795118399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62372.01000000",
+        "quote_volume": "42603294.21690010"
+      },
+      "ETHUSDT": {
+        "close": "1770.82000000",
+        "quote_volume": "17753808.42567700"
+      },
+      "BNBUSDT": {
+        "close": "582.86000000",
+        "quote_volume": "1010484.49470000"
+      },
+      "SOLUSDT": {
+        "close": "73.58000000",
+        "quote_volume": "4500821.24888000"
+      },
+      "XRPUSDT": {
+        "close": "0.96740000",
+        "quote_volume": "3382169.63788000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795118400000,
+    "close_time_ms": 1795121999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62128.57000000",
+        "quote_volume": "116462099.85514650"
+      },
+      "ETHUSDT": {
+        "close": "1761.21000000",
+        "quote_volume": "28109565.57045400"
+      },
+      "BNBUSDT": {
+        "close": "581.37000000",
+        "quote_volume": "2033744.78648000"
+      },
+      "SOLUSDT": {
+        "close": "73.09000000",
+        "quote_volume": "8483615.30122000"
+      },
+      "XRPUSDT": {
+        "close": "0.96260000",
+        "quote_volume": "5255678.28259000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795122000000,
+    "close_time_ms": 1795125599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61542.01000000",
+        "quote_volume": "95160691.42829680"
+      },
+      "ETHUSDT": {
+        "close": "1741.60000000",
+        "quote_volume": "36981029.69435400"
+      },
+      "BNBUSDT": {
+        "close": "576.41000000",
+        "quote_volume": "2470733.54013000"
+      },
+      "SOLUSDT": {
+        "close": "72.24000000",
+        "quote_volume": "9144992.26376000"
+      },
+      "XRPUSDT": {
+        "close": "0.95380000",
+        "quote_volume": "6183940.92603000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795125600000,
+    "close_time_ms": 1795129199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62173.55000000",
+        "quote_volume": "48809557.93436790"
+      },
+      "ETHUSDT": {
+        "close": "1760.52000000",
+        "quote_volume": "20477005.92810000"
+      },
+      "BNBUSDT": {
+        "close": "581.08000000",
+        "quote_volume": "1902685.72807000"
+      },
+      "SOLUSDT": {
+        "close": "73.25000000",
+        "quote_volume": "5433756.64197000"
+      },
+      "XRPUSDT": {
+        "close": "0.96190000",
+        "quote_volume": "2609450.54732000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795129200000,
+    "close_time_ms": 1795132799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61986.73000000",
+        "quote_volume": "52281869.94703500"
+      },
+      "ETHUSDT": {
+        "close": "1757.32000000",
+        "quote_volume": "24355655.94030100"
+      },
+      "BNBUSDT": {
+        "close": "580.25000000",
+        "quote_volume": "2152339.38872000"
+      },
+      "SOLUSDT": {
+        "close": "73.15000000",
+        "quote_volume": "7287316.99642000"
+      },
+      "XRPUSDT": {
+        "close": "0.96040000",
+        "quote_volume": "3021997.24708000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795132800000,
+    "close_time_ms": 1795136399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62149.99000000",
+        "quote_volume": "45781771.35740020"
+      },
+      "ETHUSDT": {
+        "close": "1757.47000000",
+        "quote_volume": "19485891.35410800"
+      },
+      "BNBUSDT": {
+        "close": "579.07000000",
+        "quote_volume": "3759436.92642000"
+      },
+      "SOLUSDT": {
+        "close": "73.05000000",
+        "quote_volume": "5144985.13780000"
+      },
+      "XRPUSDT": {
+        "close": "0.96220000",
+        "quote_volume": "1825249.15892000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795136400000,
+    "close_time_ms": 1795139999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61579.09000000",
+        "quote_volume": "91346335.46220090"
+      },
+      "ETHUSDT": {
+        "close": "1735.73000000",
+        "quote_volume": "33037626.56169700"
+      },
+      "BNBUSDT": {
+        "close": "572.99000000",
+        "quote_volume": "4770717.17765000"
+      },
+      "SOLUSDT": {
+        "close": "72.11000000",
+        "quote_volume": "10744839.98471000"
+      },
+      "XRPUSDT": {
+        "close": "0.95350000",
+        "quote_volume": "5393210.51590000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795140000000,
+    "close_time_ms": 1795143599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62271.03000000",
+        "quote_volume": "87103445.34658380"
+      },
+      "ETHUSDT": {
+        "close": "1749.80000000",
+        "quote_volume": "29208468.64474400"
+      },
+      "BNBUSDT": {
+        "close": "575.92000000",
+        "quote_volume": "4295041.59263000"
+      },
+      "SOLUSDT": {
+        "close": "72.99000000",
+        "quote_volume": "15482993.16343000"
+      },
+      "XRPUSDT": {
+        "close": "0.95970000",
+        "quote_volume": "5690179.48394000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795143600000,
+    "close_time_ms": 1795147199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62156.32000000",
+        "quote_volume": "56111242.67250030"
+      },
+      "ETHUSDT": {
+        "close": "1746.17000000",
+        "quote_volume": "42551767.24392000"
+      },
+      "BNBUSDT": {
+        "close": "574.96000000",
+        "quote_volume": "2366998.39472000"
+      },
+      "SOLUSDT": {
+        "close": "72.90000000",
+        "quote_volume": "10583701.16025000"
+      },
+      "XRPUSDT": {
+        "close": "0.96340000",
+        "quote_volume": "4547603.41544000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795147200000,
+    "close_time_ms": 1795150799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61517.72000000",
+        "quote_volume": "56388044.59732240"
+      },
+      "ETHUSDT": {
+        "close": "1727.31000000",
+        "quote_volume": "36960470.22820200"
+      },
+      "BNBUSDT": {
+        "close": "567.46000000",
+        "quote_volume": "5284368.68804000"
+      },
+      "SOLUSDT": {
+        "close": "72.14000000",
+        "quote_volume": "6070337.27938000"
+      },
+      "XRPUSDT": {
+        "close": "0.96110000",
+        "quote_volume": "4214535.82030000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795150800000,
+    "close_time_ms": 1795154399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61916.01000000",
+        "quote_volume": "47737479.77736940"
+      },
+      "ETHUSDT": {
+        "close": "1741.54000000",
+        "quote_volume": "28453420.09477300"
+      },
+      "BNBUSDT": {
+        "close": "572.02000000",
+        "quote_volume": "2825992.00095000"
+      },
+      "SOLUSDT": {
+        "close": "72.70000000",
+        "quote_volume": "5800784.03986000"
+      },
+      "XRPUSDT": {
+        "close": "0.97020000",
+        "quote_volume": "5729142.99486000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795154400000,
+    "close_time_ms": 1795157999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62056.01000000",
+        "quote_volume": "30863756.88608070"
+      },
+      "ETHUSDT": {
+        "close": "1750.06000000",
+        "quote_volume": "14505292.48491300"
+      },
+      "BNBUSDT": {
+        "close": "572.83000000",
+        "quote_volume": "1674883.16687000"
+      },
+      "SOLUSDT": {
+        "close": "72.91000000",
+        "quote_volume": "4604766.02031000"
+      },
+      "XRPUSDT": {
+        "close": "0.97210000",
+        "quote_volume": "2728891.94601000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795158000000,
+    "close_time_ms": 1795161599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61858.96000000",
+        "quote_volume": "85201137.40936650"
+      },
+      "ETHUSDT": {
+        "close": "1752.78000000",
+        "quote_volume": "23379762.13506600"
+      },
+      "BNBUSDT": {
+        "close": "572.02000000",
+        "quote_volume": "2671734.87407000"
+      },
+      "SOLUSDT": {
+        "close": "72.67000000",
+        "quote_volume": "4622368.88816000"
+      },
+      "XRPUSDT": {
+        "close": "0.96540000",
+        "quote_volume": "3201252.76134000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795161600000,
+    "close_time_ms": 1795165199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61833.19000000",
+        "quote_volume": "39401638.28172240"
+      },
+      "ETHUSDT": {
+        "close": "1751.28000000",
+        "quote_volume": "15971370.78619400"
+      },
+      "BNBUSDT": {
+        "close": "571.62000000",
+        "quote_volume": "2292144.02722000"
+      },
+      "SOLUSDT": {
+        "close": "72.53000000",
+        "quote_volume": "4036969.60613000"
+      },
+      "XRPUSDT": {
+        "close": "0.96000000",
+        "quote_volume": "1782395.45320000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795165200000,
+    "close_time_ms": 1795168799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61643.10000000",
+        "quote_volume": "27523329.45658730"
+      },
+      "ETHUSDT": {
+        "close": "1745.98000000",
+        "quote_volume": "12998684.97734000"
+      },
+      "BNBUSDT": {
+        "close": "570.64000000",
+        "quote_volume": "2428655.65379000"
+      },
+      "SOLUSDT": {
+        "close": "72.03000000",
+        "quote_volume": "3762642.48130000"
+      },
+      "XRPUSDT": {
+        "close": "0.95600000",
+        "quote_volume": "2909206.23218000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795168800000,
+    "close_time_ms": 1795172399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62050.01000000",
+        "quote_volume": "60528972.58980070"
+      },
+      "ETHUSDT": {
+        "close": "1756.86000000",
+        "quote_volume": "19083799.33953600"
+      },
+      "BNBUSDT": {
+        "close": "573.59000000",
+        "quote_volume": "3567467.27651000"
+      },
+      "SOLUSDT": {
+        "close": "72.42000000",
+        "quote_volume": "4668794.26330000"
+      },
+      "XRPUSDT": {
+        "close": "0.96280000",
+        "quote_volume": "2580828.93869000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795172400000,
+    "close_time_ms": 1795175999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61808.00000000",
+        "quote_volume": "31199800.45059210"
+      },
+      "ETHUSDT": {
+        "close": "1749.02000000",
+        "quote_volume": "10706459.99942000"
+      },
+      "BNBUSDT": {
+        "close": "570.24000000",
+        "quote_volume": "2342507.50910000"
+      },
+      "SOLUSDT": {
+        "close": "71.80000000",
+        "quote_volume": "3356561.90590000"
+      },
+      "XRPUSDT": {
+        "close": "0.95260000",
+        "quote_volume": "3443039.07312000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795176000000,
+    "close_time_ms": 1795179599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61565.58000000",
+        "quote_volume": "58959306.65165100"
+      },
+      "ETHUSDT": {
+        "close": "1739.39000000",
+        "quote_volume": "24346870.52108500"
+      },
+      "BNBUSDT": {
+        "close": "567.65000000",
+        "quote_volume": "3214278.09794000"
+      },
+      "SOLUSDT": {
+        "close": "71.12000000",
+        "quote_volume": "10274314.06428000"
+      },
+      "XRPUSDT": {
+        "close": "0.94520000",
+        "quote_volume": "5597139.57143000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795179600000,
+    "close_time_ms": 1795183199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61882.00000000",
+        "quote_volume": "50250472.37481410"
+      },
+      "ETHUSDT": {
+        "close": "1754.43000000",
+        "quote_volume": "34444675.91148400"
+      },
+      "BNBUSDT": {
+        "close": "569.72000000",
+        "quote_volume": "4249308.84240000"
+      },
+      "SOLUSDT": {
+        "close": "71.36000000",
+        "quote_volume": "14331933.24198000"
+      },
+      "XRPUSDT": {
+        "close": "0.94750000",
+        "quote_volume": "9437735.28294000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795183200000,
+    "close_time_ms": 1795186799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61770.01000000",
+        "quote_volume": "58264811.85882380"
+      },
+      "ETHUSDT": {
+        "close": "1743.24000000",
+        "quote_volume": "40827525.20696100"
+      },
+      "BNBUSDT": {
+        "close": "569.54000000",
+        "quote_volume": "2741921.89604000"
+      },
+      "SOLUSDT": {
+        "close": "71.07000000",
+        "quote_volume": "12973121.59209000"
+      },
+      "XRPUSDT": {
+        "close": "0.94430000",
+        "quote_volume": "7258190.42130000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795186800000,
+    "close_time_ms": 1795190399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "59475.47000000",
+        "quote_volume": "361033685.03826900"
+      },
+      "ETHUSDT": {
+        "close": "1655.57000000",
+        "quote_volume": "186404432.33127901"
+      },
+      "BNBUSDT": {
+        "close": "546.75000000",
+        "quote_volume": "24574261.76747000"
+      },
+      "SOLUSDT": {
+        "close": "68.36000000",
+        "quote_volume": "40043380.39210000"
+      },
+      "XRPUSDT": {
+        "close": "0.91050000",
+        "quote_volume": "17705134.61166000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795190400000,
+    "close_time_ms": 1795193999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "59546.51000000",
+        "quote_volume": "232000774.85490170"
+      },
+      "ETHUSDT": {
+        "close": "1645.64000000",
+        "quote_volume": "138247452.99886301"
+      },
+      "BNBUSDT": {
+        "close": "547.99000000",
+        "quote_volume": "14190207.94244000"
+      },
+      "SOLUSDT": {
+        "close": "69.51000000",
+        "quote_volume": "26226020.00694000"
+      },
+      "XRPUSDT": {
+        "close": "0.91140000",
+        "quote_volume": "12613960.70568000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795194000000,
+    "close_time_ms": 1795197599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "59164.35000000",
+        "quote_volume": "141360034.20230600"
+      },
+      "ETHUSDT": {
+        "close": "1631.12000000",
+        "quote_volume": "63525806.37152100"
+      },
+      "BNBUSDT": {
+        "close": "543.08000000",
+        "quote_volume": "9640922.26823000"
+      },
+      "SOLUSDT": {
+        "close": "69.28000000",
+        "quote_volume": "14928593.45130000"
+      },
+      "XRPUSDT": {
+        "close": "0.90770000",
+        "quote_volume": "11367675.47595000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795197600000,
+    "close_time_ms": 1795201199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "58418.01000000",
+        "quote_volume": "168319146.30859350"
+      },
+      "ETHUSDT": {
+        "close": "1616.67000000",
+        "quote_volume": "63966913.47353300"
+      },
+      "BNBUSDT": {
+        "close": "538.00000000",
+        "quote_volume": "8240400.97083000"
+      },
+      "SOLUSDT": {
+        "close": "68.88000000",
+        "quote_volume": "11623809.22082000"
+      },
+      "XRPUSDT": {
+        "close": "0.90560000",
+        "quote_volume": "7339217.89999000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795201200000,
+    "close_time_ms": 1795204799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "58558.66000000",
+        "quote_volume": "206746107.26199720"
+      },
+      "ETHUSDT": {
+        "close": "1607.97000000",
+        "quote_volume": "96933230.50393400"
+      },
+      "BNBUSDT": {
+        "close": "535.64000000",
+        "quote_volume": "13191694.73793000"
+      },
+      "SOLUSDT": {
+        "close": "68.22000000",
+        "quote_volume": "20337274.52126000"
+      },
+      "XRPUSDT": {
+        "close": "0.89490000",
+        "quote_volume": "11511678.73248000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795204800000,
+    "close_time_ms": 1795208399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "58467.51000000",
+        "quote_volume": "118595386.64453380"
+      },
+      "ETHUSDT": {
+        "close": "1602.42000000",
+        "quote_volume": "71194019.66811600"
+      },
+      "BNBUSDT": {
+        "close": "534.49000000",
+        "quote_volume": "4898227.60878000"
+      },
+      "SOLUSDT": {
+        "close": "67.52000000",
+        "quote_volume": "13908708.42186000"
+      },
+      "XRPUSDT": {
+        "close": "0.88840000",
+        "quote_volume": "10253450.58237000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795208400000,
+    "close_time_ms": 1795211999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "59012.81000000",
+        "quote_volume": "108490643.24836350"
+      },
+      "ETHUSDT": {
+        "close": "1619.25000000",
+        "quote_volume": "55789404.16688600"
+      },
+      "BNBUSDT": {
+        "close": "539.67000000",
+        "quote_volume": "5745408.57139000"
+      },
+      "SOLUSDT": {
+        "close": "69.08000000",
+        "quote_volume": "13464490.00388000"
+      },
+      "XRPUSDT": {
+        "close": "0.90900000",
+        "quote_volume": "8722728.68987000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795212000000,
+    "close_time_ms": 1795215599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "59170.56000000",
+        "quote_volume": "82029045.34286140"
+      },
+      "ETHUSDT": {
+        "close": "1622.84000000",
+        "quote_volume": "31557204.05417100"
+      },
+      "BNBUSDT": {
+        "close": "540.65000000",
+        "quote_volume": "3097166.16884000"
+      },
+      "SOLUSDT": {
+        "close": "69.35000000",
+        "quote_volume": "5987485.09678000"
+      },
+      "XRPUSDT": {
+        "close": "0.91490000",
+        "quote_volume": "3855918.88180000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795215600000,
+    "close_time_ms": 1795219199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "58951.51000000",
+        "quote_volume": "45685736.83885170"
+      },
+      "ETHUSDT": {
+        "close": "1623.09000000",
+        "quote_volume": "20427240.00299700"
+      },
+      "BNBUSDT": {
+        "close": "540.84000000",
+        "quote_volume": "2169416.45787000"
+      },
+      "SOLUSDT": {
+        "close": "68.88000000",
+        "quote_volume": "5103499.99999000"
+      },
+      "XRPUSDT": {
+        "close": "0.91070000",
+        "quote_volume": "2373397.52460000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795219200000,
+    "close_time_ms": 1795222799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "59036.76000000",
+        "quote_volume": "82235040.76269730"
+      },
+      "ETHUSDT": {
+        "close": "1623.46000000",
+        "quote_volume": "19147771.23810600"
+      },
+      "BNBUSDT": {
+        "close": "540.13000000",
+        "quote_volume": "3415110.64897000"
+      },
+      "SOLUSDT": {
+        "close": "68.99000000",
+        "quote_volume": "4980663.88956000"
+      },
+      "XRPUSDT": {
+        "close": "0.91020000",
+        "quote_volume": "3442536.32104000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795222800000,
+    "close_time_ms": 1795226399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "59030.85000000",
+        "quote_volume": "67329410.33350670"
+      },
+      "ETHUSDT": {
+        "close": "1626.11000000",
+        "quote_volume": "32535575.06514500"
+      },
+      "BNBUSDT": {
+        "close": "539.06000000",
+        "quote_volume": "2712128.84162000"
+      },
+      "SOLUSDT": {
+        "close": "68.84000000",
+        "quote_volume": "7318044.88082000"
+      },
+      "XRPUSDT": {
+        "close": "0.91090000",
+        "quote_volume": "3764696.26054000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795226400000,
+    "close_time_ms": 1795229999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "58589.22000000",
+        "quote_volume": "87452186.26256410"
+      },
+      "ETHUSDT": {
+        "close": "1620.34000000",
+        "quote_volume": "22247363.59747400"
+      },
+      "BNBUSDT": {
+        "close": "535.46000000",
+        "quote_volume": "2871272.77447000"
+      },
+      "SOLUSDT": {
+        "close": "68.57000000",
+        "quote_volume": "5083277.27657000"
+      },
+      "XRPUSDT": {
+        "close": "0.90260000",
+        "quote_volume": "3701828.59525000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795230000000,
+    "close_time_ms": 1795233599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "56740.43000000",
+        "quote_volume": "320834966.27091730"
+      },
+      "ETHUSDT": {
+        "close": "1572.29000000",
+        "quote_volume": "112985388.86622900"
+      },
+      "BNBUSDT": {
+        "close": "518.32000000",
+        "quote_volume": "20324784.49213000"
+      },
+      "SOLUSDT": {
+        "close": "66.28000000",
+        "quote_volume": "43766609.54247000"
+      },
+      "XRPUSDT": {
+        "close": "0.88150000",
+        "quote_volume": "21223833.31918000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795233600000,
+    "close_time_ms": 1795237199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "56300.89000000",
+        "quote_volume": "342919206.20131760"
+      },
+      "ETHUSDT": {
+        "close": "1561.11000000",
+        "quote_volume": "112676195.81913300"
+      },
+      "BNBUSDT": {
+        "close": "512.36000000",
+        "quote_volume": "12940268.29089000"
+      },
+      "SOLUSDT": {
+        "close": "66.06000000",
+        "quote_volume": "29156349.15715000"
+      },
+      "XRPUSDT": {
+        "close": "0.87630000",
+        "quote_volume": "15423741.97523000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795237200000,
+    "close_time_ms": 1795240799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "55792.83000000",
+        "quote_volume": "154261833.57668430"
+      },
+      "ETHUSDT": {
+        "close": "1562.12000000",
+        "quote_volume": "49750780.27257300"
+      },
+      "BNBUSDT": {
+        "close": "510.22000000",
+        "quote_volume": "7578862.19879000"
+      },
+      "SOLUSDT": {
+        "close": "65.46000000",
+        "quote_volume": "12421461.32844000"
+      },
+      "XRPUSDT": {
+        "close": "0.87220000",
+        "quote_volume": "4932015.88845000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795240800000,
+    "close_time_ms": 1795244399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "58066.71000000",
+        "quote_volume": "297251730.43612540"
+      },
+      "ETHUSDT": {
+        "close": "1640.53000000",
+        "quote_volume": "124529187.81837501"
+      },
+      "BNBUSDT": {
+        "close": "526.68000000",
+        "quote_volume": "12898680.87066000"
+      },
+      "SOLUSDT": {
+        "close": "68.26000000",
+        "quote_volume": "35905093.91822000"
+      },
+      "XRPUSDT": {
+        "close": "0.90070000",
+        "quote_volume": "13537232.09394000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795244400000,
+    "close_time_ms": 1795247999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "57997.00000000",
+        "quote_volume": "230392758.76808240"
+      },
+      "ETHUSDT": {
+        "close": "1630.93000000",
+        "quote_volume": "68917998.93558700"
+      },
+      "BNBUSDT": {
+        "close": "524.86000000",
+        "quote_volume": "7079908.93856000"
+      },
+      "SOLUSDT": {
+        "close": "67.42000000",
+        "quote_volume": "18343659.21211000"
+      },
+      "XRPUSDT": {
+        "close": "0.89160000",
+        "quote_volume": "7103121.39510000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795248000000,
+    "close_time_ms": 1795251599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "57805.52000000",
+        "quote_volume": "125783733.09437080"
+      },
+      "ETHUSDT": {
+        "close": "1628.32000000",
+        "quote_volume": "48094244.86926200"
+      },
+      "BNBUSDT": {
+        "close": "522.04000000",
+        "quote_volume": "4628542.36310000"
+      },
+      "SOLUSDT": {
+        "close": "67.31000000",
+        "quote_volume": "8654116.24990000"
+      },
+      "XRPUSDT": {
+        "close": "0.88660000",
+        "quote_volume": "5975975.09788000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795251600000,
+    "close_time_ms": 1795255199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "58029.60000000",
+        "quote_volume": "76815373.40635490"
+      },
+      "ETHUSDT": {
+        "close": "1639.08000000",
+        "quote_volume": "41223908.75751100"
+      },
+      "BNBUSDT": {
+        "close": "525.83000000",
+        "quote_volume": "2480620.60849000"
+      },
+      "SOLUSDT": {
+        "close": "68.12000000",
+        "quote_volume": "5546966.66573000"
+      },
+      "XRPUSDT": {
+        "close": "0.89550000",
+        "quote_volume": "3465676.45358000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795255200000,
+    "close_time_ms": 1795258799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "57932.98000000",
+        "quote_volume": "73649389.55170920"
+      },
+      "ETHUSDT": {
+        "close": "1640.86000000",
+        "quote_volume": "31484032.08600300"
+      },
+      "BNBUSDT": {
+        "close": "525.27000000",
+        "quote_volume": "2562289.19219000"
+      },
+      "SOLUSDT": {
+        "close": "68.10000000",
+        "quote_volume": "3828027.77698000"
+      },
+      "XRPUSDT": {
+        "close": "0.89610000",
+        "quote_volume": "2048631.86413000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795258800000,
+    "close_time_ms": 1795262399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "58206.10000000",
+        "quote_volume": "100696258.36746000"
+      },
+      "ETHUSDT": {
+        "close": "1652.66000000",
+        "quote_volume": "48938341.30286900"
+      },
+      "BNBUSDT": {
+        "close": "530.19000000",
+        "quote_volume": "3187370.22739000"
+      },
+      "SOLUSDT": {
+        "close": "68.86000000",
+        "quote_volume": "8711499.79377000"
+      },
+      "XRPUSDT": {
+        "close": "0.90360000",
+        "quote_volume": "4165317.27271000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795262400000,
+    "close_time_ms": 1795265999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "58865.52000000",
+        "quote_volume": "111742674.39628460"
+      },
+      "ETHUSDT": {
+        "close": "1663.72000000",
+        "quote_volume": "34010323.94054900"
+      },
+      "BNBUSDT": {
+        "close": "534.33000000",
+        "quote_volume": "3852672.92702000"
+      },
+      "SOLUSDT": {
+        "close": "69.25000000",
+        "quote_volume": "9068973.99784000"
+      },
+      "XRPUSDT": {
+        "close": "0.90510000",
+        "quote_volume": "3267929.60533000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795266000000,
+    "close_time_ms": 1795269599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60558.41000000",
+        "quote_volume": "247248546.67623560"
+      },
+      "ETHUSDT": {
+        "close": "1701.77000000",
+        "quote_volume": "79517287.83093500"
+      },
+      "BNBUSDT": {
+        "close": "548.75000000",
+        "quote_volume": "8057020.52849000"
+      },
+      "SOLUSDT": {
+        "close": "70.75000000",
+        "quote_volume": "21800885.98589000"
+      },
+      "XRPUSDT": {
+        "close": "0.93140000",
+        "quote_volume": "9340708.18455000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795269600000,
+    "close_time_ms": 1795273199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60339.99000000",
+        "quote_volume": "113014270.63987210"
+      },
+      "ETHUSDT": {
+        "close": "1691.05000000",
+        "quote_volume": "46274056.26105200"
+      },
+      "BNBUSDT": {
+        "close": "547.36000000",
+        "quote_volume": "5181624.37289000"
+      },
+      "SOLUSDT": {
+        "close": "70.61000000",
+        "quote_volume": "13499530.96753000"
+      },
+      "XRPUSDT": {
+        "close": "0.93080000",
+        "quote_volume": "5677559.52152000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795273200000,
+    "close_time_ms": 1795276799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "59943.70000000",
+        "quote_volume": "108805178.75244750"
+      },
+      "ETHUSDT": {
+        "close": "1684.62000000",
+        "quote_volume": "31173968.08847000"
+      },
+      "BNBUSDT": {
+        "close": "546.60000000",
+        "quote_volume": "5118185.94837000"
+      },
+      "SOLUSDT": {
+        "close": "70.42000000",
+        "quote_volume": "13178521.82363000"
+      },
+      "XRPUSDT": {
+        "close": "0.92400000",
+        "quote_volume": "4919517.61996000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795276800000,
+    "close_time_ms": 1795280399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60057.11000000",
+        "quote_volume": "48941697.58742350"
+      },
+      "ETHUSDT": {
+        "close": "1683.94000000",
+        "quote_volume": "18565786.10428800"
+      },
+      "BNBUSDT": {
+        "close": "546.86000000",
+        "quote_volume": "3084669.68314000"
+      },
+      "SOLUSDT": {
+        "close": "70.69000000",
+        "quote_volume": "7335244.67234000"
+      },
+      "XRPUSDT": {
+        "close": "0.93000000",
+        "quote_volume": "3126028.72640000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795280400000,
+    "close_time_ms": 1795283999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60083.00000000",
+        "quote_volume": "42305917.89984560"
+      },
+      "ETHUSDT": {
+        "close": "1682.00000000",
+        "quote_volume": "14578698.14436000"
+      },
+      "BNBUSDT": {
+        "close": "547.99000000",
+        "quote_volume": "1890787.15126000"
+      },
+      "SOLUSDT": {
+        "close": "70.64000000",
+        "quote_volume": "4772889.09379000"
+      },
+      "XRPUSDT": {
+        "close": "0.93410000",
+        "quote_volume": "3308529.31795000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795284000000,
+    "close_time_ms": 1795287599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60165.07000000",
+        "quote_volume": "22333670.94511230"
+      },
+      "ETHUSDT": {
+        "close": "1682.93000000",
+        "quote_volume": "10719656.78386500"
+      },
+      "BNBUSDT": {
+        "close": "548.24000000",
+        "quote_volume": "1031186.34505000"
+      },
+      "SOLUSDT": {
+        "close": "70.81000000",
+        "quote_volume": "3876061.66855000"
+      },
+      "XRPUSDT": {
+        "close": "0.93560000",
+        "quote_volume": "2182473.86716000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795287600000,
+    "close_time_ms": 1795291199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60364.02000000",
+        "quote_volume": "37849766.55473020"
+      },
+      "ETHUSDT": {
+        "close": "1687.34000000",
+        "quote_volume": "15458726.93752000"
+      },
+      "BNBUSDT": {
+        "close": "549.92000000",
+        "quote_volume": "1177039.08996000"
+      },
+      "SOLUSDT": {
+        "close": "70.64000000",
+        "quote_volume": "4810446.58371000"
+      },
+      "XRPUSDT": {
+        "close": "0.93740000",
+        "quote_volume": "3041463.61179000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795291200000,
+    "close_time_ms": 1795294799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60460.16000000",
+        "quote_volume": "20053520.55511300"
+      },
+      "ETHUSDT": {
+        "close": "1686.64000000",
+        "quote_volume": "11755594.66157200"
+      },
+      "BNBUSDT": {
+        "close": "549.66000000",
+        "quote_volume": "1190558.77616000"
+      },
+      "SOLUSDT": {
+        "close": "70.59000000",
+        "quote_volume": "1980089.30821000"
+      },
+      "XRPUSDT": {
+        "close": "0.93360000",
+        "quote_volume": "2335711.26893000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795294800000,
+    "close_time_ms": 1795298399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60479.08000000",
+        "quote_volume": "39152708.39407430"
+      },
+      "ETHUSDT": {
+        "close": "1688.69000000",
+        "quote_volume": "10713474.01121100"
+      },
+      "BNBUSDT": {
+        "close": "549.96000000",
+        "quote_volume": "758124.68759000"
+      },
+      "SOLUSDT": {
+        "close": "70.45000000",
+        "quote_volume": "2800056.83132000"
+      },
+      "XRPUSDT": {
+        "close": "0.93120000",
+        "quote_volume": "3690070.05652000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795298400000,
+    "close_time_ms": 1795301999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60149.57000000",
+        "quote_volume": "36076932.97587980"
+      },
+      "ETHUSDT": {
+        "close": "1680.98000000",
+        "quote_volume": "11255105.21231000"
+      },
+      "BNBUSDT": {
+        "close": "548.18000000",
+        "quote_volume": "860769.37439000"
+      },
+      "SOLUSDT": {
+        "close": "70.22000000",
+        "quote_volume": "3059971.47652000"
+      },
+      "XRPUSDT": {
+        "close": "0.92720000",
+        "quote_volume": "2303858.37195000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795302000000,
+    "close_time_ms": 1795305599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60215.77000000",
+        "quote_volume": "33486894.99931020"
+      },
+      "ETHUSDT": {
+        "close": "1685.63000000",
+        "quote_volume": "11822273.41714800"
+      },
+      "BNBUSDT": {
+        "close": "548.61000000",
+        "quote_volume": "791557.35055000"
+      },
+      "SOLUSDT": {
+        "close": "70.31000000",
+        "quote_volume": "2356565.36728000"
+      },
+      "XRPUSDT": {
+        "close": "0.93210000",
+        "quote_volume": "3451922.40415000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795305600000,
+    "close_time_ms": 1795309199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60210.06000000",
+        "quote_volume": "29846767.96666630"
+      },
+      "ETHUSDT": {
+        "close": "1684.50000000",
+        "quote_volume": "6436740.13436000"
+      },
+      "BNBUSDT": {
+        "close": "549.94000000",
+        "quote_volume": "1748225.51828000"
+      },
+      "SOLUSDT": {
+        "close": "70.35000000",
+        "quote_volume": "3120445.34172000"
+      },
+      "XRPUSDT": {
+        "close": "0.93040000",
+        "quote_volume": "2889361.23959000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795309200000,
+    "close_time_ms": 1795312799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60112.92000000",
+        "quote_volume": "24691640.32437820"
+      },
+      "ETHUSDT": {
+        "close": "1686.44000000",
+        "quote_volume": "12012840.26125900"
+      },
+      "BNBUSDT": {
+        "close": "549.83000000",
+        "quote_volume": "1205315.88610000"
+      },
+      "SOLUSDT": {
+        "close": "70.34000000",
+        "quote_volume": "2589294.86496000"
+      },
+      "XRPUSDT": {
+        "close": "0.93230000",
+        "quote_volume": "2266091.35347000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795312800000,
+    "close_time_ms": 1795316399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "59498.58000000",
+        "quote_volume": "64897094.52833300"
+      },
+      "ETHUSDT": {
+        "close": "1672.28000000",
+        "quote_volume": "21487243.79021200"
+      },
+      "BNBUSDT": {
+        "close": "543.41000000",
+        "quote_volume": "3295071.70080000"
+      },
+      "SOLUSDT": {
+        "close": "69.58000000",
+        "quote_volume": "7764289.06985000"
+      },
+      "XRPUSDT": {
+        "close": "0.92200000",
+        "quote_volume": "4189265.65850000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795316400000,
+    "close_time_ms": 1795319999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "59359.98000000",
+        "quote_volume": "46187343.34390310"
+      },
+      "ETHUSDT": {
+        "close": "1661.48000000",
+        "quote_volume": "19437548.75719400"
+      },
+      "BNBUSDT": {
+        "close": "541.55000000",
+        "quote_volume": "2494252.67676000"
+      },
+      "SOLUSDT": {
+        "close": "69.48000000",
+        "quote_volume": "12403839.30350000"
+      },
+      "XRPUSDT": {
+        "close": "0.91910000",
+        "quote_volume": "4531254.15654000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795320000000,
+    "close_time_ms": 1795323599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "59313.42000000",
+        "quote_volume": "42879017.47346570"
+      },
+      "ETHUSDT": {
+        "close": "1664.29000000",
+        "quote_volume": "11470096.68253400"
+      },
+      "BNBUSDT": {
+        "close": "541.00000000",
+        "quote_volume": "1367302.37101000"
+      },
+      "SOLUSDT": {
+        "close": "69.43000000",
+        "quote_volume": "6763354.71413000"
+      },
+      "XRPUSDT": {
+        "close": "0.92130000",
+        "quote_volume": "2980645.90931000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795323600000,
+    "close_time_ms": 1795327199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "58924.26000000",
+        "quote_volume": "61290104.81783140"
+      },
+      "ETHUSDT": {
+        "close": "1657.18000000",
+        "quote_volume": "22192664.14893900"
+      },
+      "BNBUSDT": {
+        "close": "538.59000000",
+        "quote_volume": "2798283.55500000"
+      },
+      "SOLUSDT": {
+        "close": "68.97000000",
+        "quote_volume": "6518860.83373000"
+      },
+      "XRPUSDT": {
+        "close": "0.91570000",
+        "quote_volume": "3156641.43751000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795327200000,
+    "close_time_ms": 1795330799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "59160.01000000",
+        "quote_volume": "33870702.42514200"
+      },
+      "ETHUSDT": {
+        "close": "1663.32000000",
+        "quote_volume": "10933586.04156100"
+      },
+      "BNBUSDT": {
+        "close": "539.27000000",
+        "quote_volume": "2324191.63380000"
+      },
+      "SOLUSDT": {
+        "close": "69.20000000",
+        "quote_volume": "5731386.83447000"
+      },
+      "XRPUSDT": {
+        "close": "0.91590000",
+        "quote_volume": "2082644.63864000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795330800000,
+    "close_time_ms": 1795334399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "59170.02000000",
+        "quote_volume": "30253011.85403140"
+      },
+      "ETHUSDT": {
+        "close": "1666.35000000",
+        "quote_volume": "9454459.04374100"
+      },
+      "BNBUSDT": {
+        "close": "540.72000000",
+        "quote_volume": "1232677.81920000"
+      },
+      "SOLUSDT": {
+        "close": "69.19000000",
+        "quote_volume": "4913593.21628000"
+      },
+      "XRPUSDT": {
+        "close": "0.91570000",
+        "quote_volume": "1314905.75889000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795334400000,
+    "close_time_ms": 1795337999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "59800.04000000",
+        "quote_volume": "130189493.09452100"
+      },
+      "ETHUSDT": {
+        "close": "1687.33000000",
+        "quote_volume": "28286538.99074300"
+      },
+      "BNBUSDT": {
+        "close": "546.69000000",
+        "quote_volume": "3427186.51456000"
+      },
+      "SOLUSDT": {
+        "close": "69.90000000",
+        "quote_volume": "13723748.86766000"
+      },
+      "XRPUSDT": {
+        "close": "0.92770000",
+        "quote_volume": "5931320.36953000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795338000000,
+    "close_time_ms": 1795341599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61119.99000000",
+        "quote_volume": "121159186.14132780"
+      },
+      "ETHUSDT": {
+        "close": "1717.19000000",
+        "quote_volume": "36472781.96535400"
+      },
+      "BNBUSDT": {
+        "close": "555.17000000",
+        "quote_volume": "3649639.88802000"
+      },
+      "SOLUSDT": {
+        "close": "70.72000000",
+        "quote_volume": "8933272.31653000"
+      },
+      "XRPUSDT": {
+        "close": "0.93630000",
+        "quote_volume": "4758317.28258000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795341600000,
+    "close_time_ms": 1795345199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60876.22000000",
+        "quote_volume": "69003694.12884790"
+      },
+      "ETHUSDT": {
+        "close": "1709.50000000",
+        "quote_volume": "17092597.63280900"
+      },
+      "BNBUSDT": {
+        "close": "552.53000000",
+        "quote_volume": "3213608.95726000"
+      },
+      "SOLUSDT": {
+        "close": "70.63000000",
+        "quote_volume": "6584846.32147000"
+      },
+      "XRPUSDT": {
+        "close": "0.93240000",
+        "quote_volume": "4233100.97581000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795345200000,
+    "close_time_ms": 1795348799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61062.74000000",
+        "quote_volume": "32463599.59831740"
+      },
+      "ETHUSDT": {
+        "close": "1708.46000000",
+        "quote_volume": "11400595.50173400"
+      },
+      "BNBUSDT": {
+        "close": "552.94000000",
+        "quote_volume": "2375734.99813000"
+      },
+      "SOLUSDT": {
+        "close": "70.65000000",
+        "quote_volume": "2911051.26511000"
+      },
+      "XRPUSDT": {
+        "close": "0.92860000",
+        "quote_volume": "2292565.35534000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795348800000,
+    "close_time_ms": 1795352399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60852.29000000",
+        "quote_volume": "131194242.73452730"
+      },
+      "ETHUSDT": {
+        "close": "1707.32000000",
+        "quote_volume": "39290787.80992500"
+      },
+      "BNBUSDT": {
+        "close": "554.86000000",
+        "quote_volume": "3984718.27098000"
+      },
+      "SOLUSDT": {
+        "close": "70.23000000",
+        "quote_volume": "11863012.91998000"
+      },
+      "XRPUSDT": {
+        "close": "0.92300000",
+        "quote_volume": "5579111.88599000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795352400000,
+    "close_time_ms": 1795355999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60739.82000000",
+        "quote_volume": "34421501.37009200"
+      },
+      "ETHUSDT": {
+        "close": "1703.19000000",
+        "quote_volume": "13658349.36784000"
+      },
+      "BNBUSDT": {
+        "close": "555.07000000",
+        "quote_volume": "2203480.96579000"
+      },
+      "SOLUSDT": {
+        "close": "70.08000000",
+        "quote_volume": "3927400.05723000"
+      },
+      "XRPUSDT": {
+        "close": "0.92050000",
+        "quote_volume": "2292820.96329000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795356000000,
+    "close_time_ms": 1795359599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60934.91000000",
+        "quote_volume": "40152442.81134310"
+      },
+      "ETHUSDT": {
+        "close": "1712.92000000",
+        "quote_volume": "16042259.79206300"
+      },
+      "BNBUSDT": {
+        "close": "558.21000000",
+        "quote_volume": "1824599.93865000"
+      },
+      "SOLUSDT": {
+        "close": "70.33000000",
+        "quote_volume": "3832349.10027000"
+      },
+      "XRPUSDT": {
+        "close": "0.92530000",
+        "quote_volume": "1807651.52125000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795359600000,
+    "close_time_ms": 1795363199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60894.91000000",
+        "quote_volume": "27886832.66433200"
+      },
+      "ETHUSDT": {
+        "close": "1718.40000000",
+        "quote_volume": "17585806.37286200"
+      },
+      "BNBUSDT": {
+        "close": "556.88000000",
+        "quote_volume": "1689261.72831000"
+      },
+      "SOLUSDT": {
+        "close": "70.32000000",
+        "quote_volume": "4267353.18876000"
+      },
+      "XRPUSDT": {
+        "close": "0.92480000",
+        "quote_volume": "2701605.50985000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795363200000,
+    "close_time_ms": 1795366799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61252.48000000",
+        "quote_volume": "60985145.60040060"
+      },
+      "ETHUSDT": {
+        "close": "1722.95000000",
+        "quote_volume": "17117060.83937100"
+      },
+      "BNBUSDT": {
+        "close": "560.46000000",
+        "quote_volume": "2527606.67387000"
+      },
+      "SOLUSDT": {
+        "close": "70.67000000",
+        "quote_volume": "5035086.13016000"
+      },
+      "XRPUSDT": {
+        "close": "0.93020000",
+        "quote_volume": "3015696.00375000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795366800000,
+    "close_time_ms": 1795370399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60827.15000000",
+        "quote_volume": "34588232.86307530"
+      },
+      "ETHUSDT": {
+        "close": "1714.53000000",
+        "quote_volume": "13798722.50620900"
+      },
+      "BNBUSDT": {
+        "close": "557.48000000",
+        "quote_volume": "1950125.99326000"
+      },
+      "SOLUSDT": {
+        "close": "70.37000000",
+        "quote_volume": "2953325.53914000"
+      },
+      "XRPUSDT": {
+        "close": "0.92780000",
+        "quote_volume": "1645517.32447000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795370400000,
+    "close_time_ms": 1795373999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60763.83000000",
+        "quote_volume": "40484156.81313800"
+      },
+      "ETHUSDT": {
+        "close": "1714.72000000",
+        "quote_volume": "11634623.83377100"
+      },
+      "BNBUSDT": {
+        "close": "558.81000000",
+        "quote_volume": "1744205.40832000"
+      },
+      "SOLUSDT": {
+        "close": "70.42000000",
+        "quote_volume": "2936893.59721000"
+      },
+      "XRPUSDT": {
+        "close": "0.92960000",
+        "quote_volume": "1629458.86957000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795374000000,
+    "close_time_ms": 1795377599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60737.12000000",
+        "quote_volume": "21418029.78687790"
+      },
+      "ETHUSDT": {
+        "close": "1715.72000000",
+        "quote_volume": "9041704.17735900"
+      },
+      "BNBUSDT": {
+        "close": "556.34000000",
+        "quote_volume": "1020457.92505000"
+      },
+      "SOLUSDT": {
+        "close": "70.32000000",
+        "quote_volume": "2351999.99792000"
+      },
+      "XRPUSDT": {
+        "close": "0.92930000",
+        "quote_volume": "1201039.83819000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795377600000,
+    "close_time_ms": 1795381199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60916.85000000",
+        "quote_volume": "27146146.43958750"
+      },
+      "ETHUSDT": {
+        "close": "1720.96000000",
+        "quote_volume": "6952805.22235900"
+      },
+      "BNBUSDT": {
+        "close": "557.25000000",
+        "quote_volume": "1598931.29534000"
+      },
+      "SOLUSDT": {
+        "close": "70.17000000",
+        "quote_volume": "3252679.80060000"
+      },
+      "XRPUSDT": {
+        "close": "0.92680000",
+        "quote_volume": "2047215.47747000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795381200000,
+    "close_time_ms": 1795384799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60953.87000000",
+        "quote_volume": "20685074.68985270"
+      },
+      "ETHUSDT": {
+        "close": "1720.40000000",
+        "quote_volume": "10536203.60092700"
+      },
+      "BNBUSDT": {
+        "close": "557.86000000",
+        "quote_volume": "1122991.22094000"
+      },
+      "SOLUSDT": {
+        "close": "70.48000000",
+        "quote_volume": "2922632.42288000"
+      },
+      "XRPUSDT": {
+        "close": "0.92600000",
+        "quote_volume": "1898161.66705000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795384800000,
+    "close_time_ms": 1795388399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61115.08000000",
+        "quote_volume": "35253970.83606470"
+      },
+      "ETHUSDT": {
+        "close": "1719.28000000",
+        "quote_volume": "16953604.17530000"
+      },
+      "BNBUSDT": {
+        "close": "557.32000000",
+        "quote_volume": "1248509.60161000"
+      },
+      "SOLUSDT": {
+        "close": "70.35000000",
+        "quote_volume": "5526538.35313000"
+      },
+      "XRPUSDT": {
+        "close": "0.92500000",
+        "quote_volume": "4379094.31553000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795388400000,
+    "close_time_ms": 1795391999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61271.08000000",
+        "quote_volume": "54839470.01636180"
+      },
+      "ETHUSDT": {
+        "close": "1724.33000000",
+        "quote_volume": "18264127.75187400"
+      },
+      "BNBUSDT": {
+        "close": "559.59000000",
+        "quote_volume": "1669706.62352000"
+      },
+      "SOLUSDT": {
+        "close": "70.73000000",
+        "quote_volume": "5808471.45658000"
+      },
+      "XRPUSDT": {
+        "close": "0.92900000",
+        "quote_volume": "3021388.70623000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795392000000,
+    "close_time_ms": 1795395599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61351.33000000",
+        "quote_volume": "52640677.29011320"
+      },
+      "ETHUSDT": {
+        "close": "1721.57000000",
+        "quote_volume": "15837845.57031400"
+      },
+      "BNBUSDT": {
+        "close": "560.67000000",
+        "quote_volume": "1710000.76211000"
+      },
+      "SOLUSDT": {
+        "close": "70.81000000",
+        "quote_volume": "4756525.65648000"
+      },
+      "XRPUSDT": {
+        "close": "0.92480000",
+        "quote_volume": "3317157.99810000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795395600000,
+    "close_time_ms": 1795399199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60873.20000000",
+        "quote_volume": "32191744.52577850"
+      },
+      "ETHUSDT": {
+        "close": "1710.63000000",
+        "quote_volume": "13103216.96920300"
+      },
+      "BNBUSDT": {
+        "close": "555.87000000",
+        "quote_volume": "2291384.58136000"
+      },
+      "SOLUSDT": {
+        "close": "70.44000000",
+        "quote_volume": "3160235.20871000"
+      },
+      "XRPUSDT": {
+        "close": "0.91930000",
+        "quote_volume": "2807484.64106000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795399200000,
+    "close_time_ms": 1795402799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60615.78000000",
+        "quote_volume": "45075485.20565420"
+      },
+      "ETHUSDT": {
+        "close": "1706.34000000",
+        "quote_volume": "17566316.89996200"
+      },
+      "BNBUSDT": {
+        "close": "553.36000000",
+        "quote_volume": "3725662.20146000"
+      },
+      "SOLUSDT": {
+        "close": "70.27000000",
+        "quote_volume": "4593452.43210000"
+      },
+      "XRPUSDT": {
+        "close": "0.91630000",
+        "quote_volume": "4646039.01381000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795402800000,
+    "close_time_ms": 1795406399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61285.93000000",
+        "quote_volume": "97799363.26967330"
+      },
+      "ETHUSDT": {
+        "close": "1732.42000000",
+        "quote_volume": "39470973.10358000"
+      },
+      "BNBUSDT": {
+        "close": "558.02000000",
+        "quote_volume": "6788610.56677000"
+      },
+      "SOLUSDT": {
+        "close": "71.39000000",
+        "quote_volume": "16272781.40851000"
+      },
+      "XRPUSDT": {
+        "close": "0.93270000",
+        "quote_volume": "6141138.51012000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795406400000,
+    "close_time_ms": 1795409999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61240.01000000",
+        "quote_volume": "42170992.90914080"
+      },
+      "ETHUSDT": {
+        "close": "1727.08000000",
+        "quote_volume": "14789512.68767800"
+      },
+      "BNBUSDT": {
+        "close": "557.67000000",
+        "quote_volume": "3058886.10912000"
+      },
+      "SOLUSDT": {
+        "close": "71.34000000",
+        "quote_volume": "4728985.64997000"
+      },
+      "XRPUSDT": {
+        "close": "0.93320000",
+        "quote_volume": "3599030.29027000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795410000000,
+    "close_time_ms": 1795413599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61685.44000000",
+        "quote_volume": "40054698.46633960"
+      },
+      "ETHUSDT": {
+        "close": "1732.33000000",
+        "quote_volume": "13511032.17716600"
+      },
+      "BNBUSDT": {
+        "close": "560.83000000",
+        "quote_volume": "2219131.45450000"
+      },
+      "SOLUSDT": {
+        "close": "71.87000000",
+        "quote_volume": "13220812.33993000"
+      },
+      "XRPUSDT": {
+        "close": "0.94180000",
+        "quote_volume": "4958130.31183000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795413600000,
+    "close_time_ms": 1795417199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61474.00000000",
+        "quote_volume": "36228261.61056790"
+      },
+      "ETHUSDT": {
+        "close": "1724.47000000",
+        "quote_volume": "15032617.54914900"
+      },
+      "BNBUSDT": {
+        "close": "557.59000000",
+        "quote_volume": "2652767.59938000"
+      },
+      "SOLUSDT": {
+        "close": "72.02000000",
+        "quote_volume": "4509417.31376000"
+      },
+      "XRPUSDT": {
+        "close": "0.94020000",
+        "quote_volume": "3809366.41311000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795417200000,
+    "close_time_ms": 1795420799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61459.50000000",
+        "quote_volume": "41713030.06583860"
+      },
+      "ETHUSDT": {
+        "close": "1722.58000000",
+        "quote_volume": "15434123.41786800"
+      },
+      "BNBUSDT": {
+        "close": "557.04000000",
+        "quote_volume": "2321272.59460000"
+      },
+      "SOLUSDT": {
+        "close": "72.05000000",
+        "quote_volume": "6561169.71059000"
+      },
+      "XRPUSDT": {
+        "close": "0.93700000",
+        "quote_volume": "5384087.05317000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795420800000,
+    "close_time_ms": 1795424399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61518.13000000",
+        "quote_volume": "54787600.97534720"
+      },
+      "ETHUSDT": {
+        "close": "1725.25000000",
+        "quote_volume": "12328858.99362800"
+      },
+      "BNBUSDT": {
+        "close": "559.50000000",
+        "quote_volume": "4653708.08750000"
+      },
+      "SOLUSDT": {
+        "close": "72.45000000",
+        "quote_volume": "6680060.56552000"
+      },
+      "XRPUSDT": {
+        "close": "0.94080000",
+        "quote_volume": "3332838.16589000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795424400000,
+    "close_time_ms": 1795427999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61442.16000000",
+        "quote_volume": "42303138.86003890"
+      },
+      "ETHUSDT": {
+        "close": "1723.41000000",
+        "quote_volume": "13453377.37715200"
+      },
+      "BNBUSDT": {
+        "close": "557.05000000",
+        "quote_volume": "4293089.84473000"
+      },
+      "SOLUSDT": {
+        "close": "72.47000000",
+        "quote_volume": "6379510.88820000"
+      },
+      "XRPUSDT": {
+        "close": "0.93900000",
+        "quote_volume": "2152439.03414000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795428000000,
+    "close_time_ms": 1795431599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61430.91000000",
+        "quote_volume": "28036351.94452300"
+      },
+      "ETHUSDT": {
+        "close": "1724.96000000",
+        "quote_volume": "15232813.83928000"
+      },
+      "BNBUSDT": {
+        "close": "556.46000000",
+        "quote_volume": "2214192.56029000"
+      },
+      "SOLUSDT": {
+        "close": "72.32000000",
+        "quote_volume": "5726623.69821000"
+      },
+      "XRPUSDT": {
+        "close": "0.93970000",
+        "quote_volume": "2384238.72105000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795431600000,
+    "close_time_ms": 1795435199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61426.01000000",
+        "quote_volume": "27879520.32836590"
+      },
+      "ETHUSDT": {
+        "close": "1725.58000000",
+        "quote_volume": "10261019.30886000"
+      },
+      "BNBUSDT": {
+        "close": "556.69000000",
+        "quote_volume": "1675780.75956000"
+      },
+      "SOLUSDT": {
+        "close": "72.53000000",
+        "quote_volume": "4921089.05469000"
+      },
+      "XRPUSDT": {
+        "close": "0.94190000",
+        "quote_volume": "2177256.40553000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795435200000,
+    "close_time_ms": 1795438799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61328.67000000",
+        "quote_volume": "39376528.58490080"
+      },
+      "ETHUSDT": {
+        "close": "1721.97000000",
+        "quote_volume": "15415091.40925700"
+      },
+      "BNBUSDT": {
+        "close": "556.51000000",
+        "quote_volume": "3434636.96014000"
+      },
+      "SOLUSDT": {
+        "close": "72.23000000",
+        "quote_volume": "5402690.48999000"
+      },
+      "XRPUSDT": {
+        "close": "0.94050000",
+        "quote_volume": "3081884.39325000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795438800000,
+    "close_time_ms": 1795442399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "63840.95000000",
+        "quote_volume": "186689809.04187980"
+      },
+      "ETHUSDT": {
+        "close": "1810.16000000",
+        "quote_volume": "69636452.49299000"
+      },
+      "BNBUSDT": {
+        "close": "577.77000000",
+        "quote_volume": "6220070.23091000"
+      },
+      "SOLUSDT": {
+        "close": "76.60000000",
+        "quote_volume": "27269636.42320000"
+      },
+      "XRPUSDT": {
+        "close": "0.98820000",
+        "quote_volume": "16026222.17029000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795442400000,
+    "close_time_ms": 1795445999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62895.36000000",
+        "quote_volume": "430122265.16271390"
+      },
+      "ETHUSDT": {
+        "close": "1779.09000000",
+        "quote_volume": "191982518.34161401"
+      },
+      "BNBUSDT": {
+        "close": "571.92000000",
+        "quote_volume": "22399477.55988000"
+      },
+      "SOLUSDT": {
+        "close": "76.45000000",
+        "quote_volume": "69977771.38973001"
+      },
+      "XRPUSDT": {
+        "close": "0.99200000",
+        "quote_volume": "45200131.63548000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795446000000,
+    "close_time_ms": 1795449599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62897.79000000",
+        "quote_volume": "110595213.76918040"
+      },
+      "ETHUSDT": {
+        "close": "1773.85000000",
+        "quote_volume": "60696975.25987200"
+      },
+      "BNBUSDT": {
+        "close": "569.41000000",
+        "quote_volume": "6807909.68327000"
+      },
+      "SOLUSDT": {
+        "close": "75.66000000",
+        "quote_volume": "26425621.62038000"
+      },
+      "XRPUSDT": {
+        "close": "0.99260000",
+        "quote_volume": "8492679.03132000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795449600000,
+    "close_time_ms": 1795453199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "62250.41000000",
+        "quote_volume": "99868094.02308420"
+      },
+      "ETHUSDT": {
+        "close": "1769.75000000",
+        "quote_volume": "36992469.57542000"
+      },
+      "BNBUSDT": {
+        "close": "565.97000000",
+        "quote_volume": "6104950.84838000"
+      },
+      "SOLUSDT": {
+        "close": "74.61000000",
+        "quote_volume": "17253938.00213000"
+      },
+      "XRPUSDT": {
+        "close": "0.97380000",
+        "quote_volume": "9237289.61349000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795453200000,
+    "close_time_ms": 1795456799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61674.18000000",
+        "quote_volume": "87231713.01872810"
+      },
+      "ETHUSDT": {
+        "close": "1743.17000000",
+        "quote_volume": "50889309.18331000"
+      },
+      "BNBUSDT": {
+        "close": "562.17000000",
+        "quote_volume": "3845479.46579000"
+      },
+      "SOLUSDT": {
+        "close": "73.69000000",
+        "quote_volume": "15875826.98923000"
+      },
+      "XRPUSDT": {
+        "close": "0.95780000",
+        "quote_volume": "9969866.74962000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795456800000,
+    "close_time_ms": 1795460399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61375.96000000",
+        "quote_volume": "37934349.40696620"
+      },
+      "ETHUSDT": {
+        "close": "1740.17000000",
+        "quote_volume": "18702498.18247400"
+      },
+      "BNBUSDT": {
+        "close": "559.78000000",
+        "quote_volume": "1739622.88213000"
+      },
+      "SOLUSDT": {
+        "close": "73.22000000",
+        "quote_volume": "5543976.47248000"
+      },
+      "XRPUSDT": {
+        "close": "0.94980000",
+        "quote_volume": "6307249.89254000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795460400000,
+    "close_time_ms": 1795463999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61257.77000000",
+        "quote_volume": "51950465.84530880"
+      },
+      "ETHUSDT": {
+        "close": "1731.84000000",
+        "quote_volume": "31183591.04545800"
+      },
+      "BNBUSDT": {
+        "close": "559.55000000",
+        "quote_volume": "1966777.67389000"
+      },
+      "SOLUSDT": {
+        "close": "73.10000000",
+        "quote_volume": "10546389.52842000"
+      },
+      "XRPUSDT": {
+        "close": "0.94400000",
+        "quote_volume": "7697895.97786000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795464000000,
+    "close_time_ms": 1795467599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61239.00000000",
+        "quote_volume": "44344446.49962990"
+      },
+      "ETHUSDT": {
+        "close": "1725.51000000",
+        "quote_volume": "25996411.53101100"
+      },
+      "BNBUSDT": {
+        "close": "558.00000000",
+        "quote_volume": "1360248.22437000"
+      },
+      "SOLUSDT": {
+        "close": "72.84000000",
+        "quote_volume": "7810356.58642000"
+      },
+      "XRPUSDT": {
+        "close": "0.93750000",
+        "quote_volume": "6088181.32259000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795467600000,
+    "close_time_ms": 1795471199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61334.59000000",
+        "quote_volume": "31955298.11124450"
+      },
+      "ETHUSDT": {
+        "close": "1724.25000000",
+        "quote_volume": "22844311.85616100"
+      },
+      "BNBUSDT": {
+        "close": "558.17000000",
+        "quote_volume": "1298736.68549000"
+      },
+      "SOLUSDT": {
+        "close": "72.43000000",
+        "quote_volume": "8392208.77795000"
+      },
+      "XRPUSDT": {
+        "close": "0.94290000",
+        "quote_volume": "5777974.02478000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795471200000,
+    "close_time_ms": 1795474799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61251.70000000",
+        "quote_volume": "22735148.05289950"
+      },
+      "ETHUSDT": {
+        "close": "1712.49000000",
+        "quote_volume": "22695365.57956500"
+      },
+      "BNBUSDT": {
+        "close": "556.40000000",
+        "quote_volume": "1563094.80355000"
+      },
+      "SOLUSDT": {
+        "close": "71.91000000",
+        "quote_volume": "12661527.93491000"
+      },
+      "XRPUSDT": {
+        "close": "0.93830000",
+        "quote_volume": "3741142.39398000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795474800000,
+    "close_time_ms": 1795478399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61270.93000000",
+        "quote_volume": "25570804.28698400"
+      },
+      "ETHUSDT": {
+        "close": "1710.65000000",
+        "quote_volume": "36828743.88332700"
+      },
+      "BNBUSDT": {
+        "close": "556.65000000",
+        "quote_volume": "2114164.51993000"
+      },
+      "SOLUSDT": {
+        "close": "72.03000000",
+        "quote_volume": "5560341.86339000"
+      },
+      "XRPUSDT": {
+        "close": "0.94070000",
+        "quote_volume": "3491282.40238000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795478400000,
+    "close_time_ms": 1795481999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61333.77000000",
+        "quote_volume": "60525056.13528730"
+      },
+      "ETHUSDT": {
+        "close": "1711.06000000",
+        "quote_volume": "22003827.55187200"
+      },
+      "BNBUSDT": {
+        "close": "558.45000000",
+        "quote_volume": "1785451.28940000"
+      },
+      "SOLUSDT": {
+        "close": "72.22000000",
+        "quote_volume": "4661917.59533000"
+      },
+      "XRPUSDT": {
+        "close": "0.94320000",
+        "quote_volume": "3257098.48835000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795482000000,
+    "close_time_ms": 1795485599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "61090.84000000",
+        "quote_volume": "29196390.52463840"
+      },
+      "ETHUSDT": {
+        "close": "1705.77000000",
+        "quote_volume": "14830529.71991200"
+      },
+      "BNBUSDT": {
+        "close": "557.96000000",
+        "quote_volume": "1939514.39045000"
+      },
+      "SOLUSDT": {
+        "close": "71.84000000",
+        "quote_volume": "5471766.76696000"
+      },
+      "XRPUSDT": {
+        "close": "0.94790000",
+        "quote_volume": "4794337.94952000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795485600000,
+    "close_time_ms": 1795489199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60074.90000000",
+        "quote_volume": "87466804.83747190"
+      },
+      "ETHUSDT": {
+        "close": "1685.04000000",
+        "quote_volume": "37729293.97593000"
+      },
+      "BNBUSDT": {
+        "close": "549.74000000",
+        "quote_volume": "5018578.16096000"
+      },
+      "SOLUSDT": {
+        "close": "70.93000000",
+        "quote_volume": "11500847.62408000"
+      },
+      "XRPUSDT": {
+        "close": "0.94210000",
+        "quote_volume": "6341735.11600000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795489200000,
+    "close_time_ms": 1795492799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60338.34000000",
+        "quote_volume": "125312973.05438210"
+      },
+      "ETHUSDT": {
+        "close": "1696.44000000",
+        "quote_volume": "31552755.24758100"
+      },
+      "BNBUSDT": {
+        "close": "552.67000000",
+        "quote_volume": "3573316.76616000"
+      },
+      "SOLUSDT": {
+        "close": "71.40000000",
+        "quote_volume": "9748192.49128000"
+      },
+      "XRPUSDT": {
+        "close": "0.94870000",
+        "quote_volume": "4729288.59693000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795492800000,
+    "close_time_ms": 1795496399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60379.66000000",
+        "quote_volume": "36753138.90502680"
+      },
+      "ETHUSDT": {
+        "close": "1699.97000000",
+        "quote_volume": "16329153.62371200"
+      },
+      "BNBUSDT": {
+        "close": "553.29000000",
+        "quote_volume": "1773789.54329000"
+      },
+      "SOLUSDT": {
+        "close": "71.54000000",
+        "quote_volume": "5223770.15207000"
+      },
+      "XRPUSDT": {
+        "close": "0.95100000",
+        "quote_volume": "7504883.40974000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795496400000,
+    "close_time_ms": 1795499999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60628.99000000",
+        "quote_volume": "30288045.02931420"
+      },
+      "ETHUSDT": {
+        "close": "1706.00000000",
+        "quote_volume": "18242012.40064700"
+      },
+      "BNBUSDT": {
+        "close": "554.97000000",
+        "quote_volume": "1631192.67574000"
+      },
+      "SOLUSDT": {
+        "close": "71.81000000",
+        "quote_volume": "4889493.86009000"
+      },
+      "XRPUSDT": {
+        "close": "0.95740000",
+        "quote_volume": "3701332.60889000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795500000000,
+    "close_time_ms": 1795503599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60476.23000000",
+        "quote_volume": "34295394.61301500"
+      },
+      "ETHUSDT": {
+        "close": "1700.37000000",
+        "quote_volume": "11094222.23659400"
+      },
+      "BNBUSDT": {
+        "close": "553.13000000",
+        "quote_volume": "1263111.08857000"
+      },
+      "SOLUSDT": {
+        "close": "71.86000000",
+        "quote_volume": "4245373.74963000"
+      },
+      "XRPUSDT": {
+        "close": "0.95040000",
+        "quote_volume": "3308160.75817000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795503600000,
+    "close_time_ms": 1795507199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60436.01000000",
+        "quote_volume": "32201798.93134880"
+      },
+      "ETHUSDT": {
+        "close": "1697.98000000",
+        "quote_volume": "13211809.73416500"
+      },
+      "BNBUSDT": {
+        "close": "552.00000000",
+        "quote_volume": "1375627.64141000"
+      },
+      "SOLUSDT": {
+        "close": "71.50000000",
+        "quote_volume": "5187442.20249000"
+      },
+      "XRPUSDT": {
+        "close": "0.94390000",
+        "quote_volume": "3689508.01264000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795507200000,
+    "close_time_ms": 1795510799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60252.26000000",
+        "quote_volume": "49707043.84062190"
+      },
+      "ETHUSDT": {
+        "close": "1692.58000000",
+        "quote_volume": "20689690.78986100"
+      },
+      "BNBUSDT": {
+        "close": "550.23000000",
+        "quote_volume": "2002381.08187000"
+      },
+      "SOLUSDT": {
+        "close": "71.16000000",
+        "quote_volume": "7937433.52859000"
+      },
+      "XRPUSDT": {
+        "close": "0.93910000",
+        "quote_volume": "5748700.41752000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795510800000,
+    "close_time_ms": 1795514399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "59990.01000000",
+        "quote_volume": "53225721.18908410"
+      },
+      "ETHUSDT": {
+        "close": "1683.65000000",
+        "quote_volume": "19698267.52781500"
+      },
+      "BNBUSDT": {
+        "close": "547.87000000",
+        "quote_volume": "1912108.75187000"
+      },
+      "SOLUSDT": {
+        "close": "70.76000000",
+        "quote_volume": "6915864.36797000"
+      },
+      "XRPUSDT": {
+        "close": "0.93440000",
+        "quote_volume": "4605793.52067000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795514400000,
+    "close_time_ms": 1795517999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "59787.37000000",
+        "quote_volume": "69118435.85959430"
+      },
+      "ETHUSDT": {
+        "close": "1684.17000000",
+        "quote_volume": "16747082.48933500"
+      },
+      "BNBUSDT": {
+        "close": "545.84000000",
+        "quote_volume": "2974642.79340000"
+      },
+      "SOLUSDT": {
+        "close": "70.47000000",
+        "quote_volume": "5746090.29475000"
+      },
+      "XRPUSDT": {
+        "close": "0.92930000",
+        "quote_volume": "4875407.95951000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795518000000,
+    "close_time_ms": 1795521599999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60424.37000000",
+        "quote_volume": "57114886.52766700"
+      },
+      "ETHUSDT": {
+        "close": "1702.63000000",
+        "quote_volume": "16658065.57568400"
+      },
+      "BNBUSDT": {
+        "close": "551.51000000",
+        "quote_volume": "1949688.14827000"
+      },
+      "SOLUSDT": {
+        "close": "70.90000000",
+        "quote_volume": "9774459.08252000"
+      },
+      "XRPUSDT": {
+        "close": "0.93400000",
+        "quote_volume": "3922853.35757000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795521600000,
+    "close_time_ms": 1795525199999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60484.95000000",
+        "quote_volume": "39404453.42134350"
+      },
+      "ETHUSDT": {
+        "close": "1704.30000000",
+        "quote_volume": "20019807.94904200"
+      },
+      "BNBUSDT": {
+        "close": "551.61000000",
+        "quote_volume": "1754675.56323000"
+      },
+      "SOLUSDT": {
+        "close": "70.76000000",
+        "quote_volume": "6631914.01148000"
+      },
+      "XRPUSDT": {
+        "close": "0.92880000",
+        "quote_volume": "2634285.32300000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795525200000,
+    "close_time_ms": 1795528799999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60014.60000000",
+        "quote_volume": "82453129.04521400"
+      },
+      "ETHUSDT": {
+        "close": "1689.62000000",
+        "quote_volume": "35595182.62400100"
+      },
+      "BNBUSDT": {
+        "close": "548.36000000",
+        "quote_volume": "3513020.92846000"
+      },
+      "SOLUSDT": {
+        "close": "69.77000000",
+        "quote_volume": "17741711.34341000"
+      },
+      "XRPUSDT": {
+        "close": "0.91930000",
+        "quote_volume": "8589088.82112000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795528800000,
+    "close_time_ms": 1795532399999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "60440.00000000",
+        "quote_volume": "65397823.55610190"
+      },
+      "ETHUSDT": {
+        "close": "1693.71000000",
+        "quote_volume": "38618510.04143600"
+      },
+      "BNBUSDT": {
+        "close": "551.92000000",
+        "quote_volume": "2748610.04541000"
+      },
+      "SOLUSDT": {
+        "close": "69.96000000",
+        "quote_volume": "14181964.10854000"
+      },
+      "XRPUSDT": {
+        "close": "0.92320000",
+        "quote_volume": "5620637.73643000"
+      }
+    }
+  },
+  {
+    "open_time_ms": 1795532400000,
+    "close_time_ms": 1795535999999,
+    "assets": {
+      "BTCUSDT": {
+        "close": "59721.61000000",
+        "quote_volume": "69079778.17648290"
+      },
+      "ETHUSDT": {
+        "close": "1677.73000000",
+        "quote_volume": "42697206.02428800"
+      },
+      "BNBUSDT": {
+        "close": "546.00000000",
+        "quote_volume": "2725575.72581000"
+      },
+      "SOLUSDT": {
+        "close": "69.05000000",
+        "quote_volume": "16735418.97709000"
+      },
+      "XRPUSDT": {
+        "close": "0.91410000",
+        "quote_volume": "8292530.63713000"
+      }
+    }
+  }
+]
