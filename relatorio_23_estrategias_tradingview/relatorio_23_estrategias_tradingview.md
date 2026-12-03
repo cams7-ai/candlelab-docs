@@ -1214,6 +1214,13 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 
 `TV_TECHNICAL_RATINGS@1` usa o grupo de 15 médias da edição local; `TV_TECHNICAL_RATINGS@2` acrescenta 11 osciladores e permite selecionar o grupo. A variante adicional não altera os resultados históricos apresentados nesta ficha.
 
+| Versão da estratégia | Indicador de rating | Indicador auxiliar |
+|---|---|---|
+| `TV_TECHNICAL_RATINGS@1` | `TECHNICAL_RATINGS_MA@1`, sem parâmetros, saída `rating`. | `ATR@2`, com `period` igual ao `atr_period` da execução. |
+| `TV_TECHNICAL_RATINGS@2` | `TECHNICAL_RATINGS@2`, com `group` igual ao registrado na execução (`all` nas execuções comparadas), saída `rating`. | `ATR@2`, com `period` igual ao `atr_period` da execução. |
+
+`TECHNICAL_RATINGS_MTF@1` não participa de nenhuma das duas versões; é uma tabela de análise por múltiplos intervalos. A [ficha 108 do relatório de indicadores](../relatorio_127_indicadores_tradingview/relatorio_127_indicadores_tradingview.md#indicador-108) lista variantes do catálogo, não dependências simultâneas. Os parâmetros, gráficos e resultados históricos abaixo correspondem à edição local de 15 componentes de médias. ATR da entrada e linhas de stop dependem da gestão da posição e não são saídas do indicador de rating.
+
 **Categoria:** Pontuação técnica e gestão ATR · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
 ### Ideia e regras de referência

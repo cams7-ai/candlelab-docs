@@ -196,7 +196,7 @@ Além dos códigos associados às fichas pelo mapa de cobertura, o catálogo con
 | 105 | [Smoothed moving average](#indicador-105) | `SMMA@1` | Médias | Cálculo sobre dados reais |
 | 106 | [Stochastic momentum index](#indicador-106) | `STOCHASTIC_MOMENTUM@1` | Momentum | Cálculo sobre dados reais |
 | 107 | [Supertrend](#indicador-107) | `SUPERTREND@1` | Saídas e tendência | Cálculo sobre dados reais |
-| 108 | [Technical ratings](#indicador-108) | `TECHNICAL_RATINGS_MA@1`, `TECHNICAL_RATINGS@2`, `TECHNICAL_RATINGS_MTF@1` | Indicador composto | Technical Ratings · opção Médias (15 componentes) |
+| 108 | [Technical ratings](#indicador-108) | Exemplo histórico: `TECHNICAL_RATINGS_MA@1`; variantes adicionais: `TECHNICAL_RATINGS@2` e `TECHNICAL_RATINGS_MTF@1` (ver ficha) | Indicador composto | Technical Ratings · opção Médias (15 componentes) |
 | 109 | [Time-weighted average price](#indicador-109) | `DAILY_TWAP@1`, `TWAP@2` | Médias | Cálculo sobre dados reais |
 | 110 | [Trading sessions](#indicador-110) | `UTC_SESSIONS@1` | Calendário e visualização | Recorte horário ilustrativo sobre preços reais |
 | 111 | [Trend strength index](#indicador-111) | `TREND_STRENGTH@1` | Tendência | Cálculo sobre dados reais |
@@ -5922,7 +5922,7 @@ A ficha corresponde à **página 111 do PDF original**. O gráfico original é p
 <a id="indicador-108"></a>
 ## 108 — Technical ratings
 
-**Código cadastrado no CandleLab:** `TECHNICAL_RATINGS_MA@1`, `TECHNICAL_RATINGS@2`, `TECHNICAL_RATINGS_MTF@1`.
+**Códigos relacionados no catálogo do CandleLab:** `TECHNICAL_RATINGS_MA@1`, `TECHNICAL_RATINGS@2`, `TECHNICAL_RATINGS_MTF@1`.
 
 **Família:** Indicador composto · **Natureza do exemplo novo:** Technical Ratings · opção Médias (15 componentes).
 
@@ -5935,6 +5935,20 @@ Combina classificações de 26 componentes, entre médias e osciladores, em pont
 **Cuidados:** É concordância de regras técnicas, não probabilidade de lucro. Muitos componentes são correlacionados e podem mudar intrabar.
 
 **Dados necessários:** OHLCV; vários intervalos se habilitados.
+
+### Variantes disponíveis no CandleLab
+
+Os três códigos abaixo são variantes relacionadas à ficha 108, não três indicadores que precisam ser adicionados juntos.
+
+| Código | Finalidade | Utilização nas estratégias |
+|---|---|---|
+| `TECHNICAL_RATINGS_MA@1` | Versão histórica local: rating dos 15 componentes de médias; sem parâmetros configuráveis. | Usado por `TV_TECHNICAL_RATINGS@1`. É o código correspondente ao exemplo histórico desta ficha. |
+| `TECHNICAL_RATINGS@2` | Versão com 15 componentes de médias e 11 osciladores; `group` pode ser `all`, `mas` ou `oscillators`. | Usado por `TV_TECHNICAL_RATINGS@2`, com o grupo registrado no processamento. Não é usado pela estratégia `@1`. |
+| `TECHNICAL_RATINGS_MTF@1` | Tabela de ratings por intervalos UTC confirmados; seleção por `timeframes_json`, padrão `["1h","4h","1d"]`. | Não é usado por `TV_TECHNICAL_RATINGS@1` nem por `TV_TECHNICAL_RATINGS@2`. É uma análise adicional de múltiplos intervalos. |
+
+**Código usado no exemplo histórico:** `TECHNICAL_RATINGS_MA@1`. As figuras e os anexos numéricos desta ficha mostram somente o grupo local de 15 componentes de médias. Listar `TECHNICAL_RATINGS@2` e `TECHNICAL_RATINGS_MTF@1` como variantes disponíveis não significa que tenham sido calculados nesses anexos. A versão `TECHNICAL_RATINGS@2` tem regras de componentes e inicialização próprias; selecionar `group: mas` não garante igualdade com a versão histórica `TECHNICAL_RATINGS_MA@1`.
+
+**Para comparar indicadores com uma execução da estratégia:** use apenas a saída `rating` da variante correspondente e acrescente `ATR@2` com `period` igual ao `atr_period` registrado na execução (14 nos processamentos comparados). O ATR pertence à gestão de risco, não aos votos do rating. Limiares de compra/venda, ATR congelado na entrada e stops dependem da estratégia; a análise independente não os reproduz somente pela seleção dos indicadores.
 
 ### Parâmetros usados no exemplo histórico
 

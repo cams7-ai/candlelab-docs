@@ -1013,6 +1013,8 @@ O novo estado é comprado se $C_t\geq q_t$. Se não mudar, $S_t=q_t$; se mudar, 
 
 ### Technical Ratings, opção MAs — 108
 
+**Escopo do exemplo histórico:** as fórmulas e os anexos desta seção correspondem a `TECHNICAL_RATINGS_MA@1`, usado pela estratégia `TV_TECHNICAL_RATINGS@1`. O catálogo também oferece `TECHNICAL_RATINGS@2` (15 médias e 11 osciladores, com seleção de grupo), usado por `TV_TECHNICAL_RATINGS@2`, e `TECHNICAL_RATINGS_MTF@1` (tabela por intervalos confirmados), que não é utilizado por essas duas estratégias. São variantes disponíveis, não dependências simultâneas. A versão `@2` possui regras e inicialização próprias; seu grupo `mas` não deve ser tratado como réplica numérica automática da versão histórica. Consulte a [ficha 108](relatorio_127_indicadores_tradingview.md#indicador-108) para escolher o código e as saídas de cada apresentação. Nenhum anexo foi recalculado nesta atualização documental.
+
 Para cada média $m_{k,t}$, o voto é $v_{k,t}=\mathrm{sgn}(C_t-m_{k,t})$. São $14$ médias: SMA/EMA nos períodos $10$, $20$, $30$, $50$, $100$ e $200$, HMA9 e VWMA20. O voto Ichimoku usa linhas calculadas sem deslocamento:
 
 ```math
