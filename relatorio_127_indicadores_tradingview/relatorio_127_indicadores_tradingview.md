@@ -87,6 +87,49 @@ Além dos códigos associados às fichas pelo mapa de cobertura, o catálogo con
 
 **Fichas e códigos não têm correspondência um a um.** Os 127 itens preservam a organização do relatório original; um mesmo código do CandleLab pode atender a mais de uma ficha por meio de saídas diferentes. As fichas [016 — ADX](#indicador-016) e [127 — DMI](#indicador-127), por exemplo, usam `DMI@1`: a primeira apresenta `adx`; a segunda apresenta `plus_di`, `minus_di` e `adx`. `atr` é uma saída auxiliar desse código.
 
+### Como interpretar a coluna Família
+
+A coluna **Família** agrupa os indicadores pela dimensão que ajudam a observar ou pela função que exercem na análise. É uma classificação descritiva deste relatório: as categorias podem se sobrepor, e um indicador pode ter usos além da família indicada. A família não informa a fórmula, a qualidade do sinal, a disponibilidade na API nem a fidelidade ao TradingView; os códigos, a coluna **Natureza do exemplo novo** e as fichas detalham esses aspectos.
+
+Os 32 valores distintos usados no índice significam:
+
+| Valor na coluna Família | Significado no relatório | Exemplo no índice |
+|---|---|---|
+| Amplitude de mercado | Participação de vários ativos em um movimento, agregando altas, baixas ou seus volumes. Aqui, o universo é o conjunto definido de cinco pares, e não todo o mercado. | Advance-decline line (003) |
+| Calendário | Eventos definidos por datas, usados como referência temporal. A classificação não implica relação causal com preços. | Moon phases (063) |
+| Calendário e desempenho | Resultados históricos agrupados por períodos do calendário para observar sazonalidade. | Sazonalidade (101) |
+| Calendário e visualização | Marcação visual de sessões ou faixas de horário sobre o gráfico. | Trading sessions (110) |
+| Ciclos | Oscilações do preço em torno de uma referência, procurando destacar movimentos cíclicos pela remoção de parte da tendência. | Detrended price oscillator (036) |
+| Derivativos | Informações específicas de contratos derivativos, como a quantidade de contratos em aberto. Open interest não equivale ao volume negociado no período. | Open interest (074) |
+| Desempenho | Variação do preço em relação a uma referência, geralmente expressa em percentual. Não representa, por si só, o retorno de uma carteira. | Performance (076) |
+| Divergência | Comparação entre extremos do preço e de um oscilador para identificar movimentos que deixam de se confirmar mutuamente. | RSI divergence indicator (098) |
+| Estrutura | Organização geométrica do preço: pivôs, extremos, gaps, níveis, linhas e canais que servem de referência. | Auto fib retracement (012) |
+| Estrutura e tendência | Limites de preço que também ajudam a acompanhar direção e possíveis rompimentos. | Donchian channels (037) |
+| Estrutura e volume | Níveis de preço identificados com apoio da distribuição do volume negociado. | Auto key levels - BETA (013) |
+| Fluxo | Estimativa do saldo de pressão compradora e vendedora por meio do delta de volume, por barra ou acumulado. Neste estudo, usa intrabarras e não a classificação individual de negócios. | Cumulative volume delta (034) |
+| Indicador composto | Síntese das leituras de vários indicadores em uma classificação agregada. O resultado depende dos componentes e da modalidade escolhida. | Technical ratings (108) |
+| Momentum | Intensidade, velocidade ou persistência do movimento do preço, medida por variações ou pela posição relativa em uma janela. Extremos de osciladores não garantem reversão. | Relative strength index (089) |
+| Momentum e volatilidade | Posição relativa do preço dentro de bandas cuja largura acompanha a dispersão dos preços. | Bandas de Bollinger %B (020) |
+| Médias | Suavização ou agregação dos preços para criar uma referência, com pesos por tempo, recência ou volume, conforme o indicador. | Simple moving average (102) |
+| Projeções de analistas | Estimativas externas de preços-alvo, dependentes de uma fonte de analistas. Não são deduzidas apenas dos candles; o consenso real não está disponível neste estudo. | Price target (083) |
+| Regime de mercado | Caracterização do comportamento do preço, como predominância de tendência ou de movimentos laterais e entrecortados. | Choppiness index (030) |
+| Relação entre séries | Associação estatística entre duas séries. Neste estudo, a correlação usa retornos alinhados de BTC/USDT e ETH/USDT; associação não demonstra causalidade. | Correlation coefficient (033) |
+| Reversão | Condições usadas para sinalizar uma possível mudança de direção do preço, sujeitas a confirmação e falsos sinais. | Rob Booker - reversal (096) |
+| Risco e drawdown | Magnitude e persistência das quedas em relação a máximas anteriores da janela. Drawdown é o recuo em relação a um pico de referência. | Ulcer index (114) |
+| Saídas e risco | Níveis móveis de proteção ou saída, normalmente ajustados por extremos e volatilidade. A execução e o dimensionamento da posição dependem de regras adicionais. | Chandelier exit (028) |
+| Saídas e tendência | Linhas que acompanham a direção do movimento e também podem servir de referência para saída ou mudança de posição. | Supertrend (107) |
+| Tendência | Direção, força ou persistência do movimento. Nem todo indicador dessa família informa direção: o ADX, por exemplo, mede força. | Average directional index (016) |
+| Tendência e estrutura | Direção do movimento combinada com linhas e regiões de referência para suporte e resistência. | Nuvem Ichimoku (072) |
+| Tendência e volatilidade | Referência central de preço acompanhada de faixas que descrevem sua dispersão. | Mediana (060) |
+| Visualização | Forma de apresentar, sobrepor ou resumir informações no gráfico para facilitar a leitura. Os itens dessa família no índice são visualizações web sem ID de cálculo na API. | Multi-time period charts (066) |
+| Volatilidade | Amplitude ou dispersão das oscilações do preço. Mede quanto o preço varia, sem necessariamente indicar a direção. | Amplitude média verdadeira (007) |
+| Volatilidade e momentum | Oscilador que compara a volatilidade associada a movimentos de alta e de baixa para avaliar sua predominância relativa. | Relative volatility index (091) |
+| Volatilidade e tendência | Faixas em torno de uma média que contextualizam afastamentos do preço e sua direção. No Envelope, a distância percentual é configurada e não mede diretamente a volatilidade realizada. | Envelope (041) |
+| Volume | Atividade negociada e medidas derivadas de sua relação com preços ou tempo. O volume total de uma barra, isoladamente, não identifica o lado agressor das negociações. | Volume (119) |
+| Volume e momentum | Osciladores que combinam preço e volume para avaliar a intensidade relativa dos movimentos. | Money flow index (062) |
+
+Os rótulos combinados preservam a nomenclatura do índice. A ordem dos termos destaca o enfoque da ficha, sem estabelecer categorias mutuamente exclusivas: **Estrutura e tendência** e **Tendência e estrutura**, por exemplo, compartilham dimensões de análise. O mesmo vale para **Momentum e volatilidade** e **Volatilidade e momentum**, assim como para **Tendência e volatilidade** e **Volatilidade e tendência**; consulte a explicação e a fórmula de cada ficha para distinguir os indicadores.
+
 | Nº | Indicador | Código cadastrado no CandleLab | Família | Natureza do exemplo novo |
 |---|---|---|---|---|
 | 001 | [24-hour volume](#indicador-001) | `VOLUME_24H@1` | Volume | Cálculo sobre dados reais |
