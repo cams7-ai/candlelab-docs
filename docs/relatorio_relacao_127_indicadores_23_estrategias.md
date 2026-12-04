@@ -25,7 +25,7 @@ As categorias classificam cada **ficha uma única vez**, pelo papel mais direto 
 
 **“Utilizado” não significa “com os mesmos parâmetros do exemplo dos 127 indicadores”.** Há equivalências exatas de configuração e relações com períodos, fontes, deslocamentos ou finalidade diferentes. Essas diferenças estão explicitadas adiante.
 
-**Este relatório cruza os dois documentos**, não a situação de implementação na API/web. Uma estratégia descrita no material pode usar um indicador que ainda não esteja implementado no CandleLab. A auditoria de implementação é um assunto separado, registrado nos outros relatórios deste repositório.
+**Escopo do cruzamento histórico:** as matrizes e contagens deste relatório relacionam as 127 fichas às 23 regras e exemplos documentados, não constituindo uma auditoria completa da API/web. A seção 8 acrescenta uma verificação específica da implementação das estratégias 01, 05, 06, 07, 10, 12 e 23 em 4 de dezembro de 2026. Esse complemento identifica os códigos reutilizáveis e as séries próprias dessas regras sem alterar as categorias ou contagens do cruzamento histórico.
 
 ## 2. Como a relação foi estabelecida
 
@@ -357,7 +357,7 @@ Para a ficha 105, um estudo novo poderia usar SMMA de fechamento como filtro de 
 | 05 — Consecutive up/down | Contagem de fechamentos consecutivos em alta/baixa; não razão de candles C/O da ficha 005. |
 | 06 — Greedy | Gap de abertura, adições, preço médio, TP/SL em ticks, limites diários e limite de pirâmide. |
 | 07/12 — Inside/Outside | Relações estritas entre H/L de duas barras e direção do corpo. |
-| 10 — Momentum | Aceleração do Momentum e ordens stop além de H/L; o indicador isolado não define tudo isso. |
+| 10 — Momentum | Condições sobre Momentum/aceleração e ordens stop além de H/L. A aceleração já é uma saída de `MOMENTUM@1`; a decisão e a execução pertencem à estratégia. |
 | 11 — Moving average crossover | Três fechamentos de confirmação do lado da SMA9. |
 | 14/15 — Pivot | Atraso causal de confirmação; para a 15, persistência e ativação única dos níveis de ordem. |
 | 17 — ADX breakout | Contagem de 20 barras de ADX baixo e memória de uma caixa de consolidação. |
@@ -365,6 +365,42 @@ Para a ficha 105, um estudo novo poderia usar SMMA de fechamento como filtro de 
 | 23 — Volatility expansion-close | Faixas `C ± 0,75×SMA(TR,5)` e ordens stop válidas em barra posterior; não existe uma ficha idêntica dessa construção entre as 127. |
 
 O conjunto de estratégias também tem política própria de execução Spot, custos, aquecimento, ambiguidade intrabar e encerramentos. Nenhuma linha de indicador substitui essas decisões do motor.
+
+### 8.1. Ficha, indicador cadastrado e série da estratégia
+
+Esses conceitos têm funções diferentes:
+
+- **Ficha do relatório:** um dos 127 itens numerados do documento original. Uma ficha pode listar mais de uma variante cadastrada, e um código pode atender a mais de uma ficha.
+- **Indicador cadastrado:** contrato de cálculo reutilizável na API, com código, parâmetros e saídas. O catálogo inclui registros adicionais sem ficha própria entre as 127, como `TRUE_RANGE_MEAN@1`.
+- **Série própria da estratégia:** resultado publicado durante a execução, como contagem de fechamentos, pico patrimonial, bloqueio diário ou nível de stop. Aparecer no gráfico não torna essa série um indicador independente disponível para análise.
+
+Assim, “nenhum indicador principal específico” na visão inversa não significa ausência de cálculos, regras incompletas ou falha de integração. Também não significa que todos os códigos utilizados pela implementação precisem ter uma ficha exclusiva no relatório.
+
+### 8.2. Implementação das estratégias 01, 05, 06, 07, 10, 12 e 23
+
+Verificação do código local de `candlelab-api` em **4 de dezembro de 2026**. Os parâmetros abaixo são os padrões das definições, não uma afirmação sobre todas as execuções históricas; cada processamento preserva seus valores efetivos.
+
+| Estratégia e código | Indicador reutilizável na API | Regra e séries adicionais | Relação com as 127 fichas |
+|---|---|---|---|
+| 01 — Bar up/down · `TV_BAR_UP_DOWN@1` | Nenhum; sem dependências de indicadores no grafo. | Compra com `C > O` e `O > C anterior`; venda com `C < O` e `O < C anterior`. Controle diário de perda sobre o pico patrimonial; publica `daily_peak` e `daily_blocked`. | OHLC e gestão da carteira, não um indicador técnico específico das 127 fichas. |
+| 05 — Consecutive up/down · `TV_CONSECUTIVE_UP_DOWN@1` | Nenhum; contadores mantidos pela estratégia. | `up_count` cresce quando `C > C anterior`; `down_count` cresce quando `C < C anterior`. A condição não satisfeita zera o respectivo contador; igualdade zera ambos. O parâmetro `count` define a confirmação. | Não equivale à ficha 005, que conta corpos de alta/baixa em uma janela, nem a um indicador independente de sequência cadastrado. |
+| 06 — Greedy · `TV_GREEDY@1` | Nenhum; comparações OHLC e gestão própria. | `O > H anterior` permite compra; `O < L anterior` permite saída. Quando comprado, candle com `C > O` pode gerar adição, sujeito às regras de orçamento, limites e prioridade da saída. Publica contagem de entradas, preço médio e níveis de proteção/alvo. | A ficha 046 — Gaps verifica separação das amplitudes completas, não apenas abertura além do extremo anterior. Não é uma dependência equivalente. |
+| 07 — Inside bar · `TV_INSIDE_BAR@1` | Nenhum; padrão identificado diretamente. | Exige `H < H anterior` e `L > L anterior`; corpo positivo para compra e negativo para venda. Doji não sinaliza. | Não exige indicador separado do catálogo para comparar dois candles. |
+| 10 — Momentum · `TV_MOMENTUM_STOP@1` | `MOMENTUM@1`, `period: 12` por padrão; saídas `value` e `acceleration`, publicadas como `momentum` e `acceleration`. | Momentum e aceleração positivos armam compra em `H + tick`; ambos negativos armam saída em `L − tick`. As ordens são tratadas pelo motor de stops. | **Utiliza a família da ficha 061**, cujo exemplo usa período 10. O indicador calcula `C[t] − C[t−period]` e a variação desse valor em uma barra; não é ROC percentual. |
+| 12 — Outside bar · `TV_OUTSIDE_BAR@1` | Nenhum; padrão identificado diretamente. | Exige `H > H anterior` e `L < L anterior`; corpo positivo para compra e negativo para venda. Doji não sinaliza. | Relações OHLC, sem indicador independente obrigatório. |
+| 23 — Volatility expansion-close · `TV_VOLATILITY_EXPANSION@1` | `TRUE_RANGE_MEAN@1`, `period: 5` por padrão, saída `value` publicada como `true_range_mean`. | Calcula `expansion_upper = C + multiplier × true_range_mean` e `expansion_lower = C − multiplier × true_range_mean`; `multiplier: 0.75` por padrão. Os níveis armam ordens stop posteriores. | **Utiliza um indicador cadastrado adicional**, sem ficha exclusiva entre as 127. A relação com a ficha 102 é o operador de média simples aplicado ao True Range, não a série `SMA@1` dos fechamentos. |
+
+Na estratégia 23, o True Range considera `max(H−L, abs(H−C anterior), abs(L−C anterior))`, usando `H−L` no primeiro candle. `TRUE_RANGE_MEAN@1` aplica uma média simples dessa série. Isso difere do ATR com suavização Wilder e do cálculo de Volatility Stop; adicionar `SMA@1` na análise independente calcula a média dos fechamentos, não `SMA(TR)`.
+
+Portanto, a premissa de que as sete estratégias não utilizam indicadores cadastrados é incorreta: **10 usa `MOMENTUM@1` e 23 usa `TRUE_RANGE_MEAN@1`**. As outras cinco aplicam regras diretamente aos candles e, quando necessário, ao estado da carteira. Acrescentar um filtro de RSI, ATR ou outro indicador mudaria a estratégia; não seria apenas completar uma dependência ausente.
+
+### 8.3. O que a interface apresenta como “Indicadores técnicos”
+
+No frontend, `SessionDetail.tsx` carrega as séries `kind=indicators` da execução. `Chart.tsx` percorre as chaves presentes em `values`, e a apresentação usa `series_metadata` para determinar nome, unidade, painel e estilo, com compatibilidade para execuções antigas. A lista não é formada pela adição automática de todos os indicadores relacionados no relatório.
+
+O grupo visual **“Indicadores técnicos”** pode, assim, conter tanto saídas de indicadores reutilizáveis quanto séries calculadas pela estratégia ou pela gestão da posição. `up_count`, `daily_blocked`, preço médio e níveis de stop não se tornam indicadores selecionáveis apenas porque são desenhados nesse grupo. Séries sem valores numéricos disponíveis são omitidas do desenho.
+
+A análise independente calcula as saídas dos indicadores explicitamente selecionados, sem executar ordens nem manter a mesma carteira da estratégia. Ela não reproduz automaticamente contadores ou estados de gestão que não estejam expostos por um indicador cadastrado. Para disponibilizar esses padrões como estudos independentes, seria necessário extrair e cadastrar suas regras de cálculo; isso não é requisito para que as estratégias atuais funcionem.
 
 ## 9. Verificação e limites
 
@@ -376,6 +412,14 @@ Foram examinadas as **127 fichas**, as **23 regras de estratégia**, as metodolo
 
 A consistência documental foi verificada para garantir 127 números de fichas sem omissão/duplicata (os códigos cadastrados podem se repetir, como `DMI@1` nas fichas 016 e 127), 23 estratégias cobertas, correspondência entre as duas direções do mapeamento, categorias exclusivas e referências locais válidas. As 104 fichas sem uso foram igualmente cobertas pelos agrupamentos de possibilidades futuras.
 
-Não foram executados novos backtests: esta tarefa trata da relação semântica e das dependências entre os documentos, não da rentabilidade ou igualdade numérica das séries em períodos diferentes. Os pacotes usam janelas distintas de cálculo e parâmetros próprios; pertencer à mesma família não garante coincidir ponto a ponto.
+A verificação complementar da seção 8 consultou também estes arquivos dos projetos locais:
 
-Não houve modificação das regras, dados ou dos projetos `candlelab-api` e `candlelab-web`. O resultado deste cruzamento é documental; o esclarecimento de 3 de dezembro de 2026 também consta nas fichas 016/127 e na metodologia do relatório de indicadores.
+- `candlelab-api/candlelab/domain/report_strategies.py`: regras Inside/Outside e contadores de fechamentos.
+- `candlelab-api/candlelab/domain/report_stop_strategies.py`: dependências de Momentum/True Range e planos de ordens stop.
+- `candlelab-api/candlelab/domain/report_final_strategies.py` e `protected_engine.py`: Bar up/down, Greedy e séries da gestão.
+- `candlelab-api/candlelab/domain/indicators/extended.py`: cálculos de Momentum, aceleração e média simples do True Range.
+- `candlelab-web/src/components/SessionDetail.tsx`, `Chart.tsx`, `src/chartSeriesLayout.ts` e `src/seriesPresentation.ts`: carregamento das séries e organização dos gráficos.
+
+Não foram executados novos backtests: o complemento verifica dependências e apresentação pela leitura do código, não rentabilidade ou igualdade numérica entre execuções específicas. Os pacotes usam janelas distintas de cálculo e parâmetros próprios; pertencer à mesma família não garante coincidir ponto a ponto.
+
+Não houve modificação das regras, dados ou dos projetos `candlelab-api` e `candlelab-web` nesta atualização documental. O esclarecimento de 3 de dezembro de 2026 também consta nas fichas 016/127 e na metodologia do relatório de indicadores; o complemento de 4 de dezembro de 2026 está nas seções 8.1–8.3 deste relatório.
