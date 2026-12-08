@@ -6,6 +6,10 @@ Atualização do catálogo e reuso: **08/12/2026**. Entrega inicial: **26/11/202
 
 Veja o [fechamento das pendências](fechamento_pendencias_v0.4.0.md): mock identificado, tabela Ratings MTF, recortes auxiliares automáticos e MongoDB original validado. Evidências e contagens abaixo da entrega inicial permanecem históricas quando indicadas.
 
+## Atualização dos fluxos de fontes — 08/12/2026
+
+O [guia de fontes auxiliares](fontes_auxiliares_indicadores.md) descreve a apresentação padronizada dos seletores e a biblioteca persistente de observações externas. Estão disponíveis aquisição real de Open Interest pela Binance USD-M Futures e exemplos Mockoon explícitos para [Open Interest](open_interest_v0.4.0.md) e [consenso de analistas](analyst_price_target_v0.4.0.md). Os [resultados e evidências dos fluxos](validacao_fontes_mockoon_v0.4.0.md) são verificações direcionadas, separadas das suítes históricas citadas abaixo. Os anexos do relatório e as fórmulas de referência foram preservados.
+
 ## Resultado e contagem correta
 
 - **127/127 fichas têm suporte em código**, incluindo cálculos, adaptações, apresentações e contratos de importação. Nenhuma ficha ficou sem caminho técnico específico.
@@ -26,8 +30,8 @@ Os cálculos compartilhados foram consolidados após revisão dos 46 módulos. A
 |---|---|
 | Amplitude 003/004/035 | A/D line, A/D ratio e CVI; universo fixo declarado, timestamps exatos e volumes cotados USDT. |
 | Lua 063 | Efemérides Astronomy Engine 2.1.19, ângulo/iluminação na abertura UTC e eventos astronômicos dentro do candle publicados no fechamento. |
-| Open interest 074 | Importação de observações Futures, contrato e fonte identificados; sem inventar OI a partir do Spot. |
-| Price target 083 | Consenso importável, publicação/horizonte/moeda/fonte/URL; as-of e expiração; indisponibilidade explícita quando vazio. |
+| Open interest 074 | Importação, biblioteca persistente e aquisição real Binance USD-M Futures; exemplo Mockoon identificado para testes. Última observação dentro do candle, sem preenchimento de lacunas. |
+| Price target 083 | Consenso importável e biblioteca persistente; exemplo Mockoon e botão local explicitamente fictícios. Publicação/horizonte/moeda/fonte/URL, as-of, expiração e indisponibilidade quando vazio preservados. |
 | Fontes comparativas | Seleção de datasets carregados para correlação e amplitude, snapshots congelados e proveniência persistida. |
 | Ratings | 15 médias + 11 osciladores, grupos `all`, `mas` e `oscillators`; média de grupos com pesos iguais. Versão antiga preservada. |
 | Variantes | Seis métodos de pivôs por calendário; VWAP/TWAP com fontes e âncoras; ribbon SMA/EMA/WMA/SMMA/VWMA; correlação de preços ou retornos. |
@@ -41,9 +45,9 @@ Os cálculos compartilhados foram consolidados após revisão dos 46 módulos. A
 
 ## Uso e contratos
 
-Em **Nova execução → Análise de indicadores**, selecione os indicadores. Para amplitude/correlação, use **datasets carregados como fonte** ou forneça JSON compatível. As fontes precisam ter o mesmo intervalo e timestamps do principal. O pedido inclui `dataset_sources: {chave_do_indicador: {SIMBOLO: dataset_id}}`; a API valida e congela os dados antes de enfileirar. Não combine fonte vinculada com JSON manual preenchido.
+Em **Novo processamento → Análise de indicadores**, selecione os indicadores. Para amplitude/correlação, a seção de fontes fica aberta, com seleção de dataset e botão **Carregar fonte** para buscar candles na Binance ou enviar JSON. O JSON de comparação fica nas configurações avançadas. As fontes devem usar o mesmo intervalo e cobrir os horários da sessão; datasets com cobertura maior são recortados pelo servidor. O pedido inclui `dataset_sources: {chave_do_indicador: {SIMBOLO: dataset_id}}`; a API valida e congela os dados antes de enfileirar. Não combine fonte vinculada com JSON manual preenchido.
 
-Snapshots externos usam strings decimais. Amplitude: `[{open_time_ms, close_time_ms, assets: {BTCUSDT: {close, quote_volume}, ...}}]`, com exatamente o universo declarado em todas as barras. OI: `[{observed_at_ms, quantity, value_usdt}]`, além de `source` e `contract_symbol`. Consenso: `[{published_at_ms, horizon_end_ms, symbol, currency, low, mean, high, analyst_count, provider, source_url}]`, com URL HTTPS e `low <= mean <= high`. A moeda USD é apresentada separadamente de USDT, sem conversão implícita. Não há aquisição automática dessas fontes.
+Snapshots externos usam strings decimais. Amplitude: `[{open_time_ms, close_time_ms, assets: {BTCUSDT: {close, quote_volume}, ...}}]`, com exatamente o universo declarado em todas as barras. OI: `[{observed_at_ms, quantity, value_usdt}]`, além de `source` e `contract_symbol`. Consenso: `[{published_at_ms, horizon_end_ms, symbol, currency, low, mean, high, analyst_count, provider, source_url}]`, com URL HTTPS e `low <= mean <= high`. A moeda USD é apresentada separadamente de USDT, sem conversão implícita. A aquisição de OI real está disponível pela Binance USD-M Futures para os últimos 30 dias; períodos anteriores exigem JSON histórico. As fontes de OI e consenso podem ser importadas e reutilizadas pela biblioteca persistente. Os exemplos Mockoon são explícitos e fictícios: `CANDLELAB_OPEN_INTEREST_MOCK_URL` e `CANDLELAB_ANALYST_MOCK_URL` configuram os provedores na API. Consenso real de analistas continua dependendo de importação; o exemplo não o fornece.
 
 No backtest, marque **Usar contrato comum de execução Spot** para configurar o perfil. O pedido `execution` contém `contract`, `slippage_bps`, `min_notional`, `allocation_pct`, `stop_loss_pct`, `take_profit_pct`, `end_policy` e, opcionalmente, `intrabar_dataset_id`. Custos/proteções desse perfil substituem os controles financeiros da estratégia escolhida. Os defaults são 5 bps, nocional 5, alocação 95%, stop/alvo desativados e liquidação final. A comissão da sessão continua aplicada. Sem `execution`, contratos históricos conservam sua semântica.
 
@@ -147,7 +151,7 @@ Esses limites são características e dependências declaradas, não tarefas de 
 | 071 | Net volume | `NET_VOLUME@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 072 | Nuvem Ichimoku | `ICHIMOKU@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 073 | On-balance volume | `OBV@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
-| 074 | Open interest | `OPEN_INTEREST@1` | Exemplo real de futuros · separado do mercado Spot | Suporte — Snapshot Futures identificado; última observação dentro da barra, sem preenchimento de lacunas. |
+| 074 | Open interest | `OPEN_INTEREST@1` | Exemplo real de futuros · separado do mercado Spot | Suporte — Biblioteca e aquisição Binance USD-M Futures dos últimos 30 dias; importação histórica e mock Mockoon identificado. Última observação dentro da barra, sem preenchimento de lacunas. |
 | 075 | Percentage volume oscillator | `PVO@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 076 | Performance | `PERFORMANCE@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 077 | Pivot points high low | `PIVOTS@1` | Adaptação explícita sobre dados reais | Suporte — Adaptação/aproximação declarada na referência; sem certificação do algoritmo nativo. |
@@ -156,7 +160,7 @@ Esses limites são características e dependências declaradas, não tarefas de 
 | 080 | Preço médio ponderado por volume | `ANCHORED_VWAP@3` | Cálculo sobre dados reais | Suporte — ANCHORED_VWAP@3 reúne fontes e âncoras; o alias @1 preserva anchor=dataset/source=hlc3 e a validação temporal histórica. |
 | 081 | Price momentum oscillator | `PMO@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 082 | Price oscillator | `PPO@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
-| 083 | Price target | `ANALYST_PRICE_TARGET@1` | Consenso de analistas não disponível neste estudo | Fonte ausente — Contrato de importação implementado; consenso real não fornecido. Vazio produz null e diagnóstico. |
+| 083 | Price target | `ANALYST_PRICE_TARGET@1` | Consenso de analistas não disponível neste estudo | Fonte real ausente no estudo — Importação e biblioteca disponíveis; exemplo Mockoon fictício para teste. Consenso real não fornecido. Vazio produz null e diagnóstico. |
 | 084 | Price-volume trend | `PVT@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 085 | Pring's special K | `SPECIAL_K@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 086 | Rank correlation index | `RCI@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |

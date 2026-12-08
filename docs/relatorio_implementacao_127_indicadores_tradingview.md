@@ -1,5 +1,7 @@
 # Cobertura dos 127 indicadores do TradingView no CandleLab
 
+**Fontes e mocks — atualização de 08/12/2026:** consulte o [fluxo atual de carregamento e biblioteca](fontes_auxiliares_indicadores.md), os exemplos Mockoon de [Open Interest](open_interest_v0.4.0.md) e [Price Target](analyst_price_target_v0.4.0.md) e a [validação direcionada](validacao_fontes_mockoon_v0.4.0.md). A aquisição real de OI está disponível para os últimos 30 dias; o consenso Mockoon é fictício. As seções históricas abaixo preservam suas datas e contagens.
+
 Registro histórico da versão 0.3.0. As classificações e contagens abaixo refletem essa base. Consulte o [estado atual da expansão 0.4.0](expansao_v0.4.0.md), com análise independente, exportação e novos indicadores; as equivalências parciais de CVD/delta continuam explicitadas.
 
 **Data da análise:** 24 de novembro de 2026.

@@ -66,6 +66,10 @@ A [tabela dos 16 aliases e as políticas de reprodução](../docs/refatoracao_v0
 
 O cadastro não certifica equivalência integral com os indicadores proprietários do TradingView. Permanecem as adaptações e limites descritos no [fechamento 0.4.0](../docs/fechamento_pendencias_v0.4.0.md). Em particular, `ANALYST_PRICE_TARGET@1` aceita importação externa e um mock explicitamente fictício; o estudo original da ficha 083 continua sem consenso real de analistas.
 
+### Carregamento de fontes na aplicação — 08/12/2026
+
+O [guia atual de fontes auxiliares](../docs/fontes_auxiliares_indicadores.md) descreve os cartões abertos de seleção, o botão **Carregar fonte**, as configurações manuais avançadas e a biblioteca persistente de observações externas. Há aquisição real de OI pela Binance USD-M Futures para os últimos 30 dias, importação de históricos e ambientes Mockoon de [Open Interest](../docs/open_interest_v0.4.0.md) e [Price Target](../docs/analyst_price_target_v0.4.0.md). Os exemplos Mockoon são explicitamente fictícios e não substituem os dados nem as classificações das fichas históricas abaixo. Consulte a [validação dos fluxos alterados](../docs/validacao_fontes_mockoon_v0.4.0.md).
+
 ### Outros códigos presentes no catálogo da API
 
 Além dos códigos associados às fichas pelo mapa de cobertura, o catálogo contém os 5 registros canônicos abaixo. Eles possuem fontes, saídas ou convenções próprias; não são os aliases removidos do catálogo.
@@ -370,6 +374,8 @@ A ficha corresponde à **página 6 do PDF original**. O gráfico original é pre
 
 **Código cadastrado no CandleLab:** `BREADTH_LINE@1`.
 
+**Uso atual das fontes (08/12/2026):** A aplicação exibe as fontes do universo abertas, com um cartão por ativo, seletor de dataset e **Carregar fonte**. É possível buscar candles ou enviar JSON pelo modal; observações manuais ficam nas configurações avançadas. Todas as fontes do universo devem ser vinculadas para usar datasets. Consulte o [guia de fontes](../docs/fontes_auxiliares_indicadores.md).
+
 **Família:** Amplitude de mercado · **Natureza do exemplo novo:** Universo real definido: 5 pares Binance Spot.
 
 ### O que é e como interpretar
@@ -429,6 +435,8 @@ A ficha corresponde à **página 7 do PDF original**. O gráfico original é pre
 ## 004 — Advance-decline ratio
 
 **Código cadastrado no CandleLab:** `BREADTH_RATIO@1`.
+
+**Uso atual das fontes (08/12/2026):** O formulário usa o mesmo fluxo de fontes da Linha A/D: uma fonte por ativo do universo, com seleção, busca de candles e envio de JSON. O denominador zero permanece um resultado ausente do cálculo, sem indicar falta de candles. Consulte o [guia de fontes](../docs/fontes_auxiliares_indicadores.md).
 
 **Família:** Amplitude de mercado · **Natureza do exemplo novo:** Universo real definido: 5 pares Binance Spot.
 
@@ -920,6 +928,8 @@ A ficha corresponde à **página 16 do PDF original**. O gráfico original é pr
 ## 013 — Auto key levels - BETA
 
 **Código cadastrado no CandleLab:** `PRIOR_DAY_VOLUME_PROFILE@1`.
+
+**Uso atual das fontes (08/12/2026):** O seletor permite carregar uma fonte auxiliar de 1m do mesmo ativo, com cobertura dos dias UTC anteriores exigidos pelo cálculo. A seleção de fonte não altera a aproximação histórica descrita nesta ficha. Consulte o [guia de fontes](../docs/fontes_auxiliares_indicadores.md).
 
 **Família:** Estrutura e volume · **Natureza do exemplo novo:** Aproximação sobre dados reais.
 
@@ -1983,6 +1993,8 @@ A ficha corresponde à **página 36 do PDF original**. O gráfico original é pr
 
 **Código para novas análises no CandleLab:** `CORRELATION@2` (modo `returns` para reproduzir este exemplo).
 
+**Uso atual das fontes (08/12/2026):** a fonte do ativo de comparação aparece aberta, com seleção de dataset e **Carregar fonte** para buscar candles ou enviar JSON. Os fechamentos JSON manuais ficam nas configurações avançadas. O processamento exige uma fonte selecionada ou fechamentos manuais; intervalo e horários precisam ser compatíveis com a sessão. Veja o [guia de fontes](../docs/fontes_auxiliares_indicadores.md).
+
 **Compatibilidade:** `RETURN_CORRELATION@1` é um alias de `CORRELATION@2` com `mode="returns"`, fora do catálogo. O mesmo cálculo canônico oferece `mode="prices"`. Dados sincronizados, período e lag continuam necessários; o nome antigo não exige adicionar outro indicador.
 
 **Família:** Relação entre séries · **Natureza do exemplo novo:** Cálculo sobre dados reais.
@@ -2040,6 +2052,8 @@ A ficha corresponde à **página 37 do PDF original**. O gráfico original é pr
 
 **Código cadastrado no CandleLab:** `CVD_INTRABAR@1`.
 
+**Uso atual das fontes (08/12/2026):** O formulário permite selecionar ou carregar candles reais de 1m do mesmo ativo, com a cobertura exigida desde o início do dia UTC. Não se substitui essa fonte por observações de Open Interest ou volume por agressor. Consulte o [guia de fontes](../docs/fontes_auxiliares_indicadores.md).
+
 **Família:** Fluxo · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -2095,6 +2109,8 @@ A ficha corresponde à **página 38 do PDF original**. O gráfico original é pr
 ## 035 — Cumulative volume index
 
 **Código cadastrado no CandleLab:** `BREADTH_CVI@1`.
+
+**Uso atual das fontes (08/12/2026):** O formulário permite carregar ou reutilizar uma fonte de candles por ativo do universo. Os candles devem fornecer os fechamentos e volumes cotados exigidos pelo CVI, com intervalo e cobertura compatíveis com a sessão. Consulte o [guia de fontes](../docs/fontes_auxiliares_indicadores.md).
 
 **Família:** Amplitude de mercado · **Natureza do exemplo novo:** Universo real definido: 5 pares Binance Spot.
 
@@ -4169,6 +4185,8 @@ A ficha corresponde à **página 77 do PDF original**. O gráfico original é pr
 
 **Código cadastrado no CandleLab:** `OPEN_INTEREST@1`.
 
+**Uso atual das fontes (08/12/2026):** A aplicação permite aquisição real pela Binance USD-M Futures (últimos 30 dias), importação de JSON histórico e reutilização pela biblioteca persistente. O [ambiente Mockoon de Open Interest](../docs/open_interest_v0.4.0.md) simula observações com origem `MOCK_OPEN_INTEREST@1`, diagnóstico de dados fictícios e cenários de lacunas/erros. O estudo histórico real desta ficha permanece preservado. Consulte o [guia de fontes](../docs/fontes_auxiliares_indicadores.md).
+
 **Família:** Derivativos · **Natureza do exemplo novo:** Exemplo real de futuros · separado do mercado Spot.
 
 ### O que é e como interpretar
@@ -4657,6 +4675,8 @@ A ficha corresponde à **página 86 do PDF original**. O gráfico original é pr
 ## 083 — Price target
 
 **Código cadastrado no CandleLab:** `ANALYST_PRICE_TARGET@1`.
+
+**Uso atual das fontes (08/12/2026):** A aplicação permite importar e reutilizar fontes de consenso pela biblioteca persistente. O [ambiente Mockoon de Price Target](../docs/analyst_price_target_v0.4.0.md) e o botão local de exemplo são explicitamente fictícios, com origem `MOCK_PRICE_TARGET@1`. O estudo histórico desta ficha continua sem consenso real de analistas; o exemplo de teste não preenche essa ausência. Consulte o [guia de fontes](../docs/fontes_auxiliares_indicadores.md).
 
 **Família:** Projeções de analistas · **Natureza do exemplo novo:** Consenso de analistas não disponível neste estudo.
 
@@ -6426,6 +6446,8 @@ A ficha corresponde à **página 119 do PDF original**. O gráfico original é p
 
 **Código cadastrado no CandleLab:** `UP_DOWN_INTRABAR@1`.
 
+**Uso atual das fontes (08/12/2026):** O formulário permite selecionar ou carregar uma fonte auxiliar de candles reais de 1m do mesmo ativo e com a cobertura e agregação exigidas pela sessão. Consulte o [guia de fontes](../docs/fontes_auxiliares_indicadores.md).
+
 **Família:** Volume · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
 ### O que é e como interpretar
@@ -6638,6 +6660,8 @@ A ficha corresponde à **página 123 do PDF original**. O gráfico original é p
 ## 120 — Volume delta
 
 **Código cadastrado no CandleLab:** `VOLUME_DELTA_INTRABAR@1`.
+
+**Uso atual das fontes (08/12/2026):** O formulário permite selecionar ou carregar candles reais de 1m do mesmo ativo. A fonte precisa cobrir os blocos completos da agregação e os horários da sessão. Consulte o [guia de fontes](../docs/fontes_auxiliares_indicadores.md).
 
 **Família:** Fluxo · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 

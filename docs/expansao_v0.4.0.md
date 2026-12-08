@@ -1,5 +1,7 @@
 # Estado atual — CandleLab 0.4.0
 
+**Fontes e mocks — atualização de 08/12/2026:** consulte o [fluxo atual de carregamento e biblioteca](fontes_auxiliares_indicadores.md), os exemplos Mockoon de [Open Interest](open_interest_v0.4.0.md) e [Price Target](analyst_price_target_v0.4.0.md) e a [validação direcionada](validacao_fontes_mockoon_v0.4.0.md). A aquisição real de OI está disponível para os últimos 30 dias; o consenso Mockoon é fictício. As seções históricas abaixo preservam suas datas e contagens.
+
 **Catálogo conferido em 08/12/2026:** 126 registros canônicos de cálculo, 16 aliases de compatibilidade fora do catálogo e 64 estratégias/componentes. Permanecem as 127 fichas e as 23 fichas de estratégias. Consulte a [entrega consolidada](entrega_consolidada_v0.4.0.md), o [mapa atualizado](cobertura_v0.4.0.json) e a [unificação dos indicadores](refatoracao_v0.4.0.md#indicadores-unificados-e-compatibilidade).
 
 A última consolidação compartilha os núcleos matemáticos e mantém sementes, aquecimento, causalidade e arredondamento Decimal. Novas análises usam os IDs canônicos; nomes antigos continuam aceitos por aliases e proveniência reversível. Os números, IDs de lançamento e resultados de testes nas seções abaixo são registros das etapas anteriores, não o estado atual do catálogo.

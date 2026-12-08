@@ -1,5 +1,7 @@
 # 127 indicadores do TradingView — BTC/USDT 1h
 
+**Fontes e exemplos de teste (08/12/2026):** a aplicação oferece [seleção e carregamento de fontes](../docs/fontes_auxiliares_indicadores.md), biblioteca persistente e ambientes Mockoon para [Open Interest](../docs/open_interest_v0.4.0.md) e [Price Target](../docs/analyst_price_target_v0.4.0.md). Esses dados fictícios ficam separados dos estudos históricos deste pacote. Veja as [validações dos fluxos](../docs/validacao_fontes_mockoon_v0.4.0.md).
+
 **Compatibilidade com a aplicação, atualizada em 08/12/2026:** os anexos desta edição histórica não foram recalculados. A API possui 126 registros canônicos e 16 aliases fora do catálogo. Consulte a [unificação dos indicadores](../docs/refatoracao_v0.4.0.md#indicadores-unificados-e-compatibilidade) para IDs atuais, políticas de reprodução e núcleos compartilhados.
 
 **Revisão 2:** cinco gráficos anteriormente sem cálculo foram completados. Amplitude usa BTC/ETH/BNB/SOL/XRP reais; fases lunares usam efemérides; Open Interest usa futuros em conjunto separado. Somente Price Target permanece sem uma fonte verificada de consenso de analistas. O modo Médias do Technical Ratings é uma configuração selecionada, com 15 componentes calculados.
