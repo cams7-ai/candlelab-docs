@@ -1,5 +1,7 @@
 # Relação entre os 127 indicadores e as 23 estratégias do TradingView
 
+**Atualização dos contratos de indicadores — 08/12/2026:** o catálogo atual contém 126 registros canônicos e 16 aliases de compatibilidade, fora do registro. Os núcleos matemáticos foram compartilhados, preservando os contratos das estratégias e os resultados anteriores. A [tabela de aliases e políticas](refatoracao_v0.4.0.md#indicadores-unificados-e-compatibilidade) descreve os destinos atuais. As relações entre fichas, fórmulas e evidências históricas abaixo continuam válidas no escopo e data em que foram registradas.
+
 **Data:** 24 de novembro de 2026.
 
 **Esclarecimento documental sobre ADX/DMI:** 3 de dezembro de 2026.

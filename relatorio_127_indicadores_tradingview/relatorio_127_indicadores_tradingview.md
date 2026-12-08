@@ -54,31 +54,29 @@ Arquivos `.json.gz` e `.csv.gz` podem ser abertos por gzip/Python ou pelo script
 
 ## Códigos dos indicadores cadastrados no CandleLab
 
-**Cadastro conferido em 02/12/2026**, no código local da aplicação 0.4.0. A data e os dados históricos dos exemplos acima permanecem os do estudo original.
+**Cadastro conferido em 08/12/2026**, no código local da aplicação 0.4.0. A data e os dados históricos dos exemplos permanecem os do estudo original.
 
-O índice abaixo e o início de cada ficha informam os identificadores versionados do catálogo da aplicação, no formato `CÓDIGO@VERSÃO` (por exemplo, `SMA@1`). Esse é o valor de `id` retornado pelo endpoint `/indicators` sob o prefixo configurado da API. O número da ficha (`001` a `127`) identifica a posição neste relatório; o sufixo `@1` ou `@2` identifica a versão do contrato de cálculo, não o período do indicador nem a versão da aplicação.
+O índice e as fichas informam os IDs canônicos para novas análises, no formato `CÓDIGO@VERSÃO`. Esse é o campo `id` dos itens de `GET /api/v1/indicators`. O número da ficha identifica sua posição no relatório; o sufixo do código identifica o contrato de cálculo, não seu período nem a versão da aplicação.
 
-A conferência cruzou o [mapa de cobertura 0.4.0](../docs/cobertura_v0.4.0.json) com os **137 registros de cálculo** retornados por [`indicator_catalog()`](../../candlelab-api/candlelab/domain/indicators/runtime.py). Todos os códigos de cálculo citados no mapa existem nesse catálogo. Essa verificação consulta o código local, sem atestar o catálogo de uma implantação remota.
+O [mapa de cobertura 0.4.0](../docs/cobertura_v0.4.0.json) foi alinhado aos **126 registros canônicos** de [`indicator_catalog()`](../../candlelab-api/candlelab/domain/indicators/runtime.py). Os **16 nomes antigos são aliases de compatibilidade**, fora desse registro. O contrato HTTP `INDICATORS@2` lista os canônicos em `items` e os aliases em um mapa separado; `GET /api/v1/indicators/{indicator_id}` descreve cada contrato ou alias sob demanda.
 
-As **127 fichas** não correspondem a 127 IDs distintos: há componentes compartilhados, versões e variantes adicionais. As fichas **021, 066 e 117** são visualizações da web e não possuem ID de cálculo na API; seus arquivos de implementação são vinculados nas respectivas fichas. Quando há mais de um código, as opções representam contratos distintos, cujas fontes, parâmetros e saídas devem ser consultados antes do uso.
+As **127 fichas** não correspondem a 127 IDs distintos: um cálculo pode atender a várias fichas ou modos. As fichas **021, 066 e 117** continuam sendo visualizações web sem registro de cálculo na API. Os aliases reutilizam os cálculos canônicos, com os parâmetros, políticas e saídas históricos; não são indicadores adicionais a selecionar junto com o destino. O estudo `TECHNICAL_RATINGS_MTF@1` permanece separado de `TECHNICAL_RATINGS@3`, pois agrega intervalos UTC confirmados.
+
+A [tabela dos 16 aliases e as políticas de reprodução](../docs/refatoracao_v0.4.0.md#indicadores-unificados-e-compatibilidade) distingue configuração pública, compatibilidade, normalização no banco e reuso dos núcleos. As diferenças de aquecimento, arredondamento Decimal e primeiro candle permanecem explícitas. A conferência é do código local e não atesta uma implantação remota.
 
 O cadastro não certifica equivalência integral com os indicadores proprietários do TradingView. Permanecem as adaptações e limites descritos no [fechamento 0.4.0](../docs/fechamento_pendencias_v0.4.0.md). Em particular, `ANALYST_PRICE_TARGET@1` aceita importação externa e um mock explicitamente fictício; o estudo original da ficha 083 continua sem consenso real de analistas.
 
 ### Outros códigos presentes no catálogo da API
 
-Além dos códigos associados às fichas pelo mapa de cobertura, o catálogo contém os nove registros abaixo. São contratos adicionais ou anteriores; não representam novas fichas do relatório e não devem ser substituídos automaticamente pelas variantes de nome semelhante.
+Além dos códigos associados às fichas pelo mapa de cobertura, o catálogo contém os 5 registros canônicos abaixo. Eles possuem fontes, saídas ou convenções próprias; não são os aliases removidos do catálogo.
 
 | Código cadastrado | Nome no catálogo da API |
 |---|---|
-| `EMA@1` | Média exponencial |
-| `VOLATILITY@1` | ATR e ADX Wilder |
-| `MACD@1` | MACD 12/26/9 |
-| `DONCHIAN@1` | Canal de extremos anteriores |
-| `VOLUME_MEAN@1` | Média de volume anterior |
-| `VWAP@1` | VWAP diário UTC |
-| `TRUE_RANGE_MEAN@1` | Média simples do True Range |
-| `TAKER_VOLUME@1` | Volume agressor comprador/vendedor e delta |
 | `CVD@1` | Delta acumulado por agressor Binance |
+| `TAKER_VOLUME@1` | Volume agressor comprador/vendedor e delta |
+| `TRUE_RANGE_MEAN@1` | Média simples do True Range |
+| `VOLATILITY@1` | ATR e ADX Wilder |
+| `VOLUME_MEAN@1` | Média de volume anterior |
 
 `CVD@1` usa delta por agressor Binance; a ficha 034 aponta para `CVD_INTRABAR@1`, baseado em intrabarras. A existência de ambos não torna suas fontes ou seus resultados intercambiáveis.
 
@@ -147,7 +145,7 @@ Os rótulos combinados preservam a nomenclatura do índice. A ordem dos termos d
 | 013 | [Auto key levels - BETA](#indicador-013) | `PRIOR_DAY_VOLUME_PROFILE@1` | Estrutura e volume | Aproximação sobre dados reais |
 | 014 | [Auto pitchfork](#indicador-014) | `PIVOT_PITCHFORK@1` | Estrutura | Adaptação explícita sobre dados reais |
 | 015 | [Auto trendlines - BETA](#indicador-015) | `PIVOT_TRENDLINE@1` | Estrutura | Adaptação explícita sobre dados reais |
-| 016 | [Average directional index](#indicador-016) | `DMI@1` — saída `adx` | Tendência | Cálculo sobre dados reais |
+| 016 | [Average directional index](#indicador-016) | `DMI@1` | Tendência | Cálculo sobre dados reais |
 | 017 | [Awesome oscillator](#indicador-017) | `AWESOME_OSCILLATOR@1` | Momentum | Cálculo sobre dados reais |
 | 018 | [Balance of power](#indicador-018) | `BALANCE_OF_POWER@1` | Momentum | Cálculo sobre dados reais |
 | 019 | [Bandas de Bollinger](#indicador-019) | `BOLLINGER@1` | Volatilidade | Cálculo sobre dados reais |
@@ -164,17 +162,17 @@ Os rótulos combinados preservam a nomenclatura do índice. A ordem dos termos d
 | 030 | [Choppiness index](#indicador-030) | `CHOPPINESS@1` | Regime de mercado | Cálculo sobre dados reais |
 | 031 | [Commodity channel index](#indicador-031) | `CCI@1` | Momentum | Cálculo sobre dados reais |
 | 032 | [Coppock curve](#indicador-032) | `COPPOCK@1` | Momentum | Cálculo sobre dados reais |
-| 033 | [Correlation coefficient](#indicador-033) | `RETURN_CORRELATION@1`, `CORRELATION@2` | Relação entre séries | Cálculo sobre dados reais |
+| 033 | [Correlation coefficient](#indicador-033) | `CORRELATION@2` | Relação entre séries | Cálculo sobre dados reais |
 | 034 | [Cumulative volume delta](#indicador-034) | `CVD_INTRABAR@1` | Fluxo | Cálculo sobre dados reais |
 | 035 | [Cumulative volume index](#indicador-035) | `BREADTH_CVI@1` | Amplitude de mercado | Universo real definido: 5 pares Binance Spot |
 | 036 | [Detrended price oscillator](#indicador-036) | `DPO@1` | Ciclos | Cálculo sobre dados reais |
-| 037 | [Donchian channels](#indicador-037) | `DONCHIAN@2` | Estrutura e tendência | Cálculo sobre dados reais |
+| 037 | [Donchian channels](#indicador-037) | `DONCHIAN@3` | Estrutura e tendência | Cálculo sobre dados reais |
 | 038 | [Double exponential moving average](#indicador-038) | `DEMA@1` | Médias | Cálculo sobre dados reais |
 | 039 | [Ease of movement](#indicador-039) | `EASE_OF_MOVEMENT@1` | Volume | Cálculo sobre dados reais |
 | 040 | [Elder's force index](#indicador-040) | `ELDER_FORCE@1` | Volume | Cálculo sobre dados reais |
 | 041 | [Envelope](#indicador-041) | `ENVELOPE@1` | Volatilidade e tendência | Cálculo sobre dados reais |
 | 042 | [Estocástico](#indicador-042) | `STOCHASTIC@1` | Momentum | Cálculo sobre dados reais |
-| 043 | [Exponential moving average](#indicador-043) | `EMA@2` | Médias | Cálculo sobre dados reais |
+| 043 | [Exponential moving average](#indicador-043) | `EMA@3` | Médias | Cálculo sobre dados reais |
 | 044 | [Fisher transform](#indicador-044) | `FISHER@1` | Momentum | Cálculo sobre dados reais |
 | 045 | [Força Altista Baixista](#indicador-045) | `BULL_BEAR_POWER@1` | Momentum | Cálculo sobre dados reais |
 | 046 | [Gaps](#indicador-046) | `RANGE_GAPS@1` | Estrutura | Cálculo sobre dados reais |
@@ -196,9 +194,9 @@ Os rótulos combinados preservam a nomenclatura do índice. A ordem dos termos d
 | 062 | [Money flow index](#indicador-062) | `MFI@1` | Volume e momentum | Cálculo sobre dados reais |
 | 063 | [Moon phases](#indicador-063) | `MOON_PHASES@1` | Calendário | Calendário lunar calculado pelas datas UTC reais |
 | 064 | [Moving average crossover](#indicador-064) | `MA_CROSS@1` | Tendência | Cálculo sobre dados reais |
-| 065 | [Moving average ribbon](#indicador-065) | `MA_RIBBON@1`, `MA_RIBBON@2` | Médias | Cálculo sobre dados reais |
+| 065 | [Moving average ribbon](#indicador-065) | `MA_RIBBON@2` | Médias | Cálculo sobre dados reais |
 | 066 | [Multi-time period charts](#indicador-066) | Sem ID na API — visualização web | Visualização | Visualização retrospectiva sobre dados reais |
-| 067 | [Média móvel convergente e divergente](#indicador-067) | `MACD@2` | Momentum | Cálculo sobre dados reais |
+| 067 | [Média móvel convergente e divergente](#indicador-067) | `MACD@3` | Momentum | Cálculo sobre dados reais |
 | 068 | [Média móvel ponderada por volume](#indicador-068) | `VWMA@1` | Médias | Cálculo sobre dados reais |
 | 069 | [Média Móvel Tripla (TRIX)](#indicador-069) | `TRIX@1` | Momentum | Cálculo sobre dados reais |
 | 070 | [Negative volume index](#indicador-070) | `NVI@1` | Volume | Cálculo sobre dados reais |
@@ -209,9 +207,9 @@ Os rótulos combinados preservam a nomenclatura do índice. A ordem dos termos d
 | 075 | [Percentage volume oscillator](#indicador-075) | `PVO@1` | Volume | Cálculo sobre dados reais |
 | 076 | [Performance](#indicador-076) | `PERFORMANCE@1` | Desempenho | Cálculo sobre dados reais |
 | 077 | [Pivot points high low](#indicador-077) | `PIVOTS@1` | Estrutura | Adaptação explícita sobre dados reais |
-| 078 | [Pivot points standard](#indicador-078) | `PIVOTS_STANDARD@1`, `PIVOTS_STANDARD@2` | Estrutura | Cálculo sobre dados reais |
+| 078 | [Pivot points standard](#indicador-078) | `PIVOTS_STANDARD@2` | Estrutura | Cálculo sobre dados reais |
 | 079 | [Positive volume index](#indicador-079) | `PVI@1` | Volume | Cálculo sobre dados reais |
-| 080 | [Preço médio ponderado por volume](#indicador-080) | `ANCHORED_VWAP@1`, `ANCHORED_VWAP@2` | Médias | Cálculo sobre dados reais |
+| 080 | [Preço médio ponderado por volume](#indicador-080) | `ANCHORED_VWAP@3` | Médias | Cálculo sobre dados reais |
 | 081 | [Price momentum oscillator](#indicador-081) | `PMO@1` | Momentum | Cálculo sobre dados reais |
 | 082 | [Price oscillator](#indicador-082) | `PPO@1` | Momentum | Cálculo sobre dados reais |
 | 083 | [Price target](#indicador-083) | `ANALYST_PRICE_TARGET@1` | Projeções de analistas | Consenso de analistas não disponível neste estudo |
@@ -239,8 +237,8 @@ Os rótulos combinados preservam a nomenclatura do índice. A ordem dos termos d
 | 105 | [Smoothed moving average](#indicador-105) | `SMMA@1` | Médias | Cálculo sobre dados reais |
 | 106 | [Stochastic momentum index](#indicador-106) | `STOCHASTIC_MOMENTUM@1` | Momentum | Cálculo sobre dados reais |
 | 107 | [Supertrend](#indicador-107) | `SUPERTREND@1` | Saídas e tendência | Cálculo sobre dados reais |
-| 108 | [Technical ratings](#indicador-108) | Exemplo histórico: `TECHNICAL_RATINGS_MA@1`; variantes adicionais: `TECHNICAL_RATINGS@2` e `TECHNICAL_RATINGS_MTF@1` (ver ficha) | Indicador composto | Technical Ratings · opção Médias (15 componentes) |
-| 109 | [Time-weighted average price](#indicador-109) | `DAILY_TWAP@1`, `TWAP@2` | Médias | Cálculo sobre dados reais |
+| 108 | [Technical ratings](#indicador-108) | `TECHNICAL_RATINGS@3`, `TECHNICAL_RATINGS_MTF@1` (ver ficha; exemplo histórico via alias) | Indicador composto | Technical Ratings · opção Médias (15 componentes) |
+| 109 | [Time-weighted average price](#indicador-109) | `TWAP@2` | Médias | Cálculo sobre dados reais |
 | 110 | [Trading sessions](#indicador-110) | `UTC_SESSIONS@1` | Calendário e visualização | Recorte horário ilustrativo sobre preços reais |
 | 111 | [Trend strength index](#indicador-111) | `TREND_STRENGTH@1` | Tendência | Cálculo sobre dados reais |
 | 112 | [Triple exponential moving average](#indicador-112) | `TEMA@1` | Médias | Cálculo sobre dados reais |
@@ -253,12 +251,12 @@ Os rótulos combinados preservam a nomenclatura do índice. A ordem dos termos d
 | 119 | [Volume](#indicador-119) | `VOLUME@1` | Volume | Cálculo sobre dados reais |
 | 120 | [Volume delta](#indicador-120) | `VOLUME_DELTA_INTRABAR@1` | Fluxo | Cálculo sobre dados reais |
 | 121 | [Vortex indicator](#indicador-121) | `VORTEX@1` | Tendência | Cálculo sobre dados reais |
-| 122 | [VWAP auto-anchored](#indicador-122) | `VWAP_PERIODIC@1`, `ANCHORED_VWAP@2` | Médias | Cálculo sobre dados reais |
+| 122 | [VWAP auto-anchored](#indicador-122) | `ANCHORED_VWAP@3` | Médias | Cálculo sobre dados reais |
 | 123 | [Weighted moving average](#indicador-123) | `WMA@1` | Médias | Cálculo sobre dados reais |
 | 124 | [Williams alligator](#indicador-124) | `WILLIAMS_ALLIGATOR@1` | Tendência | Cálculo sobre dados reais |
 | 125 | [Williams fractal](#indicador-125) | `WILLIAMS_FRACTAL@1` | Estrutura | Adaptação explícita sobre dados reais |
 | 126 | [Zigzag](#indicador-126) | `ZIGZAG_CONFIRMED@1` | Estrutura | Visualização retrospectiva sobre dados reais |
-| 127 | [Índice de movimento direcional](#indicador-127) | `DMI@1` — saídas `plus_di`, `minus_di` e `adx` | Tendência | Cálculo sobre dados reais |
+| 127 | [Índice de movimento direcional](#indicador-127) | `DMI@1` | Tendência | Cálculo sobre dados reais |
 
 <a id="indicador-001"></a>
 ## 001 — 24-hour volume
@@ -309,6 +307,7 @@ Não são operações executadas ou uma demonstração de lucro. Condições, cr
 - [Candles reais da janela comum — JSON Binance 12 campos](data/BTCUSDT-1h-janela-recente-klines.json)
 - [Gráfico original extraído do PDF, com dados simulados](images/originais_pdf/indicador_001.png)
 - [Documentação oficial](https://www.tradingview.com/support/solutions/43000668584-24-hour-volume/)
+- [Vídeo no YouTube — 24-hour volume](https://www.youtube.com/watch?v=aetFVJadyE8)
 
 A ficha corresponde à **página 5 do PDF original**. O gráfico original é preservado para conferência da conversão; não deve ser confundido com a nova figura histórica.
 
@@ -360,6 +359,7 @@ Não são operações executadas ou uma demonstração de lucro. Condições, cr
 - [Candles reais da janela comum — JSON Binance 12 campos](data/BTCUSDT-1h-janela-recente-klines.json)
 - [Gráfico original extraído do PDF, com dados simulados](images/originais_pdf/indicador_002.png)
 - [Documentação oficial](https://www.tradingview.com/support/solutions/43000501770-accumulation-distribution-adl/)
+- [Vídeo no YouTube — Accumulation/distribution](https://www.youtube.com/watch?v=xLqbUsgkDtQ)
 
 A ficha corresponde à **página 6 do PDF original**. O gráfico original é preservado para conferência da conversão; não deve ser confundido com a nova figura histórica.
 
@@ -419,6 +419,7 @@ Não são operações executadas ou uma demonstração de lucro. Condições, cr
 - [Candles reais da janela comum — JSON Binance 12 campos](data/BTCUSDT-1h-janela-recente-klines.json)
 - [Gráfico original extraído do PDF, com dados simulados](images/originais_pdf/indicador_003.png)
 - [Documentação oficial](https://www.tradingview.com/support/solutions/43000589092-advance-decline-line/)
+- [Vídeo no YouTube — Advance-decline line](https://www.youtube.com/watch?v=3QNRrRFlCZw)
 
 A ficha corresponde à **página 7 do PDF original**. O gráfico original é preservado para conferência da conversão; não deve ser confundido com a nova figura histórica.
 
@@ -1556,6 +1557,7 @@ Não são operações executadas ou uma demonstração de lucro. Condições, cr
 - [Candles reais da janela comum — JSON Binance 12 campos](data/BTCUSDT-1h-janela-recente-klines.json)
 - [Gráfico original extraído do PDF, com dados simulados](images/originais_pdf/indicador_024.png)
 - [Documentação oficial](https://www.tradingview.com/support/solutions/43000501974-chaikin-money-flow-cmf/)
+- [Vídeo no YouTube — Chaikin money flow](https://www.youtube.com/watch?v=E_kgb_5Shfc)
 
 A ficha corresponde à **página 28 do PDF original**. O gráfico original é preservado para conferência da conversão; não deve ser confundido com a nova figura histórica.
 
@@ -1979,7 +1981,9 @@ A ficha corresponde à **página 36 do PDF original**. O gráfico original é pr
 <a id="indicador-033"></a>
 ## 033 — Correlation coefficient
 
-**Código cadastrado no CandleLab:** `RETURN_CORRELATION@1`, `CORRELATION@2`.
+**Código para novas análises no CandleLab:** `CORRELATION@2` (modo `returns` para reproduzir este exemplo).
+
+**Compatibilidade:** `RETURN_CORRELATION@1` é um alias de `CORRELATION@2` com `mode="returns"`, fora do catálogo. O mesmo cálculo canônico oferece `mode="prices"`. Dados sincronizados, período e lag continuam necessários; o nome antigo não exige adicionar outro indicador.
 
 **Família:** Relação entre séries · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -2202,7 +2206,9 @@ A ficha corresponde à **página 40 do PDF original**. O gráfico original é pr
 <a id="indicador-037"></a>
 ## 037 — Donchian channels
 
-**Código cadastrado no CandleLab:** `DONCHIAN@2`.
+**Código para novas análises no CandleLab:** `DONCHIAN@3`.
+
+**Compatibilidade:** `DONCHIAN@2` é alias com `window="including_current"`, configuração deste exemplo. `DONCHIAN@1` é alias com `window="previous_candles"`. Ambos apontam para `DONCHIAN@3`, preservando os períodos e as saídas originais.
 
 **Família:** Estrutura e tendência · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -2514,7 +2520,9 @@ A ficha corresponde à **página 46 do PDF original**. O gráfico original é pr
 <a id="indicador-043"></a>
 ## 043 — Exponential moving average
 
-**Código cadastrado no CandleLab:** `EMA@2`.
+**Código para novas análises no CandleLab:** `EMA@3`.
+
+**Compatibilidade:** `EMA@2` é alias de `EMA@3` com `initialization="first_close"`, como neste exemplo. `EMA@1` fixa `initialization="sma_seed"`. As diferenças de semente e do contexto Decimal de construção permanecem preservadas.
 
 **Família:** Médias · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -3024,6 +3032,7 @@ Não são operações executadas ou uma demonstração de lucro. Condições, cr
 - [Candles reais da janela comum — JSON Binance 12 campos](data/BTCUSDT-1h-janela-recente-klines.json)
 - [Gráfico original extraído do PDF, com dados simulados](images/originais_pdf/indicador_052.png)
 - [Documentação oficial](https://www.tradingview.com/support/solutions/43000502266-keltner-channels-kc/)
+- [Vídeo no YouTube — Keltner channels](https://www.youtube.com/watch?v=EFl2yXj4BNU)
 
 A ficha corresponde à **página 56 do PDF original**. O gráfico original é preservado para conferência da conversão; não deve ser confundido com a nova figura histórica.
 
@@ -3674,7 +3683,9 @@ A ficha corresponde à **página 68 do PDF original**. O gráfico original é pr
 <a id="indicador-065"></a>
 ## 065 — Moving average ribbon
 
-**Código cadastrado no CandleLab:** `MA_RIBBON@1`, `MA_RIBBON@2`.
+**Código para novas análises no CandleLab:** `MA_RIBBON@2`.
+
+**Compatibilidade:** `MA_RIBBON@1` é alias de `MA_RIBBON@2`, com `average_type="sma"` e a política histórica de somar a janela completa. O alias/proveniência preserva essa acumulação; escolher apenas o modo público `sma` não garante os mesmos arredondamentos em toda situação. O catálogo lista somente `MA_RIBBON@2`.
 
 **Família:** Médias · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -3785,7 +3796,9 @@ A ficha corresponde à **página 70 do PDF original**. O gráfico original é pr
 <a id="indicador-067"></a>
 ## 067 — Média móvel convergente e divergente
 
-**Código cadastrado no CandleLab:** `MACD@2`.
+**Código para novas análises no CandleLab:** `MACD@3`.
+
+**Compatibilidade:** `MACD@2` é alias de `MACD@3` com `initialization="first_close"`, como neste exemplo. `MACD@1` fixa `sma_seed`, períodos 12/26/9 e saídas `macd`/`signal`. O canônico também disponibiliza `histogram`; sementes e aquecimento históricos permanecem preservados.
 
 **Família:** Momentum · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -4372,7 +4385,9 @@ A ficha corresponde à **página 81 do PDF original**. O gráfico original é pr
 <a id="indicador-078"></a>
 ## 078 — Pivot points standard
 
-**Código cadastrado no CandleLab:** `PIVOTS_STANDARD@1`, `PIVOTS_STANDARD@2`.
+**Código para novas análises no CandleLab:** `PIVOTS_STANDARD@2`.
+
+**Compatibilidade:** `PIVOTS_STANDARD@1` é alias de `PIVOTS_STANDARD@2`, com `method="traditional"`, `period="day"` e projeção das saídas `pivot`, `r1` e `s1`. O catálogo contém somente o canônico, que oferece os demais métodos e calendários.
 
 **Família:** Estrutura · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -4482,7 +4497,9 @@ A ficha corresponde à **página 83 do PDF original**. O gráfico original é pr
 <a id="indicador-080"></a>
 ## 080 — Preço médio ponderado por volume
 
-**Código cadastrado no CandleLab:** `ANCHORED_VWAP@1`, `ANCHORED_VWAP@2`.
+**Código para novas análises no CandleLab:** `ANCHORED_VWAP@3`.
+
+**Compatibilidade:** `ANCHORED_VWAP@1`, `ANCHORED_VWAP@2` e `VWAP@1` são aliases de `ANCHORED_VWAP@3`. O alias @1 desta ficha fixa `anchor="dataset"`, `source="hlc3"`, `anchor_time_ms=0` e somente `value`; também preserva sua validação temporal histórica. O alias `VWAP@1` usa a âncora diária. Consulte a tabela de compatibilidade antes de substituir uma seleção salva.
 
 **Família:** Médias · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -5592,6 +5609,7 @@ Não são operações executadas ou uma demonstração de lucro. Condições, cr
 - [Candles reais da janela comum — JSON Binance 12 campos](data/BTCUSDT-1h-janela-recente-klines.json)
 - [Gráfico original extraído do PDF, com dados simulados](images/originais_pdf/indicador_100.png)
 - [Documentação oficial](https://www.tradingview.com/support/solutions/43000502597-parabolic-sar-sar/)
+- [Vídeo no YouTube — SAR Parabólico](https://www.youtube.com/watch?v=4cRWlrdarjU)
 
 A ficha corresponde à **página 104 do PDF original**. O gráfico original é preservado para conferência da conversão; não deve ser confundido com a nova figura histórica.
 
@@ -5965,7 +5983,9 @@ A ficha corresponde à **página 111 do PDF original**. O gráfico original é p
 <a id="indicador-108"></a>
 ## 108 — Technical ratings
 
-**Códigos relacionados no catálogo do CandleLab:** `TECHNICAL_RATINGS_MA@1`, `TECHNICAL_RATINGS@2`, `TECHNICAL_RATINGS_MTF@1`.
+**Código para novas análises no CandleLab:** `TECHNICAL_RATINGS@3`. O estudo por múltiplos timeframes permanece separado em `TECHNICAL_RATINGS_MTF@1`.
+
+**Compatibilidade:** `TECHNICAL_RATINGS_MA@1` é alias de `TECHNICAL_RATINGS@3`, com `group="mas"`, `ma_rules="unshifted_cloud"`, cálculo somente das médias e projeção das saídas históricas. `TECHNICAL_RATINGS@2` também é alias, com `ma_rules="confirmed_cloud"`. Os nomes antigos permanecem aceitos para seleções salvas e não são registros adicionais do catálogo.
 
 **Família:** Indicador composto · **Natureza do exemplo novo:** Technical Ratings · opção Médias (15 componentes).
 
@@ -5981,15 +6001,15 @@ Combina classificações de 26 componentes, entre médias e osciladores, em pont
 
 ### Variantes disponíveis no CandleLab
 
-Os três códigos abaixo são variantes relacionadas à ficha 108, não três indicadores que precisam ser adicionados juntos.
+O catálogo possui dois estudos relacionados à ficha 108. A edição histórica de médias é acessível por um alias, não por um terceiro registro de cálculo.
 
-| Código | Finalidade | Utilização nas estratégias |
+| Seleção | Finalidade | Utilização nas estratégias |
 |---|---|---|
-| `TECHNICAL_RATINGS_MA@1` | Versão histórica local: rating dos 15 componentes de médias; sem parâmetros configuráveis. | Usado por `TV_TECHNICAL_RATINGS@1`. É o código correspondente ao exemplo histórico desta ficha. |
-| `TECHNICAL_RATINGS@2` | Versão com 15 componentes de médias e 11 osciladores; `group` pode ser `all`, `mas` ou `oscillators`. | Usado por `TV_TECHNICAL_RATINGS@2`, com o grupo registrado no processamento. Não é usado pela estratégia `@1`. |
-| `TECHNICAL_RATINGS_MTF@1` | Tabela de ratings por intervalos UTC confirmados; seleção por `timeframes_json`, padrão `["1h","4h","1d"]`. | Não é usado por `TV_TECHNICAL_RATINGS@1` nem por `TV_TECHNICAL_RATINGS@2`. É uma análise adicional de múltiplos intervalos. |
+| `TECHNICAL_RATINGS@3` com `group="mas"`, `ma_rules="unshifted_cloud"` | Configuração do grupo histórico de 15 médias; o alias `TECHNICAL_RATINGS_MA@1` preserva cálculo e saídas MAs-only. | `TV_TECHNICAL_RATINGS@1` mantém o alias histórico. |
+| `TECHNICAL_RATINGS@3` com `ma_rules="confirmed_cloud"` | 15 médias e 11 osciladores; `group` seleciona `all`, `mas` ou `oscillators`. O antigo `TECHNICAL_RATINGS@2` é alias desse modo. | `TV_TECHNICAL_RATINGS@2` usa o canônico, com o grupo registrado na execução. |
+| `TECHNICAL_RATINGS_MTF@1` | Estudo separado por intervalos UTC confirmados; seleção por `timeframes_json`. | Não participa de nenhuma das duas estratégias acima. |
 
-**Código usado no exemplo histórico:** `TECHNICAL_RATINGS_MA@1`. As figuras e os anexos numéricos desta ficha mostram somente o grupo local de 15 componentes de médias. Listar `TECHNICAL_RATINGS@2` e `TECHNICAL_RATINGS_MTF@1` como variantes disponíveis não significa que tenham sido calculados nesses anexos. A versão `TECHNICAL_RATINGS@2` tem regras de componentes e inicialização próprias; selecionar `group: mas` não garante igualdade com a versão histórica `TECHNICAL_RATINGS_MA@1`.
+**Contrato do exemplo histórico:** alias `TECHNICAL_RATINGS_MA@1`. As figuras e os anexos mostram apenas os 15 votos de médias. Os modos completo e MTF não foram acrescentados aos anexos. A escolha isolada de `group="mas"`, sem observar `ma_rules` e a política do contrato histórico, não garante equivalência numérica.
 
 **Para comparar indicadores com uma execução da estratégia:** use apenas a saída `rating` da variante correspondente e acrescente `ATR@2` com `period` igual ao `atr_period` registrado na execução (14 nos processamentos comparados). O ATR pertence à gestão de risco, não aos votos do rating. Limiares de compra/venda, ATR congelado na entrada e stops dependem da estratégia; a análise independente não os reproduz somente pela seleção dos indicadores.
 
@@ -6038,7 +6058,9 @@ A ficha corresponde à **página 112 do PDF original**. O gráfico original é p
 <a id="indicador-109"></a>
 ## 109 — Time-weighted average price
 
-**Código cadastrado no CandleLab:** `DAILY_TWAP@1`, `TWAP@2`.
+**Código para novas análises no CandleLab:** `TWAP@2`.
+
+**Compatibilidade:** `DAILY_TWAP@1` é alias de `TWAP@2`, com `anchor="day"`, `source="ohlc4"`, `anchor_time_ms=0`, somente `value` e pesos unitários por candle. O contrato público canônico pondera pela duração; a configuração nominal day/ohlc4 não substitui a política histórica de acumulação. O alias/proveniência preserva a reprodução anterior.
 
 **Família:** Médias · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -6723,7 +6745,9 @@ A ficha corresponde à **página 125 do PDF original**. O gráfico original é p
 <a id="indicador-122"></a>
 ## 122 — VWAP auto-anchored
 
-**Código cadastrado no CandleLab:** `VWAP_PERIODIC@1`, `ANCHORED_VWAP@2`.
+**Código para novas análises no CandleLab:** `ANCHORED_VWAP@3`.
+
+**Compatibilidade:** `VWAP_PERIODIC@1` é alias de `ANCHORED_VWAP@3`; `days` é convertido para `period_days` e a âncora é `dataset_period`. No exemplo, `period_days=3`, `source="hlc3"`, `anchor_time_ms=0` e saída `value`. O reinício continua relativo ao primeiro candle do dataset, sem alinhamento automático ao calendário.
 
 **Família:** Médias · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
@@ -6929,6 +6953,7 @@ Não são operações executadas ou uma demonstração de lucro. Condições, cr
 - [Candles reais da janela comum — JSON Binance 12 campos](data/BTCUSDT-1h-janela-recente-klines.json)
 - [Gráfico original extraído do PDF, com dados simulados](images/originais_pdf/indicador_125.png)
 - [Documentação oficial](https://www.tradingview.com/support/solutions/43000591663-williams-fractal-indicator/)
+- [Vídeo no YouTube — Williams fractal](https://www.youtube.com/watch?v=loIqJEZpVR4)
 
 A ficha corresponde à **página 129 do PDF original**. O gráfico original é preservado para conferência da conversão; não deve ser confundido com a nova figura histórica.
 

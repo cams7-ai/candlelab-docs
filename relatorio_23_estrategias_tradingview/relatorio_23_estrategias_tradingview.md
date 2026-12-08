@@ -59,7 +59,9 @@ A conferência cruzou o [mapa de cobertura 0.4.0](../docs/cobertura_v0.4.0.json)
 
 A ficha **21 — Technical Ratings** possui duas versões cadastradas: `TV_TECHNICAL_RATINGS@1` usa as 15 médias da edição local; `TV_TECHNICAL_RATINGS@2` reúne 15 médias e 11 osciladores, com seleção de grupo. As versões têm contratos próprios; seus resultados não devem ser tratados como intercambiáveis.
 
-Os códigos de estratégia identificam executores de negociação. Os [códigos dos indicadores](../relatorio_127_indicadores_tradingview/relatorio_127_indicadores_tradingview.md#indice), como `MACD@2`, identificam cálculos utilizados por esses executores. Ao reproduzir um exemplo, confira também os parâmetros, aquecimento, custos e regras de execução: selecionar o código por si só não garante os mesmos resultados. Consulte a [entrega consolidada](../docs/entrega_consolidada_v0.4.0.md) e o [fechamento 0.4.0](../docs/fechamento_pendencias_v0.4.0.md) para os contratos e limites implementados.
+Os códigos de estratégia identificam executores de negociação. Os [códigos dos indicadores](../relatorio_127_indicadores_tradingview/relatorio_127_indicadores_tradingview.md#indice), como `MACD@3`, identificam cálculos utilizados por esses executores. Ao reproduzir um exemplo, confira também os parâmetros, aquecimento, custos e regras de execução: selecionar o código por si só não garante os mesmos resultados. Consulte a [entrega consolidada](../docs/entrega_consolidada_v0.4.0.md) e o [fechamento 0.4.0](../docs/fechamento_pendencias_v0.4.0.md) para os contratos e limites implementados.
+
+**Atualização dos indicadores em 08/12/2026:** os IDs das estratégias permanecem os mesmos. Seus componentes reutilizam os registros canônicos ou aliases necessários à reprodução histórica. A API contém 126 registros canônicos e 16 aliases fora do catálogo; consulte a [tabela de compatibilidade](../docs/refatoracao_v0.4.0.md#indicadores-unificados-e-compatibilidade). Os exemplos numéricos, operações e regras desta edição não foram recalculados.
 
 <a id="indice"></a>
 ## Índice dos exemplos
@@ -1216,8 +1218,8 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 
 | Versão da estratégia | Indicador de rating | Indicador auxiliar |
 |---|---|---|
-| `TV_TECHNICAL_RATINGS@1` | `TECHNICAL_RATINGS_MA@1`, sem parâmetros, saída `rating`. | `ATR@2`, com `period` igual ao `atr_period` da execução. |
-| `TV_TECHNICAL_RATINGS@2` | `TECHNICAL_RATINGS@2`, com `group` igual ao registrado na execução (`all` nas execuções comparadas), saída `rating`. | `ATR@2`, com `period` igual ao `atr_period` da execução. |
+| `TV_TECHNICAL_RATINGS@1` | Alias `TECHNICAL_RATINGS_MA@1` → `TECHNICAL_RATINGS@3`, com `group="mas"`, `ma_rules="unshifted_cloud"` e política MAs-only; saída `rating`. | `ATR@2`, com `period` igual ao `atr_period` da execução. |
+| `TV_TECHNICAL_RATINGS@2` | `TECHNICAL_RATINGS@3`, com `ma_rules="confirmed_cloud"`, `group` igual ao registrado na execução (`all` nas execuções comparadas) e saída `rating`. | `ATR@2`, com `period` igual ao `atr_period` da execução. |
 
 `TECHNICAL_RATINGS_MTF@1` não participa de nenhuma das duas versões; é uma tabela de análise por múltiplos intervalos. A [ficha 108 do relatório de indicadores](../relatorio_127_indicadores_tradingview/relatorio_127_indicadores_tradingview.md#indicador-108) lista variantes do catálogo, não dependências simultâneas. Os parâmetros, gráficos e resultados históricos abaixo correspondem à edição local de 15 componentes de médias. ATR da entrada e linhas de stop dependem da gestão da posição e não são saídas do indicador de rating.
 

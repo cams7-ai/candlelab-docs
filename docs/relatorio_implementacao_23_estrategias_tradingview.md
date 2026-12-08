@@ -1,5 +1,7 @@
 # Cobertura das 23 estratégias do TradingView no CandleLab
 
+**Atualização dos contratos de indicadores — 08/12/2026:** o catálogo atual contém 126 registros canônicos e 16 aliases de compatibilidade, fora do registro. Os núcleos matemáticos foram compartilhados, preservando os contratos das estratégias e os resultados anteriores. A [tabela de aliases e políticas](refatoracao_v0.4.0.md#indicadores-unificados-e-compatibilidade) descreve os destinos atuais. As relações entre fichas, fórmulas e evidências históricas abaixo continuam válidas no escopo e data em que foram registradas.
+
 **Data da análise:** 24 de novembro de 2026.
 
 **Referência analisada:** [Relatório das 23 estratégias do TradingView — BTC/USDT com candles reais](../relatorio_23_estrategias_tradingview/relatorio_23_estrategias_tradingview.md), complementado pela [metodologia](../relatorio_23_estrategias_tradingview/metodologia_calculos.md) e pelo [script de cálculo do pacote](../relatorio_23_estrategias_tradingview/scripts/gerar_relatorio.py).
@@ -45,7 +47,7 @@ O pacote documental contém código que calcula as 23 estratégias em `scripts/g
 | Registro e regras de RSI e cruzamento de médias | [API: strategies.py](../../candlelab-api/candlelab/domain/strategies.py), `CrossParameters` (linhas 15–23), `CrossStrategy` (81–109), `RSIStrategy` (112–128), `REGISTRY` e `catalog` |
 | Estratégias e componentes publicados pelo tutorial anterior | [API: tutorial.py](../../candlelab-api/candlelab/domain/tutorial.py), `DEFINITIONS`, `COMPONENT_FIELDS`, `_close` e `register` |
 | Bollinger, MACD, Momentum, Breakout, ADX e ATR compartilhados | [API: components.py](../../candlelab-api/candlelab/domain/components.py), `bollinger_recovery`, `macd_signal`, `momentum`, `breakout`, `adx_confirmation` e `atr_exit` |
-| Inicialização e cálculo dos indicadores | [API: indicators.py](../../candlelab-api/candlelab/domain/indicators.py), `MovingAverage`, `RSI`, `Bands`, `MACD` e `Volatility` |
+| Inicialização e cálculo dos indicadores | [API: exportações atuais das primitivas](../../candlelab-api/candlelab/domain/indicators/__init__.py) (antigo `indicators.py`), `MovingAverage`, `RSI`, `Bands`, `MACD` e `Volatility` |
 | Ordens, alocação, taxas, posição e encerramento | [API: engine.py](../../candlelab-api/candlelab/domain/engine.py), `simulate` |
 | Combinações livres e papéis de componentes | [API: combinations.py](../../candlelab-api/candlelab/domain/combinations.py), `CombinationDefinition` e `CombinedStrategy` |
 | Publicação de catálogo e criação do processamento | [API: api.py](../../candlelab-api/candlelab/api.py), endpoint `/api/v1/strategies`; [service.py](../../candlelab-api/candlelab/application/service.py), `Service.run`; [worker.py](../../candlelab-api/candlelab/worker.py) |

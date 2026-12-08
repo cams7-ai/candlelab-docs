@@ -1,5 +1,7 @@
 # Exemplos numéricos das 127 fichas
 
+**Compatibilidade com a aplicação, atualizada em 08/12/2026:** os anexos desta edição histórica não foram recalculados. A API possui 126 registros canônicos e 16 aliases fora do catálogo. Consulte a [unificação dos indicadores](../docs/refatoracao_v0.4.0.md#indicadores-unificados-e-compatibilidade) para IDs atuais, políticas de reprodução e núcleos compartilhados.
+
 [Voltar à metodologia](metodologia_calculos.md)
 
 ## Cálculos dos exemplos das 127 fichas do relatório

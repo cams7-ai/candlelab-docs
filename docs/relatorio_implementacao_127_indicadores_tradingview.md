@@ -4,7 +4,7 @@ Registro histórico da versão 0.3.0. As classificações e contagens abaixo ref
 
 **Data da análise:** 24 de novembro de 2026.
 
-**Consulta dos códigos atuais (02/12/2026):** o [índice dos 127 indicadores](../relatorio_127_indicadores_tradingview/relatorio_127_indicadores_tradingview.md#indice) e cada ficha agora informam os IDs versionados cadastrados na aplicação 0.4.0, conferidos no catálogo local da API (137 registros). As fichas 021, 066 e 117 são visualizações web sem ID de cálculo. Consulte também o [mapa de cobertura](cobertura_v0.4.0.json). A matriz e as contagens deste documento continuam sendo o registro histórico da 0.3.0.
+**Consulta dos códigos atuais (08/12/2026):** o [índice dos 127 indicadores](../relatorio_127_indicadores_tradingview/relatorio_127_indicadores_tradingview.md#indice) e cada ficha agora informam os IDs versionados cadastrados na aplicação 0.4.0, conferidos no catálogo local da API (126 registros canônicos e 16 aliases fora do registro). A [tabela de compatibilidade](refatoracao_v0.4.0.md#indicadores-unificados-e-compatibilidade) distingue os IDs antigos e seus destinos. As fichas 021, 066 e 117 são visualizações web sem ID de cálculo. Consulte também o [mapa de cobertura](cobertura_v0.4.0.json). A matriz e as contagens deste documento continuam sendo o registro histórico da 0.3.0.
 
 **Referência:** [Relatório dos 127 indicadores do TradingView — edição Markdown com exemplos históricos](../relatorio_127_indicadores_tradingview/relatorio_127_indicadores_tradingview.md), sua [metodologia](../relatorio_127_indicadores_tradingview/metodologia_calculos.md), parâmetros e anexos numéricos completos. Foi considerada a revisão que inclui amplitude de cinco pares, efemérides lunares e Open Interest real de futuros.
 
@@ -43,7 +43,7 @@ Os scripts do pacote documental calculam os indicadores offline, mas **não são
 
 | Responsabilidade | Evidência |
 |---|---|
-| SMA, EMA, RSI, Bollinger, MACD, ATR/ADX e suavização Wilder | [API: indicators.py](../../candlelab-api/candlelab/domain/indicators.py), classes `MovingAverage`, `RSI`, `Bands`, `MACD`, `Volatility` e `Wilder` |
+| SMA, EMA, RSI, Bollinger, MACD, ATR/ADX e suavização Wilder | [API: exportações atuais das primitivas](../../candlelab-api/candlelab/domain/indicators/__init__.py) (antigo `indicators.py`), classes `MovingAverage`, `RSI`, `Bands`, `MACD`, `Volatility` e `Wilder` |
 | Cruzamento de duas médias e reversão RSI | [API: strategies.py](../../candlelab-api/candlelab/domain/strategies.py), `CrossStrategy`, `RSIStrategy` e registro |
 | ROC, extremos da janela anterior, VWAP diário e média anterior de volume | [API: tutorial.py](../../candlelab-api/candlelab/domain/tutorial.py), `TutorialStrategy._close`, especialmente linhas 397–428 |
 | Valores publicados por componente e trailing ATR | [API: components.py](../../candlelab-api/candlelab/domain/components.py), funções de regras e `atr_exit` |

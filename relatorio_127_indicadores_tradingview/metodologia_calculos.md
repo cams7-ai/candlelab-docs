@@ -1,5 +1,7 @@
 # Metodologia, dados e cálculos separados — Markdown + LaTeX
 
+**Compatibilidade com a aplicação, atualizada em 08/12/2026:** os anexos desta edição histórica não foram recalculados. A API possui 126 registros canônicos e 16 aliases fora do catálogo. Consulte a [unificação dos indicadores](../docs/refatoracao_v0.4.0.md#indicadores-unificados-e-compatibilidade) para IDs atuais, políticas de reprodução e núcleos compartilhados.
+
 As fórmulas usam LaTeX: `$...$` em linha e blocos cercados por três crases com o identificador `math`. No GitHub, abra a aba **Preview** do arquivo para visualizar as fórmulas. Outros leitores Markdown precisam oferecer suporte a matemática. Esta revisão amplia a documentação matemática da edição histórica; não regenera gráficos nem altera as séries numéricas.
 
 ## Escopo da conversão
@@ -1013,7 +1015,7 @@ O novo estado é comprado se $C_t\geq q_t$. Se não mudar, $S_t=q_t$; se mudar, 
 
 ### Technical Ratings, opção MAs — 108
 
-**Escopo do exemplo histórico:** as fórmulas e os anexos desta seção correspondem a `TECHNICAL_RATINGS_MA@1`, usado pela estratégia `TV_TECHNICAL_RATINGS@1`. O catálogo também oferece `TECHNICAL_RATINGS@2` (15 médias e 11 osciladores, com seleção de grupo), usado por `TV_TECHNICAL_RATINGS@2`, e `TECHNICAL_RATINGS_MTF@1` (tabela por intervalos confirmados), que não é utilizado por essas duas estratégias. São variantes disponíveis, não dependências simultâneas. A versão `@2` possui regras e inicialização próprias; seu grupo `mas` não deve ser tratado como réplica numérica automática da versão histórica. Consulte a [ficha 108](relatorio_127_indicadores_tradingview.md#indicador-108) para escolher o código e as saídas de cada apresentação. Nenhum anexo foi recalculado nesta atualização documental.
+**Escopo do exemplo histórico:** as fórmulas e os anexos correspondem a `TECHNICAL_RATINGS_MA@1`, agora alias de `TECHNICAL_RATINGS@3` com `group="mas"`, `ma_rules="unshifted_cloud"`, política MAs-only e saídas originais. `TV_TECHNICAL_RATINGS@1` mantém esse alias. A estratégia `TV_TECHNICAL_RATINGS@2` usa `TECHNICAL_RATINGS@3` com `ma_rules="confirmed_cloud"` e o grupo da execução; o antigo `TECHNICAL_RATINGS@2` é alias desse modo. `TECHNICAL_RATINGS_MTF@1` continua como estudo separado. Consulte a [ficha 108](relatorio_127_indicadores_tradingview.md#indicador-108). Escolher apenas `group="mas"` não substitui a escolha das regras de médias e da política histórica. Nenhum anexo foi recalculado.
 
 Para cada média $m_{k,t}$, o voto é $v_{k,t}=\mathrm{sgn}(C_t-m_{k,t})$. São $14$ médias: SMA/EMA nos períodos $10$, $20$, $30$, $50$, $100$ e $200$, HMA9 e VWMA20. O voto Ichimoku usa linhas calculadas sem deslocamento:
 

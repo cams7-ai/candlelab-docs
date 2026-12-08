@@ -1,5 +1,7 @@
 # Metodologia e cálculos detalhados — Markdown + LaTeX
 
+**Compatibilidade com a aplicação, atualizada em 08/12/2026:** os anexos desta edição histórica não foram recalculados. A API possui 126 registros canônicos e 16 aliases fora do catálogo. Consulte a [unificação dos indicadores](../docs/refatoracao_v0.4.0.md#indicadores-unificados-e-compatibilidade) para IDs atuais, políticas de reprodução e núcleos compartilhados.
+
 Este anexo explica os arquivos numéricos. Os gráficos são exemplos escolhidos retrospectivamente; as operações não foram filtradas antes da contabilização.
 
 As expressões matemáticas usam LaTeX: `$...$` para fórmulas em linha e blocos cercados por três crases com o identificador `math` para equações destacadas. No GitHub, abra a aba **Preview** do arquivo para visualizar as fórmulas. Outros leitores Markdown precisam oferecer suporte a matemática. As fórmulas abaixo descrevem a implementação local em [gerar_relatorio.py](scripts/gerar_relatorio.py); não implicam igualdade numérica com os indicadores nativos do TradingView. Esta revisão documental não recalcula os resultados dos anexos.

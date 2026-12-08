@@ -1,6 +1,6 @@
 # Entrega consolidada — CandleLab 0.4.0
 
-Atualização: **26/11/2026**. Escopo: código local de `candlelab-api` e `candlelab-web`, comparado às **127 fichas de indicadores e 23 fichas de estratégias** dos relatórios. Esta entrega substitui as listas de pendências técnicas das etapas anteriores, que ficam como histórico. Não inclui commit ou deploy.
+Atualização do catálogo e reuso: **08/12/2026**. Entrega inicial: **26/11/2026**. Escopo: código local de `candlelab-api` e `candlelab-web`, comparado às **127 fichas de indicadores e 23 fichas de estratégias** dos relatórios. Esta entrega substitui as listas de pendências técnicas das etapas anteriores, que ficam como histórico. Não inclui commit ou deploy.
 
 ## Fechamento complementar
 
@@ -11,8 +11,14 @@ Veja o [fechamento das pendências](fechamento_pendencias_v0.4.0.md): mock ident
 - **127/127 fichas têm suporte em código**, incluindo cálculos, adaptações, apresentações e contratos de importação. Nenhuma ficha ficou sem caminho técnico específico.
 - **126 fichas podem ser exercitadas com os dados/referências disponíveis e suas convenções locais**. A ficha **083 — Price target** tem importação, validação e apresentação, mas **continua sem consenso real de analistas no pacote**. Seu estado padrão é indisponível, com valores nulos e diagnóstico; não é uma previsão produzida por OHLCV.
 - **23/23 fichas de estratégias têm executores**. Ratings ganhou uma segunda versão; as duas versões da mesma ficha não contam como duas estratégias do relatório.
-- Catálogo: **137 registros de cálculo** (124 anteriores + 13 novos) e **64 estratégias/componentes** (62 anteriores + Ratings @2 e composição de ordens). Fichas, registros, versões e componentes são contagens diferentes.
+- Catálogo atual: **126 registros canônicos**, **16 aliases de compatibilidade** fora do catálogo e **64 estratégias/componentes**. As 127 fichas e as 23 fichas de estratégias permanecem as mesmas; aliases e fichas não são registros adicionais.
 - Suporte em código não certifica igualdade integral com built-ins proprietários. Aproximações e adaptações dos documentos de origem continuam identificadas abaixo.
+
+## Consolidação atual dos indicadores
+
+`GET /api/v1/indicators` publica `INDICATORS@2`, com canônicos em `items` e nomes antigos em `aliases`. A descrição de cada seleção, inclusive histórica, está em `GET /api/v1/indicators/{indicator_id}`. A [refatoração dos indicadores](refatoracao_v0.4.0.md#indicadores-unificados-e-compatibilidade) registra os 16 redirecionamentos, modos fixados, políticas de acumulação e normalização reversível da persistência.
+
+Os cálculos compartilhados foram consolidados após revisão dos 46 módulos. A regressão do catálogo inteiro verificou 852 cenários sobre 126 registros e 16 aliases; a última suíte passou com **4.390 testes**, **17 ignorados** e **15 integrações reais** aprovadas. A base local conferida preservou 52 análises e suas séries, incluindo oito projeções comparadas em 2.928 candles. Nenhum anexo histórico foi recalculado nesta atualização documental.
 
 ## Pendências técnicas tratadas nesta entrega
 
@@ -55,7 +61,7 @@ No gráfico, ative **Desenhos retrospectivos**, selecione o período das caixas 
 2. Price Target permite importação real e agora oferece mock explicitamente fictício solicitado pelo usuário. Consenso real não foi fornecido; o mock não o substitui.
 3. O universo de amplitude padrão tem BTC/ETH/BNB/SOL/XRP contra USDT; não representa todos os ativos da Binance. O usuário pode declarar outro universo compatível de 2–100 símbolos.
 4. Auto Fib/Pitchfork/Trendlines, Auto Key Levels, Woodies, Chop Zone e outros itens classificados como aproximação/adaptação na referência mantêm regras locais documentadas. Seleção proprietária de âncoras e aspecto visual nativo não são certificados.
-5. `TECHNICAL_RATINGS_MA@1`/estratégia @1 conservam o voto Ichimoku não deslocado do anexo, cujo encadeamento fica neutro. **@2 usa a nuvem publicada na barra atual, formada 26 barras antes**, tornando o voto alcançável sem informação futura. Tendências de Stoch RSI/Bull Bear usam EMA50 explicitamente; a definição textual pública não fixa esse estimador. A tabela simultânea agora está disponível em `TECHNICAL_RATINGS_MTF@1`, usando candles superiores UTC confirmados.
+5. O alias `TECHNICAL_RATINGS_MA@1`/estratégia @1 conservam o voto Ichimoku não deslocado do anexo, cujo encadeamento fica neutro. **@2 usa a nuvem publicada na barra atual, formada 26 barras antes**, tornando o voto alcançável sem informação futura. Tendências de Stoch RSI/Bull Bear usam EMA50 explicitamente; a definição textual pública não fixa esse estimador. A tabela simultânea agora está disponível em `TECHNICAL_RATINGS_MTF@1`, usando candles superiores UTC confirmados.
 6. Pivôs e divergências continuam disponíveis somente após confirmação. Desenhos retrospectivos podem remontar ao extremo histórico; a última perna Zigzag é revisável e não constitui sinal antecipado.
 7. Indicadores isolados não definem ordens automaticamente. Disponibilizar os 127 estudos não cria 127 estratégias de trading nem os injeta indiscriminadamente nas 23 regras.
 8. Séries contínuas, aquecimento, lacunas nulas e limites de payload permanecem validados; não se fabricam dados para completar fontes ausentes. Gráficos se limitam aos dados carregados e à escala visível.
@@ -100,17 +106,17 @@ Esses limites são características e dependências declaradas, não tarefas de 
 | 030 | Choppiness index | `CHOPPINESS@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 031 | Commodity channel index | `CCI@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 032 | Coppock curve | `COPPOCK@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
-| 033 | Correlation coefficient | `RETURN_CORRELATION@1`, `CORRELATION@2` | Cálculo sobre dados reais | Suporte — Retornos preservados em @1; @2 permite preços ou retornos e fonte por dataset. |
+| 033 | Correlation coefficient | `CORRELATION@2` | Cálculo sobre dados reais | Suporte — CORRELATION@2: mode=returns reproduz a referência de retornos; mode=prices usa preços. Snapshot sincronizado ou fonte por dataset. |
 | 034 | Cumulative volume delta | `CVD_INTRABAR@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 035 | Cumulative volume index | `BREADTH_CVI@1` | Universo real definido: 5 pares Binance Spot | Suporte — Volume cotado USDT; universo explícito, não toda a bolsa. |
 | 036 | Detrended price oscillator | `DPO@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
-| 037 | Donchian channels | `DONCHIAN@2` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
+| 037 | Donchian channels | `DONCHIAN@3` | Cálculo sobre dados reais | Suporte — DONCHIAN@3: including_current inclui o candle atual; previous_candles usa somente candles anteriores. O exemplo usa including_current. |
 | 038 | Double exponential moving average | `DEMA@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 039 | Ease of movement | `EASE_OF_MOVEMENT@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 040 | Elder's force index | `ELDER_FORCE@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 041 | Envelope | `ENVELOPE@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 042 | Estocástico | `STOCHASTIC@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
-| 043 | Exponential moving average | `EMA@2` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
+| 043 | Exponential moving average | `EMA@3` | Cálculo sobre dados reais | Suporte — EMA@3: first_close no exemplo; sma_seed preserva a inicialização da variante histórica @1. |
 | 044 | Fisher transform | `FISHER@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 045 | Força Altista Baixista | `BULL_BEAR_POWER@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 046 | Gaps | `RANGE_GAPS@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
@@ -132,9 +138,9 @@ Esses limites são características e dependências declaradas, não tarefas de 
 | 062 | Money flow index | `MFI@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 063 | Moon phases | `MOON_PHASES@1` | Calendário lunar calculado pelas datas UTC reais | Suporte — Astronomy Engine 2.1.19; eventos publicados no fechamento do candle que contém o instante. |
 | 064 | Moving average crossover | `MA_CROSS@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
-| 065 | Moving average ribbon | `MA_RIBBON@1`, `MA_RIBBON@2` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
+| 065 | Moving average ribbon | `MA_RIBBON@2` | Cálculo sobre dados reais | Suporte — MA_RIBBON@2 seleciona SMA/EMA/WMA/SMMA/VWMA. O alias MA_RIBBON@1 preserva a soma completa da janela; apenas average_type=sma não garante os mesmos arredondamentos. |
 | 066 | Multi-time period charts | `web:src/periodBoxes.ts` | Visualização retrospectiva sobre dados reais | Suporte — Caixas UTC dia/semana/mês/trimestre/ano; Heikin Ashi apenas visual. |
-| 067 | Média móvel convergente e divergente | `MACD@2` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
+| 067 | Média móvel convergente e divergente | `MACD@3` | Cálculo sobre dados reais | Suporte — MACD@3: first_close no exemplo; sma_seed preserva o aquecimento histórico @1. Períodos e saídas são explícitos. |
 | 068 | Média móvel ponderada por volume | `VWMA@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 069 | Média Móvel Tripla (TRIX) | `TRIX@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 070 | Negative volume index | `NVI@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
@@ -145,9 +151,9 @@ Esses limites são características e dependências declaradas, não tarefas de 
 | 075 | Percentage volume oscillator | `PVO@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 076 | Performance | `PERFORMANCE@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 077 | Pivot points high low | `PIVOTS@1` | Adaptação explícita sobre dados reais | Suporte — Adaptação/aproximação declarada na referência; sem certificação do algoritmo nativo. |
-| 078 | Pivot points standard | `PIVOTS_STANDARD@1`, `PIVOTS_STANDARD@2` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
+| 078 | Pivot points standard | `PIVOTS_STANDARD@2` | Cálculo sobre dados reais | Suporte — PIVOTS_STANDARD@2 reúne métodos e calendários. O alias @1 fixa traditional/day e projeta pivot/r1/s1. |
 | 079 | Positive volume index | `PVI@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
-| 080 | Preço médio ponderado por volume | `ANCHORED_VWAP@1`, `ANCHORED_VWAP@2` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
+| 080 | Preço médio ponderado por volume | `ANCHORED_VWAP@3` | Cálculo sobre dados reais | Suporte — ANCHORED_VWAP@3 reúne fontes e âncoras; o alias @1 preserva anchor=dataset/source=hlc3 e a validação temporal histórica. |
 | 081 | Price momentum oscillator | `PMO@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 082 | Price oscillator | `PPO@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 083 | Price target | `ANALYST_PRICE_TARGET@1` | Consenso de analistas não disponível neste estudo | Fonte ausente — Contrato de importação implementado; consenso real não fornecido. Vazio produz null e diagnóstico. |
@@ -175,8 +181,8 @@ Esses limites são características e dependências declaradas, não tarefas de 
 | 105 | Smoothed moving average | `SMMA@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 106 | Stochastic momentum index | `STOCHASTIC_MOMENTUM@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 107 | Supertrend | `SUPERTREND@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
-| 108 | Technical ratings | `TECHNICAL_RATINGS_MA@1`, `TECHNICAL_RATINGS@2`, `TECHNICAL_RATINGS_MTF@1` | Technical Ratings · opção Médias (15 componentes) | Suporte — MA-only @1 preservado; @2: 26 votos, grupos, nuvem deslocada 26 barras e tendência EMA50 explícita. |
-| 109 | Time-weighted average price | `DAILY_TWAP@1`, `TWAP@2` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
+| 108 | Technical ratings | `TECHNICAL_RATINGS@3`, `TECHNICAL_RATINGS_MTF@1` | Technical Ratings · opção Médias (15 componentes) | Suporte — TECHNICAL_RATINGS@3: group=mas/ma_rules=unshifted_cloud para o grupo histórico; confirmed_cloud para regras anteriores @2. O alias MA@1 mantém somente os 15 votos de médias. MTF@1 é outro estudo, com intervalos UTC confirmados. |
+| 109 | Time-weighted average price | `TWAP@2` | Cálculo sobre dados reais | Suporte — TWAP@2 reúne fontes e âncoras. O alias DAILY_TWAP@1 preserva pesos unitários por candle e somente value; a configuração pública day/ohlc4 mantém a ponderação por duração do contrato canônico. |
 | 110 | Trading sessions | `UTC_SESSIONS@1` | Recorte horário ilustrativo sobre preços reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 111 | Trend strength index | `TREND_STRENGTH@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 112 | Triple exponential moving average | `TEMA@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
@@ -189,7 +195,7 @@ Esses limites são características e dependências declaradas, não tarefas de 
 | 119 | Volume | `VOLUME@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 120 | Volume delta | `VOLUME_DELTA_INTRABAR@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 121 | Vortex indicator | `VORTEX@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
-| 122 | VWAP auto-anchored | `VWAP_PERIODIC@1`, `ANCHORED_VWAP@2` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
+| 122 | VWAP auto-anchored | `ANCHORED_VWAP@3` | Cálculo sobre dados reais | Suporte — ANCHORED_VWAP@3: anchor=dataset_period e period_days=3 no exemplo periódico. Reinício relativo ao primeiro candle do dataset; alias VWAP_PERIODIC@1 preservado. |
 | 123 | Weighted moving average | `WMA@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 124 | Williams alligator | `WILLIAMS_ALLIGATOR@1` | Cálculo sobre dados reais | Suporte — Convenções locais de parâmetros, aquecimento e causalidade; ver documentação do componente. |
 | 125 | Williams fractal | `WILLIAMS_FRACTAL@1` | Adaptação explícita sobre dados reais | Suporte — Adaptação/aproximação declarada na referência; sem certificação do algoritmo nativo. |
@@ -226,7 +232,7 @@ Todas têm executor; as condições são as adaptações locais do relatório. C
 | 22 | Two moving averages crossover | `TV_TWO_MA_CROSS@1` | Regras locais e execução Spot; política histórica preservada, perfil comum opcional. |
 | 23 | Volatility expansion-close — ordens stop | `TV_VOLATILITY_EXPANSION@1` | Regras locais e execução Spot; política histórica preservada, perfil comum opcional. |
 
-## Validação e evidências
+## Validação e evidências da entrega inicial — 26/11/2026
 
 - **API: 1.594 testes gerais aprovados + 14 integrações MongoDB/Redis aprovadas. Web: 295 testes aprovados, dois HTTP opt-in ignorados**; Ruff, Prettier e builds conectado/demo aprovados. Houve timeouts na primeira execução web concorrente; a repetição completa com dois workers passou. A API exibe um aviso de depreciação do portal AnyIO/Starlette, sem falhas.
 - Compatibilidade: **124 contratos anteriores de indicadores**, **62 contratos de estratégias** e **31.000 pontos de cálculo históricos idênticos**. Hash da comparação: `170a608391526c78c6c2b90af04f3fb5820be70b2af5fe0be4b5d22951afb02d`.
