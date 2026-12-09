@@ -375,9 +375,9 @@
       "evidence": "entrega_consolidada_v0.4.0.md",
       "reference_nature": "Cálculo sobre dados reais",
       "status": "Suporte implementado",
-      "limits": "DONCHIAN@3: including_current inclui o candle atual; previous_candles usa somente candles anteriores. O exemplo usa including_current.",
+      "limits": "DONCHIAN@3: including_current inclui o candle atual; previous_candles usa somente candles anteriores. O exemplo usa period=20 e previous_candles, excluindo o candle atual.",
       "compatibility_aliases": [
-        "DONCHIAN@2"
+        "DONCHIAN@1"
       ]
     },
     "38": {

@@ -2224,7 +2224,9 @@ A ficha corresponde à **página 40 do PDF original**. O gráfico original é pr
 
 **Código para novas análises no CandleLab:** `DONCHIAN@3`.
 
-**Compatibilidade:** `DONCHIAN@2` é alias com `window="including_current"`, configuração deste exemplo. `DONCHIAN@1` é alias com `window="previous_candles"`. Ambos apontam para `DONCHIAN@3`, preservando os períodos e as saídas originais.
+**Compatibilidade:** `DONCHIAN@1` é alias com `window="previous_candles"`, configuração deste exemplo. `DONCHIAN@2` é alias com `window="including_current"`, que inclui o candle atual. Ambos apontam para `DONCHIAN@3`, preservando os períodos e as saídas originais.
+
+**Para reproduzir o gráfico e os anexos desta ficha:** use `DONCHIAN@3` com `period=20` e `window="previous_candles"` (opção **Somente candles anteriores**). Calcule com os 4.000 candles da base comum e visualize os últimos 240, de 14/11/2026 16:00 a 24/11/2026 15:00 UTC. O default `including_current` do contrato canônico produz outro canal e não corresponde a este exemplo.
 
 **Família:** Estrutura e tendência · **Natureza do exemplo novo:** Cálculo sobre dados reais.
 
