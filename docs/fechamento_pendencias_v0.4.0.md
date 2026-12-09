@@ -2,7 +2,9 @@
 
 **Fontes e mocks — atualização de 08/12/2026:** consulte o [fluxo atual de carregamento e biblioteca](fontes_auxiliares_indicadores.md), os exemplos Mockoon de [Open Interest](open_interest_v0.4.0.md) e [Price Target](analyst_price_target_v0.4.0.md) e a [validação direcionada](validacao_fontes_mockoon_v0.4.0.md). A aquisição real de OI está disponível para os últimos 30 dias; o consenso Mockoon é fictício. As seções históricas abaixo preservam suas datas e contagens.
 
-**Estado atual dos indicadores (08/12/2026):** 126 registros canônicos, 16 aliases de compatibilidade e 64 estratégias/componentes. Veja os [redirecionamentos e núcleos unificados](refatoracao_v0.4.0.md#indicadores-unificados-e-compatibilidade). As contagens e evidências datadas de 26/11 abaixo descrevem o fechamento histórico; os gráficos e resultados continuam preservados.
+**Unificação das estratégias:** os contratos históricos Directed Bollinger e Price Channel foram convertidos em aliases, com schemas, parâmetros e eventos preservados. Veja a [revisão de 09/12/2026](refatoracao_v0.4.0.md#estratégias-unificadas-e-compatibilidade). As contagens datadas de etapas anteriores abaixo permanecem históricas.
+
+**Estado atual dos contratos (09/12/2026):** 126 registros canônicos, 16 aliases de compatibilidade e 56 estratégias/componentes canônicos, com oito aliases de estratégias. Veja os [redirecionamentos e núcleos unificados](refatoracao_v0.4.0.md#indicadores-unificados-e-compatibilidade). As contagens e evidências datadas de 26/11 abaixo descrevem o fechamento histórico; os gráficos e resultados continuam preservados.
 
 Atualização: **26/11/2026**. Implementação complementar à entrega consolidada, solicitada para concluir as pendências técnicas restantes. O usuário autorizou limpeza de recursos MongoDB se necessária e, em seguida, escolheu um **mock de Price Target** para testar esse recurso.
 

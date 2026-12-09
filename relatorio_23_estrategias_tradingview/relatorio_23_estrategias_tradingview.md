@@ -55,13 +55,13 @@ Para análise por IA, use o JSON e os dados numéricos correspondentes; o link p
 
 O índice e o início de cada ficha informam o identificador versionado do executor cadastrado, como `TV_MACD@1`. Esse é o valor de `id` retornado por `GET /api/v1/strategies`, usado como `strategy_id` na aplicação. O número da ficha (`01` a `23`) identifica sua posição no relatório; o sufixo `@1` ou `@2` identifica a versão do contrato da estratégia, não o período dos indicadores nem a versão da aplicação.
 
-A conferência cruzou o [mapa de cobertura 0.4.0](../docs/cobertura_v0.4.0.json) com [`catalog()` da API](../../candlelab-api/candlelab/domain/strategies.py): **todos os 24 códigos associados às 23 fichas existem no catálogo local**, que contém **64 estratégias/componentes**. Os demais registros pertencem a outros recursos da aplicação e não são fichas adicionais deste relatório. A conferência não consulta uma implantação remota.
+A conferência atualizada em **09/12/2026** cruzou o [mapa de cobertura](../docs/cobertura_v0.4.0.json) com o código local: as 23 fichas apontam para **21 executores canônicos distintos**, com Technical Ratings @1 resolvido por alias histórico. O catálogo inteiro contém **56 estratégias/componentes canônicos e oito aliases**. Os 24 contratos históricos associados às fichas continuam aceitos; os demais registros atendem outros recursos da aplicação. A conferência não consulta uma implantação remota.
 
-A ficha **21 — Technical Ratings** possui duas versões cadastradas: `TV_TECHNICAL_RATINGS@1` usa as 15 médias da edição local; `TV_TECHNICAL_RATINGS@2` reúne 15 médias e 11 osciladores, com seleção de grupo. As versões têm contratos próprios; seus resultados não devem ser tratados como intercambiáveis.
+A ficha **21 — Technical Ratings** possui um registro canônico e um alias histórico: `TV_TECHNICAL_RATINGS@1` usa as 15 médias da edição local; `TV_TECHNICAL_RATINGS@2` reúne 15 médias e 11 osciladores, com seleção de grupo. As versões têm contratos próprios; seus resultados não devem ser tratados como intercambiáveis.
 
 Os códigos de estratégia identificam executores de negociação. Os [códigos dos indicadores](../relatorio_127_indicadores_tradingview/relatorio_127_indicadores_tradingview.md#indice), como `MACD@3`, identificam cálculos utilizados por esses executores. Ao reproduzir um exemplo, confira também os parâmetros, aquecimento, custos e regras de execução: selecionar o código por si só não garante os mesmos resultados. Consulte a [entrega consolidada](../docs/entrega_consolidada_v0.4.0.md) e o [fechamento 0.4.0](../docs/fechamento_pendencias_v0.4.0.md) para os contratos e limites implementados.
 
-**Atualização dos indicadores em 08/12/2026:** os IDs das estratégias permanecem os mesmos. Seus componentes reutilizam os registros canônicos ou aliases necessários à reprodução histórica. A API contém 126 registros canônicos e 16 aliases fora do catálogo; consulte a [tabela de compatibilidade](../docs/refatoracao_v0.4.0.md#indicadores-unificados-e-compatibilidade). Os exemplos numéricos, operações e regras desta edição não foram recalculados.
+**Compatibilidade atualizada em 09/12/2026:** os contratos antigos das estratégias permanecem aceitos; os dois nomes equivalentes foram retirados do catálogo e convertidos em aliases. Seus componentes reutilizam os registros canônicos ou aliases necessários à reprodução histórica. A API contém 126 registros canônicos e 16 aliases fora do catálogo; consulte a [tabela de compatibilidade](../docs/refatoracao_v0.4.0.md#indicadores-unificados-e-compatibilidade). Veja também a [unificação das estratégias](../docs/refatoracao_v0.4.0.md#estratégias-unificadas-e-compatibilidade). Os exemplos numéricos, operações e regras desta edição não foram recalculados.
 
 <a id="indice"></a>
 ## Índice dos exemplos
@@ -72,7 +72,7 @@ Os valores abaixo pertencem exclusivamente às operações selecionadas, após c
 |---|---|---|---|---|
 | 01 | [Bar up/down strategy](#estrategia-01) | `TV_BAR_UP_DOWN@1` | 2026-11-22 13:00 | +115.1647 |
 | 02 | [Bollinger Bands strategy](#estrategia-02) | `TV_BOLLINGER_STOP@1` | 2026-11-04 18:00 | +436.6710 |
-| 03 | [Bollinger Bands strategy directed](#estrategia-03) | `TV_BOLLINGER_DIRECTED_STOP@1` | 2026-11-04 18:00 | +436.6710 |
+| 03 | [Bollinger Bands strategy directed](#estrategia-03) | `TV_BOLLINGER_STOP@1` (ver configuração na ficha) | 2026-11-04 18:00 | +436.6710 |
 | 04 | [Channel breakout strategy](#estrategia-04) | `TV_CHANNEL_BREAKOUT@1` | 2026-11-23 02:00 | +118.2246 |
 | 05 | [Consecutive up/down strategy](#estrategia-05) | `TV_CONSECUTIVE_UP_DOWN@1` | 2026-11-23 12:00 | +14.7115 |
 | 06 | [Greedy strategy](#estrategia-06) | `TV_GREEDY@1` | Não encontrado | — |
@@ -85,12 +85,12 @@ Os valores abaixo pertencem exclusivamente às operações selecionadas, após c
 | 13 | [Parabolic SAR strategy](#estrategia-13) | `TV_PARABOLIC_SAR@1` | 2026-11-23 18:00 | +45.3458 |
 | 14 | [Pivot extension strategy](#estrategia-14) | `TV_PIVOT_EXTENSION@1` | 2026-11-23 06:00 | +24.7895 |
 | 15 | [Pivot reversal strategy](#estrategia-15) | `TV_PIVOT_REVERSAL@1` | 2026-11-22 02:00 | +156.6261 |
-| 16 | [Price channel strategy](#estrategia-16) | `TV_PRICE_CHANNEL@1` | 2026-11-24 02:00 | +128.0225 |
+| 16 | [Price channel strategy](#estrategia-16) | `TV_CHANNEL_BREAKOUT@1` (ver configuração na ficha) | 2026-11-24 02:00 | +128.0225 |
 | 17 | [Rob Booker — ADX breakout](#estrategia-17) | `TV_ADX_BREAKOUT@1` | 2026-09-27 23:00 | +829.1941 |
 | 18 | [RSI strategy](#estrategia-18) | `TV_RSI@1` | 2026-09-30 14:00 | +194.0100 |
 | 19 | [Stochastic slow strategy](#estrategia-19) | `TV_STOCHASTIC_SLOW@1` | 2026-11-22 13:00 | +201.4036 |
 | 20 | [Supertrend strategy](#estrategia-20) | `TV_SUPERTREND@1` | 2026-11-24 02:00 | +270.0933 |
-| 21 | [Technical ratings strategy](#estrategia-21) | `TV_TECHNICAL_RATINGS@1`, `TV_TECHNICAL_RATINGS@2` | 2026-11-23 15:00 | +193.7523 |
+| 21 | [Technical ratings strategy](#estrategia-21) | `TV_TECHNICAL_RATINGS@2` (exemplo histórico: alias `TV_TECHNICAL_RATINGS@1`) | 2026-11-23 15:00 | +193.7523 |
 | 22 | [Two moving averages crossover](#estrategia-22) | `TV_TWO_MA_CROSS@1` | 2026-11-24 00:00 | +39.2674 |
 | 23 | [Volatility expansion-close strategy](#estrategia-23) | `TV_VOLATILITY_EXPANSION@1` | 2026-11-23 14:00 | +140.8886 |
 
@@ -206,7 +206,9 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 <a id="estrategia-03"></a>
 ## 03 — Bollinger Bands strategy directed
 
-**Código cadastrado no CandleLab:** `TV_BOLLINGER_DIRECTED_STOP@1`.
+**Código para novas configurações no CandleLab:** `TV_BOLLINGER_STOP@1`.
+
+**Compatibilidade:** O alias histórico `TV_BOLLINGER_DIRECTED_STOP@1` mantém `direction=1`, seu schema e os rótulos dos eventos da ficha 03. O contrato canônico opera somente comprado Spot e não recebe o campo `direction`; conserve período, desvios e aquecimento do exemplo.
 
 **Categoria:** Bollinger com restrição de direção · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
@@ -929,7 +931,9 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 <a id="estrategia-16"></a>
 ## 16 — Price channel strategy
 
-**Código cadastrado no CandleLab:** `TV_PRICE_CHANNEL@1`.
+**Código para novas configurações no CandleLab:** `TV_CHANNEL_BREAKOUT@1`.
+
+**Compatibilidade:** O alias histórico `TV_PRICE_CHANNEL@1` permanece aceito. Para criar a configuração equivalente no canônico, use `lookback=20`, `tick="0"` e `warmup_bars=240`. Os defaults do canônico são janela 5 e tick 0,01; escolher apenas seu ID não reproduz os parâmetros do exemplo.
 
 **Categoria:** Entrada nos extremos do canal · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
@@ -1212,9 +1216,9 @@ O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais d
 <a id="estrategia-21"></a>
 ## 21 — Technical ratings strategy
 
-**Código cadastrado no CandleLab:** `TV_TECHNICAL_RATINGS@1`, `TV_TECHNICAL_RATINGS@2`.
+**Código cadastrado no CandleLab:** `TV_TECHNICAL_RATINGS@2`; o ID `TV_TECHNICAL_RATINGS@1` permanece como alias de compatibilidade.
 
-`TV_TECHNICAL_RATINGS@1` usa o grupo de 15 médias da edição local; `TV_TECHNICAL_RATINGS@2` acrescenta 11 osciladores e permite selecionar o grupo. A variante adicional não altera os resultados históricos apresentados nesta ficha.
+O alias `TV_TECHNICAL_RATINGS@1` fixa o grupo de 15 médias da edição local; `TV_TECHNICAL_RATINGS@2` acrescenta 11 osciladores e permite selecionar o grupo. O exemplo e os anexos continuam usando a política do alias @1. Selecionar apenas `group="mas"` no canônico @2 não reproduz as regras históricas de nuvem; preserve o alias ao reexecutar o exemplo.
 
 | Versão da estratégia | Indicador de rating | Indicador auxiliar |
 |---|---|---|

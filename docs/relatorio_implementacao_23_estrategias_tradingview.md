@@ -1,5 +1,7 @@
 # Cobertura das 23 estratégias do TradingView no CandleLab
 
+**Catálogo de estratégias em 09/12/2026:** 56 registros canônicos e oito aliases de compatibilidade. As 23 fichas e seus 24 contratos históricos permanecem reproduzíveis. Veja os [destinos e parâmetros canônicos](refatoracao_v0.4.0.md#estratégias-unificadas-e-compatibilidade); os números e evidências das seções históricas abaixo conservam suas datas e escopos.
+
 **Atualização dos contratos de indicadores — 08/12/2026:** o catálogo atual contém 126 registros canônicos e 16 aliases de compatibilidade, fora do registro. Os núcleos matemáticos foram compartilhados, preservando os contratos das estratégias e os resultados anteriores. A [tabela de aliases e políticas](refatoracao_v0.4.0.md#indicadores-unificados-e-compatibilidade) descreve os destinos atuais. As relações entre fichas, fórmulas e evidências históricas abaixo continuam válidas no escopo e data em que foram registradas.
 
 **Data da análise:** 24 de novembro de 2026.

@@ -1,6 +1,6 @@
 # Entrega consolidada — CandleLab 0.4.0
 
-Atualização do catálogo e reuso: **08/12/2026**. Entrega inicial: **26/11/2026**. Escopo: código local de `candlelab-api` e `candlelab-web`, comparado às **127 fichas de indicadores e 23 fichas de estratégias** dos relatórios. Esta entrega substitui as listas de pendências técnicas das etapas anteriores, que ficam como histórico. Não inclui commit ou deploy.
+Atualização do catálogo e reuso: **09/12/2026**. Entrega inicial: **26/11/2026**. Escopo: código local de `candlelab-api` e `candlelab-web`, comparado às **127 fichas de indicadores e 23 fichas de estratégias** dos relatórios. Esta entrega substitui as listas de pendências técnicas das etapas anteriores, que ficam como histórico. Não inclui commit ou deploy.
 
 ## Fechamento complementar
 
@@ -15,14 +15,24 @@ O [guia de fontes auxiliares](fontes_auxiliares_indicadores.md) descreve a apres
 - **127/127 fichas têm suporte em código**, incluindo cálculos, adaptações, apresentações e contratos de importação. Nenhuma ficha ficou sem caminho técnico específico.
 - **126 fichas podem ser exercitadas com os dados/referências disponíveis e suas convenções locais**. A ficha **083 — Price target** tem importação, validação e apresentação, mas **continua sem consenso real de analistas no pacote**. Seu estado padrão é indisponível, com valores nulos e diagnóstico; não é uma previsão produzida por OHLCV.
 - **23/23 fichas de estratégias têm executores**. Ratings ganhou uma segunda versão; as duas versões da mesma ficha não contam como duas estratégias do relatório.
-- Catálogo atual: **126 registros canônicos**, **16 aliases de compatibilidade** fora do catálogo e **64 estratégias/componentes**. As 127 fichas e as 23 fichas de estratégias permanecem as mesmas; aliases e fichas não são registros adicionais.
+- Catálogo atual: **126 registros canônicos**, **16 aliases de compatibilidade** fora do catálogo e **56 estratégias/componentes canônicos**, além de **oito aliases de estratégias**. As 127 fichas e as 23 fichas de estratégias permanecem as mesmas; aliases e fichas não são registros adicionais.
 - Suporte em código não certifica igualdade integral com built-ins proprietários. Aproximações e adaptações dos documentos de origem continuam identificadas abaixo.
 
 ## Consolidação atual dos indicadores
 
 `GET /api/v1/indicators` publica `INDICATORS@2`, com canônicos em `items` e nomes antigos em `aliases`. A descrição de cada seleção, inclusive histórica, está em `GET /api/v1/indicators/{indicator_id}`. A [refatoração dos indicadores](refatoracao_v0.4.0.md#indicadores-unificados-e-compatibilidade) registra os 16 redirecionamentos, modos fixados, políticas de acumulação e normalização reversível da persistência.
 
-Os cálculos compartilhados foram consolidados após revisão dos 46 módulos. A regressão do catálogo inteiro verificou 852 cenários sobre 126 registros e 16 aliases; a última suíte passou com **4.390 testes**, **17 ignorados** e **15 integrações reais** aprovadas. A base local conferida preservou 52 análises e suas séries, incluindo oito projeções comparadas em 2.928 candles. Nenhum anexo histórico foi recalculado nesta atualização documental.
+Os cálculos compartilhados foram consolidados após revisão dos 46 módulos. A regressão do catálogo inteiro verificou 852 cenários sobre 126 registros e 16 aliases; a suíte da etapa de indicadores, em 08/12/2026, passou com **4.390 testes**, **17 ignorados** e **15 integrações reais** aprovadas. A base local conferida preservou 52 análises e suas séries, incluindo oito projeções comparadas em 2.928 candles. Nenhum anexo histórico foi recalculado nesta atualização documental. A consolidação posterior das estratégias, em 09/12/2026, passou com **4.826 testes da API**, **19 ignorados**, **17 integrações reais** e **590 testes da interface**, com dois ignorados. TypeScript e builds conectado/demo passaram. A conferência por hash preservou os 82 processamentos e 172.188 registros de séries da base local, incluindo dois processamentos com os IDs antigos de estratégias.
+
+## Consolidação das estratégias — 09/12/2026
+
+O catálogo `STRATEGIES@2` lista 56 registros canônicos e publica oito aliases fora de `items`. Bollinger Directed reutiliza Bollinger Stop; Price Channel reutiliza Channel Breakout com janela 20 e tick zero. Os 64 contratos anteriores continuam válidos, incluindo eventos e configurações salvas. A [tabela de aliases de estratégias](refatoracao_v0.4.0.md#estratégias-unificadas-e-compatibilidade) explica os defaults, as diferenças preservadas e a auditoria. Os registros persistidos não foram reescritos. As cinco famílias de regras corrigidas e Technical Ratings publicam somente @2; os seis IDs @1 são aliases com políticas históricas fixadas, preservando schemas, componentes, sinais e idempotência. As oito compatibilidades não são registros adicionais no catálogo.
+
+A revisão complementar de 09/12/2026 centralizou os contadores de confirmações e os sinais de RSI em `strategy_rules.py`. **446 testes direcionados** passaram, incluindo 146 execuções financeiras congeladas e 15 casos novos de limites, valores ausentes e nomes de saídas. Aquecimento, validações, eventos e resultados históricos permanecem preservados; as referências numéricas não foram regeneradas. A suíte completa citada acima inclui a consolidação posterior dos cálculos de risco e execução.
+
+A consolidação dos cálculos de risco e execução passou na suíte completa com **4.826 testes aprovados e 19 ignorados**, além de **17 integrações reais MongoDB/Redis** em bancos temporários isolados. Foram preservadas exatamente 240 execuções adicionais congeladas antes da extração e as 146 referências financeiras anteriores. A auditoria estrutural revisou 26 módulos sem blocos repetidos pelos critérios publicados; eventos, ordens, custos, relógios e políticas históricas permanecem preservados.
+
+Os nomes de referência das estratégias no catálogo e nos aliases são publicados sem o sufixo `· relatório NN`, inclusive no demo. Identificadores e números das fichas continuam preservados; nomes de configurações salvas pelo usuário permanecem como cadastrados.
 
 ## Pendências técnicas tratadas nesta entrega
 
@@ -214,7 +224,7 @@ Todas têm executor; as condições são as adaptações locais do relatório. C
 |---|---|---|---|
 | 01 | Bar up/down — limite diário UTC | `TV_BAR_UP_DOWN@1` | Limites diários UTC no executor histórico. |
 | 02 | Bollinger Bands — ordens stop | `TV_BOLLINGER_STOP@1` | Regras locais e execução Spot; política histórica preservada, perfil comum opcional. |
-| 03 | Bollinger Bands Directed — Spot comprado | `TV_BOLLINGER_DIRECTED_STOP@1` | Direção comprada; direções vendidas rejeitadas. |
+| 03 | Bollinger Bands Directed — Spot comprado | `TV_BOLLINGER_STOP@1` (configuração equivalente; alias `TV_BOLLINGER_DIRECTED_STOP@1`) | Direção comprada; direções vendidas rejeitadas. |
 | 04 | Channel breakout — ordens stop | `TV_CHANNEL_BREAKOUT@1` | Regras locais e execução Spot; política histórica preservada, perfil comum opcional. |
 | 05 | Consecutive up/down | `TV_CONSECUTIVE_UP_DOWN@1` | Regras locais e execução Spot; política histórica preservada, perfil comum opcional. |
 | 06 | Greedy — adições e proteção em ticks | `TV_GREEDY@1` | Adições e proteção em ticks no histórico; perfil comum usa uma posição sem pirâmide. |
@@ -227,7 +237,7 @@ Todas têm executor; as condições são as adaptações locais do relatório. C
 | 13 | Parabolic SAR — confirmação no fechamento | `TV_PARABOLIC_SAR@1` | SAR confirmado no fechamento. |
 | 14 | Pivot extension — confirmação causal | `TV_PIVOT_EXTENSION@1` | Extensão usa pivô confirmado, sem retroagir a decisão. |
 | 15 | Pivot reversal — ordens stop | `TV_PIVOT_REVERSAL@1` | Reversão após confirmação do pivô. |
-| 16 | Price channel — ordens stop | `TV_PRICE_CHANNEL@1` | Regras locais e execução Spot; política histórica preservada, perfil comum opcional. |
+| 16 | Price channel — ordens stop | `TV_CHANNEL_BREAKOUT@1` (configuração equivalente; alias `TV_PRICE_CHANNEL@1`) | Regras locais e execução Spot; política histórica preservada, perfil comum opcional. |
 | 17 | ADX breakout — caixa de consolidação | `TV_ADX_BREAKOUT@1` | Caixa e DMI/ADX locais; custos uniformes disponíveis por opt-in. |
 | 18 | RSI — regras do relatório | `TV_RSI@1` | Regras locais e execução Spot; política histórica preservada, perfil comum opcional. |
 | 19 | Stochastic slow | `TV_STOCHASTIC_SLOW@1` | Regras locais e execução Spot; política histórica preservada, perfil comum opcional. |

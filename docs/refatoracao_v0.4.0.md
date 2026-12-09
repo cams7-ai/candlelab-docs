@@ -1,5 +1,69 @@
 # Refatoração de manutenção — CandleLab 0.4.0
 
+## Estratégias unificadas e compatibilidade
+
+**Atualização de 09/12/2026:** o catálogo público contém **56 estratégias/componentes canônicos** e **oito aliases de compatibilidade**, fora do registro. Os 64 contratos anteriores continuam descritíveis e executáveis. Permanecem as 23 fichas de estratégias; duas fichas podem compartilhar um executor com parâmetros diferentes.
+
+Os nomes de referência publicados em `name` não incluem mais o sufixo `· relatório NN`. Por exemplo, `Inside bar · relatório 07` passa a `Inside bar`. A alteração vale para o catálogo, a consulta dos aliases e o catálogo demo. Os identificadores versionados, números das fichas, regras e resultados permanecem os mesmos. Nomes de configurações salvas pelo usuário são preservados.
+
+As descrições congeladas anteriores conservam os nomes originais como referência. A regressão de descritores aceita somente a retirada desse sufixo em `name`; todos os demais campos continuam sendo comparados integralmente. As referências financeiras não foram regeneradas.
+
+| Contrato histórico (alias) | Executor canônico | Configuração e compatibilidade |
+|---|---|---|
+| `TV_BOLLINGER_DIRECTED_STOP@1` | `TV_BOLLINGER_STOP@1` | Mesmo cálculo e planejador de ordens. O alias continua validando somente `direction=1`; o canônico não recebe esse campo e já opera somente comprado Spot. Período, desvios e aquecimento são preservados. |
+| `TV_PRICE_CHANNEL@1` | `TV_CHANNEL_BREAKOUT@1` | Mesmas regras de canal e ordens. Para a configuração do exemplo antigo, use `lookback=20`, `tick="0"` e `warmup_bars=240`; o canônico mantém seus próprios defaults `5`, `"0.01"` e `240`. |
+| `BOLLINGER_RECOVERY@1` | `BOLLINGER_RECOVERY@2` | Fixa a regra histórica de recuperação, sem exigir fechamento abaixo da banda superior. |
+| `MEAN_REVERSION@1` | `MEAN_REVERSION@2` | Preserva a recuperação histórica com filtro ADX; novas seleções usam a recuperação corrigida. |
+| `RSI_BOLLINGER@1` | `RSI_BOLLINGER@2` | Fixa a recuperação histórica das bandas e os componentes antigos, com confirmação RSI no mesmo candle. |
+| `RANKING_CONFIRMATION@1` | `RANKING_CONFIRMATION@2` | Preserva o tratamento histórico de BTC fora do ranking líquido. |
+| `MOMENTUM_RANKING@1` | `MOMENTUM_RANKING@2` | Preserva a política histórica de elegibilidade e seus sinais de entrada/saída. |
+| `TV_TECHNICAL_RATINGS@1` | `TV_TECHNICAL_RATINGS@2` | Fixa 15 votos de médias com regras históricas de nuvem; o alias não aceita `group`. O canônico mantém os grupos e as regras confirmadas. |
+
+`GET /api/v1/strategies` retorna `contract_version: STRATEGIES@2`, os canônicos em `items` e o mapa de nomes antigos para destinos em `aliases`. `GET /api/v1/strategies/{strategy_id}` descreve um contrato canônico ou um alias sob demanda. O editor, a criação de processamentos, os históricos e as exportações resolvem os contratos antigos sem recolocá-los no seletor de novas estratégias. APIs anteriores que publicam os nomes antigos continuam sendo atendidas.
+
+Os aliases reutilizam o executor canônico, preservando o schema antigo e os motivos dos eventos históricos (`TV_03_…`/`TV_16_…`). Por isso, o identificador e os rótulos de um processamento antigo não são trocados pelo destino durante a execução. Configurações e snapshots salvos continuam com seus IDs originais, e repetições de uma solicitação preservam sua idempotência. **Esta consolidação não reescreve o banco nem migra IDs de estratégias persistidos.** Novas seleções usam os IDs canônicos; selecionar apenas o canônico sem ajustar seus parâmetros não reproduz automaticamente os defaults do Price Channel antigo.
+
+As seis famílias antes publicadas como `@1/@2` agora têm somente o registro canônico `@2`. Seus nomes `@1` são aliases com políticas históricas fixas e descritores reconstruídos sob demanda. Os executores, cálculos e regras compartilhados continuam únicos; as diferenças de comportamento são políticas explícitas. Os aliases de regras diferentes não são convertidos silenciosamente em parâmetros `@2`: reproduzir a versão histórica exige preservar o ID do alias. Não foi acrescentado um seletor de versões históricas ao formulário de novas estratégias.
+
+SMA/RSI legados versus estratégias do relatório (aquecimento e validação diferentes), receitas e componentes com papéis de sinal/filtro/saída mantêm suas identidades. Cruzamentos, leitura das features e executores equivalentes compartilham código. O ramo `elif` repetido em `grid_orders` foi removido.
+
+### Compartilhamento dos contadores e sinais de RSI — 09/12/2026
+
+`consecutive_signals()` em `candlelab/domain/strategy_rules.py` concentra incremento, reinicialização e comparação dos contadores usados por candles consecutivos e confirmação de média. Cada adaptador mantém sua referência, seu número de confirmações e os nomes das saídas (`up_count/down_count` ou `above_count/below_count`). Referência ausente, igualdade ou mudança de direção reiniciam as contagens correspondentes.
+
+`rsi_signals()` concentra a recuperação da sobrevenda e a saída da sobrecompra para a estratégia legada e a do relatório. Igualdade com o limiar não gera cruzamento; valores ausentes não geram sinais. Aquecimento, schemas de parâmetros e motivos dos eventos permanecem nos contratos originais.
+
+A revisão complementar passou em **446 testes direcionados**, incluindo as **146 execuções financeiras congeladas**, os **64 descritores históricos**, fluxos de configuração/worker e **15 casos novos de limites e adaptação das saídas**. Ruff passou. As referências congeladas não foram regeneradas. A auditoria de catálogo citada abaixo continua verificando registros; ela não é uma detecção geral de trechos de código repetidos. O catálogo permanece com 56 canônicos e oito aliases; esta revisão não altera persistência nem a interface.
+
+### Cálculos compartilhados de risco e execução — 09/12/2026
+
+A revisão de 26 módulos centralizou os cálculos equivalentes em núcleos comuns:
+
+- `risk.py`: preços percentuais de stop/alvo, distância ATR, trailing, atualização de pico/drawdown, percentual de drawdown e resultado da cobertura da perna vendida.
+- `orders.py`: conversão exata de unidades para o passo de quantidade, dimensionamento sem taxas, aplicação de slippage e orçamento percentual. A compra mantém seu cálculo próprio de taxas antes do arredondamento compartilhado.
+- `execution_events.py`: sequência, identificador e campos comuns dos eventos. Cada motor determina os horários, preços, razões e metadados específicos.
+- `strategy_rules.py`: predicado all/any de votação, além dos cruzamentos, RSI e confirmações já compartilhados. Os filtros, as prioridades de saída e o tratamento de conjuntos vazios continuam explícitos nos chamadores.
+- `execution_profile.py`: obtenção do trecho de minutos usada pela validação e pela simulação intrabar.
+
+Os motores preservam os contextos `Decimal50` e `Money120`, os traps, a subtração Decimal anterior à divisão exata em `Fraction`, os agrupamentos do PnL, os relógios de ativação de proteções e as prioridades em barras ambíguas. A liquidação final continua ocorrendo no instante previsto por cada contrato.
+
+Antes desta extração foram congeladas **240 execuções completas adicionais**, cobrindo todos os 64 IDs anteriores no motor nativo e/ou no perfil comum elegível, com `keep_open` e `liquidate`, custos, orçamento e proteções explícitos. As comparações incluem o resultado inteiro: eventos, avaliações, séries, ledger, patrimônio e resumo. A referência de 146 execuções anteriores e os anexos dos relatórios permanecem preservados.
+
+A [auditoria estrutural de estratégias](../../candlelab-api/scripts/audit_strategy_logic.py) encontrou **zero blocos repetidos pelo critério definido**, em 26 módulos: expressões e pares de instruções consecutivas com pelo menos 20 nós AST e duas operações aritméticas, normalizando identificadores locais e preservando atributos, alvos de chamadas, constantes e operadores. O script considera repetições dentro de um arquivo e entre arquivos. Comparações isoladas, schemas e adaptações de contrato ficam fora desse critério. O resultado não prova ausência de qualquer semelhança semântica nem autoriza substituir motores com políticas diferentes. A auditoria de catálogo continua separada.
+
+A referência anterior à alteração congela **64 descrições de contrato e 146 execuções completas**, incluindo sinais, motivos, ordens, preços, custos, patrimônio, ledger, séries, políticas e metadados. Os testes comparam também os aliases aos canônicos com os parâmetros correspondentes. A regressão das execuções antigas exige igualdade exata; somente a comparação entre IDs diferentes desconsidera os motivos de eventos específicos da ficha, preservados no alias.
+
+O [script de auditoria das estratégias](../../candlelab-api/scripts/audit_strategy_reuse.py) verifica IDs, versões públicas por família, aliases fora do registro e registros stop que usam o mesmo calculador/planejador e as mesmas saídas. O resultado da consolidação contém 56 canônicos, oito aliases, nenhum ID duplicado e nenhum par stop equivalente registrado separadamente. A auditoria exige uma única versão pública por família e enumera os seis aliases com regras históricas fixas. A [auditoria de indicadores](../../candlelab-api/scripts/audit_indicator_reuse.py) continua separada: 126 canônicos e 16 aliases.
+
+### Validação da consolidação de estratégias em 09/12/2026
+
+- API: **4.826 testes aprovados e 19 ignorados** na suíte completa, após a consolidação dos cálculos de risco e execução; **17 integrações reais MongoDB/Redis aprovadas**, em bancos temporários isolados.
+- Interface: **590 testes aprovados e dois ignorados** na validação da interface da etapa de catálogo. A execução final usou `node node_modules/vitest/vitest.mjs run --maxWorkers=1 --minWorkers=1`, sem builds concorrentes. A regressão de compatibilidade verifica os oito aliases, os componentes das receitas históricas, a edição dos parâmetros de uma configuração antiga e de uma execução isolada, sem modificar o cadastro salvo. O seletor de receitas oferece somente contratos canônicos em novos cadastros e preserva o alias selecionado ao editar um cadastro antigo.
+- TypeScript e builds conectado/demo aprovados. Ruff, Prettier e a auditoria de registros passaram. O aviso existente de tamanho de bundle permanece nos builds.
+- A comparação por SHA-256 dos documentos persistidos preservou **82 processamentos e 172.188 registros de séries**, incluindo **dois processamentos com IDs históricos de estratégias**. Não havia configurações salvas nessa base local; esses fluxos foram cobertos pelos testes. Não houve migração ou recálculo dos históricos.
+
+Fontes locais: [registro e resolução](../../candlelab-api/candlelab/domain/strategies.py), [aliases](../../candlelab-api/candlelab/domain/strategy_aliases.py), [predicados e features compartilhados](../../candlelab-api/candlelab/domain/strategy_rules.py), [executor stop](../../candlelab-api/candlelab/domain/report_stop_strategies.py) e [referências financeiras congeladas](../../candlelab-api/tests/test_strategy_reuse.py). Os anexos históricos e as operações documentais não foram recalculados.
+
 ## Indicadores unificados e compatibilidade
 
 **Estado conferido em 08/12/2026 no código local da versão 0.4.0:** **126 registros canônicos**, **16 aliases de compatibilidade** fora do catálogo e **64 estratégias/componentes**. Permanecem as 127 fichas e as 23 fichas de estratégias dos relatórios. A contagem de fichas não é a quantidade de registros.
@@ -47,7 +111,7 @@ As políticas preservam sementes, aquecimento, valores ausentes, primeiro candle
 
 - Revisão de **46 módulos**. O [script de auditoria](../../candlelab-api/scripts/audit_indicator_reuse.py) procura subárvores repetidas entre módulos com pelo menos 20 nós e três operações aritméticas, normalizando nomes locais e preservando atributos, constantes e ordem dos operadores. Nenhum bloco foi encontrado por esse critério na revisão concluída. A checagem complementa a revisão semântica; não é uma prova de ausência de qualquer semelhança matemática.
 - **852 cenários congelados** cobrem todos os 126 registros e 16 aliases em dois conjuntos de candles (reais e casos extremos) e três precisões de construção. Os testes anteriores também cobrem valores ausentes, recuperação e mudanças de precisão na atualização.
-- Última validação da implementação: **4.390 testes aprovados**, **17 ignorados** e **15 integrações reais MongoDB/Redis aprovadas** em bancos temporários isolados. Ruff passou. O aviso de depreciação AnyIO/Starlette já existente permaneceu sem falha funcional.
+- Validação da etapa de indicadores em 08/12/2026: **4.390 testes aprovados**, **17 ignorados** e **15 integrações reais MongoDB/Redis aprovadas** em bancos temporários isolados. Ruff passou. O aviso de depreciação AnyIO/Starlette já existente permaneceu sem falha funcional.
 - Catálogo, aliases, configurações e resultados persistidos foram preservados. A versão continua em **0.4.0**. As fórmulas, gráficos e JSON/CSV dos exemplos históricos não foram regenerados por esta revisão documental.
 
 Fontes locais: [catálogo e resolvedor](../../candlelab-api/candlelab/domain/indicators/runtime.py), [tabela de aliases](../../candlelab-api/candlelab/domain/indicators/aliases.py), [núcleos](../../candlelab-api/candlelab/domain/indicators/kernels.py), [normalização](../../candlelab-api/candlelab/domain/indicator_normalization.py), [migração verificável](../../candlelab-api/candlelab/application/indicator_migration.py) e [regressão do catálogo inteiro](../../candlelab-api/tests/test_indicator_catalog_reuse.py).

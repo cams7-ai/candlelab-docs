@@ -1,8 +1,8 @@
 {
   "version": "0.4.0",
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "indicator_records": 126,
-  "strategy_records": 64,
+  "strategy_records": 56,
   "indicator_fiches": {
     "1": {
       "name": "24-hour volume",
@@ -1392,8 +1392,16 @@
     "3": {
       "name": "Bollinger Bands Directed — Spot comprado",
       "executors": [
+        "TV_BOLLINGER_STOP@1"
+      ],
+      "compatibility_aliases": [
         "TV_BOLLINGER_DIRECTED_STOP@1"
-      ]
+      ],
+      "example_parameters": {
+        "period": 20,
+        "deviations": "2",
+        "warmup_bars": 240
+      }
     },
     "4": {
       "name": "Channel breakout — ordens stop",
@@ -1416,8 +1424,16 @@
     "16": {
       "name": "Price channel — ordens stop",
       "executors": [
+        "TV_CHANNEL_BREAKOUT@1"
+      ],
+      "compatibility_aliases": [
         "TV_PRICE_CHANNEL@1"
-      ]
+      ],
+      "example_parameters": {
+        "lookback": 20,
+        "tick": "0",
+        "warmup_bars": 240
+      }
     },
     "23": {
       "name": "Volatility expansion-close — ordens stop",
@@ -1446,9 +1462,12 @@
     "21": {
       "name": "Technical Ratings — grupo MAs 15",
       "executors": [
-        "TV_TECHNICAL_RATINGS@1",
         "TV_TECHNICAL_RATINGS@2"
-      ]
+      ],
+      "compatibility_aliases": [
+        "TV_TECHNICAL_RATINGS@1"
+      ],
+      "historical_policy": "O exemplo numérico usa o alias @1, com 15 votos de médias e regras históricas de nuvem; group=mas em @2 sozinho não reproduz essa política."
     }
   },
   "catalog_contract_version": "INDICATORS@2",
@@ -1470,5 +1489,17 @@
     "DONCHIAN@2": "DONCHIAN@3",
     "TECHNICAL_RATINGS_MA@1": "TECHNICAL_RATINGS@3",
     "TECHNICAL_RATINGS@2": "TECHNICAL_RATINGS@3"
+  },
+  "strategy_alias_count": 8,
+  "strategy_catalog_contract_version": "STRATEGIES@2",
+  "strategy_aliases": {
+    "TV_BOLLINGER_DIRECTED_STOP@1": "TV_BOLLINGER_STOP@1",
+    "TV_PRICE_CHANNEL@1": "TV_CHANNEL_BREAKOUT@1",
+    "BOLLINGER_RECOVERY@1": "BOLLINGER_RECOVERY@2",
+    "MEAN_REVERSION@1": "MEAN_REVERSION@2",
+    "RSI_BOLLINGER@1": "RSI_BOLLINGER@2",
+    "RANKING_CONFIRMATION@1": "RANKING_CONFIRMATION@2",
+    "MOMENTUM_RANKING@1": "MOMENTUM_RANKING@2",
+    "TV_TECHNICAL_RATINGS@1": "TV_TECHNICAL_RATINGS@2"
   }
 }

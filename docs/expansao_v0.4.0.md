@@ -2,7 +2,9 @@
 
 **Fontes e mocks — atualização de 08/12/2026:** consulte o [fluxo atual de carregamento e biblioteca](fontes_auxiliares_indicadores.md), os exemplos Mockoon de [Open Interest](open_interest_v0.4.0.md) e [Price Target](analyst_price_target_v0.4.0.md) e a [validação direcionada](validacao_fontes_mockoon_v0.4.0.md). A aquisição real de OI está disponível para os últimos 30 dias; o consenso Mockoon é fictício. As seções históricas abaixo preservam suas datas e contagens.
 
-**Catálogo conferido em 08/12/2026:** 126 registros canônicos de cálculo, 16 aliases de compatibilidade fora do catálogo e 64 estratégias/componentes. Permanecem as 127 fichas e as 23 fichas de estratégias. Consulte a [entrega consolidada](entrega_consolidada_v0.4.0.md), o [mapa atualizado](cobertura_v0.4.0.json) e a [unificação dos indicadores](refatoracao_v0.4.0.md#indicadores-unificados-e-compatibilidade).
+**Unificação das estratégias:** os contratos históricos Directed Bollinger e Price Channel foram convertidos em aliases, com schemas, parâmetros e eventos preservados. Veja a [revisão de 09/12/2026](refatoracao_v0.4.0.md#estratégias-unificadas-e-compatibilidade). As contagens datadas de etapas anteriores abaixo permanecem históricas.
+
+**Catálogo conferido em 09/12/2026:** 126 registros canônicos de cálculo, 16 aliases de compatibilidade fora do catálogo e 56 estratégias/componentes canônicos, com oito aliases de estratégias. Permanecem as 127 fichas e as 23 fichas de estratégias. Consulte a [entrega consolidada](entrega_consolidada_v0.4.0.md), o [mapa atualizado](cobertura_v0.4.0.json) e a [unificação dos indicadores](refatoracao_v0.4.0.md#indicadores-unificados-e-compatibilidade).
 
 A última consolidação compartilha os núcleos matemáticos e mantém sementes, aquecimento, causalidade e arredondamento Decimal. Novas análises usam os IDs canônicos; nomes antigos continuam aceitos por aliases e proveniência reversível. Os números, IDs de lançamento e resultados de testes nas seções abaixo são registros das etapas anteriores, não o estado atual do catálogo.
 
@@ -12,7 +14,7 @@ A última consolidação compartilha os núcleos matemáticos e mantém sementes
 
 Atualizado em 26/11/2026. Implementado **`RETURN_CORRELATION@1`** para a ficha **033 — Correlation coefficient**: Pearson dos retornos percentuais de duas séries sincronizadas, com janela 30 e lag 1 por padrão, conforme o exemplo BTC/ETH do anexo. A web permite importar ou colar o snapshot dos fechamentos de comparação na análise independente. O backend exige os mesmos horários de abertura e fechamento, sem lacunas ou extras, antes de criar a tarefa.
 
-**Contagem atual por ficha:** **121 indicadores com alguma implementação na API ou web, inclusive parcial**, e **seis sem implementação específica**: **003 Advance-decline line; 004 Advance-decline ratio; 035 Cumulative volume index; 063 Moon phases; 074 Open interest; 083 Price target**. O catálogo passa a **124 registros de cálculo**; permanecem **62 estratégias/componentes** e executores para as **23 fichas de estratégias**, com as diferenças já documentadas. A contagem não representa equivalência integral com o produto nativo.
+**Contagem atual por ficha:** **121 indicadores com alguma implementação na API ou web, inclusive parcial**, e **seis sem implementação específica**: **003 Advance-decline line; 004 Advance-decline ratio; 035 Cumulative volume index; 063 Moon phases; 074 Open interest; 083 Price target**. O catálogo passa a **124 registros de cálculo**; permanecem **56 estratégias/componentes** e executores para as **23 fichas de estratégias**, com as diferenças já documentadas. A contagem não representa equivalência integral com o produto nativo.
 
 O cálculo usa Decimal50, pares completos e somas de desvios centrados. Os defaults geram 30 nulos iniciais; variância zero gera `null`. A saída fica em painel próprio, unidade `correlation`, limites [-1,1], disponível no fechamento e sem gerar ordens. Snapshot explícito, sem aquisição automática ou preenchimento de lacunas. O símbolo é declarativo; não autentica a procedência dos valores. Correlação de preços brutos, seleção automática de outro dataset e regras de trading baseadas nela continuam fora desta etapa.
 
@@ -31,7 +33,7 @@ Além das seis fichas sem implementação específica, permanecem as equivalênc
 
 Atualizado em 25/11/2026. A ficha **066 — Multi-time period charts** passa a ter o modo **Caixas diárias UTC** na web: retângulos retrospectivos dos extremos H–L dos candles carregados, contorno tracejado para cobertura parcial e resumo do OHLC do último dia. O controle começa desligado. A implementação cobre o exemplo diário UTC; outros períodos, calendários de sessão, Heikin Ashi e exportação desse desenho para PDF continuam pendentes.
 
-**Contagem atual por ficha:** **120 indicadores com alguma implementação na API ou web, inclusive parcial**, e **sete sem implementação específica**: **003, 004, 033, 035, 063, 074 e 083**. As 23 estratégias têm executores, com diferenças documentadas. O catálogo da API permanece em **123 registros de cálculo** e **62 estratégias/componentes**; a visualização diária não foi registrada como cálculo de execução. A contagem não representa equivalência integral com o produto nativo.
+**Contagem atual por ficha:** **120 indicadores com alguma implementação na API ou web, inclusive parcial**, e **sete sem implementação específica**: **003, 004, 033, 035, 063, 074 e 083**. As 23 estratégias têm executores, com diferenças documentadas. O catálogo da API permanece em **123 registros de cálculo** e **56 estratégias/componentes**; a visualização diária não foi registrada como cálculo de execução. A contagem não representa equivalência integral com o produto nativo.
 
 Agregação decimal exata em módulo reutilizável, primitiva gráfica sob demanda, busca binária dos dias visíveis e resumo separado da renderização. Bordas calculadas a partir dos centros inteiros e do espaçamento da biblioteca instalada, com suporte a DPR. Alternância preserva canvas/janela e convive com média visível, Barras de Bollinger e marcadores. O desenho usa a escala corrente, sujeito a recorte; não muda autoscale, séries ou timestamps. Dias parciais são definidos pela cobertura do dataset, independentemente do relógio. Extremos finais de um dia completo são retrospectivos e não integram decisões de trading.
 
@@ -52,7 +54,7 @@ Atualizado em 25/11/2026. A ficha **021 — Barras de Bollinger** foi implementa
 
 O renderer fica em módulo separado e usa a API pública de série customizada da biblioteca instalada. Aplica largura comum de 0,62×espaçamento, com ajuste por DPR e agregação visual; dojis têm altura mínima de um pixel. Reutiliza os mesmos OHLC da série nativa, que continua como origem de escala, preço, marcadores e média visível. A customizada é criada sob demanda e fica abaixo das linhas dos indicadores. Alternar o modo preserva canvas/janela e restaura os candles normais ao desativar.
 
-**Contagem por ficha:** **119 indicadores com alguma implementação na API ou web, incluindo parcial**, e **oito sem implementação específica**: 003 Advance-decline line; 004 Advance-decline ratio; 033 Correlation coefficient; 035 Cumulative volume index; 063 Moon phases; 066 Multi-time period charts; 074 Open interest; 083 Price target. As 23 estratégias têm executores, com diferenças documentadas. O catálogo da API continua com **123 registros de cálculo** e **62 estratégias/componentes**, pois a ficha 021 é apresentação dos OHLC existentes.
+**Contagem por ficha:** **119 indicadores com alguma implementação na API ou web, incluindo parcial**, e **oito sem implementação específica**: 003 Advance-decline line; 004 Advance-decline ratio; 033 Correlation coefficient; 035 Cumulative volume index; 063 Moon phases; 066 Multi-time period charts; 074 Open interest; 083 Price target. As 23 estratégias têm executores, com diferenças documentadas. O catálogo da API continua com **123 registros de cálculo** e **56 estratégias/componentes**, pois a ficha 021 é apresentação dos OHLC existentes.
 
 Versão mantida em **0.4.0**, sem dependência nova, migração ou mudança do runtime da API, snapshots, parâmetros e regras financeiras. CSV/JSON conservam os dados anteriores e o PDF usa seu desenho OHLC padrão; exportar o estilo especial do viewport para PDF continua pendente.
 
@@ -72,7 +74,7 @@ Atualizado em 25/11/2026. A ficha **117 — Visible average price** foi implemen
 
 A soma usa prefixos decimais exatos com BigInt; somente a média visual é arredondada a 12 casas, metade para par. Preparação sob demanda O(N) por fonte, consulta O(1). A matemática fica em módulo separado do ciclo do gráfico; linha e assinatura são removidas no descarte, com proteção contra callbacks antigos. Preços/timestamps inválidos deixam o cálculo indisponível, e os candles originais não são modificados.
 
-**Contagem por ficha:** **118 indicadores com alguma implementação na API ou web, inclusive parcial**, e **nove sem implementação específica**: 003 Advance-decline line; 004 Advance-decline ratio; 021 Barras de Bollinger; 033 Correlation coefficient; 035 Cumulative volume index; 063 Moon phases; 066 Multi-time period charts; 074 Open interest; 083 Price target. As 23 estratégias têm executores, com diferenças documentadas. O catálogo da API permanece em **123 registros de cálculo** e **62 estratégias/componentes**, pois a média dependente do viewport não foi registrada como cálculo de execução.
+**Contagem por ficha:** **118 indicadores com alguma implementação na API ou web, inclusive parcial**, e **nove sem implementação específica**: 003 Advance-decline line; 004 Advance-decline ratio; 021 Barras de Bollinger; 033 Correlation coefficient; 035 Cumulative volume index; 063 Moon phases; 066 Multi-time period charts; 074 Open interest; 083 Price target. As 23 estratégias têm executores, com diferenças documentadas. O catálogo da API permanece em **123 registros de cálculo** e **56 estratégias/componentes**, pois a média dependente do viewport não foi registrada como cálculo de execução.
 
 Versão mantida em **0.4.0**, sem dependências novas, migração ou alterações do runtime da API, regras financeiras, endpoints e snapshots. A média da janela não integra sinais, ordens ou CSV/JSON/PDF do processamento; não constitui uma série causal disponível no primeiro candle da janela. Fonte implementada: close, conforme o exemplo do anexo.
 
@@ -88,7 +90,7 @@ Continuam as equivalências parciais, desenho retrospectivo do Zigzag, fontes ex
 
 ## Etapa anterior: Zigzag publicado na confirmação
 
-Atualizado em 25/11/2026. Implementado `ZIGZAG_CONFIRMED@1` para a ficha **126 — Zigzag**, com **cobertura parcial/online** das regras numéricas do anexo. O catálogo passa de **122 para 123 registros de cálculo**; permanecem **62 estratégias/componentes** e executores para as **23 fichas de estratégias**. As 122 entradas anteriores permanecem integralmente idênticas. Versão mantida em **0.4.0**, sem dependências novas, migração ou mudanças nas regras de trading.
+Atualizado em 25/11/2026. Implementado `ZIGZAG_CONFIRMED@1` para a ficha **126 — Zigzag**, com **cobertura parcial/online** das regras numéricas do anexo. O catálogo passa de **122 para 123 registros de cálculo**; permanecem **56 estratégias/componentes** e executores para as **23 fichas de estratégias**. As 122 entradas anteriores permanecem integralmente idênticas. Versão mantida em **0.4.0**, sem dependências novas, migração ou mudanças nas regras de trading.
 
 Reutiliza o kernel de pivôs, janelas e âncoras existentes. No padrão, confirma extremos 3/3 e aceita reversões absolutas de pelo menos 2%, com limite inclusivo. No mesmo lado, substitui apenas por extremo estritamente mais forte; empate/mais fraco é ignorado. Se topo/fundo confirmam juntos, processa topo primeiro e preserva ambos os eventos aceitos. Mantém dois extremos e a janela limitada, sem guardar toda a sequência.
 
@@ -110,7 +112,7 @@ Continuam o desenho retrospectivo do Zigzag e outras equivalências parciais, fo
 
 ## Etapa anterior: Advance-decline ratio (bars)
 
-Atualizado em 25/11/2026. Implementada a ficha **005 — Advance-decline ratio (bars)** como `ADVANCE_DECLINE_BARS@1`, integrada à análise independente, schemas, seleção de saídas, snapshots, worker, persistência, gráficos e CSV/JSON. O catálogo passa de **121 para 122 registros de cálculo**; permanecem **62 estratégias/componentes** e executores para as **23 fichas de estratégias**. As 121 entradas anteriores permanecem integralmente idênticas. Sem dependências novas, migração ou mudanças das regras de trading; versão mantida em **0.4.0**.
+Atualizado em 25/11/2026. Implementada a ficha **005 — Advance-decline ratio (bars)** como `ADVANCE_DECLINE_BARS@1`, integrada à análise independente, schemas, seleção de saídas, snapshots, worker, persistência, gráficos e CSV/JSON. O catálogo passa de **121 para 122 registros de cálculo**; permanecem **56 estratégias/componentes** e executores para as **23 fichas de estratégias**. As 121 entradas anteriores permanecem integralmente idênticas. Sem dependências novas, migração ou mudanças das regras de trading; versão mantida em **0.4.0**.
 
 O cálculo usa janela completa de 20 candles por padrão, incluindo o atual. Alta se C>O, baixa se C<O. Dojis não votam, mas ocupam posições da janela. Publica razão altas/baixas e as duas contagens, em painéis separados por unidade. Antes da janela completa, todas as saídas são nulas; denominador zero mantém a razão nula e contagens válidas. Numerador zero com baixas presentes produz razão zero. A fila limitada e contadores inteiros garantem atualização O(1), com divisão Decimal50 e memória O(período).
 
@@ -128,7 +130,7 @@ Continuam as equivalências parciais e diferenças financeiras documentadas, fon
 
 ## Etapa anterior: tabela sazonal dos 12 meses UTC
 
-Atualizado em 25/11/2026. Implementado `SEASONALITY_CALENDAR@1`, com média de retorno, desvio amostral e contagem para os 12 meses em **36 saídas e uma única seleção**. O catálogo passa de **120 para 121 registros de cálculo**; permanecem **62 estratégias/componentes** e executores para as **23 fichas de estratégias**. A versão continua **0.4.0**, sem dependências novas, migrações ou mudanças nas regras de negociação. As 120 entradas anteriores permanecem integralmente idênticas.
+Atualizado em 25/11/2026. Implementado `SEASONALITY_CALENDAR@1`, com média de retorno, desvio amostral e contagem para os 12 meses em **36 saídas e uma única seleção**. O catálogo passa de **120 para 121 registros de cálculo**; permanecem **56 estratégias/componentes** e executores para as **23 fichas de estratégias**. A versão continua **0.4.0**, sem dependências novas, migrações ou mudanças nas regras de negociação. As 120 entradas anteriores permanecem integralmente idênticas.
 
 A interface apresenta uma tabela com as estatísticas da última observação persistida, independente do zoom. Preserva strings decimais originais, diferencia zero/nulo/saída não selecionada, quebra valores longos nas células e permite rolagem horizontal no celular. As séries deste registro ficam na tabela; candles e outros indicadores permanecem no gráfico. CSV/JSON preservam todos os pontos. O limite de seleção explícita foi ampliado de 32 para 36 saídas, com OpenAPI atualizado, mantendo oito seleções por análise.
 
@@ -146,7 +148,7 @@ A tabela numérica dos 12 meses foi concluída na interface para o histórico ac
 
 ## Etapa anterior: perfil do dia UTC anterior por candles de 1m
 
-Atualizado em 25/11/2026. A ficha **013 — Auto Key Levels - BETA** ganhou o registro `PRIOR_DAY_VOLUME_PROFILE@1`, identificado como aproximação de perfil por HLC3/volume-base de minutos reais. O catálogo passa de **119 para 120 registros de cálculo**; permanecem **62 estratégias/componentes** e executores para as **23 fichas de estratégias**. As 119 entradas anteriores permanecem integralmente idênticas; a versão continua **0.4.0**, sem dependências novas, migrações ou mudanças nas regras de trading.
+Atualizado em 25/11/2026. A ficha **013 — Auto Key Levels - BETA** ganhou o registro `PRIOR_DAY_VOLUME_PROFILE@1`, identificado como aproximação de perfil por HLC3/volume-base de minutos reais. O catálogo passa de **119 para 120 registros de cálculo**; permanecem **56 estratégias/componentes** e executores para as **23 fichas de estratégias**. As 119 entradas anteriores permanecem integralmente idênticas; a versão continua **0.4.0**, sem dependências novas, migrações ou mudanças nas regras de trading.
 
 O indicador calcula POC, VAL/VAH e extremos do dia UTC anterior completo, com 24 faixas e área de 70% por padrão. Faixas e fração são configuráveis; o POC empatado usa a menor faixa e a expansão empatada escolhe a esquerda. A API exige dataset de 1m antes da fila e a interface aplica esse requisito. A publicação ocorre no fechamento do primeiro minuto do dia seguinte, sem reescrever o dia que formou o perfil. Dia parcial não é usado; volume zero deixa POC/área nulos, preservando extremos e origem.
 
@@ -166,7 +168,7 @@ Permanecem demais fichas e equivalências parciais dos 127, tabela sazonal nativ
 
 ## Etapa anterior: sazonalidade mensal UTC
 
-Atualizado em 25/11/2026. A ficha **101 — Sazonalidade** ganhou o registro `SEASONALITY_MONTH@1`, integrado à análise independente, schema, seleção de saídas, snapshots, worker, persistência, gráficos e CSV/JSON. O catálogo passa de **118 para 119 registros de cálculo**; permanecem **62 estratégias/componentes** e executores para as **23 fichas de estratégias**. Versão mantida em **0.4.0**, sem dependências novas ou alterações das regras de trading. As 118 entradas anteriores do catálogo permanecem integralmente idênticas.
+Atualizado em 25/11/2026. A ficha **101 — Sazonalidade** ganhou o registro `SEASONALITY_MONTH@1`, integrado à análise independente, schema, seleção de saídas, snapshots, worker, persistência, gráficos e CSV/JSON. O catálogo passa de **118 para 119 registros de cálculo**; permanecem **56 estratégias/componentes** e executores para as **23 fichas de estratégias**. Versão mantida em **0.4.0**, sem dependências novas ou alterações das regras de trading. As 118 entradas anteriores do catálogo permanecem integralmente idênticas.
 
 O usuário escolhe um mês UTC (1–12). O cálculo usa somente ocorrências completas e contíguas, com retorno `(fechamento/abertura−1)×100`, média expansiva, desvio amostral (n−1), contagem, último retorno e origem temporal. Publica apenas no fechamento do último candle do mês; não reescreve o histórico. Mês parcial e ocorrência com lacuna ficam fora da amostra. Média sem amostras e desvio com menos de duas são nulos. Contagem, desvio e retornos têm painéis separados; timestamps ficam fora das escalas numéricas.
 
@@ -190,7 +192,7 @@ Saídas opcionais ausentes são lacunas na apresentação, sem interpolação ou
 
 **245 testes de frontend aprovados e dois ignorados**, TypeScript, Prettier e builds conectado/demo aprovados. Chrome com API/worker reais gerou o PDF de `TV_MACD@1`, com 1.200 candles, seis páginas reais de indicadores e seis de candles. Todas as **13 páginas** do documento foram renderizadas e inspecionadas. Serviços próprios e banco temporário removidos. A API não recebeu alterações de código e sua suíte completa não foi reexecutada nesta etapa.
 
-O catálogo permanece em **118 registros de cálculo e 62 estratégias/componentes**, com executores para as **23 fichas de estratégias**. Isso não representa cobertura integral das 127 fichas de indicadores. Permanecem as equivalências parciais e pendências de fórmulas/fontes, desenhos nativos, vínculo intrabar entre datasets/execução, fontes externas/multiativos/derivativos, composição de ordens/proteções e revisões versionadas já registradas. A pendência de painéis genéricos de indicadores no PDF foi concluída para análises e backtests; desenhos especializados ainda não são reproduzidos integralmente.
+O catálogo permanece em **118 registros de cálculo e 56 estratégias/componentes**, com executores para as **23 fichas de estratégias**. Isso não representa cobertura integral das 127 fichas de indicadores. Permanecem as equivalências parciais e pendências de fórmulas/fontes, desenhos nativos, vínculo intrabar entre datasets/execução, fontes externas/multiativos/derivativos, composição de ordens/proteções e revisões versionadas já registradas. A pendência de painéis genéricos de indicadores no PDF foi concluída para análises e backtests; desenhos especializados ainda não são reproduzidos integralmente.
 
 - [Implementação, limites e evidências](../../candlelab-web/docs/pdf_backtests_v0.4.0.md).
 - [PDF de amostra](../output/pdf/candlelab_backtest_indicadores_v0.4.0.pdf).
@@ -198,7 +200,7 @@ O catálogo permanece em **118 registros de cálculo e 62 estratégias/component
 
 ## Etapa anterior: painéis de indicadores no PDF de análises
 
-Atualizado em 25/11/2026. O PDF das **análises independentes concluídas** agora inclui os painéis de todas as saídas selecionadas, com tabelas de valores e origens temporais. O catálogo permanece em **118 registros de cálculo e 62 estratégias/componentes**, com executores para as **23 fichas de estratégias**. Nenhuma fórmula foi acrescentada; a cobertura dos 127 indicadores permanece incompleta.
+Atualizado em 25/11/2026. O PDF das **análises independentes concluídas** agora inclui os painéis de todas as saídas selecionadas, com tabelas de valores e origens temporais. O catálogo permanece em **118 registros de cálculo e 56 estratégias/componentes**, com executores para as **23 fichas de estratégias**. Nenhuma fórmula foi acrescentada; a cobertura dos 127 indicadores permanece incompleta.
 
 A exportação recarrega o processamento escolhido, o dataset do snapshot e todas as páginas de indicadores/candles. Confere vínculo à sessão, dataset/hash, contagem, timestamps, ordem, chaves e alinhamento. A validação das séries é compartilhada com CSV/JSON. Falha ou dados incompletos não geram download parcial; não se usa o viewport ou a série arredondada do gráfico.
 
@@ -217,7 +219,7 @@ O ensaio usou **1.200 pontos e 12 colunas selecionadas**. O PDF final tem **oito
 
 ## Etapa anterior: referências geométricas causais, gaps e Chop Zone — registro histórico
 
-Atualizado em 25/11/2026. Implementados **seis registros novos**, elevando o catálogo de **112 para 118 cálculos**: extensão e retração Fibonacci por pivôs confirmados, projeções Pitchfork, reta por dois extremos confirmados, inclinação normalizada Chop Zone e detecção de gaps de amplitude. Permanecem **62 estratégias/componentes** e executores específicos para as **23 fichas de estratégias**. Registros e versões não equivalem a fichas distintas dos 127; a cobertura permanece incompleta.
+Atualizado em 25/11/2026. Implementados **seis registros novos**, elevando o catálogo de **112 para 118 cálculos**: extensão e retração Fibonacci por pivôs confirmados, projeções Pitchfork, reta por dois extremos confirmados, inclinação normalizada Chop Zone e detecção de gaps de amplitude. Permanecem **56 estratégias/componentes** e executores específicos para as **23 fichas de estratégias**. Registros e versões não equivalem a fichas distintas dos 127; a cobertura permanece incompleta.
 
 Os registros estão integrados à análise independente, schemas, seleção de saídas, snapshots, worker, persistência, gráficos e CSV/JSON. Pivôs, EMA, ATR, relógio UTC e contexto Decimal50 são reutilizados; cálculos e apresentação permanecem separados. O catálogo demonstrativo foi regenerado. A versão permanece em **0.4.0**, sem dependências novas ou alterações das regras de trading anteriores. As **112 entradas anteriores do catálogo foram comparadas integralmente e permanecem idênticas**.
 
@@ -238,7 +240,7 @@ Permanecem filtros/desenhos nativos completos, cobertura/caixas de gaps e cores 
 
 ## Etapa anterior: volume por intrabarras reais de 1 minuto — registro histórico
 
-Atualizado em 25/11/2026. Implementados **três registros novos**, elevando o catálogo de **109 para 112 cálculos**: Up/Down Volume, Volume Delta OHLC e CVD diário OHLC por candles de 1 minuto. Permanecem **62 estratégias/componentes** e executores específicos para as **23 fichas de estratégias**. Registros e versões não equivalem a fichas distintas dos 127; a cobertura permanece incompleta.
+Atualizado em 25/11/2026. Implementados **três registros novos**, elevando o catálogo de **109 para 112 cálculos**: Up/Down Volume, Volume Delta OHLC e CVD diário OHLC por candles de 1 minuto. Permanecem **56 estratégias/componentes** e executores específicos para as **23 fichas de estratégias**. Registros e versões não equivalem a fichas distintas dos 127; a cobertura permanece incompleta.
 
 Os registros agregam um dataset **1m** em barras completas de **5m ou 60m** na análise independente, com schemas, seleção de saídas, snapshots, worker, persistência, gráficos e CSV/JSON completos. O acumulador incremental é compartilhado, com estado de tamanho constante e contexto Decimal50. A versão permanece em **0.4.0**, sem dependências novas, migrações ou alterações das regras de trading anteriores.
 
@@ -259,7 +261,7 @@ A sétima integração MongoDB/Redis persiste e reabre os três registros, confr
 
 ## Etapa anterior: divergências e pivôs com confirmação causal — registro histórico
 
-Atualizado em 25/11/2026. Implementados **cinco novos registros**, elevando o catálogo de **104 para 109 cálculos**: divergência RSI, divergência Knoxville, conjunção de reversão Rob Booker, pivô do bloco UTC anterior e pivô não tocado confirmado no fechamento do bloco. Permanecem **62 estratégias/componentes** e executores específicos para as **23 fichas de estratégias**. Registros e versões não equivalem a fichas distintas dos 127; a cobertura permanece incompleta.
+Atualizado em 25/11/2026. Implementados **cinco novos registros**, elevando o catálogo de **104 para 109 cálculos**: divergência RSI, divergência Knoxville, conjunção de reversão Rob Booker, pivô do bloco UTC anterior e pivô não tocado confirmado no fechamento do bloco. Permanecem **56 estratégias/componentes** e executores específicos para as **23 fichas de estratégias**. Registros e versões não equivalem a fichas distintas dos 127; a cobertura permanece incompleta.
 
 Os registros estão integrados à análise independente, schemas, seleção de saídas, snapshots, worker, persistência, gráficos e CSV/JSON. São reutilizados os kernels de RSI, momentum, MACD, estocástico, pivôs e relógio UTC, com cálculos e apresentação separados. A versão permanece em **0.4.0**, sem dependências novas e sem incorporar automaticamente as condições às regras de trading anteriores.
 
@@ -280,7 +282,7 @@ Permanecem demais fichas dos 127 e equivalências parciais; métodos nativos adi
 
 ## Etapa anterior: médias, regressão causal, volume por horário e sessões — registro histórico
 
-Atualizado em 25/11/2026. Implementados **seis novos registros**, elevando o catálogo de **98 para 104 cálculos**: cruzamento de SMAs, faixa de quatro SMAs, canal OLS móvel, fractais Williams, volume relativo por posição UTC e recortes de sessões UTC. Permanecem **62 estratégias/componentes** e executores específicos para as **23 fichas de estratégias**. Versões e registros não equivalem a fichas distintas dos 127; a cobertura ainda não está concluída.
+Atualizado em 25/11/2026. Implementados **seis novos registros**, elevando o catálogo de **98 para 104 cálculos**: cruzamento de SMAs, faixa de quatro SMAs, canal OLS móvel, fractais Williams, volume relativo por posição UTC e recortes de sessões UTC. Permanecem **56 estratégias/componentes** e executores específicos para as **23 fichas de estratégias**. Versões e registros não equivalem a fichas distintas dos 127; a cobertura ainda não está concluída.
 
 Os registros estão integrados à análise independente, schemas, seleção de saídas, snapshots, worker, persistência, gráficos e exportações CSV/JSON. Médias, pivôs, relógio UTC e contexto Decimal50 são reutilizados; cálculos e apresentação permanecem separados. O catálogo demonstrativo foi regenerado. A versão permanece em **0.4.0**, sem dependências novas e sem incorporar automaticamente as referências às regras de trading.
 
@@ -301,7 +303,7 @@ Permanecem demais fichas dos 127 e equivalências parciais; desenhos e marcadore
 
 ## Etapa anterior: tendências, stops de referência e sessões UTC — registro histórico
 
-Atualizado em 25/11/2026. Implementados **14 registros novos**, elevando o catálogo de **84 para 98 cálculos**: BBTrend, componentes CCI Woodies, Chande Kroll, Chandelier Exit, PMO, Pring Special K, Williams Alligator, Volatility Stop, VWAP inicial, VWAP periódico, ADR diário, pivôs tradicionais P/R1/S1, TWAP diário e pivô diário em formação. Permanecem **62 estratégias/componentes** e executores específicos para as **23 fichas de estratégias**. Registros e versões não equivalem a fichas distintas dos 127; o catálogo ainda não está concluído.
+Atualizado em 25/11/2026. Implementados **14 registros novos**, elevando o catálogo de **84 para 98 cálculos**: BBTrend, componentes CCI Woodies, Chande Kroll, Chandelier Exit, PMO, Pring Special K, Williams Alligator, Volatility Stop, VWAP inicial, VWAP periódico, ADR diário, pivôs tradicionais P/R1/S1, TWAP diário e pivô diário em formação. Permanecem **56 estratégias/componentes** e executores específicos para as **23 fichas de estratégias**. Registros e versões não equivalem a fichas distintas dos 127; o catálogo ainda não está concluído.
 
 Os registros estão disponíveis na análise independente, com parâmetros por schema, seleção de saídas, snapshots, worker, persistência, gráficos e CSV/JSON completos. Os cálculos reutilizam as primitivas existentes; relógio UTC, sessões e acumulador VWAP são compartilhados. A versão permanece em **0.4.0**, sem dependências novas. As regras de trading anteriores não foram alteradas para usar automaticamente esses indicadores.
 
@@ -320,7 +322,7 @@ Continuam pendentes outras fichas dos 127 e a conclusão das equivalências parc
 
 ## Etapa anterior: StochRSI, McGinley, RCI e variantes de SMI/RVI — registro histórico
 
-Atualizado em 25/11/2026. Implementados **dez registros**: StochRSI, McGinley Dynamic, RCI, RCI Ribbon, Klinger, Stochastic Momentum Index, SMI Ergodic com histograma, Relative Vigor, Relative Volatility e mediana com EMA/bandas ATR. O catálogo passa de **74 para 84 cálculos**, mantendo **62 estratégias/componentes** e executores específicos para as **23 fichas**. Registros e versões não equivalem a fichas distintas dos 127; o catálogo ainda não está concluído.
+Atualizado em 25/11/2026. Implementados **dez registros**: StochRSI, McGinley Dynamic, RCI, RCI Ribbon, Klinger, Stochastic Momentum Index, SMI Ergodic com histograma, Relative Vigor, Relative Volatility e mediana com EMA/bandas ATR. O catálogo passa de **74 para 84 cálculos**, mantendo **56 estratégias/componentes** e executores específicos para as **23 fichas**. Registros e versões não equivalem a fichas distintas dos 127; o catálogo ainda não está concluído.
 
 Os cálculos estão integrados à análise independente, parâmetros por schema, seleção de saídas, snapshots, gráficos e CSV/JSON completos. Não foram inseridos automaticamente nas regras de trading. O desvio populacional e a dupla suavização foram reaproveitados com preservação dos cálculos anteriores; modelos, cálculos, registro e apresentação permanecem separados.
 
@@ -335,7 +337,7 @@ StochRSI, McGinley, RCI, Klinger e Stochastic Momentum deixaram de ser pendênci
 
 ## Etapa anterior: osciladores, médias adaptativas e risco de preço — registro histórico
 
-Atualizado em 25/11/2026. Implementados **15 novos registros de cálculo**: KAMA, Fisher, Connors RSI, Ulcer Index, Ultimate Oscillator, Vortex, Choppiness, Coppock, Ease of Movement, KST, LSMA, Mass Index, True Strength, Trend Strength e volatilidade histórica anualizada. O catálogo passa de **59 para 74 registros**. Permanecem **62 estratégias/componentes** e executores específicos para as **23 fichas**. Isso não representa a conclusão dos 127 indicadores.
+Atualizado em 25/11/2026. Implementados **15 novos registros de cálculo**: KAMA, Fisher, Connors RSI, Ulcer Index, Ultimate Oscillator, Vortex, Choppiness, Coppock, Ease of Movement, KST, LSMA, Mass Index, True Strength, Trend Strength e volatilidade histórica anualizada. O catálogo passa de **59 para 74 registros**. Permanecem **56 estratégias/componentes** e executores específicos para as **23 fichas**. Isso não representa a conclusão dos 127 indicadores.
 
 Os registros estão disponíveis na análise independente, com parâmetros por schema, seleção de saídas, metadados, snapshots, gráficos e CSV/JSON completos. Cálculos, registro e apresentação estão separados e reaproveitam as primitivas existentes; construtores novos compartilham o contexto Decimal50. As estratégias de trading e suas versões anteriores conservam o comportamento publicado.
 
@@ -350,7 +352,7 @@ KAMA, Fisher, Connors, Ulcer, Ultimate e Vortex deixaram de ser pendências de c
 
 ## Etapa anterior: 31 novos indicadores de mercado — registro histórico
 
-Atualizado em 25/11/2026. Acrescentados **31 registros de cálculo**, elevando o catálogo de **28 para 59 registros**. Permanecem **62 estratégias/componentes** e executores específicos para as **23 fichas**. Isso não conclui os 127 indicadores: versões e fichas não são contagens equivalentes.
+Atualizado em 25/11/2026. Acrescentados **31 registros de cálculo**, elevando o catálogo de **28 para 59 registros**. Permanecem **56 estratégias/componentes** e executores específicos para as **23 fichas**. Isso não conclui os 127 indicadores: versões e fichas não são contagens equivalentes.
 
 A expansão inclui volume/fluxo, médias e osciladores: ADL, CMF, Chaikin, OBV, PVT, Net Volume, NVI/PVI, MFI, volume/média, volume financeiro 24h, delta/CVD por agressor, Awesome, BOP, CMO, Williams %R, Bollinger %B/largura, DEMA/TEMA, envelope, EFI, PPO/PVO, Performance, Bull/Bear Power, SMMA, Aroon, DPO, TRIX e ALMA. Todos estão integrados à análise independente, seleção de saídas, metadados persistidos, gráficos e exportação CSV/JSON. Não foram inseridos automaticamente em regras de trading existentes.
 
@@ -373,14 +375,14 @@ A tabela da sessão oferece **Exportar CSV** e **Exportar JSON** para análises 
 
 Validação: **809 testes da API**, **quatro integrações reais** e **218 testes do frontend** aprovados. Dois testes antigos opt-in do frontend permanecem ignorados na suíte comum. Chrome verificou saídas restritas, 865 pontos, recarga, desktop/celular e downloads CSV/JSON/PDF. Cada formato de séries percorreu cinco páginas reais no ensaio. Ruff, TypeScript, Prettier, OpenAPI e builds normal/demo aprovados.
 
-Não foram acrescentadas fórmulas: permanecem **28 registros de cálculo**, **62 estratégias/componentes** e executores específicos para as **23 fichas**. Continuam pendentes os demais indicadores dos 127, composição de ordens/proteções, fontes externas, visualizações adicionais, políticas financeiras uniformes, sessões trimestrais e revisões versionadas das divergências documentadas. **Seleção de saídas e exportação das séries pela interface estão implementadas.**
+Não foram acrescentadas fórmulas: permanecem **28 registros de cálculo**, **56 estratégias/componentes** e executores específicos para as **23 fichas**. Continuam pendentes os demais indicadores dos 127, composição de ordens/proteções, fontes externas, visualizações adicionais, políticas financeiras uniformes, sessões trimestrais e revisões versionadas das divergências documentadas. **Seleção de saídas e exportação das séries pela interface estão implementadas.**
 
 - [Contrato, compatibilidade e exportação](../../candlelab-api/docs/saidas_exportacao_v0.4.0.md).
 - [Interface, reprodução e evidências](../../candlelab-web/docs/saidas_exportacao_v0.4.0.md).
 
 ## Etapa anterior: análise independente de indicadores — registro histórico
 
-Atualizado em 25/11/2026. Os **28 registros de cálculo existentes** agora podem ser selecionados e processados sem estratégia de trading. A nova opção **Análise de indicadores** permite de uma a oito seleções, inclusive a mesma fórmula com períodos distintos, usando os schemas e o grafo existentes. Não foram acrescentadas fórmulas nesta etapa; o catálogo permanece em **62 estratégias/componentes**, com executores específicos para as **23 fichas**.
+Atualizado em 25/11/2026. Os **28 registros de cálculo existentes** agora podem ser selecionados e processados sem estratégia de trading. A nova opção **Análise de indicadores** permite de uma a oito seleções, inclusive a mesma fórmula com períodos distintos, usando os schemas e o grafo existentes. Não foram acrescentadas fórmulas nesta etapa; o catálogo permanece em **56 estratégias/componentes**, com executores específicos para as **23 fichas**.
 
 Foi criado `POST /api/v1/sessions/{id}/analyses`, com seleção validada, parâmetros normalizados, idempotência e snapshots. O worker e o armazenamento existentes cuidam da fila, persistência, paginação, reabertura e exclusão. A análise tem tipo próprio, sem sinais, ordens, patrimônio ou rentabilidade. Os gráficos usam metadados; timestamps de origem de pivôs permanecem na API sem distorcer as escalas.
 
@@ -393,7 +395,7 @@ O PDF registra seleção, parâmetros e candles; **não exporta as séries compl
 
 ## Etapa anterior: quatro estratégias finais e controle de risco — registro histórico
 
-Atualizado em 24/11/2026. Implementados **Bar up/down (01)**, **Greedy (06)**, **ADX Breakout (17)** e **Technical Ratings (21)**. As **23 fichas têm executores específicos**; o catálogo contém **62 estratégias/componentes e 28 registros de cálculo**. Isso não conclui os 127 indicadores nem garante paridade financeira/metodológica integral com TradingView.
+Atualizado em 24/11/2026. Implementados **Bar up/down (01)**, **Greedy (06)**, **ADX Breakout (17)** e **Technical Ratings (21)**. As **23 fichas têm executores específicos**; o catálogo contém **56 estratégias/componentes e 28 registros de cálculo**. Isso não conclui os 127 indicadores nem garante paridade financeira/metodológica integral com TradingView.
 
 A API ganhou DMI/ADX, Ichimoku causal e rating de 15 médias, além de carteira e motor de risco próprios, sem migrar os motores anteriores. Os controles incluem orçamento por entrada, adições, limite diário de execuções/perda, TP/SL, ATR congelado, trailing causal, slippage, nocional mínimo e liquidação final opcional. Interface, demo, histórico, PDF e OpenAPI foram integrados.
 

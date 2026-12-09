@@ -1,5 +1,7 @@
 # Exemplos numéricos das estratégias 13 a 23
 
+**Contratos da aplicação atualizados em 09/12/2026:** 56 estratégias/componentes canônicos e oito aliases preservam os 64 contratos anteriores. As fichas 03 e 16 usam os executores canônicos de Bollinger Stop e Channel Breakout, com as configurações documentadas no relatório principal; os IDs antigos continuam aceitos. Veja [aliases e reprodução histórica](../docs/refatoracao_v0.4.0.md#estratégias-unificadas-e-compatibilidade). Fórmulas, operações e anexos desta edição não foram recalculados.
+
 [Voltar à metodologia](metodologia_calculos.md)
 
 <a id="exemplo-numerico-13"></a>
