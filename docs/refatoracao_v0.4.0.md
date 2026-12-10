@@ -1,5 +1,18 @@
 # Refatoração de manutenção — CandleLab 0.4.0
 
+## Tabelas de PDF e leitura de séries compartilhadas — 10/12/2026
+
+A revisão de manutenção do frontend removeu a repetição de normalização de células, quebra de texto, medição de linhas e paginação de tabelas entre `runPdf.ts` e `analysisPdf.ts`. O núcleo `candlelab-web/src/pdfTable.ts` mantém esses mecanismos; os relatórios definem seus próprios títulos, fontes, cores e políticas de divisão de linhas. Os cabeçalhos se repetem nas continuações e as tabelas curtas continuam agrupadas na mesma página.
+
+`candlelab-web/src/runSeries.ts` concentra a leitura paginada e tipada de indicadores, patrimônio e eventos, usada pelo detalhe da sessão e pelas exportações PDF/CSV/JSON. Para a exportação, os indicadores preservam ordem, duplicatas, nulls e strings decimais originais, permitindo que os validadores existentes rejeitem séries inválidas. Para os gráficos, os timestamps continuam sendo deduplicados e ordenados. A deduplicação do patrimônio por timestamp e dos eventos por ID mantém as regras anteriores. A janela de tempo continua sendo capturada no clique e aplicada somente após a validação das séries completas.
+
+A validação direcionada aprovou **106 testes**, incluindo seis casos novos para paginação, preservação dos dados de exportação, deduplicação e cancelamento. A suíte completa do frontend aprovou **605 testes**, com dois testes de API real ignorados. TypeScript, Prettier e builds conectado/demo passaram; permanece o aviso já existente de bundle acima de 500 kB. Três relatórios de amostra (análise, backtest e histórico extenso) foram comparados antes/depois: **39 páginas**, com texto e corpo das páginas idênticos; o horário de emissão é a diferença esperada. As páginas renderizadas também foram inspecionadas visualmente.
+
+Na API, as auditorias existentes continuam sem apontar registros de estratégias equivalentes nem blocos duplicados de cálculo nos seus critérios: 26 módulos de estratégias/execução e 46 de indicadores. A revisão dos 16 módulos de aplicação/infraestrutura não encontrou funções inteiras idênticas com pelo menos 60 nós AST. Na interface de produção, uma inspeção estrutural não encontrou funções/blocos textualmente idênticos acima de 180 caracteres nem sequências de três instruções acima de 250 caracteres. Esses recortes são evidências delimitadas, não prova de ausência de toda duplicação semântica. Os caches de candles e análises mantêm contratos diferentes de validação, limites e recuperação de falhas.
+
+Esta etapa não altera fórmulas, contratos de compatibilidade, registros do banco nem referências financeiras congeladas. Veja os guias de [PDF de análises](../../candlelab-web/docs/pdf_indicadores_v0.4.0.md) e [PDF de backtests](../../candlelab-web/docs/pdf_backtests_v0.4.0.md).
+
+
 ## Estratégias unificadas e compatibilidade
 
 **Atualização de 09/12/2026:** o catálogo público contém **56 estratégias/componentes canônicos** e **oito aliases de compatibilidade**, fora do registro. Os 64 contratos anteriores continuam descritíveis e executáveis. Permanecem as 23 fichas de estratégias; duas fichas podem compartilhar um executor com parâmetros diferentes.
