@@ -66,9 +66,9 @@ A [tabela dos 16 aliases e as políticas de reprodução](../docs/refatoracao_v0
 
 O cadastro não certifica equivalência integral com os indicadores proprietários do TradingView. Permanecem as adaptações e limites descritos no [fechamento 0.4.0](../docs/fechamento_pendencias_v0.4.0.md). Em particular, `ANALYST_PRICE_TARGET@1` aceita importação externa e um mock explicitamente fictício; o estudo original da ficha 083 continua sem consenso real de analistas.
 
-### Carregamento de fontes na aplicação — 08/12/2026
+### Carregamento de fontes na aplicação — 10/12/2026
 
-O [guia atual de fontes auxiliares](../docs/fontes_auxiliares_indicadores.md) descreve os cartões abertos de seleção, o botão **Carregar fonte**, as configurações manuais avançadas e a biblioteca persistente de observações externas. Há aquisição real de OI pela Binance USD-M Futures para os últimos 30 dias, importação de históricos e ambientes Mockoon de [Open Interest](../docs/open_interest_v0.4.0.md) e [Price Target](../docs/analyst_price_target_v0.4.0.md). Os exemplos Mockoon são explicitamente fictícios e não substituem os dados nem as classificações das fichas históricas abaixo. Consulte a [validação dos fluxos alterados](../docs/validacao_fontes_mockoon_v0.4.0.md).
+A interface de `OPEN_INTEREST@1` abre em **Carregar fonte → Buscar na Binance Futures**, com símbolo vinculado à sessão, intervalo das observações e início/fim em UTC editáveis dentro do período da sessão. A consulta oficial usa `https://fapi.binance.com/futures/data/openInterestHist`, com paginação automática e disponibilidade nos últimos 30 dias. **Enviar JSON** e a biblioteca persistente continuam disponíveis para históricos preservados. A opção de demonstração foi retirada desse formulário; o ambiente e a rota legados permanecem para testes e compatibilidade. `ANALYST_PRICE_TARGET@1` continua com importação JSON, fonte de demonstração de consenso e exemplo local; a Binance Futures não fornece consenso de analistas. Consulte os guias de [fontes auxiliares](../docs/fontes_auxiliares_indicadores.md), [Open Interest](../docs/open_interest_v0.4.0.md), [Price Target](../docs/analyst_price_target_v0.4.0.md) e a [validação dos fluxos](../docs/validacao_fontes_mockoon_v0.4.0.md). Os estudos históricos abaixo não são recalculados por essa mudança.
 
 ### Outros códigos presentes no catálogo da API
 
@@ -4187,7 +4187,7 @@ A ficha corresponde à **página 77 do PDF original**. O gráfico original é pr
 
 **Código cadastrado no CandleLab:** `OPEN_INTEREST@1`.
 
-**Uso atual das fontes (08/12/2026):** A aplicação permite aquisição real pela Binance USD-M Futures (últimos 30 dias), importação de JSON histórico e reutilização pela biblioteca persistente. O [ambiente Mockoon de Open Interest](../docs/open_interest_v0.4.0.md) simula observações com origem `MOCK_OPEN_INTEREST@1`, diagnóstico de dados fictícios e cenários de lacunas/erros. O estudo histórico real desta ficha permanece preservado. Consulte o [guia de fontes](../docs/fontes_auxiliares_indicadores.md).
+**Uso atual das fontes (10/12/2026):** o modal abre na aba **Buscar na Binance Futures**, consultando o histórico oficial `openInterestHist` com intervalo e datas UTC. A disponibilidade é dos últimos 30 dias; períodos anteriores dependem de JSON histórico. A opção de demonstração foi retirada desse formulário. Biblioteca e snapshots antigos permanecem disponíveis. A figura desta ficha continua usando o histórico preservado e a última observação disponível dentro de cada hora; uma consulta com `period=1h` não garante os mesmos pontos. Consulte o [guia de Open Interest](../docs/open_interest_v0.4.0.md) e o [guia de fontes](../docs/fontes_auxiliares_indicadores.md).
 
 **Família:** Derivativos · **Natureza do exemplo novo:** Exemplo real de futuros · separado do mercado Spot.
 

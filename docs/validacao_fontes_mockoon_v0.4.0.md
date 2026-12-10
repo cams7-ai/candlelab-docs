@@ -2,14 +2,26 @@
 
 Consolidado em **08/12/2026**, a partir das evidências registradas em `candlelab-web`. Esta atualização documental preserva essas evidências; não repete as execuções da aplicação nem recalcula os anexos históricos.
 
-## Escopo dos fluxos
+## Atualização do formulário de Open Interest — 10/12/2026
+
+A aba padrão passou a ser **Buscar na Binance Futures**, com intervalo e datas UTC editáveis dentro da sessão, sem opção Mockoon nesse formulário. A integração oficial já existente na API permanece responsável pela paginação e retenção; Price Target mantém seu fluxo anterior.
+
+Verificações executadas no código local durante essa alteração:
+
+- Frontend: **9 testes aprovados** em `src/test/externalObservationSources.test.tsx`, incluindo requisição oficial com intervalo/datas UTC, ausência da opção Mockoon em OI, datas inválidas, preservação da seleção após falha, importação JSON e consenso de analistas.
+- API: **2 testes aprovados**, `test_oi_provider_pagination_retry_and_retention` e `test_oi_empty_or_malformed_response`, com respostas controladas do provedor. Não representam uma consulta ao serviço público.
+- TypeScript, build de produção e verificação de espaços do diff aprovados.
+
+Não houve nova verificação visual: o serviço de acesso ao navegador estava indisponível. As capturas e os PDFs abaixo são evidências anteriores, não imagens do formulário atual. Os anexos históricos não foram recalculados e essas contagens não constituem uma execução de toda a suíte.
+
+## Escopo dos fluxos históricos
 
 - Fontes de candles para correlação, amplitude, intrabarras e perfil diário, com seleção de datasets, aquisição e importação pelo modal compartilhado.
 - Biblioteca persistente de observações de Open Interest e consenso de analistas, com paginação de metadados, carregamento do snapshot na seleção e reutilização entre sessões.
 - Validação decimal exata no frontend com `BigInt` escalado e na API com `Decimal`.
 - Busca real de Open Interest pela Binance USD-M Futures e exemplos Mockoon explícitos para Open Interest e Price Target.
 
-## Execuções registradas
+## Execuções históricas registradas em 08/12/2026
 
 | Etapa                                   | API: testes direcionados | Frontend: testes direcionados | Verificação integrada                                                                                                                                                                                                       |
 | --------------------------------------- | ------------------------ | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -29,7 +41,7 @@ Build, TypeScript, Prettier e Ruff aprovados nas implementações. Os testes int
 
 ## Reprodução dos exemplos documentais
 
-Inicie os ambientes [Price Target](mockoon/analyst-price-target.json) e [Open Interest](mockoon/open-interest.json), seguindo os [guias de configuração](fontes_auxiliares_indicadores.md). Na raiz de `candlelab-docs`, execute:
+Para reproduzir os testes dos ambientes legados, inicie os ambientes [Price Target](mockoon/analyst-price-target.json) e [Open Interest](mockoon/open-interest.json), seguindo os [guias de configuração](fontes_auxiliares_indicadores.md). Na raiz de `candlelab-docs`, execute:
 
 ```sh
 node scripts/validate-mockoon-example.cjs

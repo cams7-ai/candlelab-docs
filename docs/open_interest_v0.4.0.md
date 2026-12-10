@@ -1,117 +1,72 @@
-# OPEN_INTEREST@1 — fontes e exemplo Mockoon
+# OPEN_INTEREST@1 — Binance Futures e importação histórica
 
-O indicador usa observações de interesse em aberto de contratos perpétuos USD-M. Cada observação contém `observed_at_ms` (timestamp UTC em milissegundos), `quantity` (quantidade em decimal string) e `value_usdt` (valor em USDT em decimal string). No fechamento de cada candle, o cálculo apresenta a última observação dentro daquele candle. Sem observação, o resultado permanece ausente; valores anteriores não são carregados para candles sem dados.
+Atualizado em **10/12/2026**.
 
-## Ambiente importável
+O indicador utiliza observações externas de interesse em aberto de contratos perpétuos USD-M. BTCUSDT Spot não possui Open Interest próprio. Os candles da sessão definem os momentos aos quais as observações de futuros serão associadas.
 
-Abra [mockoon/open-interest.json](mockoon/open-interest.json) no Mockoon Desktop e inicie o ambiente **CandleLab — OPEN_INTEREST@1 (MOCK)**. O endereço padrão é `http://127.0.0.1:3002`, separado do exemplo de consenso de analistas na porta 3001.
+## Nomes e origem dos dados de demonstração
 
-O exemplo usa Mockoon 9.11.0 e gera **dados inteiramente fictícios**. Ele simula uma API de observações e não acessa a Binance nem uma base financeira real. A biblioteca de fontes e os processamentos continuam sendo persistidos no MongoDB da aplicação.
+Na interface, **Fonte de demonstração** é o nome genérico para dados servidos pelo ambiente de teste. Os avisos de Open Interest orientam a conferir a origem para distinguir valores simulados de reproduções históricas, sem afirmar que todos os dados de demonstração são fictícios. A fonte de demonstração não consulta o provedor em tempo real.
 
-Com o CLI instalado, execute na raiz de `candlelab-docs`:
+Mockoon continua sendo o nome da ferramenta nas instruções técnicas. Os códigos `MOCK_OPEN_INTEREST@1` e `MOCK_OPEN_INTEREST`, as rotas e as variáveis de ambiente permanecem para compatibilidade; os snapshots antigos não são reescritos. A aba padrão de Open Interest continua sendo **Buscar na Binance Futures**, sem aba de demonstração nesse formulário.
+
+## Buscar na Binance Futures
+
+1. Em **Novo processamento → Análise de indicadores**, adicione `OPEN_INTEREST@1` e clique em **Carregar fonte**.
+2. A aba padrão é **Buscar na Binance Futures**. O símbolo fica vinculado ao ativo da sessão.
+3. Escolha o **Intervalo das observações** e confira **Início (UTC)** e **Fim (UTC)**. As datas são preenchidas com os limites da sessão e podem ser editadas dentro deles; início e fim são obrigatórios e início deve ser anterior ou igual ao fim.
+4. Clique em **Buscar Open Interest**. A fonte real é cadastrada na biblioteca e selecionada, sem iniciar o processamento. Falhas preservam a fonte anterior.
+
+Intervalos disponíveis: `5m`, `15m`, `30m`, `1h`, `2h`, `4h`, `6h`, `12h` e `1d`. O formulário sugere o intervalo da sessão quando suportado e `5m` nos demais casos, incluindo sessões de 1m. O intervalo das observações é separado do intervalo dos candles: usar 5m em uma sessão de 1m não cria observações nos minutos intermediários.
+
+A API consulta `https://fapi.binance.com/futures/data/openInterestHist`. Não exige Mockoon nem chave de API. A disponibilidade desse endpoint é limitada ao último mês; a API CandleLab valida os últimos 30 dias, até o momento atual. A busca pagina automaticamente, com até 500 observações por requisição; não há campo de limite por requisição nesse formulário.
+
+## Consulta oficial com curl
+
+```sh
+curl --fail-with-body --get \
+  'https://fapi.binance.com/futures/data/openInterestHist' \
+  --data-urlencode 'symbol=BTCUSDT' \
+  --data-urlencode 'period=1h' \
+  --data-urlencode 'limit=500'
+```
+
+Sem `startTime` e `endTime`, a Binance retorna as observações mais recentes. Para delimitar o histórico, acrescente ambos em milissegundos UTC. `period` define o espaçamento das observações; `startTime` e `endTime` definem o período consultado. Esse curl faz uma requisição; a aplicação gerencia a paginação.
+
+Referência do endpoint: [Open Interest Statistics — Binance](https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/Open-Interest-Statistics).
+
+## Contrato da aplicação e persistência
+
+O frontend chama `POST /api/v1/external-sources/open-interest/binance`, com `symbol`, `period`, `start_time_ms` e `end_time_ms`. O servidor consulta a Binance e normaliza `timestamp`, `sumOpenInterest` e `sumOpenInterestValue` para `observed_at_ms`, `quantity` e `value_usdt`. Valores decimais são strings.
+
+A origem persistida é `Binance USD-M Futures — Open Interest Statistics`, com proveniência `BINANCE_FUTURES`. A fonte pode ser reutilizada em sessões compatíveis. Cada processamento mantém seu próprio snapshot; atualizar ou buscar outra fonte não modifica execuções anteriores.
+
+No fechamento de cada candle, o cálculo utiliza a última observação dentro daquele candle. Sem observação, o resultado permanece ausente: não há interpolação nem carregamento do valor anterior. O gráfico apresenta `quantity` e `value_usdt` em painéis separados; `observed_at_ms` é metadado oculto no gráfico.
+
+## Enviar JSON e reproduzir a ficha 074
+
+A aba **Enviar JSON** permite declarar a origem e importar uma lista de objetos com `observed_at_ms` (timestamp UTC inteiro em milissegundos), `quantity` e `value_usdt` (strings decimais). O arquivo deve respeitar o contrato de observações, com timestamps crescentes e sem duplicatas; o JSON bruto da Binance deve ser convertido para esses campos. A importação mantém a biblioteca persistente e valida a estrutura antes da seleção.
+
+A ficha [074 — Open interest](../relatorio_127_indicadores_tradingview/relatorio_127_indicadores_tradingview.md#indicador-074) usa [observações históricas preservadas](../relatorio_127_indicadores_tradingview/data/BTCUSDT-USD-M-open-interest.json). Sua figura mostra 240 barras, de **14/11/2026 16:00 UTC a 24/11/2026 15:00 UTC**, selecionando a última observação disponível dentro de cada hora, sem preencher lacunas. O último valor de quantidade é **97289.23**.
+
+Consultar as mesmas datas com `period=1h` não garante os mesmos pontos: a grade de observações consultada pode ser diferente daquela usada na agregação original. Quando o período sair da retenção da API, utilize o histórico preservado. Os candles de preço, por si só, não permitem deduzir o Open Interest.
+
+## Mockoon legado e consenso de analistas
+
+A opção **Demonstração** foi retirada do formulário de Open Interest. A rota legada da API, as fontes cadastradas e os snapshots anteriores permanecem para compatibilidade. A configuração `CANDLELAB_OPEN_INTEREST_MOCK_URL` não é necessária para a busca oficial.
+
+Este pacote documental preserva o [ambiente fictício original de Open Interest](mockoon/open-interest.json) como teste independente. Para executá-lo com Mockoon 9.11.0, a partir da raiz de `candlelab-docs`:
 
 ```sh
 mockoon-cli start --data docs/mockoon/open-interest.json --disable-log-to-file --disable-admin-api
 ```
 
-Se necessário, instale o CLI somente em uma pasta temporária:
-
-```sh
-mkdir -p /tmp/candlelab-mockoon
-yarn --cwd /tmp/candlelab-mockoon add @mockoon/cli@9.11.0 --ignore-scripts
-/tmp/candlelab-mockoon/node_modules/.bin/mockoon-cli start --data docs/mockoon/open-interest.json --disable-log-to-file --disable-admin-api
-```
-
-## Contrato da API de exemplo
-
-O ambiente oferece `GET /health` e `GET /v1/open-interest`.
-
-```sh
-curl --get 'http://127.0.0.1:3002/v1/open-interest' \
-  --data-urlencode 'symbol=BTCUSDT' \
-  --data-urlencode 'start_time_ms=1781049600000' \
-  --data-urlencode 'end_time_ms=1781052900000' \
-  --data-urlencode 'interval_ms=300000' \
-  --data-urlencode 'count=12'
-```
-
-As primeiras observações retornadas são:
-
-```json
-[
-  {
-    "observed_at_ms": 1781049600000,
-    "quantity": "12500",
-    "value_usdt": "875000000"
-  },
-  {
-    "observed_at_ms": 1781049900000,
-    "quantity": "12525",
-    "value_usdt": "876750000"
-  },
-  {
-    "observed_at_ms": 1781050200000,
-    "quantity": "12550",
-    "value_usdt": "878500000"
-  }
-]
-```
-
-| Parâmetro       | Efeito                                                                                                                                                                 |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `symbol`        | Identifica o contrato solicitado; o adaptador da aplicação vincula a fonte ao ativo da sessão. Os valores fictícios são iguais para qualquer ativo.                    |
-| `start_time_ms` | Timestamp da primeira observação. Padrão: `1781049600000`.                                                                                                             |
-| `interval_ms`   | Distância entre observações. Use `60000`, `300000` ou `3600000` para sessões de 1m, 5m ou 1h. Padrão: `300000`.                                                        |
-| `count`         | Quantidade de observações geradas no cenário normal/constante. Padrão: `12`.                                                                                           |
-| `end_time_ms`   | Enviado pelo adaptador para registrar o período solicitado. O template gera as datas com início, intervalo e quantidade; a API CandleLab rejeita datas fora da sessão. |
-| `scenario`      | Seleciona um dos cenários abaixo.                                                                                                                                      |
-
-| Cenário    | Resposta                                                                                                                                                             |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ausente    | Uma observação por candle, com quantidade `12500`, `12525`, `12550`, `12575`, reiniciando o ciclo. O valor fictício em USDT é a quantidade multiplicada por `70000`. |
-| `constant` | Quantidade e valor constantes, com uma observação por candle.                                                                                                        |
-| `gaps`     | Somente duas observações, nos índices 0 e 2. Os demais candles ficam sem observação. Use uma sessão com pelo menos três candles.                                     |
-| `empty`    | HTTP 200 com `[]`; rejeitado como fonte de OI pelo CandleLab.                                                                                                        |
-| `invalid`  | HTTP 200 com quantidade negativa; rejeitado pela validação.                                                                                                          |
-| `error`    | HTTP 503 para testar indisponibilidade do provedor.                                                                                                                  |
-
-Exemplo: `http://127.0.0.1:3002/v1/open-interest?scenario=gaps`.
-
-O template é uma ferramenta local de teste: use quantidades pequenas nas consultas manuais. O adaptador da aplicação limita as sessões a 100000 candles e as respostas a 8 MiB, além dos limites do contrato de observações.
-
-## Usar no formulário do indicador
-
-Configure no processo da **API CandleLab**:
-
-```sh
-export CANDLELAB_OPEN_INTEREST_MOCK_URL=http://127.0.0.1:3002/v1/open-interest
-```
-
-Reinicie a API para carregar a configuração. Esse endereço pressupõe API e Mockoon no mesmo host. Em contêineres, configure um endereço acessível ao processo da API; `127.0.0.1` aponta para o próprio contêiner.
-
-1. Em **Novo processamento → Análise de indicadores**, adicione `OPEN_INTEREST@1`.
-2. Clique em **Carregar fonte → Buscar no Mockoon → Buscar Open Interest fictício**.
-3. A API usa o ativo, o intervalo, a quantidade e as datas da sessão para consultar o Mockoon. As observações são validadas, cadastradas e selecionadas sem iniciar a análise.
-4. Confira a identificação **MOCK de Open Interest ativo** e inicie o processamento quando desejar.
-
-A integração usa `POST /api/v1/external-sources/open-interest/mockoon`, com:
-
-```json
-{ "dataset_id": "ID_DO_DATASET_DA_SESSAO" }
-```
-
-As fontes recebem origem `MOCK_OPEN_INTEREST@1`, atributo `synthetic: true` e proveniência `MOCKOON`, independentemente de marcadores na resposta do provedor. O processamento registra o diagnóstico `MOCK_OPEN_INTEREST:CHAVE_DO_INDICADOR`, e o formulário, o detalhe e o gráfico identificam os dados fictícios. A fonte pode ser reutilizada pela biblioteca; o processamento mantém seu próprio snapshot.
-
-O mock pode simular o período histórico da sessão sem o limite de 30 dias da aquisição real na Binance. Isso não cria dados históricos reais. As opções **Buscar na Binance Futures** e **Enviar JSON** continuam disponíveis. Para importar manualmente uma resposta do exemplo, declare a origem como `MOCK_OPEN_INTEREST@1 — Mockoon, observações fictícias`.
-
-## Verificação
-
-Com o ambiente Mockoon iniciado:
+Em outro terminal:
 
 ```sh
 node scripts/validate-mockoon-open-interest.cjs
 ```
 
-Para outra porta, defina `MOCKOON_OI_BASE_URL`, por exemplo `http://127.0.0.1:13002`. O script verifica os seis cenários e os intervalos de 1m, 5m e 1h. Os testes da API cobrem a validação, a persistência, a deduplicação, os erros do provedor e o diagnóstico do worker. Os testes do formulário verificam a seleção e a preservação da fonte após uma falha.
+O ambiente legado responde em `http://127.0.0.1:3002/v1/open-interest`, com cenários artificiais de valores cíclicos, constantes, lacunas, lista vazia, dados inválidos e erro. Ele não é uma aquisição oficial. Fontes obtidas pela rota legada recebem origem `MOCK_OPEN_INTEREST@1` e diagnóstico de mock. O pacote de evidências anterior continua em [validação dos fluxos](validacao_fontes_mockoon_v0.4.0.md).
 
-A validação integrada foi executada com Mockoon 9.11.0, API, MongoDB e worker reais, em banco exclusivo de teste: 12 observações, 12 pontos processados, reutilização após recarga, diagnóstico MOCK e exportação PDF. Os layouts de 1440 e 390 pixels foram conferidos sem erros de JavaScript ou transbordamento horizontal. Os serviços temporários foram encerrados e o banco exclusivo foi removido ao final. Consulte os [resultados](evidencias_open_interest_mock_v0.4.0/results.json), o [modal no celular](evidencias_open_interest_mock_v0.4.0/mockoon-390.png) e o [PDF de exemplo](evidencias_open_interest_mock_v0.4.0/analysis-parameters.pdf).
+`ANALYST_PRICE_TARGET@1` não foi migrado para a Binance: ela não fornece consenso de preços-alvo de analistas. Permanecem importação JSON, biblioteca, [Mockoon fictício de Price Target](analyst_price_target_v0.4.0.md) e exemplo local.

@@ -1,6 +1,6 @@
 # Fontes auxiliares para análises de indicadores
 
-Atualizado em 08/12/2026.
+Atualizado em 10/12/2026.
 
 Em Novo processamento → Análise de indicadores, o carregamento de fontes de candles usa o mesmo formulário da tela Candles, em um modal com as abas **Buscar na Binance** e **Enviar JSON**. Ativo, intervalo e período inicial são definidos pelo estudo. Após carregar, a fonte é selecionada no indicador, sem iniciar o processamento nem perder os parâmetros. A fonte pode ser escolhida também entre datasets já carregados.
 
@@ -13,6 +13,10 @@ Em Novo processamento → Análise de indicadores, o carregamento de fontes de c
 | `RETURN_CORRELATION@1`, `CORRELATION@2`                           | Candles do ativo de comparação                                          | Mesmo intervalo e timestamps da sessão                   |
 | `BREADTH_LINE@1`, `BREADTH_RATIO@1`, `BREADTH_CVI@1`              | Uma fonte para cada ativo de `universe_json`                            | Mesmo intervalo e timestamps da sessão                   |
 
+## Terminologia da interface
+
+A interface apresenta **Demonstração** e **Carregar dados de demonstração** para a fonte de consenso de analistas. O aviso **Demonstração ativa** identifica os dados simulados. Mockoon é o nome da ferramenta nas instruções técnicas, não o nome da opção da aplicação. Os marcadores `MOCK_*` e metadados históricos permanecem para compatibilidade. Open Interest mantém a busca oficial Binance Futures; seus avisos de fontes antigas de demonstração distinguem simulação de reprodução histórica pela origem declarada.
+
 ## Observações externas e apresentação uniforme
 
 Os indicadores de correlação, amplitude, intrabarras e perfil diário mostram a seção de fontes aberta, com cartão de seleção e indicação da fonte utilizada. A correlação exige uma fonte selecionada ou fechamentos manuais antes de habilitar o processamento. O JSON de comparação permanece nas configurações avançadas.
@@ -23,7 +27,7 @@ Os indicadores de correlação, amplitude, intrabarras e perfil diário mostram 
 - Consenso de analistas exige `published_at_ms`, `horizon_end_ms`, `symbol`, `currency` (padrão USDT), `low`, `mean`, `high`, `analyst_count`, `provider` e `source_url` HTTPS. Ativo e moeda devem coincidir com a sessão e a configuração; o horizonte deve terminar após a publicação. Uma lista vazia continua registrando indisponibilidade. O exemplo fictício permanece identificado como MOCK.
 - O modal aceita arquivos de até 8 MiB e listas de até 100000 observações, respeitando também o tamanho publicado pelo catálogo. Erros e cancelamentos preservam a fonte anteriormente selecionada. Durante a leitura, o processamento fica bloqueado; sair da análise descarta a leitura pendente.
 
-A API oferece aquisição de Open Interest pela Binance USD-M Futures, limitada aos últimos 30 dias, com paginação e tratamento de limites/indisponibilidade. Períodos anteriores continuam dependendo de arquivos históricos. Para Open Interest também há um [exemplo Mockoon](open_interest_v0.4.0.md), configurado por `CANDLELAB_OPEN_INTEREST_MOCK_URL`, para simular o histórico da sessão e testar lacunas/falhas com identificação explícita de dados fictícios. Para consenso de analistas, há uma integração explicitamente fictícia com o [exemplo Mockoon do ANALYST_PRICE_TARGET@1](analyst_price_target_v0.4.0.md), configurada por `CANDLELAB_ANALYST_MOCK_URL`. Os modais também preservam a importação JSON. A validação definitiva e a associação temporal das observações continuam no servidor; lacunas de OI e períodos sem consenso não são preenchidos artificialmente.
+A interface de `OPEN_INTEREST@1` abre em **Carregar fonte → Buscar na Binance Futures**, com símbolo vinculado à sessão, intervalo das observações e início/fim em UTC editáveis dentro do período da sessão. A consulta oficial usa `https://fapi.binance.com/futures/data/openInterestHist`, com paginação automática e disponibilidade nos últimos 30 dias. **Enviar JSON** e a biblioteca persistente continuam disponíveis para históricos preservados. A opção de demonstração foi retirada desse formulário; o ambiente e a rota legados permanecem para testes e compatibilidade. `ANALYST_PRICE_TARGET@1` continua com importação JSON, fonte de demonstração de consenso e exemplo local; a Binance Futures não fornece consenso de analistas. A validação e a associação temporal continuam no servidor: utiliza-se a última observação dentro do candle, sem preencher lacunas. Consulte os guias de [Open Interest](open_interest_v0.4.0.md) e [Price Target](analyst_price_target_v0.4.0.md).
 
 Os demais indicadores calculados sobre OHLCV continuam usando a fonte principal da sessão. Parâmetros JSON que representam configuração, como listas de timeframes, não são fontes de observações.
 
@@ -38,7 +42,7 @@ A biblioteca atende `OPEN_INTEREST@1` e `ANALYST_PRICE_TARGET@1`; datasets OHLCV
 | `GET /api/v1/external-sources/{id}`                   | Recuperar o snapshot completo da fonte escolhida.                                                             |
 | `POST /api/v1/external-sources/open-interest/binance` | Buscar OI real com `symbol`, `period`, `start_time_ms` e `end_time_ms`.                                       |
 | `POST /api/v1/external-sources/open-interest/mockoon` | Buscar OI fictício para `dataset_id`.                                                                         |
-| `POST /api/v1/external-sources/analyst-mock`          | Buscar consenso fictício para `dataset_id` e `currency`.                                                      |
+| `POST /api/v1/external-sources/analyst-mock`          | Carregar consenso de demonstração para `dataset_id` e `currency`.                                                      |
 
 Os limites de aquisição são específicos: a busca Spot aceita até 1000 candles por página; a consulta de Open Interest usa páginas de até 500 observações. As observações externas aceitam até 100000 itens e até 12 casas decimais, respeitando o schema. No frontend, as comparações decimais usam `BigInt` escalado; a API usa `Decimal`.
 
