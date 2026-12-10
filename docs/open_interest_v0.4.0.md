@@ -4,11 +4,16 @@ Atualizado em **10/12/2026**.
 
 O indicador utiliza observações externas de interesse em aberto de contratos perpétuos USD-M. BTCUSDT Spot não possui Open Interest próprio. Os candles da sessão definem os momentos aos quais as observações de futuros serão associadas.
 
+## Reprodução automática da ficha 074
+
+Na aba **Buscar na Binance Futures**, o seletor **Fonte da consulta** permite escolher **Binance Futures oficial** (padrão) ou **Demonstração — reprodução histórica 074**. A reprodução usa o Mockoon com o formato do endpoint oficial, sem se apresentar como uma consulta online. Consulte [configuração, curl e validação do replay 074](binance_futures_replay_074.md).
+
+
 ## Nomes e origem dos dados de demonstração
 
 Na interface, **Fonte de demonstração** é o nome genérico para dados servidos pelo ambiente de teste. Os avisos de Open Interest orientam a conferir a origem para distinguir valores simulados de reproduções históricas, sem afirmar que todos os dados de demonstração são fictícios. A fonte de demonstração não consulta o provedor em tempo real.
 
-Mockoon continua sendo o nome da ferramenta nas instruções técnicas. Os códigos `MOCK_OPEN_INTEREST@1` e `MOCK_OPEN_INTEREST`, as rotas e as variáveis de ambiente permanecem para compatibilidade; os snapshots antigos não são reescritos. A aba padrão de Open Interest continua sendo **Buscar na Binance Futures**, sem aba de demonstração nesse formulário.
+Mockoon continua sendo o nome da ferramenta nas instruções técnicas. Os códigos `MOCK_OPEN_INTEREST@1` e `MOCK_OPEN_INTEREST`, as rotas e as variáveis de ambiente permanecem para compatibilidade; os snapshots antigos não são reescritos. A aba padrão de Open Interest continua sendo **Buscar na Binance Futures**, sem uma aba separada de demonstração; a reprodução histórica é escolhida em **Fonte da consulta**.
 
 ## Buscar na Binance Futures
 
@@ -53,7 +58,7 @@ Consultar as mesmas datas com `period=1h` não garante os mesmos pontos: a grade
 
 ## Mockoon legado e consenso de analistas
 
-A opção **Demonstração** foi retirada do formulário de Open Interest. A rota legada da API, as fontes cadastradas e os snapshots anteriores permanecem para compatibilidade. A configuração `CANDLELAB_OPEN_INTEREST_MOCK_URL` não é necessária para a busca oficial.
+A aba separada **Demonstração** não é usada em Open Interest; a reprodução histórica está disponível pelo seletor **Fonte da consulta** na aba Binance Futures. A rota legada da API, as fontes cadastradas e os snapshots anteriores permanecem para compatibilidade. A configuração `CANDLELAB_OPEN_INTEREST_MOCK_URL` não é necessária para a busca oficial.
 
 Este pacote documental preserva o [ambiente fictício original de Open Interest](mockoon/open-interest.json) como teste independente. Para executá-lo com Mockoon 9.11.0, a partir da raiz de `candlelab-docs`:
 

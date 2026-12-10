@@ -16,12 +16,13 @@ A fonte de exemplo de Price Target aparece na aba **Demonstração**, com o bot�
 
 ## Ambientes Mockoon (configuração técnica)
 
-Os ambientes deste pacote preservam os exemplos **inteiramente fictícios** de teste. O ambiente de Open Interest é legado e não aparece mais no formulário atual; a busca oficial de OI não requer Mockoon. O ambiente de consenso de analistas continua disponível na interface. O cadastro das fontes e os snapshots continuam sendo persistidos no MongoDB da aplicação.
+Os cenários artificiais e o consenso de analistas são **fictícios**. O ambiente de Open Interest também inclui um endpoint de **reprodução histórica real da ficha 074**, selecionável como demonstração no fluxo Binance Futures. A busca oficial permanece separada e não requer Mockoon. O cadastro das fontes e os snapshots continuam sendo persistidos no MongoDB da aplicação.
 
 | Indicador                | Ambiente importável                                                 | Endereço padrão                              | Configuração na API                |
 | ------------------------ | ------------------------------------------------------------------- | -------------------------------------------- | ---------------------------------- |
 | `ANALYST_PRICE_TARGET@1` | [analyst-price-target.json](docs/mockoon/analyst-price-target.json) | `http://127.0.0.1:3001/v1/analyst-consensus` | `CANDLELAB_ANALYST_MOCK_URL`       |
 | `OPEN_INTEREST@1`        | [open-interest.json](docs/mockoon/open-interest.json)               | `http://127.0.0.1:3002/v1/open-interest`     | `CANDLELAB_OPEN_INTEREST_MOCK_URL` |
+| `OPEN_INTEREST@1` — reprodução 074 | [open-interest.json](docs/mockoon/open-interest.json) | `http://127.0.0.1:3002/futures/data/openInterestHist` | `CANDLELAB_OPEN_INTEREST_REPLAY_URL` |
 
 O [guia de Open Interest](docs/open_interest_v0.4.0.md) descreve a busca oficial e a compatibilidade legada; o [guia de Price Target](docs/analyst_price_target_v0.4.0.md) descreve o Mockoon ainda disponível nesse formulário. Os scripts de verificação estão em [scripts/](scripts/); execute-os a partir da raiz deste repositório, com o Mockoon correspondente iniciado.
 
@@ -31,3 +32,7 @@ O [guia de Open Interest](docs/open_interest_v0.4.0.md) descreve a busca oficial
 - [23 estratégias](relatorio_23_estrategias_tradingview/README.md): regras e exemplos das estratégias.
 
 As fichas e os anexos históricos conservam suas fontes, datas, cálculos e classificações. Os mocks de teste são documentados separadamente; o estudo histórico de Price Target continua sem consenso real de analistas. As atualizações de carregamento não constituem uma nova auditoria matemática de todo o catálogo nem publicação de uma versão remota.
+
+## Reprodução histórica de Open Interest (ficha 074)
+
+O fluxo **Buscar na Binance Futures** permite escolher a fonte oficial ou **Demonstração — reprodução histórica 074**. O [guia do replay](docs/binance_futures_replay_074.md) inclui o exemplo Mockoon com endpoint compatível, a configuração da API, o curl e a comparação das 240 barras com o relatório. A escolha é explícita e os dados ficam identificados como reprodução histórica.

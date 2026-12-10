@@ -4,7 +4,7 @@ Consolidado em **08/12/2026**, a partir das evidências registradas em `candlela
 
 ## Atualização do formulário de Open Interest — 10/12/2026
 
-A aba padrão passou a ser **Buscar na Binance Futures**, com intervalo e datas UTC editáveis dentro da sessão, sem opção Mockoon nesse formulário. A integração oficial já existente na API permanece responsável pela paginação e retenção; Price Target mantém seu fluxo anterior.
+A aba padrão passou a ser **Buscar na Binance Futures**, com intervalo e datas UTC editáveis dentro da sessão, com reprodução histórica disponível por **Fonte da consulta → Demonstração — reprodução histórica 074**. A integração oficial já existente na API permanece responsável pela paginação e retenção; Price Target mantém seu fluxo anterior.
 
 Verificações executadas no código local durante essa alteração:
 
@@ -49,3 +49,9 @@ node scripts/validate-mockoon-open-interest.cjs
 ```
 
 Os scripts fazem consultas aos mocks; não executam negociações nem alteram os históricos do pacote. Os testes de aplicação permanecem em `candlelab-api/tests/test_external_source_library.py` e `candlelab-web/src/test/externalObservationSources.test.tsx`, nos projetos irmãos. Para repetir o ensaio integrado, use API/worker atualizados e um banco exclusivo de teste; os resultados documentados não significam que a configuração já esteja ativa no ambiente habitual do usuário.
+
+## Reprodução histórica 074 — validação de 10/12/2026
+
+O [novo endpoint compatível com o formato Binance](binance_futures_replay_074.md) foi validado nos ambientes Mockoon de `candlelab-web` e deste pacote. Seus data buckets e rotas de replay são idênticos. A comparação do endpoint paginado com os anexos verificou **240/240 barras** em quantidade e USDT. O ensaio Mockoon → endpoint da API → biblioteca isolada em memória → motor também verificou as 240 barras e o diagnóstico de demonstração.
+
+Foram aprovados **20 testes da API** (arquivos `test_open_interest_replay.py` e `test_external_source_library.py`) e **10 testes do formulário** (`externalObservationSources.test.tsx`). TypeScript, build, Ruff e verificação do diff também passaram. Essas contagens são verificações direcionadas, não uma nova suíte completa. Não houve nova conferência visual no navegador nem alteração do banco habitual do usuário.
