@@ -45,6 +45,8 @@ Os horários das operações identificam o candle; apenas operações a mercado 
 
 Abra este Markdown mantendo a pasta `images` ao lado. Para importar candles no CandleLab, use os arquivos `data/NN-…-klines.json`: são arrays puros no formato de 12 campos de `/api/v3/klines`, com timestamps em **milissegundos**. Os arquivos públicos Spot de 2025 em diante usam microssegundos; a conversão está registrada e os arquivos ZIP originais estão preservados.
 
+Cada ficha informa o intervalo dos candles originais do exemplo, as 240 barras anteriores de aquecimento e o intervalo completo para importação. Todos esses limites são **horários de abertura dos candles em UTC**, inclusive o último candle; o fechamento ocorre ao final da respectiva hora. Ao importar o JSON com aquecimento, configure **240 barras de aquecimento** no CandleLab. Esses arquivos ampliam a janela do exemplo; os resultados publicados foram calculados nas sessões trimestrais descritas acima e não foram recalculados com essa janela de importação. Consulte também a [relação dos arquivos com aquecimento](candles_com_aquecimento_240.md).
+
 Os arquivos `.json.gz` e `.csv.gz` são anexos completos compactados com gzip. O script [descompactar anexos](scripts/descompactar_anexos.py) cria versões legíveis sem sobrescrever os compactados. [Metodologia e fórmulas](metodologia_calculos.md) explica a organização e a reprodução.
 
 Para análise por IA, use o JSON e os dados numéricos correspondentes; o link para uma imagem não significa que o modelo tenha lido seus pixels. Preços dos candles e preços simulados de execução são campos diferentes.
@@ -124,6 +126,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 
 ### Exemplo gráfico com dados reais
 
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-11-11 13:00 | 2026-11-21 12:00 | 240 |
+| Exemplo original | 2026-11-21 13:00 | 2026-11-23 09:00 | 45 |
+| Intervalo completo, incluindo aquecimento | 2026-11-11 13:00 | 2026-11-23 09:00 | 285 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/01-bar-up-down-strategy-klines-warmup-240.json).
+
 ![Bar up/down strategy — candles reais BTC/USDT 1h e execução simulada](images/01-bar-up-down-strategy.png)
 
 **Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T09:00:00Z**, por **59829.94 USDT/BTC**; venda no candle de **2026-11-22T13:00:00Z**, por **60821.86 USDT/BTC**. Resultado líquido: **+115.1647 USDT (+1.45% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
@@ -178,6 +190,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 **Execução e adaptações:** Stops nas bandas, válidos por uma barra após o sinal; venda encerra o long.
 
 ### Exemplo gráfico com dados reais
+
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-10-24 08:00 | 2026-11-03 07:00 | 240 |
+| Exemplo original | 2026-11-03 08:00 | 2026-11-05 14:00 | 55 |
+| Intervalo completo, incluindo aquecimento | 2026-10-24 08:00 | 2026-11-05 14:00 | 295 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/02-bollinger-bands-strategy-klines-warmup-240.json).
 
 ![Bollinger Bands strategy — candles reais BTC/USDT 1h e execução simulada](images/02-bollinger-bands-strategy.png)
 
@@ -237,6 +259,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 
 ### Exemplo gráfico com dados reais
 
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-10-24 08:00 | 2026-11-03 07:00 | 240 |
+| Exemplo original | 2026-11-03 08:00 | 2026-11-05 14:00 | 55 |
+| Intervalo completo, incluindo aquecimento | 2026-10-24 08:00 | 2026-11-05 14:00 | 295 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/03-bollinger-bands-strategy-directed-klines-warmup-240.json).
+
 ![Bollinger Bands strategy directed — candles reais BTC/USDT 1h e execução simulada](images/03-bollinger-bands-strategy-directed.png)
 
 **Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-04T04:00:00Z**, por **76534.30 USDT/BTC**; venda no candle de **2026-11-04T18:00:00Z**, por **80387.44 USDT/BTC**. Resultado líquido: **+436.6710 USDT (+4.82% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
@@ -291,6 +323,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 
 ### Exemplo gráfico com dados reais
 
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-11-11 12:00 | 2026-11-21 11:00 | 240 |
+| Exemplo original | 2026-11-21 12:00 | 2026-11-23 22:00 | 59 |
+| Intervalo completo, incluindo aquecimento | 2026-11-11 12:00 | 2026-11-23 22:00 | 299 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/04-channel-breakout-strategy-klines-warmup-240.json).
+
 ![Channel breakout strategy — candles reais BTC/USDT 1h e execução simulada](images/04-channel-breakout-strategy.png)
 
 **Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T08:00:00Z**, por **59697.86 USDT/BTC**; venda no candle de **2026-11-23T02:00:00Z**, por **60743.16 USDT/BTC**. Resultado líquido: **+118.2246 USDT (+1.55% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
@@ -344,6 +386,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 **Execução e adaptações:** Mercado na abertura seguinte; não conta a cor do candle.
 
 ### Exemplo gráfico com dados reais
+
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-11-12 03:00 | 2026-11-22 02:00 | 240 |
+| Exemplo original | 2026-11-22 03:00 | 2026-11-24 08:00 | 54 |
+| Intervalo completo, incluindo aquecimento | 2026-11-12 03:00 | 2026-11-24 08:00 | 294 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/05-consecutive-up-down-strategy-klines-warmup-240.json).
 
 ![Consecutive up/down strategy — candles reais BTC/USDT 1h e execução simulada](images/05-consecutive-up-down-strategy.png)
 
@@ -403,6 +455,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 
 ### Exemplo gráfico com dados reais
 
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-11-09 16:00 | 2026-11-19 15:00 | 240 |
+| Exemplo original | 2026-11-19 16:00 | 2026-11-24 15:00 | 120 |
+| Intervalo completo, incluindo aquecimento | 2026-11-09 16:00 | 2026-11-24 15:00 | 360 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/06-greedy-strategy-klines-warmup-240.json).
+
 ![Greedy strategy — candles reais BTC/USDT 1h e execução simulada](images/06-greedy-strategy.png)
 
 **Nenhuma operação naturalmente encerrada com lucro líquido foi encontrada nas sessões trimestrais analisadas com estes parâmetros.** A figura mostra o trecho mais recente, sem fabricar uma operação vencedora. Isso não prova inexistência de lucro com outras regras ou custos.
@@ -457,6 +519,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 **Execução e adaptações:** Mercado na abertura posterior ao fechamento do padrão.
 
 ### Exemplo gráfico com dados reais
+
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-11-10 14:00 | 2026-11-20 13:00 | 240 |
+| Exemplo original | 2026-11-20 14:00 | 2026-11-23 07:00 | 66 |
+| Intervalo completo, incluindo aquecimento | 2026-11-10 14:00 | 2026-11-23 07:00 | 306 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/07-inside-bar-strategy-klines-warmup-240.json).
 
 ![Inside bar strategy — candles reais BTC/USDT 1h e execução simulada](images/07-inside-bar-strategy.png)
 
@@ -515,6 +587,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 
 ### Exemplo gráfico com dados reais
 
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-10-08 04:00 | 2026-10-18 03:00 | 240 |
+| Exemplo original | 2026-10-18 04:00 | 2026-10-22 23:00 | 116 |
+| Intervalo completo, incluindo aquecimento | 2026-10-08 04:00 | 2026-10-22 23:00 | 356 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/08-keltner-channels-strategy-klines-warmup-240.json).
+
 ![Keltner channels strategy — candles reais BTC/USDT 1h e execução simulada](images/08-keltner-channels-strategy.png)
 
 **Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-10-19T00:00:00Z**, por **82157.06 USDT/BTC**; venda no candle de **2026-10-22T03:00:00Z**, por **82875.45 USDT/BTC**. Resultado líquido: **+59.9013 USDT (+0.67% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
@@ -572,6 +654,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 
 ### Exemplo gráfico com dados reais
 
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-11-10 13:00 | 2026-11-20 12:00 | 240 |
+| Exemplo original | 2026-11-20 13:00 | 2026-11-23 00:00 | 60 |
+| Intervalo completo, incluindo aquecimento | 2026-11-10 13:00 | 2026-11-23 00:00 | 300 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/09-macd-strategy-klines-warmup-240.json).
+
 ![MACD strategy — candles reais BTC/USDT 1h e execução simulada](images/09-macd-strategy.png)
 
 **Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-21T09:00:00Z**, por **57834.41 USDT/BTC**; venda no candle de **2026-11-22T04:00:00Z**, por **59330.31 USDT/BTC**. Resultado líquido: **+155.9209 USDT (+2.38% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
@@ -626,6 +718,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 **Execução e adaptações:** Stop H+0,01 na compra / L−0,01 na venda; atualizar ou cancelar após cada fechamento.
 
 ### Exemplo gráfico com dados reais
+
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-11-12 03:00 | 2026-11-22 02:00 | 240 |
+| Exemplo original | 2026-11-22 03:00 | 2026-11-24 15:00 | 61 |
+| Intervalo completo, incluindo aquecimento | 2026-11-12 03:00 | 2026-11-24 15:00 | 301 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/10-momentum-strategy-klines-warmup-240.json).
 
 ![Momentum strategy — candles reais BTC/USDT 1h e execução simulada](images/10-momentum-strategy.png)
 
@@ -682,6 +784,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 
 ### Exemplo gráfico com dados reais
 
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-11-10 13:00 | 2026-11-20 12:00 | 240 |
+| Exemplo original | 2026-11-20 13:00 | 2026-11-22 23:00 | 59 |
+| Intervalo completo, incluindo aquecimento | 2026-11-10 13:00 | 2026-11-22 23:00 | 299 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/11-moving-average-crossover-klines-warmup-240.json).
+
 ![Moving average crossover — candles reais BTC/USDT 1h e execução simulada](images/11-moving-average-crossover.png)
 
 **Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-21T09:00:00Z**, por **57834.41 USDT/BTC**; venda no candle de **2026-11-22T03:00:00Z**, por **59468.82 USDT/BTC**. Resultado líquido: **+196.6016 USDT (+2.62% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
@@ -735,6 +847,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 **Execução e adaptações:** Mercado na abertura seguinte.
 
 ### Exemplo gráfico com dados reais
+
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-11-12 01:00 | 2026-11-22 00:00 | 240 |
+| Exemplo original | 2026-11-22 01:00 | 2026-11-24 08:00 | 56 |
+| Intervalo completo, incluindo aquecimento | 2026-11-12 01:00 | 2026-11-24 08:00 | 296 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/12-outside-bar-strategy-klines-warmup-240.json).
 
 ![Outside bar strategy — candles reais BTC/USDT 1h e execução simulada](images/12-outside-bar-strategy.png)
 
@@ -793,6 +915,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 
 ### Exemplo gráfico com dados reais
 
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-11-11 14:00 | 2026-11-21 13:00 | 240 |
+| Exemplo original | 2026-11-21 14:00 | 2026-11-24 14:00 | 73 |
+| Intervalo completo, incluindo aquecimento | 2026-11-11 14:00 | 2026-11-24 14:00 | 313 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/13-parabolic-sar-strategy-klines-warmup-240.json).
+
 ![Parabolic SAR strategy — candles reais BTC/USDT 1h e execução simulada](images/13-parabolic-sar-strategy.png)
 
 **Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T10:00:00Z**, por **61153.54 USDT/BTC**; venda no candle de **2026-11-23T18:00:00Z**, por **61643.33 USDT/BTC**. Resultado líquido: **+45.3458 USDT (+0.60% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
@@ -847,6 +979,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 **Execução e adaptações:** Mercado somente após fechamento da confirmação; nunca no extremo passado.
 
 ### Exemplo gráfico com dados reais
+
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-11-12 09:00 | 2026-11-22 08:00 | 240 |
+| Exemplo original | 2026-11-22 09:00 | 2026-11-24 02:00 | 42 |
+| Intervalo completo, incluindo aquecimento | 2026-11-12 09:00 | 2026-11-24 02:00 | 282 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/14-pivot-extension-strategy-klines-warmup-240.json).
 
 ![Pivot extension strategy — candles reais BTC/USDT 1h e execução simulada](images/14-pivot-extension-strategy.png)
 
@@ -904,6 +1046,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 
 ### Exemplo gráfico com dados reais
 
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-11-10 16:00 | 2026-11-20 15:00 | 240 |
+| Exemplo original | 2026-11-20 16:00 | 2026-11-22 22:00 | 55 |
+| Intervalo completo, incluindo aquecimento | 2026-11-10 16:00 | 2026-11-22 22:00 | 295 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/15-pivot-reversal-strategy-klines-warmup-240.json).
+
 ![Pivot reversal strategy — candles reais BTC/USDT 1h e execução simulada](images/15-pivot-reversal-strategy.png)
 
 **Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-21T12:00:00Z**, por **58701.40 USDT/BTC**; venda no candle de **2026-11-22T02:00:00Z**, por **59958.00 USDT/BTC**. Resultado líquido: **+156.6261 USDT (+1.94% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
@@ -959,6 +1111,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 **Execução e adaptações:** Níveis conhecidos antes da barra; alcance é >= ou <=.
 
 ### Exemplo gráfico com dados reais
+
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-11-10 17:00 | 2026-11-20 16:00 | 240 |
+| Exemplo original | 2026-11-20 17:00 | 2026-11-24 15:00 | 95 |
+| Intervalo completo, incluindo aquecimento | 2026-11-10 17:00 | 2026-11-24 15:00 | 335 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/16-price-channel-strategy-klines-warmup-240.json).
 
 ![Price channel strategy — candles reais BTC/USDT 1h e execução simulada](images/16-price-channel-strategy.png)
 
@@ -1021,6 +1183,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 
 ### Exemplo gráfico com dados reais
 
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-09-07 08:00 | 2026-09-17 07:00 | 240 |
+| Exemplo original | 2026-09-17 08:00 | 2026-09-28 19:00 | 276 |
+| Intervalo completo, incluindo aquecimento | 2026-09-07 08:00 | 2026-09-28 19:00 | 516 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/17-rob-booker-adx-breakout-klines-warmup-240.json).
+
 ![Rob Booker — ADX breakout — candles reais BTC/USDT 1h e execução simulada](images/17-rob-booker-adx-breakout.png)
 
 **Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-09-18T04:00:00Z**, por **77422.16 USDT/BTC**; venda no candle de **2026-09-27T23:00:00Z**, por **84153.17 USDT/BTC**. Resultado líquido: **+829.1941 USDT (+8.48% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
@@ -1076,6 +1248,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 **Execução e adaptações:** Mercado na abertura seguinte.
 
 ### Exemplo gráfico com dados reais
+
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-09-17 15:00 | 2026-09-27 14:00 | 240 |
+| Exemplo original | 2026-09-27 15:00 | 2026-10-01 10:00 | 92 |
+| Intervalo completo, incluindo aquecimento | 2026-09-17 15:00 | 2026-10-01 10:00 | 332 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/18-rsi-strategy-klines-warmup-240.json).
 
 ![RSI strategy — candles reais BTC/USDT 1h e execução simulada](images/18-rsi-strategy.png)
 
@@ -1134,6 +1316,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 
 ### Exemplo gráfico com dados reais
 
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-11-11 12:00 | 2026-11-21 11:00 | 240 |
+| Exemplo original | 2026-11-21 12:00 | 2026-11-23 09:00 | 46 |
+| Intervalo completo, incluindo aquecimento | 2026-11-11 12:00 | 2026-11-23 09:00 | 286 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/19-stochastic-slow-strategy-klines-warmup-240.json).
+
 ![Stochastic slow strategy — candles reais BTC/USDT 1h e execução simulada](images/19-stochastic-slow-strategy.png)
 
 **Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T08:00:00Z**, por **59199.62 USDT/BTC**; venda no candle de **2026-11-22T13:00:00Z**, por **60821.86 USDT/BTC**. Resultado líquido: **+201.4036 USDT (+2.54% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
@@ -1188,6 +1380,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 **Execução e adaptações:** Mudança de estado confirmada no fechamento; mercado na abertura seguinte.
 
 ### Exemplo gráfico com dados reais
+
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-11-10 17:00 | 2026-11-20 16:00 | 240 |
+| Exemplo original | 2026-11-20 17:00 | 2026-11-24 15:00 | 95 |
+| Intervalo completo, incluindo aquecimento | 2026-11-10 17:00 | 2026-11-24 15:00 | 335 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/20-supertrend-strategy-klines-warmup-240.json).
 
 ![Supertrend strategy — candles reais BTC/USDT 1h e execução simulada](images/20-supertrend-strategy.png)
 
@@ -1267,6 +1469,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 
 ### Exemplo gráfico com dados reais
 
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-11-11 21:00 | 2026-11-21 20:00 | 240 |
+| Exemplo original | 2026-11-21 21:00 | 2026-11-24 11:00 | 63 |
+| Intervalo completo, incluindo aquecimento | 2026-11-11 21:00 | 2026-11-24 11:00 | 303 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/21-technical-ratings-strategy-klines-warmup-240.json).
+
 ![Technical ratings strategy — candles reais BTC/USDT 1h e execução simulada](images/21-technical-ratings-strategy.png)
 
 **Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T17:00:00Z**, por **61283.10 USDT/BTC**; venda no candle de **2026-11-23T15:00:00Z**, por **62860.96 USDT/BTC**. Resultado líquido: **+193.7523 USDT (+2.37% sobre o custo da posição)**. Motivo da saída: `stop_gap`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
@@ -1320,6 +1532,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 **Execução e adaptações:** Mercado na abertura seguinte.
 
 ### Exemplo gráfico com dados reais
+
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-11-11 18:00 | 2026-11-21 17:00 | 240 |
+| Exemplo original | 2026-11-21 18:00 | 2026-11-24 15:00 | 70 |
+| Intervalo completo, incluindo aquecimento | 2026-11-11 18:00 | 2026-11-24 15:00 | 310 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/22-two-moving-averages-crossover-klines-warmup-240.json).
 
 ![Two moving averages crossover — candles reais BTC/USDT 1h e execução simulada](images/22-two-moving-averages-crossover.png)
 
@@ -1375,6 +1597,16 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 **Execução e adaptações:** Stops baseados no candle anterior; não requer fechamento além do nível.
 
 ### Exemplo gráfico com dados reais
+
+**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
+
+| Trecho | Início (UTC) | Fim (UTC) | Candles |
+|---|---|---|---:|
+| Aquecimento | 2026-11-12 17:00 | 2026-11-22 16:00 | 240 |
+| Exemplo original | 2026-11-22 17:00 | 2026-11-24 10:00 | 42 |
+| Intervalo completo, incluindo aquecimento | 2026-11-12 17:00 | 2026-11-24 10:00 | 282 |
+
+[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/23-volatility-expansion-close-strategy-klines-warmup-240.json).
 
 ![Volatility expansion-close strategy — candles reais BTC/USDT 1h e execução simulada](images/23-volatility-expansion-close-strategy.png)
 
