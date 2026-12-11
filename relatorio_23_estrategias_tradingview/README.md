@@ -7,11 +7,11 @@
 Abra [relatorio_23_estrategias_tradingview.md](relatorio_23_estrategias_tradingview.md).
 
 - **Relatório principal:** explicações, parâmetros usados e 23 gráficos com candles reais.
-- **Exemplos selecionados:** busca em sessões trimestrais independentes de 10.000 USDT, do mais recente para o mais antigo, escolhendo a última operação naturalmente encerrada com lucro líquido, quando existente. O teste contínuo desde 2017 é preservado separadamente. Perdas e custos permanecem nos anexos.
+- **Exemplos atualizados em 11/12/2026:** cada JSON `data/*-klines-warmup-240.json` inicia uma sessão independente de 10.000 USDT, com 240 barras de aquecimento. Indicadores, operações, resultados e gráficos são recalculados apenas nessa janela; seleciona-se a última saída natural lucrativa, quando existente. O teste contínuo e a busca trimestral da edição histórica permanecem nos anexos.
 - **Cálculos separados:** JSON/CSV em `calculos`; candles importáveis no formato Binance em `data`.
 - **Metodologia:** [metodologia_calculos.md](metodologia_calculos.md), com fórmulas e regras de execução.
 - **Originais:** PDF de referência e arquivos mensais verificados em `fontes`.
-- **Reprodução:** scripts Python; `scripts/validar_pacote.py` confere integridade, contas e seleção dos exemplos.
+- **Reprodução:** com as dependências de `requirements.txt`, execute `python scripts/atualizar_exemplos_warmup.py` para os exemplos atuais e `python scripts/validar_exemplos_warmup.py` para conferi-los. `scripts/gerar_relatorio.py` reproduz a edição histórica e sobrescreve o relatório; `scripts/validar_pacote.py` confere os anexos históricos e a integridade do pacote.
 
 Extraia a pasta inteira antes de abrir o Markdown, para preservar os links das imagens. Os anexos `.gz` reduzem o tamanho do pacote; podem ser abertos por Python/gzip ou descompactados por `scripts/descompactar_anexos.py`.
 

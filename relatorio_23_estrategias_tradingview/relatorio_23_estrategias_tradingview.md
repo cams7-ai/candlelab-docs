@@ -10,9 +10,11 @@ Os candles são reais; **as execuções e os custos são simulados**. Cada exemp
 
 Foram carregados **81.149 candles**, de **2017-08-17T04:00:00Z** até **2026-11-24T15:59:59.999000Z**, com 111 arquivos mensais conferidos por SHA-256 e complemento da API. Somente candles fechados foram usados. A coleta terminou em **2026-11-24T16:25:04.366473+00:00**. Há **29 lacunas** registradas; não foram criados candles para preenchê-las. Confira os períodos exatos e a origem em [origem dos dados](data/origem_dados.json).
 
-O teste contínuo é executado cronologicamente desde o início disponível, sem reposição de caixa. Separadamente, a seleção inicia no trimestre mais recente e recua em **sessões trimestrais independentes de 10.000 USDT**, com 240 barras anteriores para aquecimento. A sessão atual usa somente os candles já fechados. Dentro de cada sessão, o cálculo também avança do passado para o futuro e escolhe a saída natural lucrativa mais recente. A busca para no primeiro trimestre com vencedor. Não se altera parâmetro nem se encerra uma posição só porque ficou positiva; encerramentos no fim da sessão não contam como vencedores. A primeira sessão de 2017 tem 240 barras iniciais reservadas ao aquecimento.
+**Exemplos atualizados em 11/12/2026:** cada ficha foi recalculada exclusivamente com o respectivo arquivo `data/*-klines-warmup-240.json`, em uma sessão independente de **10.000 USDT**, sem BTC inicial. Os indicadores são inicializados no primeiro candle do arquivo; os **240 primeiros candles são reservados ao aquecimento**, sem ordens. A negociação começa no candle de índice local 240 (índices começam em zero). Os parâmetros, custos e regras do motor local foram mantidos.
 
-A seleção trimestral representa iniciar uma nova sessão com caixa disponível; não é o resultado de uma única carteira mantida desde 2017. O teste contínuo preserva as perdas acumuladas, inclusive a eventual falta de saldo para negociar. “Mais recente” se refere ao universo de operações dessas sessões predefinidas, não a todas as entradas imagináveis. Posições não atravessam o limite entre sessões; saídas forçadas ficam nos anexos e não entram na seleção. Não se somam retornos de sessões independentes como se fossem uma carteira única.
+O cálculo avança do passado para o futuro e seleciona a **última saída natural lucrativa dentro da própria janela**, quando existente. Não há busca por outra janela nem alteração dos limites dos arquivos para obter lucro. Encerramentos no fim da amostra são contábeis, entram no patrimônio final e não contam como vencedores. Cada gráfico mostra todos os candles do arquivo e destaca o aquecimento. O resultado da operação selecionada e o retorno total da sessão são apresentados separadamente; não se somam retornos de sessões independentes como se fossem uma carteira única.
+
+O **teste contínuo do histórico completo** e a **busca trimestral da edição de 24/11/2026** permanecem nos anexos históricos. O teste contínuo preserva as perdas acumuladas desde 2017, sem reposição de caixa; seus resultados continuam apresentados separadamente em cada ficha. As operações e séries dos exemplos atuais usam apenas sua janela de importação e podem diferir das sessões trimestrais anteriores, inclusive pelo caixa disponível e pela inicialização dos indicadores. Consulte o [resumo dos exemplos recalculados](calculos/resumo_exemplos_warmup_240.json) e o [script de reprodução](scripts/atualizar_exemplos_warmup.py).
 
 ## Parâmetros comuns
 
@@ -43,9 +45,9 @@ Os horários das operações identificam o candle; apenas operações a mercado 
 
 ## Como usar os arquivos
 
-Abra este Markdown mantendo a pasta `images` ao lado. Para importar candles no CandleLab, use os arquivos `data/NN-…-klines.json`: são arrays puros no formato de 12 campos de `/api/v3/klines`, com timestamps em **milissegundos**. Os arquivos públicos Spot de 2025 em diante usam microssegundos; a conversão está registrada e os arquivos ZIP originais estão preservados.
+Abra este Markdown mantendo a pasta `images` ao lado. Para importar os exemplos atuais no CandleLab, use os arquivos **`data/NN-…-klines-warmup-240.json`** e configure **240 barras de aquecimento**. São arrays puros no formato de 12 campos de `/api/v3/klines`, com timestamps em **milissegundos**. Os arquivos `data/NN-…-klines.json` preservam os recortes da edição histórica sem as 240 barras adicionais. Os arquivos públicos Spot de 2025 em diante usam microssegundos; a conversão está registrada e os arquivos ZIP originais estão preservados.
 
-Cada ficha informa o intervalo dos candles originais do exemplo, as 240 barras anteriores de aquecimento e o intervalo completo para importação. Todos esses limites são **horários de abertura dos candles em UTC**, inclusive o último candle; o fechamento ocorre ao final da respectiva hora. Ao importar o JSON com aquecimento, configure **240 barras de aquecimento** no CandleLab. Esses arquivos ampliam a janela do exemplo; os resultados publicados foram calculados nas sessões trimestrais descritas acima e não foram recalculados com essa janela de importação. Consulte também a [relação dos arquivos com aquecimento](candles_com_aquecimento_240.md).
+Cada ficha informa o intervalo de aquecimento, o período de negociação e o intervalo completo do arquivo utilizado no recálculo. Todos esses limites são **horários de abertura dos candles em UTC**, inclusive o último candle; o fechamento ocorre ao final da respectiva hora. Os JSONs `data/NN-…-warmup-240-exemplo.json` contêm as séries desenhadas e índices locais alinhados ao arquivo de entrada; os cálculos completos da sessão estão em `calculos/NN-…-warmup-240-completo.json.gz`. Consulte também a [relação dos arquivos com aquecimento](candles_com_aquecimento_240.md).
 
 Os arquivos `.json.gz` e `.csv.gz` são anexos completos compactados com gzip. O script [descompactar anexos](scripts/descompactar_anexos.py) cria versões legíveis sem sobrescrever os compactados. [Metodologia e fórmulas](metodologia_calculos.md) explica a organização e a reprodução.
 
@@ -53,7 +55,7 @@ Para análise por IA, use o JSON e os dados numéricos correspondentes; o link p
 
 ## Códigos das estratégias cadastradas no CandleLab
 
-**Cadastro conferido em 02/12/2026**, no código local da aplicação 0.4.0. Os dados, parâmetros e resultados históricos deste relatório continuam sendo os da edição de 24/11/2026; a inclusão dos códigos não recalcula as operações.
+**Cadastro conferido em 02/12/2026**, no código local da aplicação 0.4.0. O cadastro se refere aos contratos da aplicação; os exemplos foram recalculados em 11/12/2026 conforme a seção de alcance. O teste contínuo e os anexos trimestrais preservam os resultados históricos da edição de 24/11/2026.
 
 O índice e o início de cada ficha informam o identificador versionado do executor cadastrado, como `TV_MACD@1`. Esse é o valor de `id` retornado por `GET /api/v1/strategies`, usado como `strategy_id` na aplicação. O número da ficha (`01` a `23`) identifica sua posição no relatório; o sufixo `@1` ou `@2` identifica a versão do contrato da estratégia, não o período dos indicadores nem a versão da aplicação.
 
@@ -63,38 +65,38 @@ A ficha **21 — Technical Ratings** possui um registro canônico e um alias his
 
 Os códigos de estratégia identificam executores de negociação. Os [códigos dos indicadores](../relatorio_127_indicadores_tradingview/relatorio_127_indicadores_tradingview.md#indice), como `MACD@3`, identificam cálculos utilizados por esses executores. Ao reproduzir um exemplo, confira também os parâmetros, aquecimento, custos e regras de execução: selecionar o código por si só não garante os mesmos resultados. Consulte a [entrega consolidada](../docs/entrega_consolidada_v0.4.0.md) e o [fechamento 0.4.0](../docs/fechamento_pendencias_v0.4.0.md) para os contratos e limites implementados.
 
-**Compatibilidade atualizada em 09/12/2026:** os contratos antigos das estratégias permanecem aceitos; os dois nomes equivalentes foram retirados do catálogo e convertidos em aliases. Seus componentes reutilizam os registros canônicos ou aliases necessários à reprodução histórica. A API contém 126 registros canônicos e 16 aliases fora do catálogo; consulte a [tabela de compatibilidade](../docs/refatoracao_v0.4.0.md#indicadores-unificados-e-compatibilidade). Veja também a [unificação das estratégias](../docs/refatoracao_v0.4.0.md#estratégias-unificadas-e-compatibilidade). Os exemplos numéricos, operações e regras desta edição não foram recalculados.
+**Compatibilidade atualizada em 09/12/2026:** os contratos antigos das estratégias permanecem aceitos; os dois nomes equivalentes foram retirados do catálogo e convertidos em aliases. Seus componentes reutilizam os registros canônicos ou aliases necessários à reprodução histórica. A API contém 126 registros canônicos e 16 aliases fora do catálogo; consulte a [tabela de compatibilidade](../docs/refatoracao_v0.4.0.md#indicadores-unificados-e-compatibilidade). Veja também a [unificação das estratégias](../docs/refatoracao_v0.4.0.md#estratégias-unificadas-e-compatibilidade). Essa conferência de compatibilidade não recalculou operações; os exemplos atuais foram recalculados separadamente em 11/12/2026 com as janelas de aquecimento e as mesmas regras do motor local.
 
 <a id="indice"></a>
 ## Índice dos exemplos
 
-Os valores abaixo pertencem exclusivamente às operações selecionadas, após custos. Não são o retorno total das estratégias.
+Os valores abaixo pertencem exclusivamente às operações selecionadas nas janelas com aquecimento, após custos. O retorno total de cada sessão está na respectiva ficha. “Não encontrado” indica ausência de saída natural lucrativa naquele arquivo.
 
 | Nº | Estratégia | Código cadastrado no CandleLab | Candle da saída mais recente (UTC) | Lucro líquido do exemplo (USDT) |
 |---|---|---|---|---|
-| 01 | [Bar up/down strategy](#estrategia-01) | `TV_BAR_UP_DOWN@1` | 2026-11-22 13:00 | +115.1647 |
-| 02 | [Bollinger Bands strategy](#estrategia-02) | `TV_BOLLINGER_STOP@1` | 2026-11-04 18:00 | +436.6710 |
-| 03 | [Bollinger Bands strategy directed](#estrategia-03) | `TV_BOLLINGER_STOP@1` (ver configuração na ficha) | 2026-11-04 18:00 | +436.6710 |
-| 04 | [Channel breakout strategy](#estrategia-04) | `TV_CHANNEL_BREAKOUT@1` | 2026-11-23 02:00 | +118.2246 |
-| 05 | [Consecutive up/down strategy](#estrategia-05) | `TV_CONSECUTIVE_UP_DOWN@1` | 2026-11-23 12:00 | +14.7115 |
+| 01 | [Bar up/down strategy](#estrategia-01) | `TV_BAR_UP_DOWN@1` | 2026-11-22 13:00 | +137.5826 |
+| 02 | [Bollinger Bands strategy](#estrategia-02) | `TV_BOLLINGER_STOP@1` | 2026-11-04 18:00 | +458.3308 |
+| 03 | [Bollinger Bands strategy directed](#estrategia-03) | `TV_BOLLINGER_STOP@1` (ver configuração na ficha) | 2026-11-04 18:00 | +458.3308 |
+| 04 | [Channel breakout strategy](#estrategia-04) | `TV_CHANNEL_BREAKOUT@1` | 2026-11-23 02:00 | +149.9288 |
+| 05 | [Consecutive up/down strategy](#estrategia-05) | `TV_CONSECUTIVE_UP_DOWN@1` | 2026-11-23 12:00 | +19.9649 |
 | 06 | [Greedy strategy](#estrategia-06) | `TV_GREEDY@1` | Não encontrado | — |
-| 07 | [Inside bar strategy](#estrategia-07) | `TV_INSIDE_BAR@1` | 2026-11-22 11:00 | +312.7482 |
-| 08 | [Keltner channels strategy](#estrategia-08) | `TV_KELTNER@1` | 2026-10-22 03:00 | +59.9013 |
-| 09 | [MACD strategy](#estrategia-09) | `TV_MACD@1` | 2026-11-22 04:00 | +155.9209 |
-| 10 | [Momentum strategy](#estrategia-10) | `TV_MOMENTUM_STOP@1` | 2026-11-23 19:00 | +1.9349 |
-| 11 | [Moving average crossover](#estrategia-11) | `TV_MA_CONFIRMATION@1` | 2026-11-22 03:00 | +196.6016 |
-| 12 | [Outside bar strategy](#estrategia-12) | `TV_OUTSIDE_BAR@1` | 2026-11-23 12:00 | +42.4076 |
-| 13 | [Parabolic SAR strategy](#estrategia-13) | `TV_PARABOLIC_SAR@1` | 2026-11-23 18:00 | +45.3458 |
-| 14 | [Pivot extension strategy](#estrategia-14) | `TV_PIVOT_EXTENSION@1` | 2026-11-23 06:00 | +24.7895 |
-| 15 | [Pivot reversal strategy](#estrategia-15) | `TV_PIVOT_REVERSAL@1` | 2026-11-22 02:00 | +156.6261 |
-| 16 | [Price channel strategy](#estrategia-16) | `TV_CHANNEL_BREAKOUT@1` (ver configuração na ficha) | 2026-11-24 02:00 | +128.0225 |
-| 17 | [Rob Booker — ADX breakout](#estrategia-17) | `TV_ADX_BREAKOUT@1` | 2026-09-27 23:00 | +829.1941 |
-| 18 | [RSI strategy](#estrategia-18) | `TV_RSI@1` | 2026-09-30 14:00 | +194.0100 |
-| 19 | [Stochastic slow strategy](#estrategia-19) | `TV_STOCHASTIC_SLOW@1` | 2026-11-22 13:00 | +201.4036 |
-| 20 | [Supertrend strategy](#estrategia-20) | `TV_SUPERTREND@1` | 2026-11-24 02:00 | +270.0933 |
-| 21 | [Technical ratings strategy](#estrategia-21) | `TV_TECHNICAL_RATINGS@2` (exemplo histórico: alias `TV_TECHNICAL_RATINGS@1`) | 2026-11-23 15:00 | +193.7523 |
-| 22 | [Two moving averages crossover](#estrategia-22) | `TV_TWO_MA_CROSS@1` | 2026-11-24 00:00 | +39.2674 |
-| 23 | [Volatility expansion-close strategy](#estrategia-23) | `TV_VOLATILITY_EXPANSION@1` | 2026-11-23 14:00 | +140.8886 |
+| 07 | [Inside bar strategy](#estrategia-07) | `TV_INSIDE_BAR@1` | 2026-11-22 11:00 | +411.3409 |
+| 08 | [Keltner channels strategy](#estrategia-08) | `TV_KELTNER@1` | 2026-10-22 03:00 | +62.9670 |
+| 09 | [MACD strategy](#estrategia-09) | `TV_MACD@1` | 2026-11-22 04:00 | +226.2362 |
+| 10 | [Momentum strategy](#estrategia-10) | `TV_MOMENTUM_STOP@1` | 2026-11-23 19:00 | +2.6252 |
+| 11 | [Moving average crossover](#estrategia-11) | `TV_MA_CONFIRMATION@1` | 2026-11-22 03:00 | +248.9417 |
+| 12 | [Outside bar strategy](#estrategia-12) | `TV_OUTSIDE_BAR@1` | 2026-11-23 12:00 | +50.7048 |
+| 13 | [Parabolic SAR strategy](#estrategia-13) | `TV_PARABOLIC_SAR@1` | 2026-11-23 18:00 | +56.9539 |
+| 14 | [Pivot extension strategy](#estrategia-14) | `TV_PIVOT_EXTENSION@1` | 2026-11-23 06:00 | +40.1289 |
+| 15 | [Pivot reversal strategy](#estrategia-15) | `TV_PIVOT_REVERSAL@1` | 2026-11-22 02:00 | +183.9709 |
+| 16 | [Price channel strategy](#estrategia-16) | `TV_CHANNEL_BREAKOUT@1` (ver configuração na ficha) | 2026-11-24 02:00 | +159.0068 |
+| 17 | [Rob Booker — ADX breakout](#estrategia-17) | `TV_ADX_BREAKOUT@1` | 2026-09-27 23:00 | +805.2814 |
+| 18 | [RSI strategy](#estrategia-18) | `TV_RSI@1` | 2026-09-30 14:00 | +163.0871 |
+| 19 | [Stochastic slow strategy](#estrategia-19) | `TV_STOCHASTIC_SLOW@1` | 2026-11-22 13:00 | +240.8221 |
+| 20 | [Supertrend strategy](#estrategia-20) | `TV_SUPERTREND@1` | 2026-11-24 02:00 | +329.5936 |
+| 21 | [Technical ratings strategy](#estrategia-21) | `TV_TECHNICAL_RATINGS@2` (exemplo com grupo MAs: alias `TV_TECHNICAL_RATINGS@1`) | 2026-11-23 15:00 | +225.1236 |
+| 22 | [Two moving averages crossover](#estrategia-22) | `TV_TWO_MA_CROSS@1` | 2026-11-24 00:00 | +54.3603 |
+| 23 | [Volatility expansion-close strategy](#estrategia-23) | `TV_VOLATILITY_EXPANSION@1` | 2026-11-23 14:00 | +212.1531 |
 
 <a id="estrategia-01"></a>
 ## 01 — Bar up/down strategy
@@ -131,31 +133,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-11-11 13:00 | 2026-11-21 12:00 | 240 |
-| Exemplo original | 2026-11-21 13:00 | 2026-11-23 09:00 | 45 |
+| Período de negociação | 2026-11-21 13:00 | 2026-11-23 09:00 | 45 |
 | Intervalo completo, incluindo aquecimento | 2026-11-11 13:00 | 2026-11-23 09:00 | 285 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/01-bar-up-down-strategy-klines-warmup-240.json).
 
-![Bar up/down strategy — candles reais BTC/USDT 1h e execução simulada](images/01-bar-up-down-strategy.png)
+![Bar up/down strategy — candles reais BTC/USDT 1h e execução simulada](images/01-bar-up-down-strategy-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T09:00:00Z**, por **59829.94 USDT/BTC**; venda no candle de **2026-11-22T13:00:00Z**, por **60821.86 USDT/BTC**. Resultado líquido: **+115.1647 USDT (+1.45% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-22T09:00:00Z**, por **59829.94 USDT/BTC**; venda no candle de **2026-11-22T13:00:00Z**, por **60821.86 USDT/BTC**. Resultado líquido: **+137.5826 USDT (+1.45% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 3 operações encerradas naturalmente, das quais 1 com lucro e 2 com perda. Patrimônio final: **10011.2078 USDT**; retorno líquido da sessão: **+0.11%**; drawdown máximo por fechamentos: **-1.36%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **2533 operações encerradas naturalmente**, sendo **597 lucrativas** e **1936 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.95%**; drawdown máximo por fechamentos: **-99.95%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **2533 operações encerradas naturalmente**, sendo **597 lucrativas** e **1936 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.95%**; drawdown máximo por fechamentos: **-99.95%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** Pequenas diferenças de abertura podem ser raras em séries contínuas. O limite diário não garante execução sem slippage
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/01-bar-up-down-strategy-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/01-bar-up-down-strategy-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/01-bar-up-down-strategy-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/01-bar-up-down-strategy-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/01-bar-up-down-strategy-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/01-bar-up-down-strategy-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/01-bar-up-down-strategy-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/01-bar-up-down-strategy/2026Q4-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/01-bar-up-down-strategy-completo.json.gz)
-- [Todas as operações — CSV](calculos/01-bar-up-down-strategy-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/01-bar-up-down-strategy-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/01-bar-up-down-strategy-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/01-bar-up-down-strategy/2026Q4-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/01-bar-up-down-strategy-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/01-bar-up-down-strategy-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/01-bar-up-down-strategy-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599823-barupdn-strategy/)
 
 [Voltar ao índice](#indice)
@@ -196,31 +201,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-10-24 08:00 | 2026-11-03 07:00 | 240 |
-| Exemplo original | 2026-11-03 08:00 | 2026-11-05 14:00 | 55 |
+| Período de negociação | 2026-11-03 08:00 | 2026-11-05 14:00 | 55 |
 | Intervalo completo, incluindo aquecimento | 2026-10-24 08:00 | 2026-11-05 14:00 | 295 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/02-bollinger-bands-strategy-klines-warmup-240.json).
 
-![Bollinger Bands strategy — candles reais BTC/USDT 1h e execução simulada](images/02-bollinger-bands-strategy.png)
+![Bollinger Bands strategy — candles reais BTC/USDT 1h e execução simulada](images/02-bollinger-bands-strategy-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-04T04:00:00Z**, por **76534.30 USDT/BTC**; venda no candle de **2026-11-04T18:00:00Z**, por **80387.44 USDT/BTC**. Resultado líquido: **+436.6710 USDT (+4.82% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-04T04:00:00Z**, por **76534.30 USDT/BTC**; venda no candle de **2026-11-04T18:00:00Z**, por **80387.44 USDT/BTC**. Resultado líquido: **+458.3308 USDT (+4.82% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 1 operações encerradas naturalmente, das quais 1 com lucro e 0 com perda. Patrimônio final: **10458.3308 USDT**; retorno líquido da sessão: **+4.58%**; drawdown máximo por fechamentos: **-0.38%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **862 operações encerradas naturalmente**, sendo **521 lucrativas** e **341 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-86.45%**; drawdown máximo por fechamentos: **-91.49%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **862 operações encerradas naturalmente**, sendo **521 lucrativas** e **341 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-86.45%**; drawdown máximo por fechamentos: **-91.49%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** Tocar uma banda não garante reversão.
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/02-bollinger-bands-strategy-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/02-bollinger-bands-strategy-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/02-bollinger-bands-strategy-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/02-bollinger-bands-strategy-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/02-bollinger-bands-strategy-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/02-bollinger-bands-strategy-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/02-bollinger-bands-strategy-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/02-bollinger-bands-strategy/2026Q4-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/02-bollinger-bands-strategy-completo.json.gz)
-- [Todas as operações — CSV](calculos/02-bollinger-bands-strategy-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/02-bollinger-bands-strategy-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/02-bollinger-bands-strategy-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/02-bollinger-bands-strategy/2026Q4-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/02-bollinger-bands-strategy-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/02-bollinger-bands-strategy-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/02-bollinger-bands-strategy-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000589104-bollinger-bands-strategy/)
 
 [Voltar ao índice](#indice)
@@ -264,31 +272,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-10-24 08:00 | 2026-11-03 07:00 | 240 |
-| Exemplo original | 2026-11-03 08:00 | 2026-11-05 14:00 | 55 |
+| Período de negociação | 2026-11-03 08:00 | 2026-11-05 14:00 | 55 |
 | Intervalo completo, incluindo aquecimento | 2026-10-24 08:00 | 2026-11-05 14:00 | 295 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/03-bollinger-bands-strategy-directed-klines-warmup-240.json).
 
-![Bollinger Bands strategy directed — candles reais BTC/USDT 1h e execução simulada](images/03-bollinger-bands-strategy-directed.png)
+![Bollinger Bands strategy directed — candles reais BTC/USDT 1h e execução simulada](images/03-bollinger-bands-strategy-directed-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-04T04:00:00Z**, por **76534.30 USDT/BTC**; venda no candle de **2026-11-04T18:00:00Z**, por **80387.44 USDT/BTC**. Resultado líquido: **+436.6710 USDT (+4.82% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-04T04:00:00Z**, por **76534.30 USDT/BTC**; venda no candle de **2026-11-04T18:00:00Z**, por **80387.44 USDT/BTC**. Resultado líquido: **+458.3308 USDT (+4.82% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 1 operações encerradas naturalmente, das quais 1 com lucro e 0 com perda. Patrimônio final: **10458.3308 USDT**; retorno líquido da sessão: **+4.58%**; drawdown máximo por fechamentos: **-0.38%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **862 operações encerradas naturalmente**, sendo **521 lucrativas** e **341 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-86.45%**; drawdown máximo por fechamentos: **-91.49%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **862 operações encerradas naturalmente**, sendo **521 lucrativas** e **341 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-86.45%**; drawdown máximo por fechamentos: **-91.49%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** O texto resumido do artigo é menos preciso que o código; o gráfico segue os cruzamentos do código. A marca cinza indica uma entrada short bloqueada, não uma venda executada.
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/03-bollinger-bands-strategy-directed-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/03-bollinger-bands-strategy-directed-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/03-bollinger-bands-strategy-directed-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/03-bollinger-bands-strategy-directed-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/03-bollinger-bands-strategy-directed-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/03-bollinger-bands-strategy-directed-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/03-bollinger-bands-strategy-directed-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/03-bollinger-bands-strategy-directed/2026Q4-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/03-bollinger-bands-strategy-directed-completo.json.gz)
-- [Todas as operações — CSV](calculos/03-bollinger-bands-strategy-directed-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/03-bollinger-bands-strategy-directed-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/03-bollinger-bands-strategy-directed-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/03-bollinger-bands-strategy-directed/2026Q4-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/03-bollinger-bands-strategy-directed-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/03-bollinger-bands-strategy-directed-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/03-bollinger-bands-strategy-directed-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599826-bollinger-bands-strategy-directed/)
 
 [Voltar ao índice](#indice)
@@ -328,31 +339,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-11-11 12:00 | 2026-11-21 11:00 | 240 |
-| Exemplo original | 2026-11-21 12:00 | 2026-11-23 22:00 | 59 |
+| Período de negociação | 2026-11-21 12:00 | 2026-11-23 22:00 | 59 |
 | Intervalo completo, incluindo aquecimento | 2026-11-11 12:00 | 2026-11-23 22:00 | 299 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/04-channel-breakout-strategy-klines-warmup-240.json).
 
-![Channel breakout strategy — candles reais BTC/USDT 1h e execução simulada](images/04-channel-breakout-strategy.png)
+![Channel breakout strategy — candles reais BTC/USDT 1h e execução simulada](images/04-channel-breakout-strategy-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T08:00:00Z**, por **59697.86 USDT/BTC**; venda no candle de **2026-11-23T02:00:00Z**, por **60743.16 USDT/BTC**. Resultado líquido: **+118.2246 USDT (+1.55% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-22T08:00:00Z**, por **59697.86 USDT/BTC**; venda no candle de **2026-11-23T02:00:00Z**, por **60743.16 USDT/BTC**. Resultado líquido: **+149.9288 USDT (+1.55% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 4 operações encerradas naturalmente, das quais 2 com lucro e 2 com perda. Patrimônio final: **10129.4110 USDT**; retorno líquido da sessão: **+1.29%**; drawdown máximo por fechamentos: **-3.99%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **3503 operações encerradas naturalmente**, sendo **916 lucrativas** e **2587 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.95%**; drawdown máximo por fechamentos: **-99.97%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **549 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **3503 operações encerradas naturalmente**, sendo **916 lucrativas** e **2587 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.95%**; drawdown máximo por fechamentos: **-99.97%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **549 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** Stop de entrada abre exposição; não é proteção de uma posição existente. Toque dos dois lados na mesma barra exige dados intrabar ou hipótese de execução explícita.
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/04-channel-breakout-strategy-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/04-channel-breakout-strategy-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/04-channel-breakout-strategy-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/04-channel-breakout-strategy-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/04-channel-breakout-strategy-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/04-channel-breakout-strategy-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/04-channel-breakout-strategy-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/04-channel-breakout-strategy/2026Q4-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/04-channel-breakout-strategy-completo.json.gz)
-- [Todas as operações — CSV](calculos/04-channel-breakout-strategy-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/04-channel-breakout-strategy-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/04-channel-breakout-strategy-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/04-channel-breakout-strategy/2026Q4-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/04-channel-breakout-strategy-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/04-channel-breakout-strategy-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/04-channel-breakout-strategy-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599828-channel-breakout-strategy/)
 
 [Voltar ao índice](#indice)
@@ -392,31 +406,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-11-12 03:00 | 2026-11-22 02:00 | 240 |
-| Exemplo original | 2026-11-22 03:00 | 2026-11-24 08:00 | 54 |
+| Período de negociação | 2026-11-22 03:00 | 2026-11-24 08:00 | 54 |
 | Intervalo completo, incluindo aquecimento | 2026-11-12 03:00 | 2026-11-24 08:00 | 294 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/05-consecutive-up-down-strategy-klines-warmup-240.json).
 
-![Consecutive up/down strategy — candles reais BTC/USDT 1h e execução simulada](images/05-consecutive-up-down-strategy.png)
+![Consecutive up/down strategy — candles reais BTC/USDT 1h e execução simulada](images/05-consecutive-up-down-strategy-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T23:00:00Z**, por **61145.65 USDT/BTC**; venda no candle de **2026-11-23T12:00:00Z**, por **61395.30 USDT/BTC**. Resultado líquido: **+14.7115 USDT (+0.21% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-22T23:00:00Z**, por **61145.65 USDT/BTC**; venda no candle de **2026-11-23T12:00:00Z**, por **61395.30 USDT/BTC**. Resultado líquido: **+19.9649 USDT (+0.21% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 2 operações encerradas naturalmente, das quais 2 com lucro e 0 com perda. Patrimônio final: **10051.3943 USDT**; retorno líquido da sessão: **+0.51%**; drawdown máximo por fechamentos: **-1.85%**. Liquidação contábil no fim da amostra: **sim**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **2460 operações encerradas naturalmente**, sendo **757 lucrativas** e **1703 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.37%**; drawdown máximo por fechamentos: **-99.74%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **2460 operações encerradas naturalmente**, sendo **757 lucrativas** e **1703 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.37%**; drawdown máximo por fechamentos: **-99.74%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** Sequências longas podem terminar logo após a entrada. Com X=Y=3, três deslocamentos consecutivos são necessários; um empate interrompe a sequência.
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/05-consecutive-up-down-strategy-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/05-consecutive-up-down-strategy-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/05-consecutive-up-down-strategy-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/05-consecutive-up-down-strategy-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/05-consecutive-up-down-strategy-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/05-consecutive-up-down-strategy-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/05-consecutive-up-down-strategy-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/05-consecutive-up-down-strategy/2026Q4-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/05-consecutive-up-down-strategy-completo.json.gz)
-- [Todas as operações — CSV](calculos/05-consecutive-up-down-strategy-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/05-consecutive-up-down-strategy-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/05-consecutive-up-down-strategy-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/05-consecutive-up-down-strategy/2026Q4-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/05-consecutive-up-down-strategy-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/05-consecutive-up-down-strategy-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/05-consecutive-up-down-strategy-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599836-consecutive-up-down-strategy/)
 
 [Voltar ao índice](#indice)
@@ -460,32 +477,35 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-11-09 16:00 | 2026-11-19 15:00 | 240 |
-| Exemplo original | 2026-11-19 16:00 | 2026-11-24 15:00 | 120 |
+| Período de negociação | 2026-11-19 16:00 | 2026-11-24 15:00 | 120 |
 | Intervalo completo, incluindo aquecimento | 2026-11-09 16:00 | 2026-11-24 15:00 | 360 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/06-greedy-strategy-klines-warmup-240.json).
 
-![Greedy strategy — candles reais BTC/USDT 1h e execução simulada](images/06-greedy-strategy.png)
+![Greedy strategy — candles reais BTC/USDT 1h e execução simulada](images/06-greedy-strategy-warmup-240.png)
 
-**Nenhuma operação naturalmente encerrada com lucro líquido foi encontrada nas sessões trimestrais analisadas com estes parâmetros.** A figura mostra o trecho mais recente, sem fabricar uma operação vencedora. Isso não prova inexistência de lucro com outras regras ou custos.
+**Nenhuma operação naturalmente encerrada com lucro líquido foi encontrada nesta janela com estes parâmetros.** O gráfico mostra todos os candles do arquivo, incluindo o aquecimento. Liquidações no fim da amostra não contam como vencedoras.
+
+**Resultado da sessão deste arquivo:** 0 operações encerradas naturalmente, das quais 0 com lucro e 0 com perda. Patrimônio final: **10000.0000 USDT**; retorno líquido da sessão: **+0.00%**; drawdown máximo por fechamentos: **0.00%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **54 operações encerradas naturalmente**, sendo **0 lucrativas** e **54 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-1.62%**; drawdown máximo por fechamentos: **-1.62%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **54 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **54 operações encerradas naturalmente**, sendo **0 lucrativas** e **54 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-1.62%**; drawdown máximo por fechamentos: **-1.62%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **54 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** Pirâmide aumenta exposição e muda preço médio. TP=10 e SL=10 significam dez ticks, não 10%.
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/06-greedy-strategy-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/06-greedy-strategy-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/06-greedy-strategy-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/06-greedy-strategy-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/06-greedy-strategy-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/06-greedy-strategy-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/06-greedy-strategy-busca.json)
+- [Busca trimestral da edição histórica — JSON](calculos/06-greedy-strategy-busca.json)
 
-Não há sessão com exemplo vencedor; as sessões examinadas constam no JSON da busca.
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/06-greedy-strategy-completo.json.gz)
-- [Todas as operações — CSV](calculos/06-greedy-strategy-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/06-greedy-strategy-patrimonio.csv.gz)
+Na edição histórica, não houve sessão trimestral com vencedor; as sessões examinadas constam no JSON da busca.
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/06-greedy-strategy-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/06-greedy-strategy-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/06-greedy-strategy-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599876-greedy-strategy/)
 
 [Voltar ao índice](#indice)
@@ -525,31 +545,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-11-10 14:00 | 2026-11-20 13:00 | 240 |
-| Exemplo original | 2026-11-20 14:00 | 2026-11-23 07:00 | 66 |
+| Período de negociação | 2026-11-20 14:00 | 2026-11-23 07:00 | 66 |
 | Intervalo completo, incluindo aquecimento | 2026-11-10 14:00 | 2026-11-23 07:00 | 306 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/07-inside-bar-strategy-klines-warmup-240.json).
 
-![Inside bar strategy — candles reais BTC/USDT 1h e execução simulada](images/07-inside-bar-strategy.png)
+![Inside bar strategy — candles reais BTC/USDT 1h e execução simulada](images/07-inside-bar-strategy-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-21T10:00:00Z**, por **58058.60 USDT/BTC**; venda no candle de **2026-11-22T11:00:00Z**, por **60845.78 USDT/BTC**. Resultado líquido: **+312.7482 USDT (+4.59% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-21T10:00:00Z**, por **58058.60 USDT/BTC**; venda no candle de **2026-11-22T11:00:00Z**, por **60845.78 USDT/BTC**. Resultado líquido: **+411.3409 USDT (+4.59% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 3 operações encerradas naturalmente, das quais 1 com lucro e 2 com perda. Patrimônio final: **9764.9104 USDT**; retorno líquido da sessão: **-2.35%**; drawdown máximo por fechamentos: **-5.97%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **3524 operações encerradas naturalmente**, sendo **1246 lucrativas** e **2278 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.94%**; drawdown máximo por fechamentos: **-99.97%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **3524 operações encerradas naturalmente**, sendo **1246 lucrativas** e **2278 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.94%**; drawdown máximo por fechamentos: **-99.97%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** O artigo descreve outras formas de negociar inside bars, mas elas não devem ser confundidas com esse script.
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/07-inside-bar-strategy-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/07-inside-bar-strategy-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/07-inside-bar-strategy-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/07-inside-bar-strategy-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/07-inside-bar-strategy-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/07-inside-bar-strategy-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/07-inside-bar-strategy-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/07-inside-bar-strategy/2026Q4-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/07-inside-bar-strategy-completo.json.gz)
-- [Todas as operações — CSV](calculos/07-inside-bar-strategy-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/07-inside-bar-strategy-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/07-inside-bar-strategy-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/07-inside-bar-strategy/2026Q4-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/07-inside-bar-strategy-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/07-inside-bar-strategy-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/07-inside-bar-strategy-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000591665-inside-bar-strategy/)
 
 [Voltar ao índice](#indice)
@@ -592,31 +615,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-10-08 04:00 | 2026-10-18 03:00 | 240 |
-| Exemplo original | 2026-10-18 04:00 | 2026-10-22 23:00 | 116 |
+| Período de negociação | 2026-10-18 04:00 | 2026-10-22 23:00 | 116 |
 | Intervalo completo, incluindo aquecimento | 2026-10-08 04:00 | 2026-10-22 23:00 | 356 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/08-keltner-channels-strategy-klines-warmup-240.json).
 
-![Keltner channels strategy — candles reais BTC/USDT 1h e execução simulada](images/08-keltner-channels-strategy.png)
+![Keltner channels strategy — candles reais BTC/USDT 1h e execução simulada](images/08-keltner-channels-strategy-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-10-19T00:00:00Z**, por **82157.06 USDT/BTC**; venda no candle de **2026-10-22T03:00:00Z**, por **82875.45 USDT/BTC**. Resultado líquido: **+59.9013 USDT (+0.67% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-10-19T00:00:00Z**, por **82157.06 USDT/BTC**; venda no candle de **2026-10-22T03:00:00Z**, por **82875.45 USDT/BTC**. Resultado líquido: **+62.9670 USDT (+0.67% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 2 operações encerradas naturalmente, das quais 1 com lucro e 1 com perda. Patrimônio final: **9913.5404 USDT**; retorno líquido da sessão: **-0.86%**; drawdown máximo por fechamentos: **-2.34%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **627 operações encerradas naturalmente**, sendo **208 lucrativas** e **419 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **+103.10%**; drawdown máximo por fechamentos: **-70.06%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **627 operações encerradas naturalmente**, sendo **208 lucrativas** e **419 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **+103.10%**; drawdown máximo por fechamentos: **-70.06%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** Escolher ATR, True Range ou H-L muda o canal.
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/08-keltner-channels-strategy-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/08-keltner-channels-strategy-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/08-keltner-channels-strategy-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/08-keltner-channels-strategy-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/08-keltner-channels-strategy-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/08-keltner-channels-strategy-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/08-keltner-channels-strategy-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/08-keltner-channels-strategy/2026Q4-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/08-keltner-channels-strategy-completo.json.gz)
-- [Todas as operações — CSV](calculos/08-keltner-channels-strategy-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/08-keltner-channels-strategy-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/08-keltner-channels-strategy-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/08-keltner-channels-strategy/2026Q4-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/08-keltner-channels-strategy-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/08-keltner-channels-strategy-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/08-keltner-channels-strategy-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000644929-keltner-channels-strategy/)
 
 [Voltar ao índice](#indice)
@@ -659,31 +685,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-11-10 13:00 | 2026-11-20 12:00 | 240 |
-| Exemplo original | 2026-11-20 13:00 | 2026-11-23 00:00 | 60 |
+| Período de negociação | 2026-11-20 13:00 | 2026-11-23 00:00 | 60 |
 | Intervalo completo, incluindo aquecimento | 2026-11-10 13:00 | 2026-11-23 00:00 | 300 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/09-macd-strategy-klines-warmup-240.json).
 
-![MACD strategy — candles reais BTC/USDT 1h e execução simulada](images/09-macd-strategy.png)
+![MACD strategy — candles reais BTC/USDT 1h e execução simulada](images/09-macd-strategy-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-21T09:00:00Z**, por **57834.41 USDT/BTC**; venda no candle de **2026-11-22T04:00:00Z**, por **59330.31 USDT/BTC**. Resultado líquido: **+155.9209 USDT (+2.38% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-21T09:00:00Z**, por **57834.41 USDT/BTC**; venda no candle de **2026-11-22T04:00:00Z**, por **59330.31 USDT/BTC**. Resultado líquido: **+226.2362 USDT (+2.38% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 1 operações encerradas naturalmente, das quais 1 com lucro e 0 com perda. Patrimônio final: **10233.3204 USDT**; retorno líquido da sessão: **+2.33%**; drawdown máximo por fechamentos: **-2.75%**. Liquidação contábil no fim da amostra: **sim**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **2845 operações encerradas naturalmente**, sendo **863 lucrativas** e **1982 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.81%**; drawdown máximo por fechamentos: **-99.89%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **2845 operações encerradas naturalmente**, sendo **863 lucrativas** e **1982 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.81%**; drawdown máximo por fechamentos: **-99.89%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** O padrão 12/26/9 mede barras do intervalo escolhido, não necessariamente dias. Lateralizações podem gerar várias inversões e custos elevados.
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/09-macd-strategy-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/09-macd-strategy-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/09-macd-strategy-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/09-macd-strategy-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/09-macd-strategy-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/09-macd-strategy-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/09-macd-strategy-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/09-macd-strategy/2026Q4-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/09-macd-strategy-completo.json.gz)
-- [Todas as operações — CSV](calculos/09-macd-strategy-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/09-macd-strategy-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/09-macd-strategy-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/09-macd-strategy/2026Q4-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/09-macd-strategy-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/09-macd-strategy-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/09-macd-strategy-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000644943-macd-strategy/)
 
 [Voltar ao índice](#indice)
@@ -724,31 +753,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-11-12 03:00 | 2026-11-22 02:00 | 240 |
-| Exemplo original | 2026-11-22 03:00 | 2026-11-24 15:00 | 61 |
+| Período de negociação | 2026-11-22 03:00 | 2026-11-24 15:00 | 61 |
 | Intervalo completo, incluindo aquecimento | 2026-11-12 03:00 | 2026-11-24 15:00 | 301 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/10-momentum-strategy-klines-warmup-240.json).
 
-![Momentum strategy — candles reais BTC/USDT 1h e execução simulada](images/10-momentum-strategy.png)
+![Momentum strategy — candles reais BTC/USDT 1h e execução simulada](images/10-momentum-strategy-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T23:00:00Z**, por **61145.66 USDT/BTC**; venda no candle de **2026-11-23T19:00:00Z**, por **61285.12 USDT/BTC**. Resultado líquido: **+1.9349 USDT (+0.03% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-22T23:00:00Z**, por **61145.66 USDT/BTC**; venda no candle de **2026-11-23T19:00:00Z**, por **61285.12 USDT/BTC**. Resultado líquido: **+2.6252 USDT (+0.03% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 3 operações encerradas naturalmente, das quais 1 com lucro e 2 com perda. Patrimônio final: **9857.5723 USDT**; retorno líquido da sessão: **-1.42%**; drawdown máximo por fechamentos: **-4.63%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **3221 operações encerradas naturalmente**, sendo **755 lucrativas** e **2466 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.93%**; drawdown máximo por fechamentos: **-99.96%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **3221 operações encerradas naturalmente**, sendo **755 lucrativas** e **2466 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.93%**; drawdown máximo por fechamentos: **-99.96%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** Momentum positivo isolado não basta. Os parâmetros e a mecânica de ordens precisam ser conferidos ao reproduzir o built-in.
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/10-momentum-strategy-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/10-momentum-strategy-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/10-momentum-strategy-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/10-momentum-strategy-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/10-momentum-strategy-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/10-momentum-strategy-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/10-momentum-strategy-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/10-momentum-strategy/2026Q4-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/10-momentum-strategy-completo.json.gz)
-- [Todas as operações — CSV](calculos/10-momentum-strategy-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/10-momentum-strategy-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/10-momentum-strategy-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/10-momentum-strategy/2026Q4-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/10-momentum-strategy-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/10-momentum-strategy-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/10-momentum-strategy-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599883-momentum-strategy/)
 
 [Voltar ao índice](#indice)
@@ -789,31 +821,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-11-10 13:00 | 2026-11-20 12:00 | 240 |
-| Exemplo original | 2026-11-20 13:00 | 2026-11-22 23:00 | 59 |
+| Período de negociação | 2026-11-20 13:00 | 2026-11-22 23:00 | 59 |
 | Intervalo completo, incluindo aquecimento | 2026-11-10 13:00 | 2026-11-22 23:00 | 299 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/11-moving-average-crossover-klines-warmup-240.json).
 
-![Moving average crossover — candles reais BTC/USDT 1h e execução simulada](images/11-moving-average-crossover.png)
+![Moving average crossover — candles reais BTC/USDT 1h e execução simulada](images/11-moving-average-crossover-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-21T09:00:00Z**, por **57834.41 USDT/BTC**; venda no candle de **2026-11-22T03:00:00Z**, por **59468.82 USDT/BTC**. Resultado líquido: **+196.6016 USDT (+2.62% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-21T09:00:00Z**, por **57834.41 USDT/BTC**; venda no candle de **2026-11-22T03:00:00Z**, por **59468.82 USDT/BTC**. Resultado líquido: **+248.9417 USDT (+2.62% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 2 operações encerradas naturalmente, das quais 1 com lucro e 1 com perda. Patrimônio final: **10193.2316 USDT**; retorno líquido da sessão: **+1.93%**; drawdown máximo por fechamentos: **-2.34%**. Liquidação contábil no fim da amostra: **sim**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **3104 operações encerradas naturalmente**, sendo **848 lucrativas** e **2256 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.95%**; drawdown máximo por fechamentos: **-99.97%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **3104 operações encerradas naturalmente**, sendo **848 lucrativas** e **2256 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.95%**; drawdown máximo por fechamentos: **-99.97%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** Não confundir com Two moving averages crossover.
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/11-moving-average-crossover-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/11-moving-average-crossover-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/11-moving-average-crossover-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/11-moving-average-crossover-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/11-moving-average-crossover-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/11-moving-average-crossover-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/11-moving-average-crossover-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/11-moving-average-crossover/2026Q4-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/11-moving-average-crossover-completo.json.gz)
-- [Todas as operações — CSV](calculos/11-moving-average-crossover-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/11-moving-average-crossover-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/11-moving-average-crossover-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/11-moving-average-crossover/2026Q4-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/11-moving-average-crossover-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/11-moving-average-crossover-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/11-moving-average-crossover-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599885-movingavg-cross/)
 
 [Voltar ao índice](#indice)
@@ -853,31 +888,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-11-12 01:00 | 2026-11-22 00:00 | 240 |
-| Exemplo original | 2026-11-22 01:00 | 2026-11-24 08:00 | 56 |
+| Período de negociação | 2026-11-22 01:00 | 2026-11-24 08:00 | 56 |
 | Intervalo completo, incluindo aquecimento | 2026-11-12 01:00 | 2026-11-24 08:00 | 296 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/12-outside-bar-strategy-klines-warmup-240.json).
 
-![Outside bar strategy — candles reais BTC/USDT 1h e execução simulada](images/12-outside-bar-strategy.png)
+![Outside bar strategy — candles reais BTC/USDT 1h e execução simulada](images/12-outside-bar-strategy-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T21:00:00Z**, por **60947.32 USDT/BTC**; venda no candle de **2026-11-23T12:00:00Z**, por **61395.30 USDT/BTC**. Resultado líquido: **+42.4076 USDT (+0.53% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-22T21:00:00Z**, por **60947.32 USDT/BTC**; venda no candle de **2026-11-23T12:00:00Z**, por **61395.30 USDT/BTC**. Resultado líquido: **+50.7048 USDT (+0.53% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 1 operações encerradas naturalmente, das quais 1 com lucro e 0 com perda. Patrimônio final: **10050.7048 USDT**; retorno líquido da sessão: **+0.51%**; drawdown máximo por fechamentos: **-1.14%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **1842 operações encerradas naturalmente**, sendo **642 lucrativas** e **1200 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.39%**; drawdown máximo por fechamentos: **-99.73%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **1842 operações encerradas naturalmente**, sendo **642 lucrativas** e **1200 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.39%**; drawdown máximo por fechamentos: **-99.73%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** Candle amplo pode refletir disputa e volatilidade, sem continuação garantida. Considerar somente o corpo, como em um engolfo, é outro padrão.
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/12-outside-bar-strategy-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/12-outside-bar-strategy-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/12-outside-bar-strategy-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/12-outside-bar-strategy-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/12-outside-bar-strategy-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/12-outside-bar-strategy-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/12-outside-bar-strategy-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/12-outside-bar-strategy/2026Q4-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/12-outside-bar-strategy-completo.json.gz)
-- [Todas as operações — CSV](calculos/12-outside-bar-strategy-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/12-outside-bar-strategy-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/12-outside-bar-strategy-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/12-outside-bar-strategy/2026Q4-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/12-outside-bar-strategy-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/12-outside-bar-strategy-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/12-outside-bar-strategy-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599887-outside-bar-strategy/)
 
 [Voltar ao índice](#indice)
@@ -920,31 +958,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-11-11 14:00 | 2026-11-21 13:00 | 240 |
-| Exemplo original | 2026-11-21 14:00 | 2026-11-24 14:00 | 73 |
+| Período de negociação | 2026-11-21 14:00 | 2026-11-24 14:00 | 73 |
 | Intervalo completo, incluindo aquecimento | 2026-11-11 14:00 | 2026-11-24 14:00 | 313 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/13-parabolic-sar-strategy-klines-warmup-240.json).
 
-![Parabolic SAR strategy — candles reais BTC/USDT 1h e execução simulada](images/13-parabolic-sar-strategy.png)
+![Parabolic SAR strategy — candles reais BTC/USDT 1h e execução simulada](images/13-parabolic-sar-strategy-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T10:00:00Z**, por **61153.54 USDT/BTC**; venda no candle de **2026-11-23T18:00:00Z**, por **61643.33 USDT/BTC**. Resultado líquido: **+45.3458 USDT (+0.60% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-22T10:00:00Z**, por **61153.54 USDT/BTC**; venda no candle de **2026-11-23T18:00:00Z**, por **61643.33 USDT/BTC**. Resultado líquido: **+56.9539 USDT (+0.60% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 1 operações encerradas naturalmente, das quais 1 com lucro e 0 com perda. Patrimônio final: **10056.9539 USDT**; retorno líquido da sessão: **+0.57%**; drawdown máximo por fechamentos: **-3.37%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **2646 operações encerradas naturalmente**, sendo **848 lucrativas** e **1798 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.95%**; drawdown máximo por fechamentos: **-99.97%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **2646 operações encerradas naturalmente**, sendo **848 lucrativas** e **1798 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.95%**; drawdown máximo por fechamentos: **-99.97%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** Mercado lateral pode produzir muitas reversões. Os pontos são referência do modelo e não asseguram negociação exatamente nesses valores
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/13-parabolic-sar-strategy-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/13-parabolic-sar-strategy-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/13-parabolic-sar-strategy-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/13-parabolic-sar-strategy-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/13-parabolic-sar-strategy-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/13-parabolic-sar-strategy-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/13-parabolic-sar-strategy-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/13-parabolic-sar-strategy/2026Q4-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/13-parabolic-sar-strategy-completo.json.gz)
-- [Todas as operações — CSV](calculos/13-parabolic-sar-strategy-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/13-parabolic-sar-strategy-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/13-parabolic-sar-strategy-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/13-parabolic-sar-strategy/2026Q4-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/13-parabolic-sar-strategy-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/13-parabolic-sar-strategy-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/13-parabolic-sar-strategy-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000645065-parabolic-sar-strategy/)
 
 [Voltar ao índice](#indice)
@@ -985,31 +1026,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-11-12 09:00 | 2026-11-22 08:00 | 240 |
-| Exemplo original | 2026-11-22 09:00 | 2026-11-24 02:00 | 42 |
+| Período de negociação | 2026-11-22 09:00 | 2026-11-24 02:00 | 42 |
 | Intervalo completo, incluindo aquecimento | 2026-11-12 09:00 | 2026-11-24 02:00 | 282 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/14-pivot-extension-strategy-klines-warmup-240.json).
 
-![Pivot extension strategy — candles reais BTC/USDT 1h e execução simulada](images/14-pivot-extension-strategy.png)
+![Pivot extension strategy — candles reais BTC/USDT 1h e execução simulada](images/14-pivot-extension-strategy-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-23T05:00:00Z**, por **61270.62 USDT/BTC**; venda no candle de **2026-11-23T06:00:00Z**, por **61654.60 USDT/BTC**. Resultado líquido: **+24.7895 USDT (+0.43% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-23T05:00:00Z**, por **61270.62 USDT/BTC**; venda no candle de **2026-11-23T06:00:00Z**, por **61654.60 USDT/BTC**. Resultado líquido: **+40.1289 USDT (+0.43% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 3 operações encerradas naturalmente, das quais 1 com lucro e 2 com perda. Patrimônio final: **9620.7503 USDT**; retorno líquido da sessão: **-3.79%**; drawdown máximo por fechamentos: **-4.30%**. Liquidação contábil no fim da amostra: **sim**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **3445 operações encerradas naturalmente**, sendo **1179 lucrativas** e **2266 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.95%**; drawdown máximo por fechamentos: **-99.97%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **3445 operações encerradas naturalmente**, sendo **1179 lucrativas** e **2266 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.95%**; drawdown máximo por fechamentos: **-99.97%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** A detecção atrasa pelo número de barras à direita. A seta aparece na confirmação, não sobre o extremo passado; operar como se o pivô fosse conhecido antes cria viés.
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/14-pivot-extension-strategy-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/14-pivot-extension-strategy-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/14-pivot-extension-strategy-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/14-pivot-extension-strategy-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/14-pivot-extension-strategy-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/14-pivot-extension-strategy-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/14-pivot-extension-strategy-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/14-pivot-extension-strategy/2026Q4-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/14-pivot-extension-strategy-completo.json.gz)
-- [Todas as operações — CSV](calculos/14-pivot-extension-strategy-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/14-pivot-extension-strategy-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/14-pivot-extension-strategy-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/14-pivot-extension-strategy/2026Q4-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/14-pivot-extension-strategy-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/14-pivot-extension-strategy-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/14-pivot-extension-strategy-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599888-pivot-extension-strategy/)
 
 [Voltar ao índice](#indice)
@@ -1051,31 +1095,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-11-10 16:00 | 2026-11-20 15:00 | 240 |
-| Exemplo original | 2026-11-20 16:00 | 2026-11-22 22:00 | 55 |
+| Período de negociação | 2026-11-20 16:00 | 2026-11-22 22:00 | 55 |
 | Intervalo completo, incluindo aquecimento | 2026-11-10 16:00 | 2026-11-22 22:00 | 295 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/15-pivot-reversal-strategy-klines-warmup-240.json).
 
-![Pivot reversal strategy — candles reais BTC/USDT 1h e execução simulada](images/15-pivot-reversal-strategy.png)
+![Pivot reversal strategy — candles reais BTC/USDT 1h e execução simulada](images/15-pivot-reversal-strategy-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-21T12:00:00Z**, por **58701.40 USDT/BTC**; venda no candle de **2026-11-22T02:00:00Z**, por **59958.00 USDT/BTC**. Resultado líquido: **+156.6261 USDT (+1.94% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-21T12:00:00Z**, por **58701.40 USDT/BTC**; venda no candle de **2026-11-22T02:00:00Z**, por **59958.00 USDT/BTC**. Resultado líquido: **+183.9709 USDT (+1.94% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 1 operações encerradas naturalmente, das quais 1 com lucro e 0 com perda. Patrimônio final: **10242.1106 USDT**; retorno líquido da sessão: **+2.42%**; drawdown máximo por fechamentos: **-1.04%**. Liquidação contábil no fim da amostra: **sim**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **1868 operações encerradas naturalmente**, sendo **582 lucrativas** e **1286 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **+14.32%**; drawdown máximo por fechamentos: **-88.18%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **134 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **1868 operações encerradas naturalmente**, sendo **582 lucrativas** e **1286 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **+14.32%**; drawdown máximo por fechamentos: **-88.18%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **134 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** O artigo geral discute rejeições em pivôs, mas o código consultado arma rompimentos de extremos locais.
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/15-pivot-reversal-strategy-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/15-pivot-reversal-strategy-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/15-pivot-reversal-strategy-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/15-pivot-reversal-strategy-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/15-pivot-reversal-strategy-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/15-pivot-reversal-strategy-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/15-pivot-reversal-strategy-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/15-pivot-reversal-strategy/2026Q4-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/15-pivot-reversal-strategy-completo.json.gz)
-- [Todas as operações — CSV](calculos/15-pivot-reversal-strategy-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/15-pivot-reversal-strategy-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/15-pivot-reversal-strategy-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/15-pivot-reversal-strategy/2026Q4-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/15-pivot-reversal-strategy-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/15-pivot-reversal-strategy-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/15-pivot-reversal-strategy-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000594526-pivot-reversal-strategy/)
 
 [Voltar ao índice](#indice)
@@ -1117,31 +1164,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-11-10 17:00 | 2026-11-20 16:00 | 240 |
-| Exemplo original | 2026-11-20 17:00 | 2026-11-24 15:00 | 95 |
+| Período de negociação | 2026-11-20 17:00 | 2026-11-24 15:00 | 95 |
 | Intervalo completo, incluindo aquecimento | 2026-11-10 17:00 | 2026-11-24 15:00 | 335 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/16-price-channel-strategy-klines-warmup-240.json).
 
-![Price channel strategy — candles reais BTC/USDT 1h e execução simulada](images/16-price-channel-strategy.png)
+![Price channel strategy — candles reais BTC/USDT 1h e execução simulada](images/16-price-channel-strategy-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-21T13:00:00Z**, por **59613.81 USDT/BTC**; venda no candle de **2026-11-24T02:00:00Z**, por **60733.01 USDT/BTC**. Resultado líquido: **+128.0225 USDT (+1.67% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-21T13:00:00Z**, por **59613.81 USDT/BTC**; venda no candle de **2026-11-24T02:00:00Z**, por **60733.01 USDT/BTC**. Resultado líquido: **+159.0068 USDT (+1.67% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 1 operações encerradas naturalmente, das quais 1 com lucro e 0 com perda. Patrimônio final: **10159.0068 USDT**; retorno líquido da sessão: **+1.59%**; drawdown máximo por fechamentos: **-4.73%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **1193 operações encerradas naturalmente**, sendo **392 lucrativas** e **801 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **+106.16%**; drawdown máximo por fechamentos: **-81.43%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **42 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **1193 operações encerradas naturalmente**, sendo **392 lucrativas** e **801 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **+106.16%**; drawdown máximo por fechamentos: **-81.43%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **42 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** Não implemente como igualdade exata entre máxima atual e borda anterior: o preço pode ultrapassar a ordem.
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/16-price-channel-strategy-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/16-price-channel-strategy-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/16-price-channel-strategy-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/16-price-channel-strategy-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/16-price-channel-strategy-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/16-price-channel-strategy-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/16-price-channel-strategy-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/16-price-channel-strategy/2026Q4-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/16-price-channel-strategy-completo.json.gz)
-- [Todas as operações — CSV](calculos/16-price-channel-strategy-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/16-price-channel-strategy-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/16-price-channel-strategy-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/16-price-channel-strategy/2026Q4-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/16-price-channel-strategy-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/16-price-channel-strategy-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/16-price-channel-strategy-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000601862-price-channel-strategy/)
 
 [Voltar ao índice](#indice)
@@ -1188,31 +1238,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-09-07 08:00 | 2026-09-17 07:00 | 240 |
-| Exemplo original | 2026-09-17 08:00 | 2026-09-28 19:00 | 276 |
+| Período de negociação | 2026-09-17 08:00 | 2026-09-28 19:00 | 276 |
 | Intervalo completo, incluindo aquecimento | 2026-09-07 08:00 | 2026-09-28 19:00 | 516 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/17-rob-booker-adx-breakout-klines-warmup-240.json).
 
-![Rob Booker — ADX breakout — candles reais BTC/USDT 1h e execução simulada](images/17-rob-booker-adx-breakout.png)
+![Rob Booker — ADX breakout — candles reais BTC/USDT 1h e execução simulada](images/17-rob-booker-adx-breakout-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-09-18T04:00:00Z**, por **77422.16 USDT/BTC**; venda no candle de **2026-09-27T23:00:00Z**, por **84153.17 USDT/BTC**. Resultado líquido: **+829.1941 USDT (+8.48% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-09-18T04:00:00Z**, por **77422.16 USDT/BTC**; venda no candle de **2026-09-27T23:00:00Z**, por **84153.17 USDT/BTC**. Resultado líquido: **+805.2814 USDT (+8.48% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 1 operações encerradas naturalmente, das quais 1 com lucro e 0 com perda. Patrimônio final: **10805.2814 USDT**; retorno líquido da sessão: **+8.05%**; drawdown máximo por fechamentos: **-4.28%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **404 operações encerradas naturalmente**, sendo **121 lucrativas** e **283 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **+501.34%**; drawdown máximo por fechamentos: **-62.88%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **404 operações encerradas naturalmente**, sendo **121 lucrativas** e **283 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **+501.34%**; drawdown máximo por fechamentos: **-62.88%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** Não comprar apenas porque ADX cruza 25. A documentação explica força de tendência, mas não especifica todas as ordens; o gráfico é uma adaptação didática identificada.
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/17-rob-booker-adx-breakout-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/17-rob-booker-adx-breakout-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/17-rob-booker-adx-breakout-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/17-rob-booker-adx-breakout-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/17-rob-booker-adx-breakout-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/17-rob-booker-adx-breakout-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/17-rob-booker-adx-breakout-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/17-rob-booker-adx-breakout/2026Q3-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/17-rob-booker-adx-breakout-completo.json.gz)
-- [Todas as operações — CSV](calculos/17-rob-booker-adx-breakout-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/17-rob-booker-adx-breakout-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/17-rob-booker-adx-breakout-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/17-rob-booker-adx-breakout/2026Q3-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/17-rob-booker-adx-breakout-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/17-rob-booker-adx-breakout-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/17-rob-booker-adx-breakout-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000591333-rob-booker-adx-breakout/)
 
 [Voltar ao índice](#indice)
@@ -1254,31 +1307,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-09-17 15:00 | 2026-09-27 14:00 | 240 |
-| Exemplo original | 2026-09-27 15:00 | 2026-10-01 10:00 | 92 |
+| Período de negociação | 2026-09-27 15:00 | 2026-10-01 10:00 | 92 |
 | Intervalo completo, incluindo aquecimento | 2026-09-17 15:00 | 2026-10-01 10:00 | 332 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/18-rsi-strategy-klines-warmup-240.json).
 
-![RSI strategy — candles reais BTC/USDT 1h e execução simulada](images/18-rsi-strategy.png)
+![RSI strategy — candles reais BTC/USDT 1h e execução simulada](images/18-rsi-strategy-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-09-28T11:00:00Z**, por **83001.49 USDT/BTC**; venda no candle de **2026-09-30T14:00:00Z**, por **84595.42 USDT/BTC**. Resultado líquido: **+194.0100 USDT (+1.72% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-09-28T11:00:00Z**, por **83001.49 USDT/BTC**; venda no candle de **2026-09-30T14:00:00Z**, por **84595.42 USDT/BTC**. Resultado líquido: **+163.0871 USDT (+1.72% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 1 operações encerradas naturalmente, das quais 1 com lucro e 0 com perda. Patrimônio final: **10163.0871 USDT**; retorno líquido da sessão: **+1.63%**; drawdown máximo por fechamentos: **-1.48%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **272 operações encerradas naturalmente**, sendo **174 lucrativas** e **98 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-53.08%**; drawdown máximo por fechamentos: **-76.61%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **272 operações encerradas naturalmente**, sendo **174 lucrativas** e **98 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-53.08%**; drawdown máximo por fechamentos: **-76.61%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** No exemplo RSI14 e níveis30/70. Permanecer abaixo de30 não gera compras sucessivas por si só; é necessário o cruzamento de retorno.
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/18-rsi-strategy-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/18-rsi-strategy-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/18-rsi-strategy-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/18-rsi-strategy-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/18-rsi-strategy-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/18-rsi-strategy-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/18-rsi-strategy-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/18-rsi-strategy/2026Q3-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/18-rsi-strategy-completo.json.gz)
-- [Todas as operações — CSV](calculos/18-rsi-strategy-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/18-rsi-strategy-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/18-rsi-strategy-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/18-rsi-strategy/2026Q3-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/18-rsi-strategy-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/18-rsi-strategy-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/18-rsi-strategy-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000645066-rsi-strategy/)
 
 [Voltar ao índice](#indice)
@@ -1321,31 +1377,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-11-11 12:00 | 2026-11-21 11:00 | 240 |
-| Exemplo original | 2026-11-21 12:00 | 2026-11-23 09:00 | 46 |
+| Período de negociação | 2026-11-21 12:00 | 2026-11-23 09:00 | 46 |
 | Intervalo completo, incluindo aquecimento | 2026-11-11 12:00 | 2026-11-23 09:00 | 286 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/19-stochastic-slow-strategy-klines-warmup-240.json).
 
-![Stochastic slow strategy — candles reais BTC/USDT 1h e execução simulada](images/19-stochastic-slow-strategy.png)
+![Stochastic slow strategy — candles reais BTC/USDT 1h e execução simulada](images/19-stochastic-slow-strategy-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T08:00:00Z**, por **59199.62 USDT/BTC**; venda no candle de **2026-11-22T13:00:00Z**, por **60821.86 USDT/BTC**. Resultado líquido: **+201.4036 USDT (+2.54% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-22T08:00:00Z**, por **59199.62 USDT/BTC**; venda no candle de **2026-11-22T13:00:00Z**, por **60821.86 USDT/BTC**. Resultado líquido: **+240.8221 USDT (+2.54% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 1 operações encerradas naturalmente, das quais 1 com lucro e 0 com perda. Patrimônio final: **10240.8221 USDT**; retorno líquido da sessão: **+2.41%**; drawdown máximo por fechamentos: **-0.56%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **647 operações encerradas naturalmente**, sendo **377 lucrativas** e **270 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-78.37%**; drawdown máximo por fechamentos: **-83.33%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **647 operações encerradas naturalmente**, sendo **377 lucrativas** e **270 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-78.37%**; drawdown máximo por fechamentos: **-83.33%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** Não basta %K cruzar 20 ou80, nem basta qualquer cruzamento K/D.
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/19-stochastic-slow-strategy-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/19-stochastic-slow-strategy-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/19-stochastic-slow-strategy-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/19-stochastic-slow-strategy-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/19-stochastic-slow-strategy-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/19-stochastic-slow-strategy-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/19-stochastic-slow-strategy-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/19-stochastic-slow-strategy/2026Q4-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/19-stochastic-slow-strategy-completo.json.gz)
-- [Todas as operações — CSV](calculos/19-stochastic-slow-strategy-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/19-stochastic-slow-strategy-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/19-stochastic-slow-strategy-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/19-stochastic-slow-strategy/2026Q4-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/19-stochastic-slow-strategy-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/19-stochastic-slow-strategy-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/19-stochastic-slow-strategy-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000592285-stochastic-slow-strategy/)
 
 [Voltar ao índice](#indice)
@@ -1386,31 +1445,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-11-10 17:00 | 2026-11-20 16:00 | 240 |
-| Exemplo original | 2026-11-20 17:00 | 2026-11-24 15:00 | 95 |
+| Período de negociação | 2026-11-20 17:00 | 2026-11-24 15:00 | 95 |
 | Intervalo completo, incluindo aquecimento | 2026-11-10 17:00 | 2026-11-24 15:00 | 335 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/20-supertrend-strategy-klines-warmup-240.json).
 
-![Supertrend strategy — candles reais BTC/USDT 1h e execução simulada](images/20-supertrend-strategy.png)
+![Supertrend strategy — candles reais BTC/USDT 1h e execução simulada](images/20-supertrend-strategy-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-21T13:00:00Z**, por **58894.95 USDT/BTC**; venda no candle de **2026-11-24T02:00:00Z**, por **61060.29 USDT/BTC**. Resultado líquido: **+270.0933 USDT (+3.47% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-21T13:00:00Z**, por **58894.95 USDT/BTC**; venda no candle de **2026-11-24T02:00:00Z**, por **61060.29 USDT/BTC**. Resultado líquido: **+329.5936 USDT (+3.47% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 1 operações encerradas naturalmente, das quais 1 com lucro e 0 com perda. Patrimônio final: **10329.5936 USDT**; retorno líquido da sessão: **+3.30%**; drawdown máximo por fechamentos: **-4.24%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **764 operações encerradas naturalmente**, sendo **251 lucrativas** e **513 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **+49.01%**; drawdown máximo por fechamentos: **-85.79%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **764 operações encerradas naturalmente**, sendo **251 lucrativas** e **513 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **+49.01%**; drawdown máximo por fechamentos: **-85.79%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** Não equivale a simplesmente desenhar preço±ATR.
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/20-supertrend-strategy-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/20-supertrend-strategy-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/20-supertrend-strategy-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/20-supertrend-strategy-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/20-supertrend-strategy-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/20-supertrend-strategy-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/20-supertrend-strategy-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/20-supertrend-strategy/2026Q4-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/20-supertrend-strategy-completo.json.gz)
-- [Todas as operações — CSV](calculos/20-supertrend-strategy-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/20-supertrend-strategy-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/20-supertrend-strategy-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/20-supertrend-strategy/2026Q4-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/20-supertrend-strategy-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/20-supertrend-strategy-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/20-supertrend-strategy-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000645068-supertrend-strategy/)
 
 [Voltar ao índice](#indice)
@@ -1474,31 +1536,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-11-11 21:00 | 2026-11-21 20:00 | 240 |
-| Exemplo original | 2026-11-21 21:00 | 2026-11-24 11:00 | 63 |
+| Período de negociação | 2026-11-21 21:00 | 2026-11-24 11:00 | 63 |
 | Intervalo completo, incluindo aquecimento | 2026-11-11 21:00 | 2026-11-24 11:00 | 303 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/21-technical-ratings-strategy-klines-warmup-240.json).
 
-![Technical ratings strategy — candles reais BTC/USDT 1h e execução simulada](images/21-technical-ratings-strategy.png)
+![Technical ratings strategy — candles reais BTC/USDT 1h e execução simulada](images/21-technical-ratings-strategy-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T17:00:00Z**, por **61283.10 USDT/BTC**; venda no candle de **2026-11-23T15:00:00Z**, por **62860.96 USDT/BTC**. Resultado líquido: **+193.7523 USDT (+2.37% sobre o custo da posição)**. Motivo da saída: `stop_gap`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-22T17:00:00Z**, por **61283.10 USDT/BTC**; venda no candle de **2026-11-23T15:00:00Z**, por **62860.96 USDT/BTC**. Resultado líquido: **+225.1236 USDT (+2.37% sobre o custo da posição)**. Motivo da saída: `stop_gap`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 2 operações encerradas naturalmente, das quais 1 com lucro e 1 com perda. Patrimônio final: **9943.5137 USDT**; retorno líquido da sessão: **-0.56%**; drawdown máximo por fechamentos: **-4.27%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **1838 operações encerradas naturalmente**, sendo **509 lucrativas** e **1329 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-85.57%**; drawdown máximo por fechamentos: **-95.26%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **14 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **1838 operações encerradas naturalmente**, sendo **509 lucrativas** e **1329 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-85.57%**; drawdown máximo por fechamentos: **-95.26%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **14 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** O rating foi calculado com os 15 componentes do grupo MAs; não inclui o grupo de osciladores. Consenso técnico não é probabilidade de lucro, e a implementação independente pode diferir da plataforma.
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/21-technical-ratings-strategy-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/21-technical-ratings-strategy-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/21-technical-ratings-strategy-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/21-technical-ratings-strategy-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/21-technical-ratings-strategy-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/21-technical-ratings-strategy-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/21-technical-ratings-strategy-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/21-technical-ratings-strategy/2026Q4-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/21-technical-ratings-strategy-completo.json.gz)
-- [Todas as operações — CSV](calculos/21-technical-ratings-strategy-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/21-technical-ratings-strategy-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/21-technical-ratings-strategy-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/21-technical-ratings-strategy/2026Q4-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/21-technical-ratings-strategy-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/21-technical-ratings-strategy-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/21-technical-ratings-strategy-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000628415-technical-ratings-strategy/)
 
 [Voltar ao índice](#indice)
@@ -1538,31 +1603,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-11-11 18:00 | 2026-11-21 17:00 | 240 |
-| Exemplo original | 2026-11-21 18:00 | 2026-11-24 15:00 | 70 |
+| Período de negociação | 2026-11-21 18:00 | 2026-11-24 15:00 | 70 |
 | Intervalo completo, incluindo aquecimento | 2026-11-11 18:00 | 2026-11-24 15:00 | 310 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/22-two-moving-averages-crossover-klines-warmup-240.json).
 
-![Two moving averages crossover — candles reais BTC/USDT 1h e execução simulada](images/22-two-moving-averages-crossover.png)
+![Two moving averages crossover — candles reais BTC/USDT 1h e execução simulada](images/22-two-moving-averages-crossover-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-22T14:00:00Z**, por **60770.19 USDT/BTC**; venda no candle de **2026-11-24T00:00:00Z**, por **61240.28 USDT/BTC**. Resultado líquido: **+39.2674 USDT (+0.57% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-22T14:00:00Z**, por **60770.19 USDT/BTC**; venda no candle de **2026-11-24T00:00:00Z**, por **61240.28 USDT/BTC**. Resultado líquido: **+54.3603 USDT (+0.57% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 1 operações encerradas naturalmente, das quais 1 com lucro e 0 com perda. Patrimônio final: **10054.3603 USDT**; retorno líquido da sessão: **+0.54%**; drawdown máximo por fechamentos: **-3.97%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **2394 operações encerradas naturalmente**, sendo **716 lucrativas** e **1678 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-97.48%**; drawdown máximo por fechamentos: **-98.96%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **2394 operações encerradas naturalmente**, sendo **716 lucrativas** e **1678 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-97.48%**; drawdown máximo por fechamentos: **-98.96%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** Os períodos documentados de referência são9e18
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/22-two-moving-averages-crossover-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/22-two-moving-averages-crossover-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/22-two-moving-averages-crossover-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/22-two-moving-averages-crossover-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/22-two-moving-averages-crossover-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/22-two-moving-averages-crossover-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/22-two-moving-averages-crossover-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/22-two-moving-averages-crossover/2026Q4-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/22-two-moving-averages-crossover-completo.json.gz)
-- [Todas as operações — CSV](calculos/22-two-moving-averages-crossover-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/22-two-moving-averages-crossover-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/22-two-moving-averages-crossover-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/22-two-moving-averages-crossover/2026Q4-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/22-two-moving-averages-crossover-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/22-two-moving-averages-crossover-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/22-two-moving-averages-crossover-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599886-movingavg2line-cross/)
 
 [Voltar ao índice](#indice)
@@ -1603,31 +1671,34 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
 | Aquecimento | 2026-11-12 17:00 | 2026-11-22 16:00 | 240 |
-| Exemplo original | 2026-11-22 17:00 | 2026-11-24 10:00 | 42 |
+| Período de negociação | 2026-11-22 17:00 | 2026-11-24 10:00 | 42 |
 | Intervalo completo, incluindo aquecimento | 2026-11-12 17:00 | 2026-11-24 10:00 | 282 |
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/23-volatility-expansion-close-strategy-klines-warmup-240.json).
 
-![Volatility expansion-close strategy — candles reais BTC/USDT 1h e execução simulada](images/23-volatility-expansion-close-strategy.png)
+![Volatility expansion-close strategy — candles reais BTC/USDT 1h e execução simulada](images/23-volatility-expansion-close-strategy-warmup-240.png)
 
-**Exemplo lucrativo selecionado em sessão trimestral independente:** compra no candle de **2026-11-23T13:00:00Z**, por **61655.05 USDT/BTC**; venda no candle de **2026-11-23T14:00:00Z**, por **63158.28 USDT/BTC**. Resultado líquido: **+140.8886 USDT (+2.23% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. Horários intrabar não são inferidos; os timestamps identificam o candle. O percentual é da operação, não do capital inicial nem uma rentabilidade garantida.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-23T13:00:00Z**, por **61655.05 USDT/BTC**; venda no candle de **2026-11-23T14:00:00Z**, por **63158.28 USDT/BTC**. Resultado líquido: **+212.1531 USDT (+2.23% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+
+**Resultado da sessão deste arquivo:** 3 operações encerradas naturalmente, das quais 1 com lucro e 2 com perda. Patrimônio final: **10049.6720 USDT**; retorno líquido da sessão: **+0.50%**; drawdown máximo por fechamentos: **-2.68%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **2**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
-O teste contínuo (sem reposição de caixa, distinto das sessões trimestrais de seleção) teve **2694 operações encerradas naturalmente**, sendo **703 lucrativas** e **1991 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.95%**; drawdown máximo por fechamentos: **-99.95%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **1391 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
+O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **2694 operações encerradas naturalmente**, sendo **703 lucrativas** e **1991 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.95%**; drawdown máximo por fechamentos: **-99.95%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **1391 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
 **Limitação do método:** A figura usa média simples do True Range, período5 e fator0,75. Não confundir com stop-loss: as referências mostradas são gatilhos de entrada.
 
 ### Arquivos para conferir
 
-- [Candles do exemplo — JSON Binance de 12 campos](data/23-volatility-expansion-close-strategy-klines.json)
-- [Exemplo e séries desenhadas — JSON](data/23-volatility-expansion-close-strategy-exemplo.json)
+- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/23-volatility-expansion-close-strategy-klines-warmup-240.json)
+- [Exemplo recalculado e séries desenhadas — JSON](data/23-volatility-expansion-close-strategy-warmup-240-exemplo.json)
+- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/23-volatility-expansion-close-strategy-warmup-240-completo.json.gz)
 - [Parâmetros completos — JSON](calculos/23-volatility-expansion-close-strategy-parametros.json)
-- [Busca por trimestre e arquivo da sessão selecionada — JSON](calculos/23-volatility-expansion-close-strategy-busca.json)
-- [Cálculos completos da sessão do exemplo](calculos/busca-trimestral/23-volatility-expansion-close-strategy/2026Q4-completo.json.gz)
-- [Cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/23-volatility-expansion-close-strategy-completo.json.gz)
-- [Todas as operações — CSV](calculos/23-volatility-expansion-close-strategy-operacoes.csv)
-- [Patrimônio por candle — CSV compactado](calculos/23-volatility-expansion-close-strategy-patrimonio.csv.gz)
+- [Busca trimestral da edição histórica — JSON](calculos/23-volatility-expansion-close-strategy-busca.json)
+- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/23-volatility-expansion-close-strategy/2026Q4-completo.json.gz)
+- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/23-volatility-expansion-close-strategy-completo.json.gz)
+- [Operações do teste contínuo histórico — CSV](calculos/23-volatility-expansion-close-strategy-operacoes.csv)
+- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/23-volatility-expansion-close-strategy-patrimonio.csv.gz)
 - [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599890-volty-expan-close-strategy/)
 
 [Voltar ao índice](#indice)

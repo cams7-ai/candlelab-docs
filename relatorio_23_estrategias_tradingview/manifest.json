@@ -10,12 +10,12 @@
     "Greedy strategy"
   ],
   "historical_months_checksum_verified": 111,
-  "search": "independent fixed-calendar quarters, newest first; continuous-history backtest retained separately",
+  "search": "última saída natural com lucro líquido positivo dentro do arquivo de entrada; sem busca fora da janela",
   "artifacts": [
     {
       "path": "README.md",
-      "bytes": 1490,
-      "sha256": "ade048fb20d70a5f282a62304cbd4e047cfc1a8e10e9779765577a90f94104ea"
+      "bytes": 2738,
+      "sha256": "cb108e0e375181e19df8bf56aa85e584ce71424a9d1ac694b6ed09491a9a79db"
     },
     {
       "path": "calculos/01-bar-up-down-strategy-busca.json",
@@ -29,8 +29,8 @@
     },
     {
       "path": "calculos/01-bar-up-down-strategy-operacoes.csv",
-      "bytes": 789241,
-      "sha256": "8ebab7bf5fcc571cb55a2a0cb339722f21820f0bae0c322393eec70ec771af20"
+      "bytes": 786696,
+      "sha256": "8a7a7c12bbb3e7254ad3ee80bcf8853194b9dcba483c42b6887dd77f80aedbb0"
     },
     {
       "path": "calculos/01-bar-up-down-strategy-parametros.json",
@@ -41,6 +41,11 @@
       "path": "calculos/01-bar-up-down-strategy-patrimonio.csv.gz",
       "bytes": 372405,
       "sha256": "1999fb2e546f19d58b23d02fa5f16de8acf057ef1ce09590d15339292650a0f5"
+    },
+    {
+      "path": "calculos/01-bar-up-down-strategy-warmup-240-completo.json.gz",
+      "bytes": 3062,
+      "sha256": "1a8329d04dc3a15990349da132e2ed46ece4ac8229bbfdc89649f1ac9ce0772d"
     },
     {
       "path": "calculos/02-bollinger-bands-strategy-busca.json",
@@ -54,8 +59,8 @@
     },
     {
       "path": "calculos/02-bollinger-bands-strategy-operacoes.csv",
-      "bytes": 271306,
-      "sha256": "c5c76a138e2325a53d125dac2c525b4a4472f29268bdc1699adfbfb30f264dc8"
+      "bytes": 270431,
+      "sha256": "05a518be86b5239851d612c4a212b4862351a88fc16c09fe9e00623b0f5e3c81"
     },
     {
       "path": "calculos/02-bollinger-bands-strategy-parametros.json",
@@ -66,6 +71,11 @@
       "path": "calculos/02-bollinger-bands-strategy-patrimonio.csv.gz",
       "bytes": 541177,
       "sha256": "468d8ecf39e816bb0f87e744a1d64f8d3c4e668b066f3d8d27e8dc5aeda5a6aa"
+    },
+    {
+      "path": "calculos/02-bollinger-bands-strategy-warmup-240-completo.json.gz",
+      "bytes": 7652,
+      "sha256": "9bf2a7623f103cf9114363131d2bc35879486117c8a8bbbd04e4fc724c5e5cb1"
     },
     {
       "path": "calculos/03-bollinger-bands-strategy-directed-busca.json",
@@ -79,8 +89,8 @@
     },
     {
       "path": "calculos/03-bollinger-bands-strategy-directed-operacoes.csv",
-      "bytes": 271306,
-      "sha256": "c5c76a138e2325a53d125dac2c525b4a4472f29268bdc1699adfbfb30f264dc8"
+      "bytes": 270431,
+      "sha256": "05a518be86b5239851d612c4a212b4862351a88fc16c09fe9e00623b0f5e3c81"
     },
     {
       "path": "calculos/03-bollinger-bands-strategy-directed-parametros.json",
@@ -91,6 +101,11 @@
       "path": "calculos/03-bollinger-bands-strategy-directed-patrimonio.csv.gz",
       "bytes": 541186,
       "sha256": "f83631ad8aa1f5f235dd3e1b18e0f3449a2856180c0abe92a297d4d2f7832719"
+    },
+    {
+      "path": "calculos/03-bollinger-bands-strategy-directed-warmup-240-completo.json.gz",
+      "bytes": 7679,
+      "sha256": "447f89ac4a532375962e548d183ef07e28a25d88c71e3660eaa10b6c35a3bd75"
     },
     {
       "path": "calculos/04-channel-breakout-strategy-busca.json",
@@ -104,8 +119,8 @@
     },
     {
       "path": "calculos/04-channel-breakout-strategy-operacoes.csv",
-      "bytes": 1099203,
-      "sha256": "32cde5616659377a1781fea208ff60265481494a5a4e84e3b51fd575ecbedac4"
+      "bytes": 1095690,
+      "sha256": "0d0928098c71f59e1b27129bdfd07dd4f71752834ec7cb128032fa59d55cf44d"
     },
     {
       "path": "calculos/04-channel-breakout-strategy-parametros.json",
@@ -116,6 +131,11 @@
       "path": "calculos/04-channel-breakout-strategy-patrimonio.csv.gz",
       "bytes": 540186,
       "sha256": "48dc74f764eda5fe922d1e666e9790c584ad15586dc96f8fddced1209e13df6d"
+    },
+    {
+      "path": "calculos/04-channel-breakout-strategy-warmup-240-completo.json.gz",
+      "bytes": 7592,
+      "sha256": "34f76b4915be227e3ea2236a33e8f225b8ccd5d07ddaefa26e4c32f698d8ac5f"
     },
     {
       "path": "calculos/05-consecutive-up-down-strategy-busca.json",
@@ -129,8 +149,8 @@
     },
     {
       "path": "calculos/05-consecutive-up-down-strategy-operacoes.csv",
-      "bytes": 763203,
-      "sha256": "51fd1fba7768f2850a87c6d95ffb73c3a503a48a49d9e9708f504261dbcae9eb"
+      "bytes": 760731,
+      "sha256": "885bdcb1bac3cf11e7df4c1b0d2cfafb81f208d2fe2cad927f80e90c33cfcd18"
     },
     {
       "path": "calculos/05-consecutive-up-down-strategy-parametros.json",
@@ -141,6 +161,11 @@
       "path": "calculos/05-consecutive-up-down-strategy-patrimonio.csv.gz",
       "bytes": 600018,
       "sha256": "8bed70bf4873e3c5a513a21a2326bbc0116ff6f4da5bfe851c5fc252707594a3"
+    },
+    {
+      "path": "calculos/05-consecutive-up-down-strategy-warmup-240-completo.json.gz",
+      "bytes": 3311,
+      "sha256": "1e55d4a079864390ebb261df641081c58886301f4807f01fd699d70090cafb33"
     },
     {
       "path": "calculos/06-greedy-strategy-busca.json",
@@ -154,8 +179,8 @@
     },
     {
       "path": "calculos/06-greedy-strategy-operacoes.csv",
-      "bytes": 16949,
-      "sha256": "280bd68377bdd559e02913a9158626588ca6019c15e6bcce30ca3d57ed01beca"
+      "bytes": 16894,
+      "sha256": "df7287bfbb88a8cb169407077b289b0d370ee0f7b2e1053e68affa40f369fbf8"
     },
     {
       "path": "calculos/06-greedy-strategy-parametros.json",
@@ -166,6 +191,11 @@
       "path": "calculos/06-greedy-strategy-patrimonio.csv.gz",
       "bytes": 206216,
       "sha256": "2156781840f7eb807a1897626a9751bd23beafb54e8f12ba5106a8f48ffdb638"
+    },
+    {
+      "path": "calculos/06-greedy-strategy-warmup-240-completo.json.gz",
+      "bytes": 1845,
+      "sha256": "e5f2de1f46413f82386f7764f88f11820ae2bcd0726fff6b196506474435c044"
     },
     {
       "path": "calculos/07-inside-bar-strategy-busca.json",
@@ -179,8 +209,8 @@
     },
     {
       "path": "calculos/07-inside-bar-strategy-operacoes.csv",
-      "bytes": 1097064,
-      "sha256": "82ceda29b19c8f04789f9977aeca367169b8182ec8bd46a798e19fbe9f5f5bf4"
+      "bytes": 1093525,
+      "sha256": "fa664381468dd9f514a63c101b21201499c091cd09460e57af702e4253f555e7"
     },
     {
       "path": "calculos/07-inside-bar-strategy-parametros.json",
@@ -191,6 +221,11 @@
       "path": "calculos/07-inside-bar-strategy-patrimonio.csv.gz",
       "bytes": 604232,
       "sha256": "f0e3a6064aaed39144cf8cef846ada89ede528ae27ba3737e7866eee20ace6fe"
+    },
+    {
+      "path": "calculos/07-inside-bar-strategy-warmup-240-completo.json.gz",
+      "bytes": 3388,
+      "sha256": "18cea09e2e8d786c9c37d268ab5131d1e01153b9224371a994d97b666df6f39a"
     },
     {
       "path": "calculos/08-keltner-channels-strategy-busca.json",
@@ -204,8 +239,8 @@
     },
     {
       "path": "calculos/08-keltner-channels-strategy-operacoes.csv",
-      "bytes": 197782,
-      "sha256": "fb590b7af32d3efb47ce2e4bcd8b3cb934c8d0ee01271e30ea242ab8b2a872b6"
+      "bytes": 197142,
+      "sha256": "b6c42d60adb12d4f695b083fc5482dc90183ee7544e4860a23bcd968151e7936"
     },
     {
       "path": "calculos/08-keltner-channels-strategy-parametros.json",
@@ -216,6 +251,11 @@
       "path": "calculos/08-keltner-channels-strategy-patrimonio.csv.gz",
       "bytes": 568624,
       "sha256": "f36f93d0097f9165c3738f40fadb7c3ea8b0dfcc3a5cf9b9bd20fe7424f14793"
+    },
+    {
+      "path": "calculos/08-keltner-channels-strategy-warmup-240-completo.json.gz",
+      "bytes": 3604,
+      "sha256": "c0aacbaba2a1478ff58ceb30253c377faefc609fbed2dbd163f21ce2e7c222d2"
     },
     {
       "path": "calculos/09-macd-strategy-busca.json",
@@ -229,8 +269,8 @@
     },
     {
       "path": "calculos/09-macd-strategy-operacoes.csv",
-      "bytes": 884499,
-      "sha256": "3eceef3b049547fad69cabc28a386d192412ed248597fd86c5cbe46e19a652ed"
+      "bytes": 881644,
+      "sha256": "655303653f1ea1580a8a0f5abddb4962a8f33a6215ee85569295e9d980bd2373"
     },
     {
       "path": "calculos/09-macd-strategy-parametros.json",
@@ -241,6 +281,11 @@
       "path": "calculos/09-macd-strategy-patrimonio.csv.gz",
       "bytes": 591678,
       "sha256": "2299b20f1f5c22be54211aae5eb794fbb6619f19cda6f4338e3375712dc356b8"
+    },
+    {
+      "path": "calculos/09-macd-strategy-warmup-240-completo.json.gz",
+      "bytes": 2885,
+      "sha256": "a57a061c8516d317004cd3ec1ecd21f96cbf3af7a1a24ed2e38bf16c658f4e3e"
     },
     {
       "path": "calculos/10-momentum-strategy-busca.json",
@@ -254,8 +299,8 @@
     },
     {
       "path": "calculos/10-momentum-strategy-operacoes.csv",
-      "bytes": 1014005,
-      "sha256": "b31a380805ec6d021b8b8b937387ce252033f9a9e2f9d8faf216f0d8e52403da"
+      "bytes": 1010772,
+      "sha256": "bcad98c7c966d04b57ac55b5472c5f57e6ed1cd7e1ecebe96c9cdae7c5e07746"
     },
     {
       "path": "calculos/10-momentum-strategy-parametros.json",
@@ -266,6 +311,11 @@
       "path": "calculos/10-momentum-strategy-patrimonio.csv.gz",
       "bytes": 603601,
       "sha256": "e745cf01f0226bbf40f186fe36468df6ad176c13362f5bdf249c2148aae8ac79"
+    },
+    {
+      "path": "calculos/10-momentum-strategy-warmup-240-completo.json.gz",
+      "bytes": 6666,
+      "sha256": "9ef6e740b1ccd3bc5fe98438a77e096572ba0255e387606d364d4ed24b0ba56e"
     },
     {
       "path": "calculos/11-moving-average-crossover-busca.json",
@@ -279,8 +329,8 @@
     },
     {
       "path": "calculos/11-moving-average-crossover-operacoes.csv",
-      "bytes": 966277,
-      "sha256": "c37671b10bb6cb206aa6d0691d4ad7d37148a6a6af38d9c1384563a5015fdad4"
+      "bytes": 963160,
+      "sha256": "163f1aa83155aaf633be0ae9e46ae1165abf89543174f5bef5076a70c621dac9"
     },
     {
       "path": "calculos/11-moving-average-crossover-parametros.json",
@@ -291,6 +341,11 @@
       "path": "calculos/11-moving-average-crossover-patrimonio.csv.gz",
       "bytes": 596171,
       "sha256": "6cc4dab7736ff74bc45073ba237ac12f42df353282e15e8da5ffc6a3e748d852"
+    },
+    {
+      "path": "calculos/11-moving-average-crossover-warmup-240-completo.json.gz",
+      "bytes": 3805,
+      "sha256": "09a96503c771c013a6e8491064f0c78dddd0b61a486f39ec143589e37f5a4543"
     },
     {
       "path": "calculos/12-outside-bar-strategy-busca.json",
@@ -304,8 +359,8 @@
     },
     {
       "path": "calculos/12-outside-bar-strategy-operacoes.csv",
-      "bytes": 572919,
-      "sha256": "3ed301fc3e8476397549ca9b2ea42cf50a7746e661c0d17735e0e3d5e9c9e3fb"
+      "bytes": 571066,
+      "sha256": "d93a2825f9b5301e92fc559f61138ca966decfbd52a3dd877b3be7411683befc"
     },
     {
       "path": "calculos/12-outside-bar-strategy-parametros.json",
@@ -316,6 +371,11 @@
       "path": "calculos/12-outside-bar-strategy-patrimonio.csv.gz",
       "bytes": 548896,
       "sha256": "e0ac5af03fa1705e3bc91d8250c1e8c3b82fa305073d21e2737f49a637ea0f36"
+    },
+    {
+      "path": "calculos/12-outside-bar-strategy-warmup-240-completo.json.gz",
+      "bytes": 2475,
+      "sha256": "47b1f55d1aefc03c88d25e6859d518333aee07791f823a4303fc93c328a300b5"
     },
     {
       "path": "calculos/13-parabolic-sar-strategy-busca.json",
@@ -329,8 +389,8 @@
     },
     {
       "path": "calculos/13-parabolic-sar-strategy-operacoes.csv",
-      "bytes": 824319,
-      "sha256": "e09f50c12ba602b183c12b199dc6fab620c1e921cd5ac7806c16feb408ab0e5e"
+      "bytes": 821662,
+      "sha256": "bbab563d3d248c1459928c5bb93281b9877006c892f7b7b5a547eec54bb1ef7d"
     },
     {
       "path": "calculos/13-parabolic-sar-strategy-parametros.json",
@@ -341,6 +401,11 @@
       "path": "calculos/13-parabolic-sar-strategy-patrimonio.csv.gz",
       "bytes": 556372,
       "sha256": "e1aa3f3b55089b3e197a1407a9f0dab1657baaba5f428877e73e613c3624f80c"
+    },
+    {
+      "path": "calculos/13-parabolic-sar-strategy-warmup-240-completo.json.gz",
+      "bytes": 2620,
+      "sha256": "15d9610a8d35408c782d504085fc5afc94076a3e111b0778f76eba52deca0da8"
     },
     {
       "path": "calculos/14-pivot-extension-strategy-busca.json",
@@ -354,8 +419,8 @@
     },
     {
       "path": "calculos/14-pivot-extension-strategy-operacoes.csv",
-      "bytes": 1072566,
-      "sha256": "3eab5b9208cebe6e856fa5fa5245cc0b2c494a7752060c2c52f6d4ec97d372ae"
+      "bytes": 1069110,
+      "sha256": "6e6909c4a2cbe50e9df6e06912c23234da4af19b8a2e9c696c152a3e3e5925f3"
     },
     {
       "path": "calculos/14-pivot-extension-strategy-parametros.json",
@@ -366,6 +431,11 @@
       "path": "calculos/14-pivot-extension-strategy-patrimonio.csv.gz",
       "bytes": 497723,
       "sha256": "455d69975c27f09df8f29a643119795971b184a24a0455cecb26e8e5e299bf48"
+    },
+    {
+      "path": "calculos/14-pivot-extension-strategy-warmup-240-completo.json.gz",
+      "bytes": 3242,
+      "sha256": "014fedddf8ec4b786bfb7b41e08a8a8fb107b1ec1f1c2082fb4299bc37ccee8f"
     },
     {
       "path": "calculos/15-pivot-reversal-strategy-busca.json",
@@ -379,8 +449,8 @@
     },
     {
       "path": "calculos/15-pivot-reversal-strategy-operacoes.csv",
-      "bytes": 587807,
-      "sha256": "db9364066e5b4c60f6ff11f89910e8af07b23ab668db8c8e4578e0822470fe24"
+      "bytes": 585927,
+      "sha256": "a0e19a7b81315857c82190ef43239eff18eff9604023044699e2fdc2aa6259ec"
     },
     {
       "path": "calculos/15-pivot-reversal-strategy-parametros.json",
@@ -391,6 +461,11 @@
       "path": "calculos/15-pivot-reversal-strategy-patrimonio.csv.gz",
       "bytes": 623321,
       "sha256": "56cc29d708c3016f3ce76c037849a99d55a83a166d0d9b7a7342d8cca124049d"
+    },
+    {
+      "path": "calculos/15-pivot-reversal-strategy-warmup-240-completo.json.gz",
+      "bytes": 5135,
+      "sha256": "fd749460ac16712523b8be499c72b5e17ce92ae21c7e73df1ff30dc681320770"
     },
     {
       "path": "calculos/16-price-channel-strategy-busca.json",
@@ -404,8 +479,8 @@
     },
     {
       "path": "calculos/16-price-channel-strategy-operacoes.csv",
-      "bytes": 371564,
-      "sha256": "16b7860bd3b80a9ece197c5e15d23477f43dfbf8e9d6aad07d86bf08d7cfd933"
+      "bytes": 370361,
+      "sha256": "11ab28b6b882b475ba465cfba4d315e7939650013b81bcfedcd9d75ddbeb8e93"
     },
     {
       "path": "calculos/16-price-channel-strategy-parametros.json",
@@ -416,6 +491,11 @@
       "path": "calculos/16-price-channel-strategy-patrimonio.csv.gz",
       "bytes": 596335,
       "sha256": "e37bddc40b3b7eceedfd5df563b3cc8800b2219bd99e56b8becb691a127ca688"
+    },
+    {
+      "path": "calculos/16-price-channel-strategy-warmup-240-completo.json.gz",
+      "bytes": 7168,
+      "sha256": "0dfb6a9e4c30bdca8b40267fb0d2351ffd730bb8abcf0555f930868042a14608"
     },
     {
       "path": "calculos/17-rob-booker-adx-breakout-busca.json",
@@ -429,8 +509,8 @@
     },
     {
       "path": "calculos/17-rob-booker-adx-breakout-operacoes.csv",
-      "bytes": 127403,
-      "sha256": "79118acb202f4fc54343fc5b68d669955dd558d7f30fad79a30c4f4bda8bdf1f"
+      "bytes": 126990,
+      "sha256": "e1cd18271b8f5b4f79072c238fc2bf2e5ed0503cea47a6cbc51885dc86c280f4"
     },
     {
       "path": "calculos/17-rob-booker-adx-breakout-parametros.json",
@@ -441,6 +521,11 @@
       "path": "calculos/17-rob-booker-adx-breakout-patrimonio.csv.gz",
       "bytes": 556137,
       "sha256": "4bdb0b6fd993e8da9770f76b4a6b5dc36c9d7653e479bed325e70107c9ea72a8"
+    },
+    {
+      "path": "calculos/17-rob-booker-adx-breakout-warmup-240-completo.json.gz",
+      "bytes": 5049,
+      "sha256": "f46a8b2d146d24153cede1e768acbdddfb88b5933404071ebe48d05e7bd00ca3"
     },
     {
       "path": "calculos/18-rsi-strategy-busca.json",
@@ -454,8 +539,8 @@
     },
     {
       "path": "calculos/18-rsi-strategy-operacoes.csv",
-      "bytes": 87794,
-      "sha256": "91989bbb15d111a135fbb3b8a9d4a512f14a0b2de346f8c265581d2f7ab930c0"
+      "bytes": 87508,
+      "sha256": "e422df5cbdd7f66b4281bae67c8e0b0fd9486009200d708d653ee6be8aee2375"
     },
     {
       "path": "calculos/18-rsi-strategy-parametros.json",
@@ -466,6 +551,11 @@
       "path": "calculos/18-rsi-strategy-patrimonio.csv.gz",
       "bytes": 522690,
       "sha256": "1b8878e087cf671c6f659582c479b1be2d62351f8999749219b33d37611c064d"
+    },
+    {
+      "path": "calculos/18-rsi-strategy-warmup-240-completo.json.gz",
+      "bytes": 2751,
+      "sha256": "ab1115b15045ed34bdc64c0f7238c55df0cde4a38facd34637f8187de3483da0"
     },
     {
       "path": "calculos/19-stochastic-slow-strategy-busca.json",
@@ -479,8 +569,8 @@
     },
     {
       "path": "calculos/19-stochastic-slow-strategy-operacoes.csv",
-      "bytes": 202185,
-      "sha256": "462b979dc8ff788fbfb970865dd8741aa536a57d6090279e015bc9698089d7f5"
+      "bytes": 201527,
+      "sha256": "5e78e40e25f89734b7d1ca12bb0ed298d5bc95026b0adf41cd737aba8ed4d772"
     },
     {
       "path": "calculos/19-stochastic-slow-strategy-parametros.json",
@@ -491,6 +581,11 @@
       "path": "calculos/19-stochastic-slow-strategy-patrimonio.csv.gz",
       "bytes": 481510,
       "sha256": "11cc327d89dfdc11c9371cc6844061cb48a60017ace888a296904d6b0794f97e"
+    },
+    {
+      "path": "calculos/19-stochastic-slow-strategy-warmup-240-completo.json.gz",
+      "bytes": 2281,
+      "sha256": "11ea73135108520df6dea5db9ab736615385f7c55d7e5a0b8b32ca49526af81c"
     },
     {
       "path": "calculos/20-supertrend-strategy-busca.json",
@@ -504,8 +599,8 @@
     },
     {
       "path": "calculos/20-supertrend-strategy-operacoes.csv",
-      "bytes": 240264,
-      "sha256": "48b1508a5ae5ef99db7e0023e24b9de20c718e77cd149f7a69beed589446bed0"
+      "bytes": 239488,
+      "sha256": "3aeed8d5c44c4075a619e8a91ba989b1e787c22378d311b8894075952285e7d3"
     },
     {
       "path": "calculos/20-supertrend-strategy-parametros.json",
@@ -516,6 +611,11 @@
       "path": "calculos/20-supertrend-strategy-patrimonio.csv.gz",
       "bytes": 563191,
       "sha256": "46cecac3a673c1c2121858125d9f83aac473c0bdaae4c5dae5e4dd9c65fe4e43"
+    },
+    {
+      "path": "calculos/20-supertrend-strategy-warmup-240-completo.json.gz",
+      "bytes": 2862,
+      "sha256": "a70b6392b44f24babc3630469314730b882b9ce4f26de3d186d20e579cc412d8"
     },
     {
       "path": "calculos/21-technical-ratings-strategy-busca.json",
@@ -529,8 +629,8 @@
     },
     {
       "path": "calculos/21-technical-ratings-strategy-operacoes.csv",
-      "bytes": 566339,
-      "sha256": "0a4a93c6b317f1e8c7da7876276989c5ee00d4bc9f456979dff6a9ae5879bfd0"
+      "bytes": 564486,
+      "sha256": "48fab3a7bd395507819baea239f7dd0bb2613a27116a51547656e15602d6c946"
     },
     {
       "path": "calculos/21-technical-ratings-strategy-parametros.json",
@@ -541,6 +641,11 @@
       "path": "calculos/21-technical-ratings-strategy-patrimonio.csv.gz",
       "bytes": 601731,
       "sha256": "dc3b234ef1eb8d610a8248279db525d1351a833c7f1c83a441db074e6c9d4b2f"
+    },
+    {
+      "path": "calculos/21-technical-ratings-strategy-warmup-240-completo.json.gz",
+      "bytes": 3471,
+      "sha256": "d049e880a9d78ef43b2f4bbc712a270ebeee3f57fb1f18bc5ef544095459b02b"
     },
     {
       "path": "calculos/22-two-moving-averages-crossover-busca.json",
@@ -554,8 +659,8 @@
     },
     {
       "path": "calculos/22-two-moving-averages-crossover-operacoes.csv",
-      "bytes": 743373,
-      "sha256": "2ecc8e886be4ebaca8e115f396db5c15f4f8c8db3ec3acc410f3446144f120cf"
+      "bytes": 740967,
+      "sha256": "44c2546fa9c142ecb19dfe8206343bc98ae4fb201b56b360dc82deb3cc25c3d3"
     },
     {
       "path": "calculos/22-two-moving-averages-crossover-parametros.json",
@@ -566,6 +671,11 @@
       "path": "calculos/22-two-moving-averages-crossover-patrimonio.csv.gz",
       "bytes": 606903,
       "sha256": "29bb69db9af73894f614e5577fb2d57d11c4e2faf5bf0109599ada2fa0636ff7"
+    },
+    {
+      "path": "calculos/22-two-moving-averages-crossover-warmup-240-completo.json.gz",
+      "bytes": 2593,
+      "sha256": "59e58ba91e58383f8ea555d628b91856d2973ca9cedf32ef819d0b6e092f8cfd"
     },
     {
       "path": "calculos/23-volatility-expansion-close-strategy-busca.json",
@@ -579,8 +689,8 @@
     },
     {
       "path": "calculos/23-volatility-expansion-close-strategy-operacoes.csv",
-      "bytes": 855571,
-      "sha256": "9b8849a3e9ba0897f7ab7fd0b15d435ec88fab764591f960ed9d14d4b2ea0db0"
+      "bytes": 852864,
+      "sha256": "2529dbd95d05bdb6e853bb1ce4d0da22cf13e64c9b7cb0d7324955bb8d7038cb"
     },
     {
       "path": "calculos/23-volatility-expansion-close-strategy-parametros.json",
@@ -593,14 +703,19 @@
       "sha256": "45978d04534b6224e6c87de532f33a81eae3be3b0677278ec4c76335cde52d17"
     },
     {
+      "path": "calculos/23-volatility-expansion-close-strategy-warmup-240-completo.json.gz",
+      "bytes": 7956,
+      "sha256": "21e8428a16b3547529231c7e6376a74e9d9da3124fe3cd87c5d9483d68d1580f"
+    },
+    {
       "path": "calculos/busca-trimestral/01-bar-up-down-strategy/2026Q4-completo.json.gz",
       "bytes": 27429,
       "sha256": "89ec0e779af4bd6efbc2de7fe5a7d16a69364cf3a8a0630a299fa4e323ca3f14"
     },
     {
       "path": "calculos/busca-trimestral/01-bar-up-down-strategy/2026Q4-operacoes.csv",
-      "bytes": 20246,
-      "sha256": "b707dfe61a7a15e3abca974381570f7f4600b9c38fb7239f833634b3fe86f274"
+      "bytes": 20179,
+      "sha256": "b47e4d354dfdf706bc1f375619257c2ae16e85bf05b89369fdabebabe6689cad"
     },
     {
       "path": "calculos/busca-trimestral/02-bollinger-bands-strategy/2026Q4-completo.json.gz",
@@ -609,8 +724,8 @@
     },
     {
       "path": "calculos/busca-trimestral/02-bollinger-bands-strategy/2026Q4-operacoes.csv",
-      "bytes": 3940,
-      "sha256": "9af34a2ca37b48b8f4ff849b3627bf9000e27db5604c8e9c442791d3cc8d4a3b"
+      "bytes": 3927,
+      "sha256": "537c66e8f093ee18ed8cf81bd0e57c3cd8835f1857ca175ef599b41b488bbfe8"
     },
     {
       "path": "calculos/busca-trimestral/03-bollinger-bands-strategy-directed/2026Q4-completo.json.gz",
@@ -619,8 +734,8 @@
     },
     {
       "path": "calculos/busca-trimestral/03-bollinger-bands-strategy-directed/2026Q4-operacoes.csv",
-      "bytes": 3940,
-      "sha256": "9af34a2ca37b48b8f4ff849b3627bf9000e27db5604c8e9c442791d3cc8d4a3b"
+      "bytes": 3927,
+      "sha256": "537c66e8f093ee18ed8cf81bd0e57c3cd8835f1857ca175ef599b41b488bbfe8"
     },
     {
       "path": "calculos/busca-trimestral/04-channel-breakout-strategy/2026Q4-completo.json.gz",
@@ -629,8 +744,8 @@
     },
     {
       "path": "calculos/busca-trimestral/04-channel-breakout-strategy/2026Q4-operacoes.csv",
-      "bytes": 22993,
-      "sha256": "3aae7cae152c0b5c7cf3909a0a20075eca20dcfc9d09d33233f1dd829d89bbc8"
+      "bytes": 22918,
+      "sha256": "85a9f9cbf350826cc947b6965a92bd6adead160eab58057d46a5ff99522f37e5"
     },
     {
       "path": "calculos/busca-trimestral/05-consecutive-up-down-strategy/2026Q4-completo.json.gz",
@@ -639,8 +754,8 @@
     },
     {
       "path": "calculos/busca-trimestral/05-consecutive-up-down-strategy/2026Q4-operacoes.csv",
-      "bytes": 15721,
-      "sha256": "8cff5d080a4515baca07960b76f0a88d9b9739554bab8e4d3faaeb836e8ef8be"
+      "bytes": 15669,
+      "sha256": "7951a7cc59d0a534ebe947d8d243d33f881f800b429dfa5d8cf9852f4675a24b"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2017Q3-completo.json.gz",
@@ -649,8 +764,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2017Q3-operacoes.csv",
-      "bytes": 4029,
-      "sha256": "f8dfff9542461f6270b16c59fb9651f3ee1b23be3525605ae99f71f15bee5d64"
+      "bytes": 4016,
+      "sha256": "227e54ce878c2fbe5126dc9330b8e714c1c96ccc62ca8f31454e6cca12c9b7c2"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2017Q4-completo.json.gz",
@@ -659,8 +774,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2017Q4-operacoes.csv",
-      "bytes": 6117,
-      "sha256": "149d9d035981f209282289daf58500cec4689b28c78ccfbb56e99f9f471f5672"
+      "bytes": 6097,
+      "sha256": "e7d726c181749635c7ad9012b82dc58ee8ac1f043e8facc7be83dcd815719f94"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2018Q1-completo.json.gz",
@@ -669,8 +784,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2018Q1-operacoes.csv",
-      "bytes": 1209,
-      "sha256": "e5c046955e37d3ddbc48135ab8080ed5113318e2f9209ca0def009fa090cabe2"
+      "bytes": 1205,
+      "sha256": "eae7b4509685c8d52c8c2e215c6f5d09570ad117f18e43b5be0d971505f2853d"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2018Q2-completo.json.gz",
@@ -679,8 +794,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2018Q2-operacoes.csv",
-      "bytes": 651,
-      "sha256": "15d473a9bf12aeb07713fdc0c5c71e96e4b645ce7ce3e540de93577775706130"
+      "bytes": 649,
+      "sha256": "b887889c7f950dab92bdf501d251069a441673bb18f7bd228a5454e9ce8794ae"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2018Q3-completo.json.gz",
@@ -689,8 +804,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2018Q3-operacoes.csv",
-      "bytes": 624,
-      "sha256": "ad4262793662e68c10160c4d55112a57248d87fe009c9bc21215baabd5ea153f"
+      "bytes": 622,
+      "sha256": "759815896325ba44d949b352cc2ba74192897d30deef75cb366f3487b487cc17"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2018Q4-completo.json.gz",
@@ -699,8 +814,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2018Q4-operacoes.csv",
-      "bytes": 646,
-      "sha256": "37bc77ba172f01f00238025a1b12172dd00af0e64d9f248e77ea63d37eab6afe"
+      "bytes": 644,
+      "sha256": "cf2c4f2b87b6edcd5a9a394e443413d062c32969168c4ea336d48fe3f97ce4bb"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2019Q1-completo.json.gz",
@@ -709,8 +824,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2019Q1-operacoes.csv",
-      "bytes": 645,
-      "sha256": "cd5158fd0c169964027963a8d752d0417e8ff416236ac44e9165c331e89a674d"
+      "bytes": 643,
+      "sha256": "f690bf32492b6d71709d3a0ed66cdaec2e5ae51ce26e081b997e283d286252d4"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2019Q2-completo.json.gz",
@@ -719,8 +834,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2019Q2-operacoes.csv",
-      "bytes": 634,
-      "sha256": "732fb4ac7060f652ba84f43bef2914ec3c25f14cd7f74a39b2489b2671af91e5"
+      "bytes": 632,
+      "sha256": "e1eed26c85baf91ff4856ca09e5e92cac4878cd3da87f02cf162b1e730288903"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2019Q3-completo.json.gz",
@@ -729,8 +844,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2019Q3-operacoes.csv",
-      "bytes": 650,
-      "sha256": "c6e37ad734613e781fd1cce8ebef315d7bc1d8f6380c1410d2fbbc611beb1bb0"
+      "bytes": 648,
+      "sha256": "f57f99f26f69770572d3db01ee1f593bc007107c9950fa88f08d73462d946528"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2019Q4-completo.json.gz",
@@ -739,8 +854,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2019Q4-operacoes.csv",
-      "bytes": 940,
-      "sha256": "b267eccb7dd62fb19c7cd65cd557c9200495cc0d9f197b95311910e6243951aa"
+      "bytes": 937,
+      "sha256": "70ae03e5a2c6e362ee45fb818e1ee63436a99cde71ea1e1d04fb71bbf207ce9b"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2020Q1-completo.json.gz",
@@ -749,8 +864,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2020Q1-operacoes.csv",
-      "bytes": 650,
-      "sha256": "85228c6aa8175951a1ca7ba9aafaaf9fe044ee2a65bc09066b8dd32fdd67056a"
+      "bytes": 648,
+      "sha256": "0663f93d890b6ca59a172b7bf2039ac19f2b161ab627528af10fa893f7ed3fd1"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2020Q2-completo.json.gz",
@@ -759,8 +874,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2020Q2-operacoes.csv",
-      "bytes": 37,
-      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+      "bytes": 36,
+      "sha256": "e411587aad195b7c1cf071f37dd12ed5b9bcfcdfcd961ecc8224c69b2b36b327"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2020Q3-completo.json.gz",
@@ -769,8 +884,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2020Q3-operacoes.csv",
-      "bytes": 647,
-      "sha256": "01333eec849025604f66b5114e9519d2c4bf793e9c90cb3e364b858c0bb3ecdc"
+      "bytes": 645,
+      "sha256": "cd48feed3b9dd035cbff2013b7d429963477e520196d5722397d7645fd0152cb"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2020Q4-completo.json.gz",
@@ -779,8 +894,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2020Q4-operacoes.csv",
-      "bytes": 1255,
-      "sha256": "9693b6898f33db0af2f76a8bb88704dfe6ab30be30201fb737bc5888c679311e"
+      "bytes": 1251,
+      "sha256": "ed7fe4e725d88b2aa034342f4de1bf94d1973500a655b5a6330fec4c92e1bec7"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2021Q1-completo.json.gz",
@@ -789,8 +904,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2021Q1-operacoes.csv",
-      "bytes": 37,
-      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+      "bytes": 36,
+      "sha256": "e411587aad195b7c1cf071f37dd12ed5b9bcfcdfcd961ecc8224c69b2b36b327"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2021Q2-completo.json.gz",
@@ -799,8 +914,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2021Q2-operacoes.csv",
-      "bytes": 636,
-      "sha256": "f59ca2e0431dccd1181c87b1274126df0fd01a516cf50b8a9f63d6c91aa7ca30"
+      "bytes": 634,
+      "sha256": "53726844cbf21ba15da4e8e2513b65dbc8e0c39f8e231792daa9e70fd9433a6e"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2021Q3-completo.json.gz",
@@ -809,8 +924,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2021Q3-operacoes.csv",
-      "bytes": 947,
-      "sha256": "888a57c6eb6a12cb1096aec6e66ebe14c2c51f2b4994ce0a3723b11d2e57bde1"
+      "bytes": 944,
+      "sha256": "8b33423edcea9247ad6a8b23cd7ba44136739c122590adeb71197cfb4b7218d0"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2021Q4-completo.json.gz",
@@ -819,8 +934,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2021Q4-operacoes.csv",
-      "bytes": 37,
-      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+      "bytes": 36,
+      "sha256": "e411587aad195b7c1cf071f37dd12ed5b9bcfcdfcd961ecc8224c69b2b36b327"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2022Q1-completo.json.gz",
@@ -829,8 +944,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2022Q1-operacoes.csv",
-      "bytes": 37,
-      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+      "bytes": 36,
+      "sha256": "e411587aad195b7c1cf071f37dd12ed5b9bcfcdfcd961ecc8224c69b2b36b327"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2022Q2-completo.json.gz",
@@ -839,8 +954,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2022Q2-operacoes.csv",
-      "bytes": 37,
-      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+      "bytes": 36,
+      "sha256": "e411587aad195b7c1cf071f37dd12ed5b9bcfcdfcd961ecc8224c69b2b36b327"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2022Q3-completo.json.gz",
@@ -849,8 +964,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2022Q3-operacoes.csv",
-      "bytes": 37,
-      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+      "bytes": 36,
+      "sha256": "e411587aad195b7c1cf071f37dd12ed5b9bcfcdfcd961ecc8224c69b2b36b327"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2022Q4-completo.json.gz",
@@ -859,8 +974,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2022Q4-operacoes.csv",
-      "bytes": 37,
-      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+      "bytes": 36,
+      "sha256": "e411587aad195b7c1cf071f37dd12ed5b9bcfcdfcd961ecc8224c69b2b36b327"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2023Q1-completo.json.gz",
@@ -869,8 +984,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2023Q1-operacoes.csv",
-      "bytes": 37,
-      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+      "bytes": 36,
+      "sha256": "e411587aad195b7c1cf071f37dd12ed5b9bcfcdfcd961ecc8224c69b2b36b327"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2023Q2-completo.json.gz",
@@ -879,8 +994,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2023Q2-operacoes.csv",
-      "bytes": 37,
-      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+      "bytes": 36,
+      "sha256": "e411587aad195b7c1cf071f37dd12ed5b9bcfcdfcd961ecc8224c69b2b36b327"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2023Q3-completo.json.gz",
@@ -889,8 +1004,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2023Q3-operacoes.csv",
-      "bytes": 37,
-      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+      "bytes": 36,
+      "sha256": "e411587aad195b7c1cf071f37dd12ed5b9bcfcdfcd961ecc8224c69b2b36b327"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2023Q4-completo.json.gz",
@@ -899,8 +1014,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2023Q4-operacoes.csv",
-      "bytes": 628,
-      "sha256": "c3e6e634d70e531c4cd6e0bf0d938ea8f039ffa8f5c323323cd7d66f1c96ebbb"
+      "bytes": 626,
+      "sha256": "50602ba81eba5677d8622b95350564a1abd15a47e82a36a4bb4ba2b26175433f"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2024Q1-completo.json.gz",
@@ -909,8 +1024,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2024Q1-operacoes.csv",
-      "bytes": 37,
-      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+      "bytes": 36,
+      "sha256": "e411587aad195b7c1cf071f37dd12ed5b9bcfcdfcd961ecc8224c69b2b36b327"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2024Q2-completo.json.gz",
@@ -919,8 +1034,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2024Q2-operacoes.csv",
-      "bytes": 37,
-      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+      "bytes": 36,
+      "sha256": "e411587aad195b7c1cf071f37dd12ed5b9bcfcdfcd961ecc8224c69b2b36b327"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2024Q3-completo.json.gz",
@@ -929,8 +1044,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2024Q3-operacoes.csv",
-      "bytes": 37,
-      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+      "bytes": 36,
+      "sha256": "e411587aad195b7c1cf071f37dd12ed5b9bcfcdfcd961ecc8224c69b2b36b327"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2024Q4-completo.json.gz",
@@ -939,8 +1054,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2024Q4-operacoes.csv",
-      "bytes": 649,
-      "sha256": "2f851f20846f7e40beb149432e4e9e31359640205101c1ea661806e0e6db84ef"
+      "bytes": 647,
+      "sha256": "bd406d1e5d65cfa81b0f55c0580f3c4c524506477bb9c206408aa8ece074fd96"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2025Q1-completo.json.gz",
@@ -949,8 +1064,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2025Q1-operacoes.csv",
-      "bytes": 37,
-      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+      "bytes": 36,
+      "sha256": "e411587aad195b7c1cf071f37dd12ed5b9bcfcdfcd961ecc8224c69b2b36b327"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2025Q2-completo.json.gz",
@@ -959,8 +1074,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2025Q2-operacoes.csv",
-      "bytes": 37,
-      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+      "bytes": 36,
+      "sha256": "e411587aad195b7c1cf071f37dd12ed5b9bcfcdfcd961ecc8224c69b2b36b327"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2025Q3-completo.json.gz",
@@ -969,8 +1084,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2025Q3-operacoes.csv",
-      "bytes": 632,
-      "sha256": "dd92e310c5a05fe7932d1acd237fc6a8ae83b97e77b1191313612ac44935f260"
+      "bytes": 630,
+      "sha256": "d36759e8721eea31a38ee991363dbb13e5c902f4012db307256b809bcef8a48e"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2025Q4-completo.json.gz",
@@ -979,8 +1094,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2025Q4-operacoes.csv",
-      "bytes": 631,
-      "sha256": "0024f1054091c30ac3edaad32f9ac7e8ee5594a3c8c7bf7df20d44ac53eae8ad"
+      "bytes": 629,
+      "sha256": "8a42cf60750f1b63d5321960518017942d8bf94ba0ec3c5ae00d726d5aad0bc4"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2026Q1-completo.json.gz",
@@ -989,8 +1104,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2026Q1-operacoes.csv",
-      "bytes": 37,
-      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+      "bytes": 36,
+      "sha256": "e411587aad195b7c1cf071f37dd12ed5b9bcfcdfcd961ecc8224c69b2b36b327"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2026Q2-completo.json.gz",
@@ -999,8 +1114,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2026Q2-operacoes.csv",
-      "bytes": 37,
-      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+      "bytes": 36,
+      "sha256": "e411587aad195b7c1cf071f37dd12ed5b9bcfcdfcd961ecc8224c69b2b36b327"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2026Q3-completo.json.gz",
@@ -1009,8 +1124,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2026Q3-operacoes.csv",
-      "bytes": 37,
-      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+      "bytes": 36,
+      "sha256": "e411587aad195b7c1cf071f37dd12ed5b9bcfcdfcd961ecc8224c69b2b36b327"
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2026Q4-completo.json.gz",
@@ -1019,8 +1134,8 @@
     },
     {
       "path": "calculos/busca-trimestral/06-greedy-strategy/2026Q4-operacoes.csv",
-      "bytes": 37,
-      "sha256": "0ccad91dc154f63cfba46f27c6aa89da27ddd01948571c3ca7d69850652a5c6f"
+      "bytes": 36,
+      "sha256": "e411587aad195b7c1cf071f37dd12ed5b9bcfcdfcd961ecc8224c69b2b36b327"
     },
     {
       "path": "calculos/busca-trimestral/07-inside-bar-strategy/2026Q4-completo.json.gz",
@@ -1029,8 +1144,8 @@
     },
     {
       "path": "calculos/busca-trimestral/07-inside-bar-strategy/2026Q4-operacoes.csv",
-      "bytes": 18841,
-      "sha256": "f13f42f7239f9f31e92ce0bea73f1cd782f55625d251574013130e881ae9c2b0"
+      "bytes": 18779,
+      "sha256": "5e980c5655cbe66b441866c73d82d4476682fe64c638fa507e90e073768d8e04"
     },
     {
       "path": "calculos/busca-trimestral/08-keltner-channels-strategy/2026Q4-completo.json.gz",
@@ -1039,8 +1154,8 @@
     },
     {
       "path": "calculos/busca-trimestral/08-keltner-channels-strategy/2026Q4-operacoes.csv",
-      "bytes": 3655,
-      "sha256": "52d6190ed835ed4c1b72b9618a2d70f87174fd9698a87438a677656de9e7852a"
+      "bytes": 3643,
+      "sha256": "4ab3feed3c4e5759f5316c60052712a2a3cec58b58a806f4f6b0d7e26ee030a0"
     },
     {
       "path": "calculos/busca-trimestral/09-macd-strategy/2026Q4-completo.json.gz",
@@ -1049,8 +1164,8 @@
     },
     {
       "path": "calculos/busca-trimestral/09-macd-strategy/2026Q4-operacoes.csv",
-      "bytes": 17311,
-      "sha256": "b6f135c1257048f05b445d0bfb6181f396b5e61c49576af1b75319b299c55606"
+      "bytes": 17254,
+      "sha256": "32b577dd04f25ea9cdee36e6a02b2da199d079d7eb45eb94769342e0f2924cd6"
     },
     {
       "path": "calculos/busca-trimestral/10-momentum-strategy/2026Q4-completo.json.gz",
@@ -1059,8 +1174,8 @@
     },
     {
       "path": "calculos/busca-trimestral/10-momentum-strategy/2026Q4-operacoes.csv",
-      "bytes": 17908,
-      "sha256": "bfd16cfc51f05aba7ef4b7431bca98301b2e6fbb07e0616d7e95355617d4db6e"
+      "bytes": 17850,
+      "sha256": "72a92531aeb2f3c487b9e971955454af027b0e1434eaf28bb7ce7a198736962b"
     },
     {
       "path": "calculos/busca-trimestral/11-moving-average-crossover/2026Q4-completo.json.gz",
@@ -1069,8 +1184,8 @@
     },
     {
       "path": "calculos/busca-trimestral/11-moving-average-crossover/2026Q4-operacoes.csv",
-      "bytes": 15432,
-      "sha256": "c654fa7507f200989e96e70ea19ddb4c30eae1e3893e409e28e68406577b03cf"
+      "bytes": 15381,
+      "sha256": "3a8f3b664f324ed45e9a9595b6d0eaa6d3d4f3af5fbb56285a930d4fffe5f56d"
     },
     {
       "path": "calculos/busca-trimestral/12-outside-bar-strategy/2026Q4-completo.json.gz",
@@ -1079,8 +1194,8 @@
     },
     {
       "path": "calculos/busca-trimestral/12-outside-bar-strategy/2026Q4-operacoes.csv",
-      "bytes": 9960,
-      "sha256": "208ffff961e433d7c58cc0641ec447634b8567d6103e4f5dcbd2f9ce10e3f316"
+      "bytes": 9927,
+      "sha256": "19b2884e41bab4d4568221823caae470a940f3e6ac39f647b3ce90e77e073b4d"
     },
     {
       "path": "calculos/busca-trimestral/13-parabolic-sar-strategy/2026Q4-completo.json.gz",
@@ -1089,8 +1204,8 @@
     },
     {
       "path": "calculos/busca-trimestral/13-parabolic-sar-strategy/2026Q4-operacoes.csv",
-      "bytes": 14819,
-      "sha256": "4fcd06e32a8e76a26105a23c27c8a5e9ea64213ff48ec013d0acc9daeabe2700"
+      "bytes": 14770,
+      "sha256": "3ed85e2f75f7ac1ffeede614fc5fd2f7ab0e75f3d01ceee35f107f2bec850ddc"
     },
     {
       "path": "calculos/busca-trimestral/14-pivot-extension-strategy/2026Q4-completo.json.gz",
@@ -1099,8 +1214,8 @@
     },
     {
       "path": "calculos/busca-trimestral/14-pivot-extension-strategy/2026Q4-operacoes.csv",
-      "bytes": 27234,
-      "sha256": "73d7acae9678dcd3aa721bc9630cdb4f7cc46b00d0bb4391e919a8737d1cf470"
+      "bytes": 27144,
+      "sha256": "35d3a4e4c8b7165636ce37cd0d0c627f21876f202bf7279d5ec7ad0fb91d825b"
     },
     {
       "path": "calculos/busca-trimestral/15-pivot-reversal-strategy/2026Q4-completo.json.gz",
@@ -1109,8 +1224,8 @@
     },
     {
       "path": "calculos/busca-trimestral/15-pivot-reversal-strategy/2026Q4-operacoes.csv",
-      "bytes": 9814,
-      "sha256": "32f211b25c10025cb3271e4290e9e660831725e361e9b58406a3c11d5b7a4394"
+      "bytes": 9782,
+      "sha256": "d30a8fde5da32a54fe05e02a69057b73701a4f1c35f66c4f6dbe97144bed15d4"
     },
     {
       "path": "calculos/busca-trimestral/16-price-channel-strategy/2026Q4-completo.json.gz",
@@ -1119,8 +1234,8 @@
     },
     {
       "path": "calculos/busca-trimestral/16-price-channel-strategy/2026Q4-operacoes.csv",
-      "bytes": 7585,
-      "sha256": "5c76d87c7dea272fa2391774b918c9d46ed1df2fefe1ea0bc4a74c4c8b1be67b"
+      "bytes": 7560,
+      "sha256": "034062e533e7bdb1938021dc66f3489c16e944dd686d2437d18b25a73b597313"
     },
     {
       "path": "calculos/busca-trimestral/17-rob-booker-adx-breakout/2026Q3-completo.json.gz",
@@ -1129,8 +1244,8 @@
     },
     {
       "path": "calculos/busca-trimestral/17-rob-booker-adx-breakout/2026Q3-operacoes.csv",
-      "bytes": 5750,
-      "sha256": "4cd1c3344feb40c0d463e5e33825a4598ab5954df0c134821f8e31e40322c73b"
+      "bytes": 5731,
+      "sha256": "883a9841106c5521e97546451d4c39eaae4ada058477d60cb7798aa692a15b21"
     },
     {
       "path": "calculos/busca-trimestral/17-rob-booker-adx-breakout/2026Q4-completo.json.gz",
@@ -1139,8 +1254,8 @@
     },
     {
       "path": "calculos/busca-trimestral/17-rob-booker-adx-breakout/2026Q4-operacoes.csv",
-      "bytes": 2101,
-      "sha256": "8ca3bdfed1381290824351c582279d42704da09f25c82ab25b3d46bf3daabd3a"
+      "bytes": 2094,
+      "sha256": "613f4f8a117d622877adeb0461ecbcc748f71541ca69be76631a1843df5bb13b"
     },
     {
       "path": "calculos/busca-trimestral/18-rsi-strategy/2026Q3-completo.json.gz",
@@ -1149,8 +1264,8 @@
     },
     {
       "path": "calculos/busca-trimestral/18-rsi-strategy/2026Q3-operacoes.csv",
-      "bytes": 3960,
-      "sha256": "1c4fb15449847e6bcb553c2dbfe36354fffef94eaf482bfcbfd690453ad514b0"
+      "bytes": 3947,
+      "sha256": "923284e332cc93df71ed3692726943b1db65a8a4d8bff7248d14544e64c6e473"
     },
     {
       "path": "calculos/busca-trimestral/18-rsi-strategy/2026Q4-completo.json.gz",
@@ -1159,8 +1274,8 @@
     },
     {
       "path": "calculos/busca-trimestral/18-rsi-strategy/2026Q4-operacoes.csv",
-      "bytes": 1557,
-      "sha256": "657bf2c66650d97e3bac3dbc044250b68bc52a84dd968aadf4c68a89c50f2277"
+      "bytes": 1552,
+      "sha256": "45206b2f9c92db52576862cb1205935fded5029e769d413c1909c9489f3b4024"
     },
     {
       "path": "calculos/busca-trimestral/19-stochastic-slow-strategy/2026Q4-completo.json.gz",
@@ -1169,8 +1284,8 @@
     },
     {
       "path": "calculos/busca-trimestral/19-stochastic-slow-strategy/2026Q4-operacoes.csv",
-      "bytes": 5446,
-      "sha256": "34dd83255c19fcb2f2c9f5706e6307d31907bb77c20c3af32099a605b8a49f2b"
+      "bytes": 5428,
+      "sha256": "192b8e4489c54bf526f69fd8e87c68f5ca1352b96b5178b84d15fcc5f59dab1e"
     },
     {
       "path": "calculos/busca-trimestral/20-supertrend-strategy/2026Q4-completo.json.gz",
@@ -1179,8 +1294,8 @@
     },
     {
       "path": "calculos/busca-trimestral/20-supertrend-strategy/2026Q4-operacoes.csv",
-      "bytes": 5196,
-      "sha256": "5ae9a780ba50493034c6b7f4bbad8f3d362849becf4306519c799677157a3608"
+      "bytes": 5179,
+      "sha256": "89e8669e5aa7bd41029bbb0811ea24f59035439e75e5d822a3d2b47032e6bee6"
     },
     {
       "path": "calculos/busca-trimestral/21-technical-ratings-strategy/2026Q4-completo.json.gz",
@@ -1189,8 +1304,8 @@
     },
     {
       "path": "calculos/busca-trimestral/21-technical-ratings-strategy/2026Q4-operacoes.csv",
-      "bytes": 9208,
-      "sha256": "17600ceaa106cdd69cab27b26b28c12284f75205eac73a7c3b6c82b7fd2c86e2"
+      "bytes": 9177,
+      "sha256": "566ba78b4d2dc5991d7547cb662d1d7c85214abeb013b1f2073c7ab83a301dca"
     },
     {
       "path": "calculos/busca-trimestral/22-two-moving-averages-crossover/2026Q4-completo.json.gz",
@@ -1199,8 +1314,8 @@
     },
     {
       "path": "calculos/busca-trimestral/22-two-moving-averages-crossover/2026Q4-operacoes.csv",
-      "bytes": 12674,
-      "sha256": "aeee4f44e78d17448c46d4c634b05b8f552c249226f37a4309b958f885802663"
+      "bytes": 12632,
+      "sha256": "4fe0a43bbb84e9ee697ad2685e4e18e7a2439a807e8d522a63c9145c75a3afbc"
     },
     {
       "path": "calculos/busca-trimestral/23-volatility-expansion-close-strategy/2026Q4-completo.json.gz",
@@ -1209,8 +1324,8 @@
     },
     {
       "path": "calculos/busca-trimestral/23-volatility-expansion-close-strategy/2026Q4-operacoes.csv",
-      "bytes": 43456,
-      "sha256": "ee41a181620bb7936a2d0a0944a240c30f4d9abde20793e58978a677e5b47513"
+      "bytes": 43315,
+      "sha256": "c4ec718c76afdd5ef615710e82384f8797f8a617468792cc930219a20284a8de"
     },
     {
       "path": "calculos/indicadores_completos.json.gz",
@@ -1223,9 +1338,14 @@
       "sha256": "d04da7f12f5e70bff4673711fe15f2a8f9fa7ab55e3ddc7dcea2172985e34e4f"
     },
     {
+      "path": "calculos/resumo_exemplos_warmup_240.json",
+      "bytes": 30682,
+      "sha256": "6115d4a76be9812fd6cf6afecb82055fe0bdbd6f8e6a8bd767faf185343b4849"
+    },
+    {
       "path": "calculos/resumo_resultados.csv",
-      "bytes": 6024,
-      "sha256": "99d633fd69837175517ba241de917f5bed6ff5bf711fa6090ac90b04f870f84a"
+      "bytes": 6000,
+      "sha256": "b3af31339d76df6fde929d11c7e3e59c48abc0586ffa96fc2b5c74340186c1c4"
     },
     {
       "path": "calculos/resumo_resultados.json",
@@ -1238,9 +1358,19 @@
       "sha256": "b6941b8f7ba12302646e44187646e7cd942b912dc7374f798490a4532bf050ff"
     },
     {
+      "path": "candles_com_aquecimento_240.md",
+      "bytes": 8314,
+      "sha256": "454355d1744912251931f26fe7ed6171ce658c7d3b6fdc54f20f7ab1a3b740c6"
+    },
+    {
       "path": "data/01-bar-up-down-strategy-exemplo.json",
       "bytes": 1976,
       "sha256": "663faba03f6cbb677af87f692e6db883d3b0ef0e1c6bb2881d689a408a43a776"
+    },
+    {
+      "path": "data/01-bar-up-down-strategy-klines-warmup-240.json",
+      "bytes": 51167,
+      "sha256": "8fa5f1f327447409a9a36d4c2f103dae10461bd5f55eba147b67bade7dbb60de"
     },
     {
       "path": "data/01-bar-up-down-strategy-klines.json",
@@ -1248,9 +1378,19 @@
       "sha256": "3cc438280edce4a90e3779f6a23b5c51b4417486fdfdd6507bfd2cbd02c66419"
     },
     {
+      "path": "data/01-bar-up-down-strategy-warmup-240-exemplo.json",
+      "bytes": 3702,
+      "sha256": "854ab50ca36c0159af48991582c862dd27ca8579b538b216d47fc3bf53063a20"
+    },
+    {
       "path": "data/02-bollinger-bands-strategy-exemplo.json",
       "bytes": 4705,
       "sha256": "522443c161cd5e04b4e8e71554f6084c7d977375929aa069a96caf3234995233"
+    },
+    {
+      "path": "data/02-bollinger-bands-strategy-klines-warmup-240.json",
+      "bytes": 52621,
+      "sha256": "c521334ac4e71f36791b766ef8877e719a4f659ac53783c83b78b841013ed0a3"
     },
     {
       "path": "data/02-bollinger-bands-strategy-klines.json",
@@ -1258,9 +1398,19 @@
       "sha256": "a3ef89b69d2db9c8c4dd48df508f98e69aaf6ae994dd72896d12ab053ea30dba"
     },
     {
+      "path": "data/02-bollinger-bands-strategy-warmup-240-exemplo.json",
+      "bytes": 17241,
+      "sha256": "a143d0ba0fce26363c34d6c59b4ccb5cad894404aae026cd2e8be811f6e7cdee"
+    },
+    {
       "path": "data/03-bollinger-bands-strategy-directed-exemplo.json",
       "bytes": 4764,
       "sha256": "c33fe0639ffcc934de9cd7adcd6132a081694310095d62f7980607ee3eae255a"
+    },
+    {
+      "path": "data/03-bollinger-bands-strategy-directed-klines-warmup-240.json",
+      "bytes": 52621,
+      "sha256": "c521334ac4e71f36791b766ef8877e719a4f659ac53783c83b78b841013ed0a3"
     },
     {
       "path": "data/03-bollinger-bands-strategy-directed-klines.json",
@@ -1268,9 +1418,19 @@
       "sha256": "a3ef89b69d2db9c8c4dd48df508f98e69aaf6ae994dd72896d12ab053ea30dba"
     },
     {
+      "path": "data/03-bollinger-bands-strategy-directed-warmup-240-exemplo.json",
+      "bytes": 17291,
+      "sha256": "e5820f719b3a8d62b6ec508fb1c06b916b8e5e48373002e1549a432b012bee1d"
+    },
+    {
       "path": "data/04-channel-breakout-strategy-exemplo.json",
       "bytes": 3403,
       "sha256": "6b5d5a5c58367a9d147f7ce9396f1c2086b8dea9057b169e9daf985f5ae32861"
+    },
+    {
+      "path": "data/04-channel-breakout-strategy-klines-warmup-240.json",
+      "bytes": 53683,
+      "sha256": "88cbd42086baf019e3773f7c3eeeec4fbd3186cb6adf0426b5abafa3a00cd0ad"
     },
     {
       "path": "data/04-channel-breakout-strategy-klines.json",
@@ -1278,9 +1438,19 @@
       "sha256": "bdbf49312330993bb96f950ec4d4b6fbcc7ae50a5dedab3b7345fc1491a320d1"
     },
     {
+      "path": "data/04-channel-breakout-strategy-warmup-240-exemplo.json",
+      "bytes": 10428,
+      "sha256": "9b9a1eeaec7abb8a1d72742836e88a2132eb4982297a99db9b0bf585e37541ce"
+    },
+    {
       "path": "data/05-consecutive-up-down-strategy-exemplo.json",
       "bytes": 2513,
       "sha256": "987840de471cee66683dd79c877794314cbb50ac1e57bae97f6f28112cac900b"
+    },
+    {
+      "path": "data/05-consecutive-up-down-strategy-klines-warmup-240.json",
+      "bytes": 52792,
+      "sha256": "e3730b52b6797c0ac456a9da4612014d9ed0b02a3433d1d41c98a442d8045298"
     },
     {
       "path": "data/05-consecutive-up-down-strategy-klines.json",
@@ -1288,9 +1458,19 @@
       "sha256": "d1e50fceb81b49927f73df8e4fd48d577b7fd594d31ab4ae1fc603ed6118ecf5"
     },
     {
+      "path": "data/05-consecutive-up-down-strategy-warmup-240-exemplo.json",
+      "bytes": 6133,
+      "sha256": "def16b5c4e4b15ddc40d88493514f66ebf3af69647232fd3bb2bac7c1d42afd8"
+    },
+    {
       "path": "data/06-greedy-strategy-exemplo.json",
       "bytes": 1619,
       "sha256": "f737bf6350d0278b9e684343f91e45bb2a6369d393e996c16a2270ea36363766"
+    },
+    {
+      "path": "data/06-greedy-strategy-klines-warmup-240.json",
+      "bytes": 64604,
+      "sha256": "98a2ac1954e692a41b028dd3716c52a49906025a9b1f39a61864c1aecc28ec39"
     },
     {
       "path": "data/06-greedy-strategy-klines.json",
@@ -1298,9 +1478,19 @@
       "sha256": "c9d9cd990ea9f33980f1359580f992fd8bf4226862e3a19a77c8f4d518597bb2"
     },
     {
+      "path": "data/06-greedy-strategy-warmup-240-exemplo.json",
+      "bytes": 2668,
+      "sha256": "3943dbc30a6cb411529e85f993e3b56463b782a0bf25503ce7778304339e13af"
+    },
+    {
       "path": "data/07-inside-bar-strategy-exemplo.json",
       "bytes": 2097,
       "sha256": "19082cf683ada458e8712a0d16aaed305d11e4835af7a5cb84fc2e866403e7c3"
+    },
+    {
+      "path": "data/07-inside-bar-strategy-klines-warmup-240.json",
+      "bytes": 54931,
+      "sha256": "c5080c002491fd180c73804475929e902a06e9d5e056a3141c390a417409942f"
     },
     {
       "path": "data/07-inside-bar-strategy-klines.json",
@@ -1308,9 +1498,19 @@
       "sha256": "667cb6e36711ba8e4549255927f9c643203244ffb92d7d2e2a70683e4444bc44"
     },
     {
+      "path": "data/07-inside-bar-strategy-warmup-240-exemplo.json",
+      "bytes": 3787,
+      "sha256": "e465ba2625dfb4d38fc74d9a13e11c3017d79118517367f852b398d9e93a37cd"
+    },
+    {
       "path": "data/08-keltner-channels-strategy-exemplo.json",
       "bytes": 8705,
       "sha256": "39a6e0ace369269a40c5f5c074309ddb0ee1953889c50dc2b7f765b47e3b2800"
+    },
+    {
+      "path": "data/08-keltner-channels-strategy-klines-warmup-240.json",
+      "bytes": 63530,
+      "sha256": "031154b51a6083ffb8f0f46e5bfb3be6501ae2857b49d3d4ea86fcb25c3cecd1"
     },
     {
       "path": "data/08-keltner-channels-strategy-klines.json",
@@ -1318,9 +1518,19 @@
       "sha256": "0f20915c0fde74b16c7679c6deae0e08f4be0100f781bed2a70716f2edfd6e96"
     },
     {
+      "path": "data/08-keltner-channels-strategy-warmup-240-exemplo.json",
+      "bytes": 22884,
+      "sha256": "3d9114bd4ab7566d3d5be29a05f98ec00acd49475f3e8e0cfb013493fe6bde7f"
+    },
+    {
       "path": "data/09-macd-strategy-exemplo.json",
       "bytes": 5496,
       "sha256": "4dac3ea3050a5544b1c0ab43ffcec186ae75088ef140ae79c17500f5038bac98"
+    },
+    {
+      "path": "data/09-macd-strategy-klines-warmup-240.json",
+      "bytes": 53859,
+      "sha256": "bafc9d70c5af91e1d44488be644af2b231d417402e409c6038f24a3e58b41d5f"
     },
     {
       "path": "data/09-macd-strategy-klines.json",
@@ -1328,9 +1538,19 @@
       "sha256": "574f9db3bb437665ec2c2eba65b06a31d84bae88d872e42b9aabc31ddb7fb76f"
     },
     {
+      "path": "data/09-macd-strategy-warmup-240-exemplo.json",
+      "bytes": 20876,
+      "sha256": "57e4b2a19c2ff915c14d6aed9cfa6fd8741e3e94a250aed077272bbb3dbde60e"
+    },
+    {
       "path": "data/10-momentum-strategy-exemplo.json",
       "bytes": 4379,
       "sha256": "fff371cad87133094ebd13d36d5a5bcc60ad6cb2a1eedef90cb779fc43867820"
+    },
+    {
+      "path": "data/10-momentum-strategy-klines-warmup-240.json",
+      "bytes": 54049,
+      "sha256": "6de148bb12619108e689b83bc675177bd037c1f202c515619b65411e579b055f"
     },
     {
       "path": "data/10-momentum-strategy-klines.json",
@@ -1338,9 +1558,19 @@
       "sha256": "a3a6b6d997c45c9619442d1290cebd6f6cc6bdece4357ec01b0c7de21367c1eb"
     },
     {
+      "path": "data/10-momentum-strategy-warmup-240-exemplo.json",
+      "bytes": 14647,
+      "sha256": "fc22435e23fb374e89f8b9ad3a826049934d16f31d849f7d3c0e19bc6bbca37b"
+    },
+    {
       "path": "data/11-moving-average-crossover-exemplo.json",
       "bytes": 3097,
       "sha256": "46385c7aeb0f2fbee56c86bff2e9c0f20071fa089f208095ac7331624dfcf26c"
+    },
+    {
+      "path": "data/11-moving-average-crossover-klines-warmup-240.json",
+      "bytes": 53680,
+      "sha256": "14e82f2082b1e1e168697a07d0fb891091e69857c639299a67b8146ae6855703"
     },
     {
       "path": "data/11-moving-average-crossover-klines.json",
@@ -1348,9 +1578,19 @@
       "sha256": "8b576991d16ee35552af04fcf53c7cf50329da80cfac0b62bb1be9b616a5e0a3"
     },
     {
+      "path": "data/11-moving-average-crossover-warmup-240-exemplo.json",
+      "bytes": 8930,
+      "sha256": "4ecdaf952041f88bad9623c639bfe2a0662bd982abd7235548bdaefdc6629fed"
+    },
+    {
       "path": "data/12-outside-bar-strategy-exemplo.json",
       "bytes": 2023,
       "sha256": "db26fc0763d4e6ae8a9e88b9bae2eac5bd0ea24183af2bd10caccaf13d7c1b93"
+    },
+    {
+      "path": "data/12-outside-bar-strategy-klines-warmup-240.json",
+      "bytes": 53149,
+      "sha256": "2b3a580882a2b4868742f639fe57fcdef823b4f9fe7b763d5d3747187f2a494d"
     },
     {
       "path": "data/12-outside-bar-strategy-klines.json",
@@ -1358,9 +1598,19 @@
       "sha256": "115c6916a92ae6ea087946d993ed2d28018ef2ab3b34e5afaf518b1383d61605"
     },
     {
+      "path": "data/12-outside-bar-strategy-warmup-240-exemplo.json",
+      "bytes": 3741,
+      "sha256": "ea3045664ed850ade59831a6100a19c5f37c18606467ed50811b89310d7452ee"
+    },
+    {
       "path": "data/13-parabolic-sar-strategy-exemplo.json",
       "bytes": 3463,
       "sha256": "6ddaaaed921d87d27a9c327facbc0b083bbde9045078a00bbef2265029ffabaa"
+    },
+    {
+      "path": "data/13-parabolic-sar-strategy-klines-warmup-240.json",
+      "bytes": 56195,
+      "sha256": "70ef4a4e1dfc080622b38d92d540791182b1c837b3e87e426b90a9310fbb1228"
     },
     {
       "path": "data/13-parabolic-sar-strategy-klines.json",
@@ -1368,9 +1618,19 @@
       "sha256": "df3d6176f085b7fbcf36391d39866eca671762ff735db2669895a5f9ccbb065c"
     },
     {
+      "path": "data/13-parabolic-sar-strategy-warmup-240-exemplo.json",
+      "bytes": 8713,
+      "sha256": "fc303d180adbd339fd7baa42273b04aebd115c12be27e79b13c9b1046f4357d7"
+    },
+    {
       "path": "data/14-pivot-extension-strategy-exemplo.json",
       "bytes": 2485,
       "sha256": "843ce5ce38805fd55c5f8ebd2d017ebccee181b470f01f58c6c54068e4386107"
+    },
+    {
+      "path": "data/14-pivot-extension-strategy-klines-warmup-240.json",
+      "bytes": 50649,
+      "sha256": "e615224c85cb254e8e9eb268933437450880af8dfbb3e90e2afc86f12493d65e"
     },
     {
       "path": "data/14-pivot-extension-strategy-klines.json",
@@ -1378,9 +1638,19 @@
       "sha256": "3fa5b57df8f2cd08c08e55fae7706ce8ce1207d050e820c86a85934e2cce1742"
     },
     {
+      "path": "data/14-pivot-extension-strategy-warmup-240-exemplo.json",
+      "bytes": 6777,
+      "sha256": "720c36f3251e4af8b16d85d512babebdcabd1bfefc191d47f5efcbe274f9759f"
+    },
+    {
       "path": "data/15-pivot-reversal-strategy-exemplo.json",
       "bytes": 3446,
       "sha256": "99072534b9bc69df58bd2505c37ac307e9ffaa80cb96816cddea7964ee37552a"
+    },
+    {
+      "path": "data/15-pivot-reversal-strategy-klines-warmup-240.json",
+      "bytes": 52958,
+      "sha256": "5c2d723e808d75949c3d45f00066cd8abd51065a7c1ff39acb5ca9d61b4f4d0d"
     },
     {
       "path": "data/15-pivot-reversal-strategy-klines.json",
@@ -1388,9 +1658,19 @@
       "sha256": "540dd419a9b95a74058d8112455bc1d75bb6d7f865835bc7f642e9c0ceca7f92"
     },
     {
+      "path": "data/15-pivot-reversal-strategy-warmup-240-exemplo.json",
+      "bytes": 10635,
+      "sha256": "67857c4abea8414384264dd7841c5fd49c39889d749d18acaa4189cbf8640443"
+    },
+    {
       "path": "data/16-price-channel-strategy-exemplo.json",
       "bytes": 3915,
       "sha256": "3404a5449864c5d7a3e984a7781030cd20830104a1e7c8252d8d223918e5823b"
+    },
+    {
+      "path": "data/16-price-channel-strategy-klines-warmup-240.json",
+      "bytes": 60135,
+      "sha256": "b4de8a5cb6d0ecff8cdf1cf360efd52025fbd6434489b98bf5e896cea31c30b8"
     },
     {
       "path": "data/16-price-channel-strategy-klines.json",
@@ -1398,9 +1678,19 @@
       "sha256": "0e0704213d601c799400ad85f92ff13c5a6d6de14b197bbf9d0ad9eefb73c29a"
     },
     {
+      "path": "data/16-price-channel-strategy-warmup-240-exemplo.json",
+      "bytes": 9549,
+      "sha256": "175d3d10a25c62029636f02c46bce83e6346814094d7a9212fe416572d1016a7"
+    },
+    {
       "path": "data/17-rob-booker-adx-breakout-exemplo.json",
       "bytes": 13560,
       "sha256": "3f7d269bf691830fa087fa6ea9c6187e90add30d6be7d836c4e0c8fc4deb5731"
+    },
+    {
+      "path": "data/17-rob-booker-adx-breakout-klines-warmup-240.json",
+      "bytes": 92138,
+      "sha256": "4a99b181ff754cc2ddf1ad39db714e008021ba6b501f15db72225456daaf610c"
     },
     {
       "path": "data/17-rob-booker-adx-breakout-klines.json",
@@ -1408,9 +1698,19 @@
       "sha256": "52b9bedabf959860f463c00afcef4ec4dfe7a63b18101c1c63e74f4aca7871bd"
     },
     {
+      "path": "data/17-rob-booker-adx-breakout-warmup-240-exemplo.json",
+      "bytes": 22127,
+      "sha256": "352a24feda496c2296f9729d45ec2cc772635ef79d6b2456fc26787c9859eb26"
+    },
+    {
       "path": "data/18-rsi-strategy-exemplo.json",
       "bytes": 3910,
       "sha256": "d6e7aa1290ee14c3ee84d1585c30b9452430d1f467f85bfa7fef634dbe547760"
+    },
+    {
+      "path": "data/18-rsi-strategy-klines-warmup-240.json",
+      "bytes": 59324,
+      "sha256": "409895e37451b789c6f674360f3be1f3af3739dff4ab3971b58cf8bc15809c2d"
     },
     {
       "path": "data/18-rsi-strategy-klines.json",
@@ -1418,9 +1718,19 @@
       "sha256": "37db296e660c228a6aafcc84343e1f8e085c6732f189eda1f6e5a96198e242f6"
     },
     {
+      "path": "data/18-rsi-strategy-warmup-240-exemplo.json",
+      "bytes": 9722,
+      "sha256": "32c249800efe8f34be7c0eb816831fe63ac5d305ff90972eb4ac55c9cd41c022"
+    },
+    {
       "path": "data/19-stochastic-slow-strategy-exemplo.json",
       "bytes": 3706,
       "sha256": "a5eaa2d0c3e37c678fc61250460c327bb33eb3848310094200069f96f3f58794"
+    },
+    {
+      "path": "data/19-stochastic-slow-strategy-klines-warmup-240.json",
+      "bytes": 51346,
+      "sha256": "d8f8b89f777540e46ae04deeb1420311f0e11a890c41d682654e638590154705"
     },
     {
       "path": "data/19-stochastic-slow-strategy-klines.json",
@@ -1428,9 +1738,19 @@
       "sha256": "2a919606b38838903b6116864dc24b58a8c05180c737a1919f039a9f58ff6917"
     },
     {
+      "path": "data/19-stochastic-slow-strategy-warmup-240-exemplo.json",
+      "bytes": 13769,
+      "sha256": "f0a1ce44154764551399ef3808d0e819d3691ca21dfe1fafabbe5d7a470e6901"
+    },
+    {
       "path": "data/20-supertrend-strategy-exemplo.json",
       "bytes": 3973,
       "sha256": "f5119548836076788d3dd0730bd3881ff2de15cd764a29805e9e16a3d330f8eb"
+    },
+    {
+      "path": "data/20-supertrend-strategy-klines-warmup-240.json",
+      "bytes": 60135,
+      "sha256": "b4de8a5cb6d0ecff8cdf1cf360efd52025fbd6434489b98bf5e896cea31c30b8"
     },
     {
       "path": "data/20-supertrend-strategy-klines.json",
@@ -1438,9 +1758,19 @@
       "sha256": "0e0704213d601c799400ad85f92ff13c5a6d6de14b197bbf9d0ad9eefb73c29a"
     },
     {
+      "path": "data/20-supertrend-strategy-warmup-240-exemplo.json",
+      "bytes": 9833,
+      "sha256": "ebf46808e2be82c7e6550e5208d75a0f5907842dd183ef28662199eda362bc27"
+    },
+    {
       "path": "data/21-technical-ratings-strategy-exemplo.json",
       "bytes": 3538,
       "sha256": "0c1205e71926d37aa7d581357de5f8a4120e224f1fe401bfcb7845d44d69dfd0"
+    },
+    {
+      "path": "data/21-technical-ratings-strategy-klines-warmup-240.json",
+      "bytes": 54401,
+      "sha256": "7d70c98c4784b0ce28a5c8a70a1d7208f54e4fe7b61823052403d3f93f9c9741"
     },
     {
       "path": "data/21-technical-ratings-strategy-klines.json",
@@ -1448,9 +1778,19 @@
       "sha256": "49d560718ad99369aec999c2ba81b1857644aeffe06e4e58117391e93108f1e7"
     },
     {
+      "path": "data/21-technical-ratings-strategy-warmup-240-exemplo.json",
+      "bytes": 6797,
+      "sha256": "dbab667492989cc6f7982c106edc0c9aa0ce01ef50f9561410353da50c52cf22"
+    },
+    {
       "path": "data/22-two-moving-averages-crossover-exemplo.json",
       "bytes": 4681,
       "sha256": "392e91fbad5d4b3528ced07d56baf1b0c7f76fe63b24228e740a434a7e6fd5cb"
+    },
+    {
+      "path": "data/22-two-moving-averages-crossover-klines-warmup-240.json",
+      "bytes": 55659,
+      "sha256": "c3e94bd742c86fb3582cd38cfb1b4ceaedb54d0144aec0949446c4f09c8ed2c5"
     },
     {
       "path": "data/22-two-moving-averages-crossover-klines.json",
@@ -1458,14 +1798,29 @@
       "sha256": "f36f9e6049557dbdec55e7aca37112c44e20620451b71a6cc01b4855099819bd"
     },
     {
+      "path": "data/22-two-moving-averages-crossover-warmup-240-exemplo.json",
+      "bytes": 14471,
+      "sha256": "232f21732a03e529caf2366b99730e986562c0a97af6f4e9b56f5f0b23b74e54"
+    },
+    {
       "path": "data/23-volatility-expansion-close-strategy-exemplo.json",
       "bytes": 3144,
       "sha256": "47a7a803a393f2ae4d65018d35aef7546fd05477751a91cfa9f86a6236fae76b"
     },
     {
+      "path": "data/23-volatility-expansion-close-strategy-klines-warmup-240.json",
+      "bytes": 50647,
+      "sha256": "d55afe4545941f38df6ee8abd1b00a3e14b9ddae78aa4559500f935eb2bb0134"
+    },
+    {
       "path": "data/23-volatility-expansion-close-strategy-klines.json",
       "bytes": 7532,
       "sha256": "b15920b160a61db073c4c8196cc92c773deedc1265e5d68b7bbb3238d8ea4a35"
+    },
+    {
+      "path": "data/23-volatility-expansion-close-strategy-warmup-240-exemplo.json",
+      "bytes": 10722,
+      "sha256": "a4ccd3eb1f2effdff3e656ad1f84c25345863d5a29443fbdaba73dc0e04b004e"
     },
     {
       "path": "data/BTCUSDT-1h-historico-klines.json.gz",
@@ -2613,9 +2968,19 @@
       "sha256": "b8f8f561aea942f705d993895b6cd0bcbae59031f5629635f553a28568d87f7c"
     },
     {
+      "path": "images/01-bar-up-down-strategy-warmup-240.png",
+      "bytes": 145017,
+      "sha256": "d9e3b04cc53dd90dd24f53924de9689ea8e9f1373726426b62c5ca1ab7184849"
+    },
+    {
       "path": "images/01-bar-up-down-strategy.png",
       "bytes": 110041,
       "sha256": "349881af50720f103ad5b6fbb07cf3d6033ae3a2be1f38f843b5cc2e1f981d9f"
+    },
+    {
+      "path": "images/02-bollinger-bands-strategy-warmup-240.png",
+      "bytes": 260776,
+      "sha256": "a6887ba6cd6fd049c5cc3a62ea2555225fb05daa63a45791cbe7016a40cf50aa"
     },
     {
       "path": "images/02-bollinger-bands-strategy.png",
@@ -2623,9 +2988,19 @@
       "sha256": "5733beae0136443744fd428626b1f298c70bee4965fa31712cb956b36f45c986"
     },
     {
+      "path": "images/03-bollinger-bands-strategy-directed-warmup-240.png",
+      "bytes": 262044,
+      "sha256": "10bc59cd19a1fe0161e2bd4e3ec1486da9c82aea1fe35a4e5dc062b2ec8f1157"
+    },
+    {
       "path": "images/03-bollinger-bands-strategy-directed.png",
       "bytes": 164693,
       "sha256": "9839ef9ba100712528eb7e311f9f1ddffca28a127a6062678019a8628ee5c768"
+    },
+    {
+      "path": "images/04-channel-breakout-strategy-warmup-240.png",
+      "bytes": 206096,
+      "sha256": "323f93742ea0ee2ddbc6822b6f0f2fbf7d8552549eb951be85cb0dd34c475635"
     },
     {
       "path": "images/04-channel-breakout-strategy.png",
@@ -2633,9 +3008,19 @@
       "sha256": "25b942c6db082d0a99ca1e86004ef300022399259262ef35a85e5a16e115391c"
     },
     {
+      "path": "images/05-consecutive-up-down-strategy-warmup-240.png",
+      "bytes": 243449,
+      "sha256": "b6916b46c30a9a2e280f2695dc924ff7c930c1bc7da06bf8d6257e119bb10f8c"
+    },
+    {
       "path": "images/05-consecutive-up-down-strategy.png",
       "bytes": 151506,
       "sha256": "18c0db42ae2f36935cfd39cb94c237edf19c4b0c3bba4b7410cefcd58c070175"
+    },
+    {
+      "path": "images/06-greedy-strategy-warmup-240.png",
+      "bytes": 129483,
+      "sha256": "f08db5a9fae4144014b93d7f9b45c9cde6fac9b816820743a490a8468c9f3fbc"
     },
     {
       "path": "images/06-greedy-strategy.png",
@@ -2643,9 +3028,19 @@
       "sha256": "01c130f527a07d8b30a57fe87d61d054e4a8b826acf1073fad032b86407c9c91"
     },
     {
+      "path": "images/07-inside-bar-strategy-warmup-240.png",
+      "bytes": 144577,
+      "sha256": "832b9accb0c9bef05ab5599696d94ecd4ace8d9db7db1997837ec8d0a44279c5"
+    },
+    {
       "path": "images/07-inside-bar-strategy.png",
       "bytes": 115905,
       "sha256": "99a765dff4bb16695ec4a4baadd82a585547194e7e9dd9b789d94d4a5fcaa3cf"
+    },
+    {
+      "path": "images/08-keltner-channels-strategy-warmup-240.png",
+      "bytes": 284219,
+      "sha256": "19911b711880664e5bf89d4e6a3da4e67a49128263593688249d3e43d3ce07e4"
     },
     {
       "path": "images/08-keltner-channels-strategy.png",
@@ -2653,9 +3048,19 @@
       "sha256": "cb7d0f48526115b430d0daf8ad142d48cb59b611fded953a96a08b7cc13e80af"
     },
     {
+      "path": "images/09-macd-strategy-warmup-240.png",
+      "bytes": 229354,
+      "sha256": "f071c5c4e6cc8a769657c6b26f2d7877352e461d8d9a0ae79858b3b45d228ad1"
+    },
+    {
       "path": "images/09-macd-strategy.png",
       "bytes": 152141,
       "sha256": "445b8b3e9963a916c90526343ed486c9ca4e802d0cbc718374c4d80491711d89"
+    },
+    {
+      "path": "images/10-momentum-strategy-warmup-240.png",
+      "bytes": 252816,
+      "sha256": "face012b211b6f1f7c9ce381d508078418617d940a6a88a86eafe3cc7e1deebb"
     },
     {
       "path": "images/10-momentum-strategy.png",
@@ -2663,9 +3068,19 @@
       "sha256": "a64a1f4522e54ff02c2833b5d8062f9f348de4e3a8d1de9444f354ca9490f38d"
     },
     {
+      "path": "images/11-moving-average-crossover-warmup-240.png",
+      "bytes": 180603,
+      "sha256": "292be02da66e596053427659dd0fe61be6c4a0b23e79394dc533249056c9fe22"
+    },
+    {
       "path": "images/11-moving-average-crossover.png",
       "bytes": 140664,
       "sha256": "6f5fb5d1453b6566a797826392ae48b5bc6b9841870bc852bda8be4f3b51f63a"
+    },
+    {
+      "path": "images/12-outside-bar-strategy-warmup-240.png",
+      "bytes": 145210,
+      "sha256": "bd5e5a23d3eb23a14dd13361529960f145287b65b9d13e98d308ecfcad4176e6"
     },
     {
       "path": "images/12-outside-bar-strategy.png",
@@ -2673,9 +3088,19 @@
       "sha256": "49ce6df0768c98442ab2ac8693e2782bd78acf0691acd24a7d0d9031476e92a6"
     },
     {
+      "path": "images/13-parabolic-sar-strategy-warmup-240.png",
+      "bytes": 193333,
+      "sha256": "4845f796a208b6db6043ae4ccdae8bfa77260f8d653f6714a70ebf086ce864ee"
+    },
+    {
       "path": "images/13-parabolic-sar-strategy.png",
       "bytes": 137865,
       "sha256": "430ed2f4d91c2b6c0449637bb9b788814939c3732e199ddb677f00587a8adf47"
+    },
+    {
+      "path": "images/14-pivot-extension-strategy-warmup-240.png",
+      "bytes": 146178,
+      "sha256": "41e3b2023b207f0e29fd3f557a3c7c39b64a485f733d7330808a786cabf290b4"
     },
     {
       "path": "images/14-pivot-extension-strategy.png",
@@ -2683,9 +3108,19 @@
       "sha256": "671406c5632cdd54be2240365ecb930d6165be7ea4cd73a6d30a5346f3136938"
     },
     {
+      "path": "images/15-pivot-reversal-strategy-warmup-240.png",
+      "bytes": 174183,
+      "sha256": "73f792f2030e92b4b8f2986245c0d95012a2f8664a1a743d9204a68d678cd356"
+    },
+    {
       "path": "images/15-pivot-reversal-strategy.png",
       "bytes": 138722,
       "sha256": "3c4e84fdfa1c1a978a01b3eb986f9049d6f6139edbbbd1961509d6f6d1b68605"
+    },
+    {
+      "path": "images/16-price-channel-strategy-warmup-240.png",
+      "bytes": 180109,
+      "sha256": "d75df2f58bf222b6b8565c1fe4181140eaa481c58819f5bf61535cb7f6561162"
     },
     {
       "path": "images/16-price-channel-strategy.png",
@@ -2693,9 +3128,19 @@
       "sha256": "dc5a8f0ab7bc83f897352797ccdad50e39a0d68e6ec189639966122dd96c644e"
     },
     {
+      "path": "images/17-rob-booker-adx-breakout-warmup-240.png",
+      "bytes": 214743,
+      "sha256": "e34646914a1cb40ef175ff4785a6a5be4f4bc4cae99a352da45a7e94f5f2090d"
+    },
+    {
       "path": "images/17-rob-booker-adx-breakout.png",
       "bytes": 198798,
       "sha256": "fe9b902883bd506ff6318d090efc9ea4b8ee3848dcbe7f09ad555cf46c6e6cd8"
+    },
+    {
+      "path": "images/18-rsi-strategy-warmup-240.png",
+      "bytes": 204053,
+      "sha256": "1d3ce81506ff6bfc1fc60aac786050024c0a781fbfd446a0bbd67d82aea16adc"
     },
     {
       "path": "images/18-rsi-strategy.png",
@@ -2703,9 +3148,19 @@
       "sha256": "8db023cbf46aa533e7ea60e9c1f818f5b488517e25b28918d083f2288e7fc9ac"
     },
     {
+      "path": "images/19-stochastic-slow-strategy-warmup-240.png",
+      "bytes": 258329,
+      "sha256": "03386c1b8afa52d188b3bcf4d45458731e9f15b5dc13f56df49ffc8468728f06"
+    },
+    {
       "path": "images/19-stochastic-slow-strategy.png",
       "bytes": 153747,
       "sha256": "f1eabfa782e85706e87ff2236c41472d0bf94652ab3f6901d540b891cf476a8d"
+    },
+    {
+      "path": "images/20-supertrend-strategy-warmup-240.png",
+      "bytes": 169810,
+      "sha256": "1664d5a7c0dda263f71faf883ade8c27ee50d90fc04438a635e3484bbafa05ec"
     },
     {
       "path": "images/20-supertrend-strategy.png",
@@ -2713,14 +3168,29 @@
       "sha256": "d228fd7f77f2da9369ab4fa168fff827026607db1bee4fb2fb40e1352d76733c"
     },
     {
+      "path": "images/21-technical-ratings-strategy-warmup-240.png",
+      "bytes": 177860,
+      "sha256": "30f803ca8caed2d4a081d780f03a62f9697ee31d19223728a3df30960bd6e40b"
+    },
+    {
       "path": "images/21-technical-ratings-strategy.png",
       "bytes": 126208,
       "sha256": "0c30e1bbfcae50029304a55de0b6e867c4e960677e0db529187b3cfb8d48f673"
     },
     {
+      "path": "images/22-two-moving-averages-crossover-warmup-240.png",
+      "bytes": 210301,
+      "sha256": "3a7633cf01ccd0d2e702c1737f28384ca500516085ed282915e3b8ce0bf24c0e"
+    },
+    {
       "path": "images/22-two-moving-averages-crossover.png",
       "bytes": 151106,
       "sha256": "0a2018cca892218b546179819063372994297c4cb8a75b697f40bf3e6808a717"
+    },
+    {
+      "path": "images/23-volatility-expansion-close-strategy-warmup-240.png",
+      "bytes": 257457,
+      "sha256": "9b49ed433040cc23e47fe07a0f3d401c8dbc9b23f7430a70bc1318fad11a4ea7"
     },
     {
       "path": "images/23-volatility-expansion-close-strategy.png",
@@ -2729,18 +3199,23 @@
     },
     {
       "path": "metodologia_calculos.md",
-      "bytes": 11693,
-      "sha256": "ecfa1a65d019588983be8377bb252dad23fb55be471370fc9ab0e9fc6b5631bb"
+      "bytes": 31040,
+      "sha256": "06c969af93fd1f3646ccbca82d6cbb135cc96bc880515331481d524a574f3b8d"
     },
     {
       "path": "relatorio_23_estrategias_tradingview.md",
-      "bytes": 92435,
-      "sha256": "bf81e1e96394057650077675dbe55da021c2bdb2a662360914a43e573f1dc534"
+      "bytes": 128738,
+      "sha256": "25ee6d93a6c3420851ef030e5b65afbd98144f0369d6c7b1af28ac26b5731fc8"
     },
     {
       "path": "requirements.txt",
       "bytes": 46,
       "sha256": "4a3b8f655b2cbaa5e7a06fea1584c7553e94ef3ff58161798cb4c120fd627c3a"
+    },
+    {
+      "path": "scripts/atualizar_exemplos_warmup.py",
+      "bytes": 13505,
+      "sha256": "ce252fcd8c3c36ce39ddbeed71fa670dd7ff88c70ddcd198aa57e19f9269259e"
     },
     {
       "path": "scripts/descompactar_anexos.py",
@@ -2758,9 +3233,18 @@
       "sha256": "6a3d58cdf805434f11dbde0f16fa87a97caff5dfbd6e5feedb0a0a527d197fcd"
     },
     {
+      "path": "scripts/validar_exemplos_warmup.py",
+      "bytes": 4432,
+      "sha256": "25f8329bbdeddec3d34adee93f1232e848b2f1accbce65b60aa723da3902bcef"
+    },
+    {
       "path": "scripts/validar_pacote.py",
-      "bytes": 3515,
-      "sha256": "a90b9991a3cbd68b30fe18330373d56810b435ec40ef2d61d46c2574f2188c6a"
+      "bytes": 3531,
+      "sha256": "87b0e4d5372fa3a2d232c40af7e8497ac275eadcd3ccdb58912fff30a5700b27"
     }
-  ]
+  ],
+  "example_revision": "2026-12-11",
+  "example_initial_cash_usdt": 10000.0,
+  "example_warmup_bars": 240,
+  "historical_search": "independent fixed-calendar quarters, newest first; preserved in historical artifacts"
 }

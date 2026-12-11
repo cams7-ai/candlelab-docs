@@ -19,7 +19,7 @@ summary=read('calculos/resumo_resultados.json');assert len(summary)==23
 main=(R/'relatorio_23_estrategias_tradingview.md').read_text()
 for link in re.findall(r'\]\(([^)]+)\)',main):
  if link.startswith(('https://','http://','#')):continue
- assert (R/link).is_file(),f'Broken link {link}'
+ assert (R/link.split('#',1)[0]).is_file(),f'Broken link {link}'
 for sm in summary:
  stem=Path(sm['parameters_file']).name.removesuffix('-parametros.json');r=read(f'calculos/{stem}-completo.json.gz');assert len(r['equity'])==n
  cash=10000.;q=0.

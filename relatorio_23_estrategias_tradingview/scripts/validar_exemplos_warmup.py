@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Confere alinhamento, caixa, seleção e texto dos exemplos recalculados."""
+from pathlib import Path
+import gzip
+import hashlib
+import json
+import math
+import re
+
+R = Path(__file__).resolve().parents[1]
+
+
+def read(path):
+    p = R/path
+    with (gzip.open(p, 'rt') if p.suffix == '.gz' else p.open()) as f:
+        return json.load(f)
+
+
+def close(a, b):
+    assert math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-7), (a, b)
+
+
+def main():
+    doc = (R/'relatorio_23_estrategias_tradingview.md').read_text()
+    rows = read('calculos/resumo_exemplos_warmup_240.json')
+    assert len(rows) == 23
+    for row in rows:
+        kl = read(row['input_file'])
+        example = read(row['example_file'])
+        calc = read(row['calculation_file'])
+        n = len(kl)
+        assert example['klines_file'] == Path(row['input_file']).name
+        assert example['input_sha256'] == calc['input_sha256'] == hashlib.sha256((R/row['input_file']).read_bytes()).hexdigest()
+        assert all(y[0]-x[0] == 3600000 for x, y in zip(kl, kl[1:]))
+        assert example['local_bar_indices'] == list(range(n))
+        assert example['window']['visible_segments'] == [{'start': 0, 'end_exclusive': n}]
+        assert all(len(v) == n for v in example['indicator_series'].values())
+        assert len(calc['equity']) == n
+        assert all(e[5] == (i >= 240) for i, e in enumerate(calc['equity']))
+        cash = 10000.
+        qty = 0.
+        for order in calc['orders']:
+            t = order['bar_index']
+            assert 240 <= t < n
+            if order['signal_index'] is not None:
+                assert 0 <= order['signal_index'] < t
+            if order['status'] != 'filled':
+                continue
+            gross = order['execution_price']*order['quantity_btc']
+            close(order['fee_usdt'], gross*.001)
+            if order['side'] == 'buy':
+                cash -= gross+order['fee_usdt']
+                qty += order['quantity_btc']
+            else:
+                cash += gross-order['fee_usdt']
+                qty -= order['quantity_btc']
+            assert cash >= -1e-7 and qty >= -1e-7
+        close(qty, 0.)
+        close(cash, row['final_equity_usdt'])
+        close(row['net_return_pct'], 100*(cash/10000-1))
+        natural = [t for t in calc['trades'] if not t['forced_exit']]
+        wins = [t for t in natural if t['pnl_net_usdt'] > 1e-8]
+        assert len(natural) == row['natural_closed_trades']
+        assert len(wins) == row['winning_natural_trades']
+        for trade in calc['trades']:
+            assert 240 <= trade['entry_index'] <= trade['exit_index'] < n
+            close(trade['pnl_net_usdt'], trade['net_proceeds_usdt']-trade['total_cost_usdt'])
+            close(trade['return_on_cost_pct'], 100*trade['pnl_net_usdt']/trade['total_cost_usdt'])
+        selected = max(wins, key=lambda t: t['exit_index']) if wins else None
+        assert selected == example['selected_trade'] == row['selected_latest_profitable_trade']
+        assert calc['summary'] == example['summary']
+        k = row['strategy_id']
+        section = doc.split(f'<a id="estrategia-{k:02d}"></a>', 1)[1].split('<a id="estrategia-', 1)[0]
+        assert row['input_file'] in section and row['example_file'] in section and row['calculation_file'] in section
+        assert f"{row['final_equity_usdt']:.4f} USDT" in section
+        if selected:
+            assert f"{selected['pnl_net_usdt']:+.4f} USDT" in section
+            assert selected['entry_open_utc'] in section and selected['exit_bar_open_utc'] in section
+            index_row = re.search(rf'^\| {k:02d} \|.*$', doc, re.M)[0]
+            assert f"{selected['pnl_net_usdt']:+.4f}" in index_row
+        else:
+            assert 'Nenhuma operação naturalmente encerrada com lucro líquido foi encontrada nesta janela' in section
+        print(f'OK {k:02d}: {n} candles, aquecimento, caixa, custos, seleção e ficha')
+    for link in re.findall(r'\]\(([^)]+)\)', doc):
+        if not link.startswith(('https://', 'http://', '#')):
+            assert (R/link.split('#')[0]).is_file(), link
+    manifest = read('manifest.json')
+    for artifact in manifest['artifacts']:
+        p = R/artifact['path']
+        assert artifact['bytes'] == p.stat().st_size
+        assert artifact['sha256'] == hashlib.sha256(p.read_bytes()).hexdigest(), str(p)
+    print('OK: 23 exemplos, links e integridade do manifesto.')
+
+
+if __name__ == '__main__':
+    main()

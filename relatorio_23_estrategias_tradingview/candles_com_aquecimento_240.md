@@ -6,7 +6,7 @@ Base: [relatório das 23 estratégias](relatorio_23_estrategias_tradingview.md).
 
 Cada arquivo contém 240 candles reais BTCUSDT Spot de 1 hora, obtidos diretamente da API pública da Binance, imediatamente anteriores aos candles do exemplo original. Os candles e arquivos originais foram preservados integralmente. Configure **240 barras de aquecimento** ao importar no CandleLab.
 
-Formato: array Binance de 12 campos, timestamps em milissegundos. Validações realizadas: exatamente 240 barras adicionais, continuidade horária, ausência de duplicatas, consistência OHLC e preservação integral dos candles originais. Os resultados financeiros do relatório não foram recalculados.
+Formato: array Binance de 12 campos, timestamps em milissegundos. Validações realizadas: exatamente 240 barras adicionais, continuidade horária, ausência de duplicatas, consistência OHLC e preservação integral dos candles originais. Os exemplos do relatório foram recalculados em 11/12/2026 usando exclusivamente cada arquivo desta tabela, com caixa inicial de 10.000 USDT e 240 barras de aquecimento. Os resultados do teste contínuo e os anexos trimestrais da edição histórica foram preservados.
 
 Todos os horários da tabela são de abertura dos candles em UTC.
 
