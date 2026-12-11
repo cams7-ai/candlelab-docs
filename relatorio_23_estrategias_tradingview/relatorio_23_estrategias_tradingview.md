@@ -265,6 +265,12 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 
 **Execução e adaptações:** No Spot, mesma execução da 02; as duas ficam iguais nesta adaptação.
 
+**Quando os resultados poderiam diferir da estratégia 02:** Nas regras de referência, em um ambiente que permita posições compradas e vendidas, o seletor de direção pode bloquear operações que a estratégia sem restrição executaria. Com `direction=1`, a directed permite somente posições compradas; com `direction=-1`, somente vendidas; com `direction=0`, permite ambos os lados e, mantendo as demais regras e parâmetros iguais, não introduz diferença por direção.
+
+Por exemplo, após um cruzamento de baixa da banda superior, a estratégia sem restrição poderia encerrar uma compra e abrir um short. A directed com `direction=1` poderia encerrar a compra, mas bloquearia o short e ficaria em caixa. A evolução posterior do preço produziria resultados diferentes se esse short tivesse lucro ou prejuízo.
+
+Neste exemplo do CandleLab, ambas operam somente comprado Spot, sem empréstimo ou posição vendida, por isso o seletor não altera as operações nem os resultados. Os valores `0` e `-1` acima descrevem a referência, não configurações disponíveis no contrato local: o canônico `TV_BOLLINGER_STOP@1` não recebe `direction`, e o alias histórico mantém `direction=1`. Alterar período, multiplicador, dados, aquecimento, custos ou regras de execução também pode mudar os resultados, mas a diferença viria dessas configurações, não do nome directed.
+
 ### Exemplo gráfico com dados reais
 
 **Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
