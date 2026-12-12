@@ -482,9 +482,11 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 
 | Trecho | Início (UTC) | Fim (UTC) | Candles |
 |---|---|---|---:|
-| Aquecimento | 2026-11-09 16:00 | 2026-11-19 15:00 | 240 |
-| Período de negociação | 2026-11-19 16:00 | 2026-11-24 15:00 | 120 |
-| Intervalo completo, incluindo aquecimento | 2026-11-09 16:00 | 2026-11-24 15:00 | 360 |
+| Aquecimento | 2025-10-28 16:00 | 2025-11-07 15:00 | 240 |
+| Período de negociação | 2025-11-07 16:00 | 2025-11-10 15:00 | 72 |
+| Intervalo completo, incluindo aquecimento | 2025-10-28 16:00 | 2025-11-10 15:00 | 312 |
+
+Intervalos conferidos no [processamento da sessão Greedy](http://localhost:5173/#/sessions/2e1a1263170c4ddc8dccf1fbf0bf6a47), com 240 barras de aquecimento.
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/06-greedy-strategy-klines-warmup-240.json).
 
