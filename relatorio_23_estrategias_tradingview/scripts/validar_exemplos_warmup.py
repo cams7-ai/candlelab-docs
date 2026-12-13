@@ -79,7 +79,9 @@ def main():
             assert native['summary'] == source['summary']
             assert len(native['events']) == len(source['events'])
             for actual, expected in zip(native['events'], source['events']):
-                assert all(expected[key] == value for key, value in actual.items())
+                public = {key: value for key, value in actual.items()
+                          if key != 'evaluation_index' and value is not None}
+                assert public == {key: value for key, value in expected.items() if value is not None}
             assert len(native['equity']) == len(native['indicators']) == n
             for i, (point, indicator) in enumerate(zip(native['equity'], native['indicators'])):
                 assert point['open_time_ms'] == indicator['open_time_ms'] == kl[i][0]

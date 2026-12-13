@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Converte sessões do motor de risco em anexos do relatório, conferindo sua origem."""
+"""Converte sessões de risco e de ordens stop em anexos, conferindo sua origem."""
 from collections import defaultdict
 from decimal import Decimal as D, localcontext
 import hashlib
@@ -17,6 +17,8 @@ def reproduce(api_root, source_path, input_path, strategy_number, strategy_name)
     from candlelab.domain.engine import simulate
     from candlelab.domain.numbers import MONEY_CONTEXT
     from candlelab.domain.report_final_strategies import RISK_ENGINE_VERSION, RISK_EXECUTION_POLICY
+    from candlelab.domain.report_stop_strategies import is_stop_strategy
+    from candlelab.domain.stop_orders import STOP_ENGINE_VERSION, STOP_EXECUTION_POLICY
 
     source = json.loads((R/source_path).read_text())
     kl = json.loads((R/input_path).read_text())
@@ -30,15 +32,21 @@ def reproduce(api_root, source_path, input_path, strategy_number, strategy_name)
         assert len(kl) == dataset['candle_count']
         assert kl[0][0] == dataset['first_open_time_ms'] and kl[-1][0] == dataset['last_open_time_ms']
     warmup = source['parameters']['warmup_bars']
-    assert source['policy']['engine_version'] == RISK_ENGINE_VERSION
-    assert source['policy']['execution_policy'] == RISK_EXECUTION_POLICY
+    stop_mode = is_stop_strategy(source['strategy_id'])
+    engine_version, execution_policy = ((STOP_ENGINE_VERSION, STOP_EXECUTION_POLICY) if stop_mode else
+                                        (RISK_ENGINE_VERSION, RISK_EXECUTION_POLICY))
+    assert source['policy']['engine_version'] == engine_version
+    assert source['policy']['execution_policy'] == execution_policy
     native = simulate(parse_candles(kl, '1h', 1000), source['strategy_id'], source['parameters'],
                       D(source['initial_cash']), D(source['fee_rate']), D(source['policy']['quantity_step']))
     assert native['numeric_policy'] == source['policy']['numeric_policy']
     assert native['summary'] == source['summary'], 'O motor local divergiu do resumo da sessão'
     assert len(native['events']) == len(source['events'])
     for actual, expected in zip(native['events'], source['events']):
-        assert all(expected[k] == v for k, v in actual.items()), (actual, expected)
+        # evaluation_index is internal bookkeeping, omitted by the HTTP schema;
+        # optional fields absent internally are serialized as null by the API.
+        public = {k: v for k, v in actual.items() if k != 'evaluation_index' and v is not None}
+        assert public == {k: v for k, v in expected.items() if v is not None}, (actual, expected)
 
     positions = {row[0]: i for i, row in enumerate(kl)}
     events = {e['id']: e for e in native['events']}
@@ -50,16 +58,20 @@ def reproduce(api_root, source_path, input_path, strategy_number, strategy_name)
             if e['kind'] == 'signal':
                 continue
             signal = events[e['signal_id']]
-            t = positions[e['open_time_ms']]
+            execution_time = (e.get('valid_open_time_ms', e['open_time_ms'])
+                              if stop_mode and e['kind'] == 'skipped' else e['open_time_ms'])
+            t = positions.get(execution_time, len(kl)-1)
             # Protection may be armed during the entry bar; it is not a close signal.
-            j = positions[signal['open_time_ms']] if signal['order_type'] == 'REPORT_MARKET_RISK@1' else None
+            j = (positions[signal['open_time_ms']]
+                 if signal['order_type'] in ('REPORT_MARKET_RISK@1', 'STOP_NEXT_BAR@1') else None)
+            reason = e.get('reason') or signal.get('reason')
             orders.append(dict(order_id=e['id'], signal_index=j, bar_index=t,
                                side=e['side'].lower(), type=e['order_type'],
                                status='filled' if e['kind'] == 'fill' else 'skipped',
                                execution_price=float(e['price']) if e.get('price') else None,
                                quantity_btc=float(e['quantity']) if e.get('quantity') else None,
                                fee_usdt=float(e['fee']) if e.get('fee') else None,
-                               reason=e['reason'], time_resolution=e.get('time_resolution'),
+                               reason=reason, time_resolution=e.get('time_resolution'),
                                trigger_price=float(e['trigger_price']) if e.get('trigger_price') else None,
                                source_signal_id=e['signal_id']))
             if e['kind'] != 'fill':
@@ -82,8 +94,8 @@ def reproduce(api_root, source_path, input_path, strategy_number, strategy_name)
                                exit_price=float(e['price']), quantity_btc=float(e['quantity']),
                                total_cost_usdt=float(cost), net_proceeds_usdt=float(net),
                                pnl_net_usdt=float(net-cost), return_on_cost_pct=float(100*(net-cost)/cost),
-                               entries_in_position=len(entries), exit_reason=e['reason'],
-                               forced_exit=e['reason']=='END_OF_DATASET',
+                               entries_in_position=len(entries), exit_reason=reason,
+                               forced_exit=reason in ('END_OF_DATASET', 'END_LIQUIDATION'),
                                intrabar_time_known=e['time_resolution']!='INTRABAR_UNKNOWN'))
             entries = []
     assert not entries and D(native['summary']['final_position_qty']) == 0
@@ -95,11 +107,13 @@ def reproduce(api_root, source_path, input_path, strategy_number, strategy_name)
         values = native['indicators'][t]['values']
         equity.append([t, cash, qty, float(point['equity']), None, t >= warmup,
                        (bool(D(values['daily_blocked'])) if 'daily_blocked' in values else
-                        int(values['daily_fills']) >= source['parameters']['max_daily_fills'])])
+                        int(values['daily_fills']) >= source['parameters']['max_daily_fills']
+                        if 'daily_fills' in values else False)])
     natural = [t for t in trades if not t['forced_exit']]
     wins = [t for t in natural if t['pnl_net_usdt'] > 0]
     ambiguous = [e for e in native['events'] if e.get('reason') in
-                 ('STOP_AND_TARGET_STOP_FIRST', 'ADVERSE_STOP_ON_ENTRY_BAR') and e['kind']=='fill']
+                 ('STOP_AND_TARGET_STOP_FIRST', 'ADVERSE_STOP_ON_ENTRY_BAR', 'AMBIGUOUS_STOP_BAR')
+                 and e['kind'] in ('fill', 'skipped')]
     s = native['summary']
     summary = dict(strategy_id=strategy_number, closed_trades_all=len(trades), natural_closed_trades=len(natural),
                    winning_natural_trades=len(wins), losing_natural_trades=sum(t['pnl_net_usdt']<0 for t in natural),
