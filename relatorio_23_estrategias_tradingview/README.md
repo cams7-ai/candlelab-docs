@@ -7,12 +7,13 @@
 Abra [relatorio_23_estrategias_tradingview.md](relatorio_23_estrategias_tradingview.md).
 
 - **Relatório principal:** explicações, parâmetros usados e 23 gráficos com candles reais.
+- **Exemplo 01 revisado em 13/12/2026:** 285 candles (240 de aquecimento e 45 de negociação), conferidos com a sessão Bar up/down. O recálculo usa o motor `CANDLELAB_ENGINE@4` e passo de 0,000001 BTC, com resumo e eventos idênticos à sessão. Reproduza com [atualizar_bar_up_down_sessao.py](scripts/atualizar_bar_up_down_sessao.py); o script geral preserva essa revisão.
 - **Exemplo 06 revisado em 13/12/2026:** 312 candles (240 de aquecimento), parâmetros da sessão Greedy e recálculo no motor `CANDLELAB_ENGINE@4`, com resumo e eventos conferidos contra a sessão. Reproduza com [atualizar_greedy_sessao.py](scripts/atualizar_greedy_sessao.py); o script geral preserva essa revisão.
 - **Demais exemplos atualizados em 11/12/2026:** cada JSON `data/*-klines-warmup-240.json` inicia uma sessão independente de 10.000 USDT, com 240 barras de aquecimento. Indicadores, operações, resultados e gráficos são recalculados apenas nessa janela; seleciona-se a última saída natural lucrativa, quando existente. O teste contínuo e a busca trimestral da edição histórica permanecem nos anexos.
 - **Cálculos separados:** JSON/CSV em `calculos`; candles importáveis no formato Binance em `data`.
 - **Metodologia:** [metodologia_calculos.md](metodologia_calculos.md), com fórmulas e regras de execução.
 - **Originais:** PDF de referência e arquivos mensais verificados em `fontes`.
-- **Reprodução:** com as dependências de `requirements.txt`, execute `python scripts/atualizar_exemplos_warmup.py` para os exemplos atuais e `python scripts/validar_exemplos_warmup.py` para conferi-los. `scripts/gerar_relatorio.py` reproduz a edição histórica e sobrescreve o relatório; `scripts/validar_pacote.py` confere os anexos históricos e a integridade do pacote.
+- **Reprodução:** com as dependências de `requirements.txt`, execute `python scripts/atualizar_exemplos_warmup.py` para os exemplos sem revisão por sessão e `python scripts/validar_exemplos_warmup.py` para conferi-los. `scripts/gerar_relatorio.py` reproduz a edição histórica e sobrescreve o relatório; `scripts/validar_pacote.py` confere os anexos históricos e a integridade do pacote.
 
 Extraia a pasta inteira antes de abrir o Markdown, para preservar os links das imagens. Os anexos `.gz` reduzem o tamanho do pacote; podem ser abertos por Python/gzip ou descompactados por `scripts/descompactar_anexos.py`.
 

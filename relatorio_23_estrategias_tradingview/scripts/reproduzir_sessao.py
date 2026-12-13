@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Converte sessões do motor de risco em anexos do relatório, conferindo sua origem."""
+from collections import defaultdict
+from decimal import Decimal as D, localcontext
+import hashlib
+import json
+import sys
+
+import atualizar_exemplos_warmup as w
+
+R = w.R
+
+
+def reproduce(api_root, source_path, input_path, strategy_number, strategy_name):
+    sys.path.insert(0, str(api_root))
+    from candlelab.domain.candles import parse_candles
+    from candlelab.domain.engine import simulate
+    from candlelab.domain.numbers import MONEY_CONTEXT
+    from candlelab.domain.report_final_strategies import RISK_ENGINE_VERSION, RISK_EXECUTION_POLICY
+
+    source = json.loads((R/source_path).read_text())
+    kl = json.loads((R/input_path).read_text())
+    # Verify every Binance field against the preserved source history.
+    import gzip
+    with gzip.open(R/'data/BTCUSDT-1h-historico-klines.json.gz', 'rt') as f:
+        historical = {row[0]: row for row in json.load(f)}
+    assert all(row == historical[row[0]] for row in kl)
+    dataset = source.get('dataset')
+    if dataset:
+        assert len(kl) == dataset['candle_count']
+        assert kl[0][0] == dataset['first_open_time_ms'] and kl[-1][0] == dataset['last_open_time_ms']
+    warmup = source['parameters']['warmup_bars']
+    assert source['policy']['engine_version'] == RISK_ENGINE_VERSION
+    assert source['policy']['execution_policy'] == RISK_EXECUTION_POLICY
+    native = simulate(parse_candles(kl, '1h', 1000), source['strategy_id'], source['parameters'],
+                      D(source['initial_cash']), D(source['fee_rate']), D(source['policy']['quantity_step']))
+    assert native['numeric_policy'] == source['policy']['numeric_policy']
+    assert native['summary'] == source['summary'], 'O motor local divergiu do resumo da sessão'
+    assert len(native['events']) == len(source['events'])
+    for actual, expected in zip(native['events'], source['events']):
+        assert all(expected[k] == v for k, v in actual.items()), (actual, expected)
+
+    positions = {row[0]: i for i, row in enumerate(kl)}
+    events = {e['id']: e for e in native['events']}
+    ledger = {r['fill_id']: r for r in native['ledger'][1:]}
+    orders, trades, entries = [], [], []
+    by_bar = defaultdict(list)
+    with localcontext(MONEY_CONTEXT):
+        for e in native['events']:
+            if e['kind'] == 'signal':
+                continue
+            signal = events[e['signal_id']]
+            t = positions[e['open_time_ms']]
+            # Protection may be armed during the entry bar; it is not a close signal.
+            j = positions[signal['open_time_ms']] if signal['order_type'] == 'REPORT_MARKET_RISK@1' else None
+            orders.append(dict(order_id=e['id'], signal_index=j, bar_index=t,
+                               side=e['side'].lower(), type=e['order_type'],
+                               status='filled' if e['kind'] == 'fill' else 'skipped',
+                               execution_price=float(e['price']) if e.get('price') else None,
+                               quantity_btc=float(e['quantity']) if e.get('quantity') else None,
+                               fee_usdt=float(e['fee']) if e.get('fee') else None,
+                               reason=e['reason'], time_resolution=e.get('time_resolution'),
+                               trigger_price=float(e['trigger_price']) if e.get('trigger_price') else None,
+                               source_signal_id=e['signal_id']))
+            if e['kind'] != 'fill':
+                continue
+            by_bar[t].append(ledger[e['id']])
+            if e['side'] == 'BUY':
+                entries.append(e)
+                continue
+            cost = sum(D(b['gross'])+D(b['fee']) for b in entries)
+            gross_cost = sum(D(b['gross']) for b in entries)
+            net = D(e['gross'])-D(e['fee'])
+            first, last = entries[0], entries[-1]
+            trades.append(dict(entry_index=positions[first['open_time_ms']],
+                               entry_open_utc=w.m.utc(first['open_time_ms']),
+                               entry_price=float(first['price']),
+                               last_entry_index=positions[last['open_time_ms']],
+                               last_entry_open_utc=w.m.utc(last['open_time_ms']),
+                               average_entry_price=float(gross_cost/D(e['quantity'])),
+                               exit_index=t, exit_bar_open_utc=w.m.utc(e['open_time_ms']),
+                               exit_price=float(e['price']), quantity_btc=float(e['quantity']),
+                               total_cost_usdt=float(cost), net_proceeds_usdt=float(net),
+                               pnl_net_usdt=float(net-cost), return_on_cost_pct=float(100*(net-cost)/cost),
+                               entries_in_position=len(entries), exit_reason=e['reason'],
+                               forced_exit=e['reason']=='END_OF_DATASET',
+                               intrabar_time_known=e['time_resolution']!='INTRABAR_UNKNOWN'))
+            entries = []
+    assert not entries and D(native['summary']['final_position_qty']) == 0
+    equity = []
+    cash, qty = float(source['initial_cash']), 0.
+    for t, point in enumerate(native['equity']):
+        for row in by_bar[t]:
+            cash, qty = float(row['cash_after']), float(row['position_after'])
+        values = native['indicators'][t]['values']
+        equity.append([t, cash, qty, float(point['equity']), None, t >= warmup,
+                       (bool(D(values['daily_blocked'])) if 'daily_blocked' in values else
+                        int(values['daily_fills']) >= source['parameters']['max_daily_fills'])])
+    natural = [t for t in trades if not t['forced_exit']]
+    wins = [t for t in natural if t['pnl_net_usdt'] > 0]
+    ambiguous = [e for e in native['events'] if e.get('reason') in
+                 ('STOP_AND_TARGET_STOP_FIRST', 'ADVERSE_STOP_ON_ENTRY_BAR') and e['kind']=='fill']
+    s = native['summary']
+    summary = dict(strategy_id=strategy_number, closed_trades_all=len(trades), natural_closed_trades=len(natural),
+                   winning_natural_trades=len(wins), losing_natural_trades=sum(t['pnl_net_usdt']<0 for t in natural),
+                   final_equity_usdt=float(s['final_equity']), net_return_pct=float(s['return_pct']),
+                   max_drawdown_pct=-float(s['max_drawdown_pct']), total_fees_usdt=float(s['total_fees']),
+                   ambiguous_bars=len(ambiguous), selected_latest_profitable_trade=wins[-1] if wins else None,
+                   last_open_position_liquidated_for_accounting=any(t['forced_exit'] for t in trades),
+                   initial_cash_usdt=float(source['initial_cash']))
+    series = {key: [float(p['values'][key]) if p['values'][key] is not None else None
+                    for p in native['indicators']] for key in native['indicators'][0]['values']}
+    result = dict(summary=summary, orders=orders, trades=trades, equity=equity,
+                  equity_columns=['bar_index','cash_usdt','btc_qty','equity_mark_to_close_usdt',
+                                  'trailing_stop_next_bar','warmup_complete','daily_buys_blocked'],
+                  ambiguities=ambiguous, strategy=strategy_name, input_file=input_path,
+                  input_sha256=hashlib.sha256((R/input_path).read_bytes()).hexdigest(),
+                  warmup_bars=warmup, trading_starts_at_local_index=warmup,
+                  index_alignment='índices locais, zero-based, do arquivo de entrada',
+                  specific_parameters=source['parameters'], execution_policy=source['policy'],
+                  selection_rule=w.RULE, source_session=source['url'], source_run_id=source['id'],
+                  native_result=native)
+    return source, kl, result, series
+

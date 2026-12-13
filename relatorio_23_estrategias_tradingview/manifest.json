@@ -12,8 +12,8 @@
   "artifacts": [
     {
       "path": "README.md",
-      "bytes": 3063,
-      "sha256": "006f35402f1413d5fc617f286e27742df3ae43f3647ce6a36bd3c4e9d94ecd0c"
+      "bytes": 3459,
+      "sha256": "b497307f301c2c9e67789de89106de71540abeff0f2a702a2074d4bc833b43ca"
     },
     {
       "path": "calculos/01-bar-up-down-strategy-busca.json",
@@ -42,8 +42,13 @@
     },
     {
       "path": "calculos/01-bar-up-down-strategy-warmup-240-completo.json.gz",
-      "bytes": 3062,
-      "sha256": "1a8329d04dc3a15990349da132e2ed46ece4ac8229bbfdc89649f1ac9ce0772d"
+      "bytes": 9515,
+      "sha256": "b3c01944853ccd59439d98564152f760eb069e3177be327190fa5a7d782f78a3"
+    },
+    {
+      "path": "calculos/01-bar-up-down-strategy-warmup-240-parametros.json",
+      "bytes": 650,
+      "sha256": "665c656a980037eb7233710f37ec14cca10b3edc4ba652fca012fd531a7c90c3"
     },
     {
       "path": "calculos/02-bollinger-bands-strategy-busca.json",
@@ -1342,8 +1347,8 @@
     },
     {
       "path": "calculos/resumo_exemplos_warmup_240.json",
-      "bytes": 31261,
-      "sha256": "47d2d6e707fa40396c0f5539a095bb681774ea84c62f0e364d8382cac2579461"
+      "bytes": 31061,
+      "sha256": "252dc64ef6bd5d6cd4eb59369c306198fc5fd4041db9a6ace740bb7fdcb541bc"
     },
     {
       "path": "calculos/resumo_resultados.csv",
@@ -1362,8 +1367,8 @@
     },
     {
       "path": "candles_com_aquecimento_240.md",
-      "bytes": 8950,
-      "sha256": "df9c568e6c8aa30f7ac9d9e907537ca71b8f119c0bbe250c607d9dd4a2f180c0"
+      "bytes": 9542,
+      "sha256": "38a96d53a8a99accb303ccc0c873abd56a82247ceccb13c8ca2139af36d0375d"
     },
     {
       "path": "data/01-bar-up-down-strategy-exemplo.json",
@@ -1382,8 +1387,8 @@
     },
     {
       "path": "data/01-bar-up-down-strategy-warmup-240-exemplo.json",
-      "bytes": 3702,
-      "sha256": "854ab50ca36c0159af48991582c862dd27ca8579b538b216d47fc3bf53063a20"
+      "bytes": 7325,
+      "sha256": "bf030489b8956fd25c6df8192e41ccccf63f64dbe88b9b3c88d80d7ec13541a8"
     },
     {
       "path": "data/02-bollinger-bands-strategy-exemplo.json",
@@ -1834,6 +1839,11 @@
       "path": "data/origem_dados.json",
       "bytes": 51436,
       "sha256": "815177871ecca588506c3b3ea201fab1ae190cfeecdd8c12bb488b78e30ca30b"
+    },
+    {
+      "path": "fontes/01-bar-up-down-sessao.json",
+      "bytes": 13477,
+      "sha256": "e7b6ef8e0ccca96766aa79133767321f321448f8488cc0e5352a8b4b8c123a66"
     },
     {
       "path": "fontes/06-greedy-sessao.json",
@@ -2977,8 +2987,8 @@
     },
     {
       "path": "images/01-bar-up-down-strategy-warmup-240.png",
-      "bytes": 145017,
-      "sha256": "d9e3b04cc53dd90dd24f53924de9689ea8e9f1373726426b62c5ca1ab7184849"
+      "bytes": 180439,
+      "sha256": "adc2894b949b2f4d3977c6d07c29f7a4af54394489ef08993a0506349b1a16d1"
     },
     {
       "path": "images/01-bar-up-down-strategy.png",
@@ -3207,13 +3217,13 @@
     },
     {
       "path": "metodologia_calculos.md",
-      "bytes": 31967,
-      "sha256": "0bedba443ac29f6042d0af1e1ed3a1362e6891e782a9831b36e0ebf91df34ca6"
+      "bytes": 32943,
+      "sha256": "878731f310c522d62ae561ce024a72baedadf04dde900bbeb29c883c5ccd5b63"
     },
     {
       "path": "relatorio_23_estrategias_tradingview.md",
-      "bytes": 132093,
-      "sha256": "61c2125eaf5ff52f07106a444787746b9f1565ee60edede6698b1a0fe4596ae6"
+      "bytes": 133537,
+      "sha256": "4588472b8eaba4ec1a258d2e4c1545136f747a4169a8ad21c4c5ce2b182acc96"
     },
     {
       "path": "requirements.txt",
@@ -3221,14 +3231,19 @@
       "sha256": "4a3b8f655b2cbaa5e7a06fea1584c7553e94ef3ff58161798cb4c120fd627c3a"
     },
     {
+      "path": "scripts/atualizar_bar_up_down_sessao.py",
+      "bytes": 9572,
+      "sha256": "efc3a5ce5a797b420d4d3e2cf842376e7aedbba5056a5873d174017b3c81849c"
+    },
+    {
       "path": "scripts/atualizar_exemplos_warmup.py",
-      "bytes": 13936,
-      "sha256": "a564a67df8f06fc62014955d70b5e56ee41fc9bc16e635962e0c9ca1d62b4ce5"
+      "bytes": 14157,
+      "sha256": "41d438a2469731c20f5511bd5e51467cca4d89595582ef51ff3a04142009dd14"
     },
     {
       "path": "scripts/atualizar_greedy_sessao.py",
-      "bytes": 15125,
-      "sha256": "11cebcc9a484f0da2f9b6e4ab3921ac9076ac731ef8662e99e93f5deea7cff40"
+      "bytes": 8355,
+      "sha256": "ea350ad39e53ebedb897ba281a86b480c8ccc1116036c3fd1cb308bd47098576"
     },
     {
       "path": "scripts/descompactar_anexos.py",
@@ -3241,14 +3256,19 @@
       "sha256": "1538ed6ff8d5c2c47606292df17c187ff20483349a8f15f0245e3093d7105f30"
     },
     {
+      "path": "scripts/reproduzir_sessao.py",
+      "bytes": 7759,
+      "sha256": "637f04e1e8d9b87748b6c277a292e094dabe1f0e34169c3e60f434bedbef6081"
+    },
+    {
       "path": "scripts/testar_motor.py",
       "bytes": 2799,
       "sha256": "6a3d58cdf805434f11dbde0f16fa87a97caff5dfbd6e5feedb0a0a527d197fcd"
     },
     {
       "path": "scripts/validar_exemplos_warmup.py",
-      "bytes": 4432,
-      "sha256": "25f8329bbdeddec3d34adee93f1232e848b2f1accbce65b60aa723da3902bcef"
+      "bytes": 6037,
+      "sha256": "3eb127bddc9f3319444c38f91970711191b2d2c95cd4ec6fae9c1f6022709ea5"
     },
     {
       "path": "scripts/validar_pacote.py",
@@ -3265,6 +3285,11 @@
       "date": "2026-12-13",
       "source_session_id": "2e1a1263170c4ddc8dccf1fbf0bf6a47",
       "source_run_id": "a4083a44acdb4813bb26e273ae7cc228"
+    },
+    "01": {
+      "date": "2026-12-13",
+      "source_session_id": "304cc42452d74faabd4b544794f068e2",
+      "source_run_id": "0fad8a3446ef402181e08ae209e1de04"
     }
   }
 }

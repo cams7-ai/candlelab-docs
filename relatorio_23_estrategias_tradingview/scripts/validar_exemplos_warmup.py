@@ -69,6 +69,27 @@ def main():
         selected = max(wins, key=lambda t: t['exit_index']) if wins else None
         assert selected == example['selected_trade'] == row['selected_latest_profitable_trade']
         assert calc['summary'] == example['summary']
+        if 'native_result' in calc:
+            params = read(row['calculation_file'].replace('-completo.json.gz', '-parametros.json'))
+            source = read(params['source_snapshot'])
+            native = calc['native_result']
+            assert calc['source_run_id'] == example['source_run_id'] == source['id']
+            assert calc['specific_parameters'] == example['parameters'] == params['parameters'] == source['parameters']
+            assert calc['execution_policy'] == params['policy'] == source['policy']
+            assert native['summary'] == source['summary']
+            assert len(native['events']) == len(source['events'])
+            for actual, expected in zip(native['events'], source['events']):
+                assert all(expected[key] == value for key, value in actual.items())
+            assert len(native['equity']) == len(native['indicators']) == n
+            for i, (point, indicator) in enumerate(zip(native['equity'], native['indicators'])):
+                assert point['open_time_ms'] == indicator['open_time_ms'] == kl[i][0]
+                close(float(point['equity']), calc['equity'][i][3])
+                for key, values in example['indicator_series'].items():
+                    expected = indicator['values'][key]
+                    assert values[i] == (None if expected is None else float(expected))
+            close(float(source['summary']['final_equity']), row['final_equity_usdt'])
+            close(float(source['summary']['return_pct']), row['net_return_pct'])
+            close(-float(source['summary']['max_drawdown_pct']), row['max_drawdown_pct'])
         k = row['strategy_id']
         section = doc.split(f'<a id="estrategia-{k:02d}"></a>', 1)[1].split('<a id="estrategia-', 1)[0]
         assert row['input_file'] in section and row['example_file'] in section and row['calculation_file'] in section
