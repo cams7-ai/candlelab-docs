@@ -181,6 +181,29 @@ def main():
                         if evaluation['ready'] and previous is not None:
                             expected = 'BUY' if current > 0 and previous <= 0 else 'SELL' if current < 0 and previous >= 0 else None
                         assert evaluation['side'] == expected
+                if row['strategy_id'] == 10:
+                    from decimal import Decimal
+                    period = source['parameters']['period']
+                    tick = Decimal(source['parameters']['tick'])
+                    for i, point in enumerate(native['indicators']):
+                        momentum = Decimal(kl[i][4])-Decimal(kl[i-period][4]) if i >= period else None
+                        previous = Decimal(kl[i-1][4])-Decimal(kl[i-1-period][4]) if i > period else None
+                        acceleration = momentum-previous if previous is not None else None
+                        values = point['values']
+                        assert (None if values['momentum'] is None else Decimal(values['momentum'])) == momentum
+                        assert (None if values['acceleration'] is None else Decimal(values['acceleration'])) == acceleration
+                    positions = {c[0]: i for i, c in enumerate(kl)}
+                    for event in native['events']:
+                        if event['kind'] != 'signal':
+                            continue
+                        i = positions[event['open_time_ms']]
+                        values = native['indicators'][i]['values']
+                        momentum, acceleration = Decimal(values['momentum']), Decimal(values['acceleration'])
+                        buy = event['side'] == 'BUY'
+                        assert (momentum > 0 and acceleration > 0) if buy else (momentum < 0 and acceleration < 0)
+                        trigger = Decimal(kl[i][2])+tick if buy else Decimal(kl[i][3])-tick
+                        assert Decimal(event['trigger_price']) == trigger
+                        assert event['valid_open_time_ms'] == event['open_time_ms']+3600000
                 if row['strategy_id'] == 4:
                     from decimal import Decimal
                     levels = {p['open_time_ms']: p['values'] for p in native['indicators']}
