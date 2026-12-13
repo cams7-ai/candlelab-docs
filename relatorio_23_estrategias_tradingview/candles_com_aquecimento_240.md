@@ -4,20 +4,23 @@ Base: [relatório das 23 estratégias](relatorio_23_estrategias_tradingview.md).
 
 **Códigos na aplicação:** consulte o [índice com os executores cadastrados](relatorio_23_estrategias_tradingview.md#indice). O prefixo numérico do arquivo identifica a ficha correspondente; o código versionado da estratégia está no índice e no início de cada ficha.
 
-Cada arquivo contém 240 candles reais BTCUSDT Spot de 1 hora, obtidos diretamente da API pública da Binance, imediatamente anteriores aos candles do exemplo original. Os candles e arquivos originais foram preservados integralmente. Configure **240 barras de aquecimento** ao importar no CandleLab.
+Salvo a revisão do exemplo 06 descrita abaixo, cada arquivo contém 240 candles reais BTCUSDT Spot de 1 hora, obtidos diretamente da API pública da Binance, imediatamente anteriores aos candles do exemplo original. Os candles e arquivos originais foram preservados integralmente. Configure **240 barras de aquecimento** ao importar no CandleLab.
 
 Formato: array Binance de 12 campos, timestamps em milissegundos. Validações realizadas: exatamente 240 barras adicionais, continuidade horária, ausência de duplicatas, consistência OHLC e preservação integral dos candles originais. Os exemplos do relatório foram recalculados em 11/12/2026 usando exclusivamente cada arquivo desta tabela, com caixa inicial de 10.000 USDT e 240 barras de aquecimento. Os resultados do teste contínuo e os anexos trimestrais da edição histórica foram preservados.
 
-Todos os horários da tabela são de abertura dos candles em UTC.
+**Revisão do exemplo 06 em 13/12/2026:** o arquivo atual foi substituído pelos 312 candles da sessão Greedy (240 de aquecimento e 72 de negociação), recuperados do histórico Binance preservado e conferidos contra a API da sessão. Os candles originais de `06-greedy-strategy-klines.json` continuam como anexo histórico. A reprodução e os parâmetros atuais estão em [atualizar_greedy_sessao.py](scripts/atualizar_greedy_sessao.py).
 
-| Arquivo com aquecimento | Originais | Total | Início do aquecimento (UTC) | Fim do aquecimento (UTC) | Fonte Binance |
+Todos os horários da tabela são de abertura dos candles em UTC.
+Na coluna “Originais / negociação”, o exemplo 06 informa a janela de negociação atual; as demais linhas informam os candles originais.
+
+| Arquivo com aquecimento | Originais / negociação | Total | Início do aquecimento (UTC) | Fim do aquecimento (UTC) | Fonte Binance |
 |---|---:|---:|---|---|---|
 | [01-bar-up-down-strategy-klines-warmup-240.json](data/01-bar-up-down-strategy-klines-warmup-240.json) | 45 | 285 | 2026-11-11 13:00 | 2026-11-21 12:00 | [API](https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&startTime=1794402000000&endTime=1795265999999&limit=240) |
 | [02-bollinger-bands-strategy-klines-warmup-240.json](data/02-bollinger-bands-strategy-klines-warmup-240.json) | 55 | 295 | 2026-10-24 08:00 | 2026-11-03 07:00 | [API](https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&startTime=1792828800000&endTime=1793692799999&limit=240) |
 | [03-bollinger-bands-strategy-directed-klines-warmup-240.json](data/03-bollinger-bands-strategy-directed-klines-warmup-240.json) | 55 | 295 | 2026-10-24 08:00 | 2026-11-03 07:00 | [API](https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&startTime=1792828800000&endTime=1793692799999&limit=240) |
 | [04-channel-breakout-strategy-klines-warmup-240.json](data/04-channel-breakout-strategy-klines-warmup-240.json) | 59 | 299 | 2026-11-11 12:00 | 2026-11-21 11:00 | [API](https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&startTime=1794398400000&endTime=1795262399999&limit=240) |
 | [05-consecutive-up-down-strategy-klines-warmup-240.json](data/05-consecutive-up-down-strategy-klines-warmup-240.json) | 54 | 294 | 2026-11-12 03:00 | 2026-11-22 02:00 | [API](https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&startTime=1794452400000&endTime=1795316399999&limit=240) |
-| [06-greedy-strategy-klines-warmup-240.json](data/06-greedy-strategy-klines-warmup-240.json) | 120 | 360 | 2026-11-09 16:00 | 2026-11-19 15:00 | [API](https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&startTime=1794240000000&endTime=1795103999999&limit=240) |
+| [06-greedy-strategy-klines-warmup-240.json](data/06-greedy-strategy-klines-warmup-240.json) | 72 | 312 | 2025-10-28 16:00 | 2025-11-07 15:00 | [Histórico Binance](data/origem_dados.json) / [sessão](http://localhost:5173/#/sessions/2e1a1263170c4ddc8dccf1fbf0bf6a47) |
 | [07-inside-bar-strategy-klines-warmup-240.json](data/07-inside-bar-strategy-klines-warmup-240.json) | 66 | 306 | 2026-11-10 14:00 | 2026-11-20 13:00 | [API](https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&startTime=1794319200000&endTime=1795183199999&limit=240) |
 | [08-keltner-channels-strategy-klines-warmup-240.json](data/08-keltner-channels-strategy-klines-warmup-240.json) | 116 | 356 | 2026-10-08 04:00 | 2026-10-18 03:00 | [API](https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&startTime=1791432000000&endTime=1792295999999&limit=240) |
 | [09-macd-strategy-klines-warmup-240.json](data/09-macd-strategy-klines-warmup-240.json) | 60 | 300 | 2026-11-10 13:00 | 2026-11-20 12:00 | [API](https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&startTime=1794315600000&endTime=1795179599999&limit=240) |

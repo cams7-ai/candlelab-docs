@@ -7,7 +7,8 @@
 Abra [relatorio_23_estrategias_tradingview.md](relatorio_23_estrategias_tradingview.md).
 
 - **Relatório principal:** explicações, parâmetros usados e 23 gráficos com candles reais.
-- **Exemplos atualizados em 11/12/2026:** cada JSON `data/*-klines-warmup-240.json` inicia uma sessão independente de 10.000 USDT, com 240 barras de aquecimento. Indicadores, operações, resultados e gráficos são recalculados apenas nessa janela; seleciona-se a última saída natural lucrativa, quando existente. O teste contínuo e a busca trimestral da edição histórica permanecem nos anexos.
+- **Exemplo 06 revisado em 13/12/2026:** 312 candles (240 de aquecimento), parâmetros da sessão Greedy e recálculo no motor `CANDLELAB_ENGINE@4`, com resumo e eventos conferidos contra a sessão. Reproduza com [atualizar_greedy_sessao.py](scripts/atualizar_greedy_sessao.py); o script geral preserva essa revisão.
+- **Demais exemplos atualizados em 11/12/2026:** cada JSON `data/*-klines-warmup-240.json` inicia uma sessão independente de 10.000 USDT, com 240 barras de aquecimento. Indicadores, operações, resultados e gráficos são recalculados apenas nessa janela; seleciona-se a última saída natural lucrativa, quando existente. O teste contínuo e a busca trimestral da edição histórica permanecem nos anexos.
 - **Cálculos separados:** JSON/CSV em `calculos`; candles importáveis no formato Binance em `data`.
 - **Metodologia:** [metodologia_calculos.md](metodologia_calculos.md), com fórmulas e regras de execução.
 - **Originais:** PDF de referência e arquivos mensais verificados em `fontes`.

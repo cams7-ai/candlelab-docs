@@ -8,6 +8,8 @@ Este anexo explica os arquivos numéricos. Os gráficos são exemplos escolhidos
 
 As expressões matemáticas usam LaTeX: `$...$` para fórmulas em linha e blocos cercados por três crases com o identificador `math` para equações destacadas. No GitHub, abra a aba **Preview** do arquivo para visualizar as fórmulas. Outros leitores Markdown precisam oferecer suporte a matemática. As fórmulas abaixo descrevem a implementação local em [gerar_relatorio.py](scripts/gerar_relatorio.py); não implicam igualdade numérica com os indicadores nativos do TradingView. Esta revisão documental não recalcula os resultados dos anexos.
 
+**Revisão do exemplo 06 em 13/12/2026:** os anexos `06-greedy-strategy-warmup-240-*` usam 312 candles e os parâmetros da sessão identificada em [fontes/06-greedy-sessao.json](fontes/06-greedy-sessao.json). O [script específico](scripts/atualizar_greedy_sessao.py) executa o motor local `CANDLELAB_ENGINE@4`, exige igualdade do resumo e de todos os eventos com o snapshot da sessão e atualiza ficha, gráfico, resumo e integridade. Execute com as dependências do `candlelab-api` e deste relatório. Os valores monetários exatos do motor permanecem como strings em `native_result`, no JSON completo; os campos normalizados para o relatório e o gráfico usam números decimais aproximados. Os índices são locais ao arquivo de entrada; o preço médio da posição soma todas as compras, sem taxas, e o custo da operação inclui as taxas de compra. Os anexos históricos e suas fórmulas abaixo permanecem preservados.
+
 ## Organização
 
 | Arquivo | Conteúdo |

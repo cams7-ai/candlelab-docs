@@ -5,17 +5,15 @@
   "real_candles": 81149,
   "strategy_count": 23,
   "chart_count": 23,
-  "profitable_selected_examples": 22,
-  "no_profitable_example": [
-    "Greedy strategy"
-  ],
+  "profitable_selected_examples": 23,
+  "no_profitable_example": [],
   "historical_months_checksum_verified": 111,
   "search": "última saída natural com lucro líquido positivo dentro do arquivo de entrada; sem busca fora da janela",
   "artifacts": [
     {
       "path": "README.md",
-      "bytes": 2738,
-      "sha256": "cb108e0e375181e19df8bf56aa85e584ce71424a9d1ac694b6ed09491a9a79db"
+      "bytes": 3063,
+      "sha256": "006f35402f1413d5fc617f286e27742df3ae43f3647ce6a36bd3c4e9d94ecd0c"
     },
     {
       "path": "calculos/01-bar-up-down-strategy-busca.json",
@@ -194,8 +192,13 @@
     },
     {
       "path": "calculos/06-greedy-strategy-warmup-240-completo.json.gz",
-      "bytes": 1845,
-      "sha256": "e5f2de1f46413f82386f7764f88f11820ae2bcd0726fff6b196506474435c044"
+      "bytes": 14265,
+      "sha256": "1f5997ce83117924eed3ff27eaa138ffe9114db7f6946b66938318b2e2a91e37"
+    },
+    {
+      "path": "calculos/06-greedy-strategy-warmup-240-parametros.json",
+      "bytes": 703,
+      "sha256": "baffb8d3ec3e6b7dd932618be855569e210f6f2efd9ec977f8bd174449bc1f6e"
     },
     {
       "path": "calculos/07-inside-bar-strategy-busca.json",
@@ -1339,8 +1342,8 @@
     },
     {
       "path": "calculos/resumo_exemplos_warmup_240.json",
-      "bytes": 30682,
-      "sha256": "6115d4a76be9812fd6cf6afecb82055fe0bdbd6f8e6a8bd767faf185343b4849"
+      "bytes": 31261,
+      "sha256": "47d2d6e707fa40396c0f5539a095bb681774ea84c62f0e364d8382cac2579461"
     },
     {
       "path": "calculos/resumo_resultados.csv",
@@ -1359,8 +1362,8 @@
     },
     {
       "path": "candles_com_aquecimento_240.md",
-      "bytes": 8314,
-      "sha256": "454355d1744912251931f26fe7ed6171ce658c7d3b6fdc54f20f7ab1a3b740c6"
+      "bytes": 8950,
+      "sha256": "df9c568e6c8aa30f7ac9d9e907537ca71b8f119c0bbe250c607d9dd4a2f180c0"
     },
     {
       "path": "data/01-bar-up-down-strategy-exemplo.json",
@@ -1469,8 +1472,8 @@
     },
     {
       "path": "data/06-greedy-strategy-klines-warmup-240.json",
-      "bytes": 64604,
-      "sha256": "98a2ac1954e692a41b028dd3716c52a49906025a9b1f39a61864c1aecc28ec39"
+      "bytes": 61042,
+      "sha256": "503f7f0e1c50404c59d2ae6b0cd7211b31674f455f26e82588ec8586873f8323"
     },
     {
       "path": "data/06-greedy-strategy-klines.json",
@@ -1479,8 +1482,8 @@
     },
     {
       "path": "data/06-greedy-strategy-warmup-240-exemplo.json",
-      "bytes": 2668,
-      "sha256": "3943dbc30a6cb411529e85f993e3b56463b782a0bf25503ce7778304339e13af"
+      "bytes": 13191,
+      "sha256": "e31ece8f01d25092d132cb435b18c679bfbd6f03f7c769ef413e7f3a4619f4fa"
     },
     {
       "path": "data/07-inside-bar-strategy-exemplo.json",
@@ -1831,6 +1834,11 @@
       "path": "data/origem_dados.json",
       "bytes": 51436,
       "sha256": "815177871ecca588506c3b3ea201fab1ae190cfeecdd8c12bb488b78e30ca30b"
+    },
+    {
+      "path": "fontes/06-greedy-sessao.json",
+      "bytes": 46443,
+      "sha256": "f136758254a1020ab06f4f99b11cb4e9b66dfe365d1c76c3998c92ae22e8e54a"
     },
     {
       "path": "fontes/arquivos/BTCUSDT-1h-2017-08.zip",
@@ -3019,8 +3027,8 @@
     },
     {
       "path": "images/06-greedy-strategy-warmup-240.png",
-      "bytes": 129483,
-      "sha256": "f08db5a9fae4144014b93d7f9b45c9cde6fac9b816820743a490a8468c9f3fbc"
+      "bytes": 163712,
+      "sha256": "00184abbc629f51b1d2006468c9e985833f4a5636817c27d45566499897b1083"
     },
     {
       "path": "images/06-greedy-strategy.png",
@@ -3199,13 +3207,13 @@
     },
     {
       "path": "metodologia_calculos.md",
-      "bytes": 31040,
-      "sha256": "06c969af93fd1f3646ccbca82d6cbb135cc96bc880515331481d524a574f3b8d"
+      "bytes": 31967,
+      "sha256": "0bedba443ac29f6042d0af1e1ed3a1362e6891e782a9831b36e0ebf91df34ca6"
     },
     {
       "path": "relatorio_23_estrategias_tradingview.md",
-      "bytes": 128738,
-      "sha256": "25ee6d93a6c3420851ef030e5b65afbd98144f0369d6c7b1af28ac26b5731fc8"
+      "bytes": 132093,
+      "sha256": "61c2125eaf5ff52f07106a444787746b9f1565ee60edede6698b1a0fe4596ae6"
     },
     {
       "path": "requirements.txt",
@@ -3214,8 +3222,13 @@
     },
     {
       "path": "scripts/atualizar_exemplos_warmup.py",
-      "bytes": 13505,
-      "sha256": "ce252fcd8c3c36ce39ddbeed71fa670dd7ff88c70ddcd198aa57e19f9269259e"
+      "bytes": 13936,
+      "sha256": "a564a67df8f06fc62014955d70b5e56ee41fc9bc16e635962e0c9ca1d62b4ce5"
+    },
+    {
+      "path": "scripts/atualizar_greedy_sessao.py",
+      "bytes": 15125,
+      "sha256": "11cebcc9a484f0da2f9b6e4ab3921ac9076ac731ef8662e99e93f5deea7cff40"
     },
     {
       "path": "scripts/descompactar_anexos.py",
@@ -3246,5 +3259,12 @@
   "example_revision": "2026-12-11",
   "example_initial_cash_usdt": 10000.0,
   "example_warmup_bars": 240,
-  "historical_search": "independent fixed-calendar quarters, newest first; preserved in historical artifacts"
+  "historical_search": "independent fixed-calendar quarters, newest first; preserved in historical artifacts",
+  "example_revisions": {
+    "06": {
+      "date": "2026-12-13",
+      "source_session_id": "2e1a1263170c4ddc8dccf1fbf0bf6a47",
+      "source_run_id": "a4083a44acdb4813bb26e273ae7cc228"
+    }
+  }
 }

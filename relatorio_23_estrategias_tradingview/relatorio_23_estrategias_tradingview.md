@@ -10,7 +10,7 @@ Os candles são reais; **as execuções e os custos são simulados**. Cada exemp
 
 Foram carregados **81.149 candles**, de **2017-08-17T04:00:00Z** até **2026-11-24T15:59:59.999000Z**, com 111 arquivos mensais conferidos por SHA-256 e complemento da API. Somente candles fechados foram usados. A coleta terminou em **2026-11-24T16:25:04.366473+00:00**. Há **29 lacunas** registradas; não foram criados candles para preenchê-las. Confira os períodos exatos e a origem em [origem dos dados](data/origem_dados.json).
 
-**Exemplos atualizados em 11/12/2026:** cada ficha foi recalculada exclusivamente com o respectivo arquivo `data/*-klines-warmup-240.json`, em uma sessão independente de **10.000 USDT**, sem BTC inicial. Os indicadores são inicializados no primeiro candle do arquivo; os **240 primeiros candles são reservados ao aquecimento**, sem ordens. A negociação começa no candle de índice local 240 (índices começam em zero). Os parâmetros, custos e regras do motor local foram mantidos.
+**Exemplos atualizados em 11/12/2026:** cada ficha foi recalculada exclusivamente com o respectivo arquivo `data/*-klines-warmup-240.json`, em uma sessão independente de **10.000 USDT**, sem BTC inicial. Os indicadores são inicializados no primeiro candle do arquivo; os **240 primeiros candles são reservados ao aquecimento**, sem ordens. A negociação começa no candle de índice local 240 (índices começam em zero). Os parâmetros, custos e regras do motor local foram mantidos. **Exceção — ficha 06 revisada em 13/12/2026:** o exemplo Greedy usa a janela e os parâmetros da sessão indicada na ficha, reproduzidos com `CANDLELAB_ENGINE@4` e `REPORT_MARKET_RISK@1`. Consulte o [script específico de reprodução](scripts/atualizar_greedy_sessao.py).
 
 O cálculo avança do passado para o futuro e seleciona a **última saída natural lucrativa dentro da própria janela**, quando existente. Não há busca por outra janela nem alteração dos limites dos arquivos para obter lucro. Encerramentos no fim da amostra são contábeis, entram no patrimônio final e não contam como vencedores. Cada gráfico mostra todos os candles do arquivo e destaca o aquecimento. O resultado da operação selecionada e o retorno total da sessão são apresentados separadamente; não se somam retornos de sessões independentes como se fossem uma carteira única.
 
@@ -26,12 +26,12 @@ O **teste contínuo do histórico completo** e a **busca trimestral da edição 
 | Alocação Greedy | Até 10% do caixa inicial por adição, limitada ao caixa disponível |
 | Taxa assumida | 0,10% na compra e 0,10% na venda, em USDT |
 | Spread e slippage adversos combinados | 0,05% sobre cada preço de referência, por lado |
-| Tick / passo de quantidade assumidos | 0,01 USDT / 0,00001 BTC |
+| Tick / passo de quantidade assumidos | 0,01 USDT / 0,00001 BTC; no exemplo 06 atual: 1 USDT / 0,000001 BTC |
 | Mínimo de operação assumido | 5 USDT |
 | Aquecimento | 240 candles de cada trecho sem lacunas; sem ordens nesse trecho |
 | Direção / alavancagem | Somente comprado / nenhuma |
 | Otimização de parâmetros | Nenhuma; parâmetros fixos antes da busca |
-| Fechamento forçado final | Apenas contabilidade; não participa da escolha do exemplo lucrativo |
+| Fechamento forçado final | Apenas contabilidade; não participa da escolha do exemplo lucrativo. Exemplo 06: `keep_open`, sem liquidação forçada |
 
 Taxas, spread, slippage e filtros são **hipóteses explícitas**, não uma reconstrução dos custos da sua conta ou dos filtros históricos da Binance. Não foram usados livro de ofertas, fila, latência ou impostos. USDT não é convertido para reais. Veja os [parâmetros em JSON](calculos/parametros_comuns.json).
 
@@ -79,7 +79,7 @@ Os valores abaixo pertencem exclusivamente às operações selecionadas nas jane
 | 03 | [Bollinger Bands strategy directed](#estrategia-03) | `TV_BOLLINGER_STOP@1` (ver configuração na ficha) | 2026-11-04 18:00 | +458.3308 |
 | 04 | [Channel breakout strategy](#estrategia-04) | `TV_CHANNEL_BREAKOUT@1` | 2026-11-23 02:00 | +149.9288 |
 | 05 | [Consecutive up/down strategy](#estrategia-05) | `TV_CONSECUTIVE_UP_DOWN@1` | 2026-11-23 12:00 | +19.9649 |
-| 06 | [Greedy strategy](#estrategia-06) | `TV_GREEDY@1` | Não encontrado | — |
+| 06 | [Greedy strategy](#estrategia-06) | `TV_GREEDY@1` | 2025-11-10 01:00 | +363.9434 |
 | 07 | [Inside bar strategy](#estrategia-07) | `TV_INSIDE_BAR@1` | 2026-11-22 11:00 | +411.3409 |
 | 08 | [Keltner channels strategy](#estrategia-08) | `TV_KELTNER@1` | 2026-10-22 03:00 | +62.9670 |
 | 09 | [MACD strategy](#estrategia-09) | `TV_MACD@1` | 2026-11-22 04:00 | +226.2362 |
@@ -465,16 +465,22 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 
 | Parâmetro | Valor utilizado |
 |---|---|
-| take_profit_ticks | `10` |
-| stop_loss_ticks | `10` |
-| max_entry_fills_per_day | `5` |
-| max_pyramid_entries | `100` |
-| entry_budget_fraction_initial_cash | `0.1` |
-| protective_exits_allowed_after_daily_limit | `true` |
+| target_ticks | `4000` |
+| stop_ticks | `2000` |
+| max_daily_fills | `5` |
+| max_entries | `100` |
+| entry_budget_pct | `10` |
+| tick (USDT) | `1` |
+| warmup_bars | `240` |
+| slippage_bps | `5` |
+| min_notional (USDT) | `5` |
+| end_policy | `"keep_open"` |
+| Passo de quantidade (BTC; política do motor) | `0.000001` |
+| Saídas protetivas após o limite diário | Permitidas |
 
 **Cálculo do exemplo:** Gap O>H anterior para compra; gap O<L anterior para saída. Adições em candles verdes.
 
-**Execução e adaptações:** TP/SL10 ticks de 0,01; até100 entradas, no máximo5 preenchimentos/dia UTC; parcela de10% do caixa inicial por adição, limitada ao caixa. Limite suspende novas compras; saídas protetivas permanecem permitidas.
+**Execução e adaptações:** alvo de 4.000 ticks (4.000 USDT/BTC) e stop de 2.000 ticks (2.000 USDT/BTC), relativos ao preço médio das compras sem taxas. Até 100 entradas por posição; limite diário de 5 preenchimentos bloqueia novas compras, mantendo saídas permitidas. Cada compra usa até 10% do caixa inicial, limitada ao caixa disponível. Taxa de 0,10% e slippage de 0,05% por lado; passo de quantidade de 0,000001 BTC. Política final `keep_open`; não houve posição aberta no fim desta janela.
 
 ### Exemplo gráfico com dados reais
 
@@ -486,28 +492,29 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Período de negociação | 2025-11-07 16:00 | 2025-11-10 15:00 | 72 |
 | Intervalo completo, incluindo aquecimento | 2025-10-28 16:00 | 2025-11-10 15:00 | 312 |
 
-Intervalos conferidos no [processamento da sessão Greedy](http://localhost:5173/#/sessions/2e1a1263170c4ddc8dccf1fbf0bf6a47), com 240 barras de aquecimento.
+Intervalos, parâmetros e execuções reproduzidos em **13/12/2026** conforme o [processamento da sessão Greedy](http://localhost:5173/#/sessions/2e1a1263170c4ddc8dccf1fbf0bf6a47) (`a4083a44acdb4813bb26e273ae7cc228`). O resumo e os 100 eventos do recálculo coincidem com o [snapshot da sessão](fontes/06-greedy-sessao.json).
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/06-greedy-strategy-klines-warmup-240.json).
 
 ![Greedy strategy — candles reais BTC/USDT 1h e execução simulada](images/06-greedy-strategy-warmup-240.png)
 
-**Nenhuma operação naturalmente encerrada com lucro líquido foi encontrada nesta janela com estes parâmetros.** O gráfico mostra todos os candles do arquivo, incluindo o aquecimento. Liquidações no fim da amostra não contam como vencedoras.
+**Exemplo lucrativo reproduzido com os parâmetros da sessão:** posição formada por **10 compras**, da primeira no candle de **2025-11-07T21:00:00Z**, a **103834.97 USDT/BTC**, até a última no candle de **2025-11-09T05:00:00Z**. Preço médio das compras, sem taxas: **102588.05 USDT/BTC**; quantidade acumulada: **0.097374 BTC**; custo total com taxas de compra: **9999.3985 USDT**. Venda de toda a posição no candle de **2025-11-10T01:00:00Z**, a **106534.76 USDT/BTC**, por `TAKE_PROFIT`. Resultado líquido: **+363.9434 USDT (+3.64% sobre o custo da posição)**. É a última saída natural lucrativa deste arquivo. O horário identifica o candle da venda; o instante intrabar é desconhecido. O gráfico marca todas as compras e a venda.
 
-**Resultado da sessão deste arquivo:** 0 operações encerradas naturalmente, das quais 0 com lucro e 0 com perda. Patrimônio final: **10000.0000 USDT**; retorno líquido da sessão: **+0.00%**; drawdown máximo por fechamentos: **0.00%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
+**Resultado da sessão deste arquivo:** 1 operação encerrada naturalmente, com lucro e nenhuma perda. Patrimônio final: **10363.9434 USDT**; retorno líquido da sessão: **+3.64%**; drawdown máximo por fechamentos: **-1.01%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
 O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **54 operações encerradas naturalmente**, sendo **0 lucrativas** e **54 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-1.62%**; drawdown máximo por fechamentos: **-1.62%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **54 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
-**Limitação do método:** Pirâmide aumenta exposição e muda preço médio. TP=10 e SL=10 significam dez ticks, não 10%.
+**Limitação do método:** a pirâmide aumenta exposição e muda o preço médio. As distâncias do alvo e do stop são medidas em ticks, não em percentuais. O teste contínuo acima preserva a configuração histórica (TP/SL de 10 ticks de 0,01 USDT e passo de 0,00001 BTC); não foi recalculado com os parâmetros da sessão atual.
 
 ### Arquivos para conferir
 
 - [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/06-greedy-strategy-klines-warmup-240.json)
 - [Exemplo recalculado e séries desenhadas — JSON](data/06-greedy-strategy-warmup-240-exemplo.json)
 - [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/06-greedy-strategy-warmup-240-completo.json.gz)
-- [Parâmetros completos — JSON](calculos/06-greedy-strategy-parametros.json)
+- [Parâmetros e política do exemplo atual — JSON](calculos/06-greedy-strategy-warmup-240-parametros.json)
+- [Parâmetros do teste contínuo histórico — JSON](calculos/06-greedy-strategy-parametros.json)
 - [Busca trimestral da edição histórica — JSON](calculos/06-greedy-strategy-busca.json)
 
 Na edição histórica, não houve sessão trimestral com vencedor; as sessões examinadas constam no JSON da busca.

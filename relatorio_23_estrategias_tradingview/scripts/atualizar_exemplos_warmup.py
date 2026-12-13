@@ -131,6 +131,12 @@ def main():
     assert len(files) == 23
     for f in files:
         k = int(f.name[:2])
+        if k == 6 and (R/'fontes/06-greedy-sessao.json').exists():
+            # This example now uses the session's versioned engine and parameters.
+            rows = json.loads((R/'calculos/resumo_exemplos_warmup_240.json').read_text())
+            summaries.append(next(row for row in rows if row['strategy_id'] == 6))
+            print('06: preservado; reproduzir com scripts/atualizar_greedy_sessao.py')
+            continue
         stem = f.name.removesuffix('-klines-warmup-240.json')
         original = json.loads((R/f'data/{stem}-exemplo.json').read_text())
         name = original['strategy']
