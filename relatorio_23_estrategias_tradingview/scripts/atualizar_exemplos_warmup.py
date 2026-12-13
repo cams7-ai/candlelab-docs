@@ -138,6 +138,7 @@ def main():
             4: ('fontes/04-channel-breakout-sessao.json', 'atualizar_channel_breakout_sessao.py'),
             5: ('fontes/05-consecutive-up-down-sessao.json', 'atualizar_consecutive_sessao.py'),
             6: ('fontes/06-greedy-sessao.json', 'atualizar_greedy_sessao.py'),
+            7: ('fontes/07-inside-bar-sessao.json', 'atualizar_inside_bar_sessao.py'),
         }
         if k in session_revisions and (R/session_revisions[k][0]).exists():
             # These examples use their session's versioned engine and parameters.

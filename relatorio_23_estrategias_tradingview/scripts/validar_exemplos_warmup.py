@@ -114,6 +114,18 @@ def main():
             close(float(source['summary']['final_equity']), row['final_equity_usdt'])
             close(float(source['summary']['return_pct']), row['net_return_pct'])
             close(-float(source['summary']['max_drawdown_pct']), row['max_drawdown_pct'])
+            if row['strategy_id'] == 7:
+                from decimal import Decimal
+                derived = calc['derived_patterns']
+                assert example['pattern_series'] == derived
+                assert len(derived['inside']) == len(derived['direction']) == n
+                for i, (bar, evaluation) in enumerate(zip(kl, native['evaluations'])):
+                    matched = i > 0 and Decimal(bar[2]) < Decimal(kl[i-1][2]) and Decimal(bar[3]) > Decimal(kl[i-1][3])
+                    direction = (1 if Decimal(bar[4]) > Decimal(bar[1]) else -1 if Decimal(bar[4]) < Decimal(bar[1]) else 0) if matched else 0
+                    assert derived['inside'][i] == matched and derived['direction'][i] == direction
+                    expected_side = ('BUY' if direction == 1 else 'SELL' if direction == -1 else None) if evaluation['ready'] else None
+                    assert evaluation['side'] == expected_side
+                    assert native['indicators'][i]['values'] == {}
             if 'analysis_file' in calc:
                 analysis = read(calc['analysis_file'])
                 analysis_source = read(analysis['source_snapshot'])
