@@ -134,6 +134,7 @@ def main():
         session_revisions = {
             1: ('fontes/01-bar-up-down-sessao.json', 'atualizar_bar_up_down_sessao.py'),
             2: ('fontes/02-bollinger-bands-sessao.json', 'atualizar_bollinger_sessao.py'),
+            3: ('fontes/03-bollinger-directed-sessao.json', 'atualizar_bollinger_directed_sessao.py'),
             6: ('fontes/06-greedy-sessao.json', 'atualizar_greedy_sessao.py'),
         }
         if k in session_revisions and (R/session_revisions[k][0]).exists():

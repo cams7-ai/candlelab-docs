@@ -136,3 +136,24 @@ def reproduce(api_root, source_path, input_path, strategy_number, strategy_name)
                   native_result=native)
     return source, kl, result, series
 
+
+def reproduce_analysis(api_root, source_path, input_path):
+    """Reproduz uma análise sem atribuir a ela ordens ou resultados financeiros."""
+    sys.path.insert(0, str(api_root))
+    from candlelab.domain.analysis import ANALYSIS_ID
+    from candlelab.domain.candles import parse_candles
+    from candlelab.domain.engine import simulate
+
+    source = json.loads((R/source_path).read_text())
+    kl = json.loads((R/input_path).read_text())
+    assert source['strategy_id'] == ANALYSIS_ID
+    assert source['policy']['engine_version'] == 'CANDLELAB_ANALYSIS@1'
+    assert source['policy']['execution_policy'] == 'NO_ORDERS@1'
+    native = simulate(parse_candles(kl, '1h', 1000), source['strategy_id'], source['parameters'],
+                      D('10000'), D('0.001'), D(source['policy']['quantity_step']))
+    assert native['numeric_policy'] == source['policy']['numeric_policy']
+    assert native['indicators'] == source['indicators'], 'As séries divergem da análise indicada'
+    assert native['summary'] is source['summary'] is None
+    assert not any(native[key] for key in ('events', 'equity', 'ledger', 'evaluations'))
+    return source, native
+

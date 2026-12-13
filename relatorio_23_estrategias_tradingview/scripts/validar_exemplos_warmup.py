@@ -92,6 +92,27 @@ def main():
             close(float(source['summary']['final_equity']), row['final_equity_usdt'])
             close(float(source['summary']['return_pct']), row['net_return_pct'])
             close(-float(source['summary']['max_drawdown_pct']), row['max_drawdown_pct'])
+            if 'analysis_file' in calc:
+                analysis = read(calc['analysis_file'])
+                analysis_source = read(analysis['source_snapshot'])
+                points = analysis['native_result']
+                assert analysis['input_file'] == row['input_file']
+                assert analysis['input_sha256'] == calc['input_sha256']
+                assert calc['source_analysis_run_id'] == example['source_analysis_run_id'] == analysis_source['id']
+                assert example['analysis_file'] == '../'+calc['analysis_file']
+                assert analysis_source['session_id'] == source['session_id']
+                assert analysis_source['dataset_snapshot'] == source['dataset_snapshot']
+                assert points['summary'] is analysis_source['summary'] is None
+                assert not any(points[key] for key in ('events', 'equity', 'ledger', 'evaluations'))
+                assert len(points['indicators']) == n
+                assert points['indicators'] == analysis_source['indicators']
+                for actual, reference in zip(native['indicators'], points['indicators']):
+                    assert actual['open_time_ms'] == reference['open_time_ms']
+                    values = reference['values']
+                    assert actual['values'] == {'sma': values['indicador_1__mean'],
+                                               'bollinger_lower': values['indicador_1__lower'],
+                                               'bollinger_upper': values['indicador_1__upper']}
+                    assert values['indicador_2__value'] == values['indicador_1__mean']
         k = row['strategy_id']
         section = doc.split(f'<a id="estrategia-{k:02d}"></a>', 1)[1].split('<a id="estrategia-', 1)[0]
         assert row['input_file'] in section and row['example_file'] in section and row['calculation_file'] in section

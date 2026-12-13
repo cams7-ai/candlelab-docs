@@ -12,8 +12,8 @@
   "artifacts": [
     {
       "path": "README.md",
-      "bytes": 3874,
-      "sha256": "a1690affc4c51cb7e6606f783a95d2df534a72ba786f05c7bca477f6a4967237"
+      "bytes": 4284,
+      "sha256": "bcca9e9db79e3ddca4e9ec4e34db90275377762cf685fea7be1717aa2fe2eaae"
     },
     {
       "path": "calculos/01-bar-up-down-strategy-busca.json",
@@ -111,9 +111,19 @@
       "sha256": "f83631ad8aa1f5f235dd3e1b18e0f3449a2856180c0abe92a297d4d2f7832719"
     },
     {
+      "path": "calculos/03-bollinger-bands-strategy-directed-warmup-240-analise.json.gz",
+      "bytes": 20468,
+      "sha256": "c02c67bfcc8a79b308a12643f652e03dc9c1df79c432c9f5aa6da4ed153ef25d"
+    },
+    {
       "path": "calculos/03-bollinger-bands-strategy-directed-warmup-240-completo.json.gz",
-      "bytes": 7679,
-      "sha256": "447f89ac4a532375962e548d183ef07e28a25d88c71e3660eaa10b6c35a3bd75"
+      "bytes": 26324,
+      "sha256": "4179429019429a2c7078dede79a8b136841b502436c9f7dd4eff195f3c7da4e0"
+    },
+    {
+      "path": "calculos/03-bollinger-bands-strategy-directed-warmup-240-parametros.json",
+      "bytes": 554,
+      "sha256": "b40ac3caecbdf9d19b0530aa48053412ff365f60c8dfffc46b0c419c03f06551"
     },
     {
       "path": "calculos/04-channel-breakout-strategy-busca.json",
@@ -1352,8 +1362,8 @@
     },
     {
       "path": "calculos/resumo_exemplos_warmup_240.json",
-      "bytes": 30861,
-      "sha256": "c97b6e3385cefa196c7bb3de37399afb6ac348ab0d4d95e193fbf74e5c5e9eb3"
+      "bytes": 30661,
+      "sha256": "cf2daf8d46118dde4842940a2ab918196de42fdc0fcfb6b63069ba7d8aa4670f"
     },
     {
       "path": "calculos/resumo_resultados.csv",
@@ -1372,8 +1382,8 @@
     },
     {
       "path": "candles_com_aquecimento_240.md",
-      "bytes": 10121,
-      "sha256": "822f33421e62cfc4fc2f1515b4f469651fa87ef2dcc57c5d9e895d8471d34ae8"
+      "bytes": 10794,
+      "sha256": "37320ba318b4595196d2d06db413b523fe7dbba1be3db062f096109d2bde11fd"
     },
     {
       "path": "data/01-bar-up-down-strategy-exemplo.json",
@@ -1432,8 +1442,8 @@
     },
     {
       "path": "data/03-bollinger-bands-strategy-directed-warmup-240-exemplo.json",
-      "bytes": 17291,
-      "sha256": "e5820f719b3a8d62b6ec508fb1c06b916b8e5e48373002e1549a432b012bee1d"
+      "bytes": 16894,
+      "sha256": "2d05685d42e04b42ff79d3d525f114616a211a32ab027107e1f81cd4e1e6a34b"
     },
     {
       "path": "data/04-channel-breakout-strategy-exemplo.json",
@@ -1854,6 +1864,16 @@
       "path": "fontes/02-bollinger-bands-sessao.json",
       "bytes": 4318,
       "sha256": "dbb23139db55e7f3fac0b7f15caf0c2516eb32ba9aa9b40610f2f39de433e296"
+    },
+    {
+      "path": "fontes/03-bollinger-directed-analise.json",
+      "bytes": 96591,
+      "sha256": "1ea540963aa0e5ccce3e660855e82cfc8d47f7f01764daaf16540ba0e60ff3bb"
+    },
+    {
+      "path": "fontes/03-bollinger-directed-sessao.json",
+      "bytes": 4386,
+      "sha256": "ab433298eedd86e892088bdb8a3189538b6f86c68953a65908cb4fa60e09e088"
     },
     {
       "path": "fontes/06-greedy-sessao.json",
@@ -3017,8 +3037,8 @@
     },
     {
       "path": "images/03-bollinger-bands-strategy-directed-warmup-240.png",
-      "bytes": 262044,
-      "sha256": "10bc59cd19a1fe0161e2bd4e3ec1486da9c82aea1fe35a4e5dc062b2ec8f1157"
+      "bytes": 281804,
+      "sha256": "953ef02bf052d5d10e0e71654239a9b5288a23e13fde45bbe45b32d2d0b54547"
     },
     {
       "path": "images/03-bollinger-bands-strategy-directed.png",
@@ -3227,13 +3247,13 @@
     },
     {
       "path": "metodologia_calculos.md",
-      "bytes": 33880,
-      "sha256": "254192c209ef61fbc2ba3c001c61b3810ec45284b9e9f35140e969d5c9758a21"
+      "bytes": 34837,
+      "sha256": "8dc0f034e93b838db38c5716731b402ab8319b3eb643c24745613f9e1c7929e6"
     },
     {
       "path": "relatorio_23_estrategias_tradingview.md",
-      "bytes": 135407,
-      "sha256": "eb285cf764a72ac1d4bc0ad16ff4984904dc4defb207100da744e9585bbc626f"
+      "bytes": 137881,
+      "sha256": "7f0c13e5f982f232f7c2d37140d4314832b29c230091e26b6e6127626ba9af55"
     },
     {
       "path": "requirements.txt",
@@ -3246,14 +3266,19 @@
       "sha256": "efc3a5ce5a797b420d4d3e2cf842376e7aedbba5056a5873d174017b3c81849c"
     },
     {
+      "path": "scripts/atualizar_bollinger_directed_sessao.py",
+      "bytes": 362,
+      "sha256": "520b49a78156da64755f75a7e855b2ca37d06a118748a67890bb8a1882be559a"
+    },
+    {
       "path": "scripts/atualizar_bollinger_sessao.py",
-      "bytes": 10144,
-      "sha256": "1b5408407ec0690482c11d93c00b77a7da2ef881e6dd2d662dea1f4ecdfcea5b"
+      "bytes": 14579,
+      "sha256": "4a2ca6f766cbb00222b797b0e26d5a468d42e58fd55f054038d8e03e54482a45"
     },
     {
       "path": "scripts/atualizar_exemplos_warmup.py",
-      "bytes": 14248,
-      "sha256": "8a3f310ec3630cfcff410b10545c0f169ec04da29bef3199ec5cf30e630e7a25"
+      "bytes": 14351,
+      "sha256": "280d5d685ed42c900ed6bb918134bb80dbfd7526e696a31ff1e4e5ae8a5d6baf"
     },
     {
       "path": "scripts/atualizar_greedy_sessao.py",
@@ -3272,8 +3297,8 @@
     },
     {
       "path": "scripts/reproduzir_sessao.py",
-      "bytes": 8826,
-      "sha256": "77f32ef1124de230adb0fd11b3679841f06715b08b7d0a5ae4d071ab43e7593e"
+      "bytes": 9984,
+      "sha256": "96d3dd6694abf862ea26881cad142c448e6abe47d264f74f7d6892953f02caca"
     },
     {
       "path": "scripts/testar_motor.py",
@@ -3282,8 +3307,8 @@
     },
     {
       "path": "scripts/validar_exemplos_warmup.py",
-      "bytes": 6203,
-      "sha256": "e16b156c22b32304898533c12fd619a0b4eb4531a49d32a072294b898cff7d13"
+      "bytes": 7809,
+      "sha256": "0c720340d2a8d263febed4d6bfe61039daaf40464a1ef62d1b4ce6993d3f25d2"
     },
     {
       "path": "scripts/validar_pacote.py",
@@ -3310,6 +3335,12 @@
       "date": "2026-12-13",
       "source_session_id": "39cb616fb49e4c35b960182b62343333",
       "source_run_id": "08ce398bde5d45c29415a77d82b2c31f"
+    },
+    "03": {
+      "date": "2026-12-13",
+      "source_session_id": "0d1764d55ba84402b2de066570d652a0",
+      "source_run_id": "40c24b11f5cf4e2c8a0aa3cc49b27cee",
+      "source_analysis_run_id": "2a14711f947b45ed836af5c3c8bebe84"
     }
   }
 }
