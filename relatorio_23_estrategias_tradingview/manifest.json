@@ -12,8 +12,8 @@
   "artifacts": [
     {
       "path": "README.md",
-      "bytes": 4284,
-      "sha256": "bcca9e9db79e3ddca4e9ec4e34db90275377762cf685fea7be1717aa2fe2eaae"
+      "bytes": 4377,
+      "sha256": "fae515ec5be87c22dbc4402b66df182b1b9b8c036a5236ca6aace3904890fefb"
     },
     {
       "path": "calculos/01-bar-up-down-strategy-busca.json",
@@ -1382,8 +1382,8 @@
     },
     {
       "path": "candles_com_aquecimento_240.md",
-      "bytes": 10794,
-      "sha256": "37320ba318b4595196d2d06db413b523fe7dbba1be3db062f096109d2bde11fd"
+      "bytes": 10915,
+      "sha256": "59eaed4dcb33e84c5030b681393083573ca8ac17d8773ec539388c62f739774b"
     },
     {
       "path": "data/01-bar-up-down-strategy-exemplo.json",
@@ -3247,13 +3247,13 @@
     },
     {
       "path": "metodologia_calculos.md",
-      "bytes": 34837,
-      "sha256": "8dc0f034e93b838db38c5716731b402ab8319b3eb643c24745613f9e1c7929e6"
+      "bytes": 35039,
+      "sha256": "bd8b41e2499d58fc14e65f74f01d7397648ae53d4d6e1522f617b52a30520294"
     },
     {
       "path": "relatorio_23_estrategias_tradingview.md",
-      "bytes": 137881,
-      "sha256": "7f0c13e5f982f232f7c2d37140d4314832b29c230091e26b6e6127626ba9af55"
+      "bytes": 137980,
+      "sha256": "79ddf47d4e79949cd3d519bab8f096febd381a832bf2958552ee0d2c8faaf396"
     },
     {
       "path": "requirements.txt",
@@ -3272,8 +3272,8 @@
     },
     {
       "path": "scripts/atualizar_bollinger_sessao.py",
-      "bytes": 14579,
-      "sha256": "4a2ca6f766cbb00222b797b0e26d5a468d42e58fd55f054038d8e03e54482a45"
+      "bytes": 14812,
+      "sha256": "eaddf67939a23e06f9aa29fb60c1e20e7da456d66715e527775e8ea266c19f46"
     },
     {
       "path": "scripts/atualizar_exemplos_warmup.py",

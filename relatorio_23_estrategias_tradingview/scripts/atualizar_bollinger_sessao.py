@@ -131,12 +131,13 @@ def main(default_example=2):
                   f"O resumo e os {len(source['events'])} eventos do recálculo coincidem com o [snapshot da sessão]({source_path}). "
                   'Os 295 candles e seus intervalos coincidem com o arquivo já publicado; o recálculo usa as ordens stop, a alocação e os custos da sessão.\n\n')
     if analysis_source:
-        provenance = (f"Intervalos e séries conferidos em **{revision_date}** com a [análise indicada]({analysis_source['url']}) "
-                      f"(`{analysis_source['id']}`), que calcula `BOLLINGER@1` e `SMA@1`, sem ordens ou resultado financeiro. "
-                      f"As 295 observações de bandas e médias foram reproduzidas exatamente; a SMA20 independente coincide com a média central. "
-                      f"Os resultados financeiros abaixo vêm do [backtest da mesma sessão]({source['url']}) (`{source['id']}`), "
-                      f"cujo resumo e {len(source['events'])} eventos coincidem com o recálculo. "
-                      'Os 295 candles e os intervalos já publicados coincidem com ambos os processamentos.\n\n')
+        provenance = (f"Intervalos, parâmetros e resultados reproduzidos em **{revision_date}** conforme o "
+                      f"[backtest indicado]({source['url']}) (`{source['id']}`), referência principal deste exemplo. "
+                      f"Os 295 candles, o resumo, os {len(source['events'])} eventos e as séries de patrimônio e indicadores "
+                      f"coincidem com o processamento. Os intervalos e os valores financeiros permanecem iguais aos da revisão anterior, "
+                      f"que já utilizava esse backtest. A [análise complementar]({analysis_source['url']}) "
+                      f"(`{analysis_source['id']}`) confere `BOLLINGER@1` e `SMA@1`, sem ordens ou resultado financeiro; "
+                      'a SMA20 independente coincide com a média central em todas as 295 observações.\n\n')
     section = section.replace('1 operações encerradas naturalmente, das quais 1 com lucro e 0 com perda.',
                               '1 operação encerrada naturalmente, com lucro e nenhuma perda.')
     section = section.replace('[Importar candles', provenance+'[Importar candles', 1)
@@ -168,6 +169,8 @@ def main(default_example=2):
                                   f"- [Snapshot da análise indicada — JSON]({source['analysis_snapshot']})\n"
                                   f'- [Análise reproduzida: bandas e SMA20 — JSON compactado]({analysis_path})\n'
                                   f'- [Snapshot do backtest da sessão — JSON]({source_path})\n')
+    if analysis_source:
+        section = section.replace('Snapshot da análise indicada — JSON', 'Snapshot da análise complementar — JSON')
     historical_note = (' O teste contínuo acima preserva a alocação histórica de 95%, o slippage de 0,05% por lado '
                        'e o passo de 0,00001 BTC; não foi recalculado com a política da sessão atual.')
     if historical_note not in section:
