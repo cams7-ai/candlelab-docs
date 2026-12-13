@@ -466,22 +466,23 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 
 | Parâmetro | Valor utilizado |
 |---|---|
-| target_ticks | `4000` |
-| stop_ticks | `2000` |
-| max_daily_fills | `5` |
-| max_entries | `100` |
-| entry_budget_pct | `10` |
-| tick (USDT) | `1` |
 | warmup_bars | `240` |
 | slippage_bps | `5` |
-| min_notional (USDT) | `5` |
-| end_policy | `"keep_open"` |
+| min_notional | `5` |
+| end_policy | `keep_open` |
+| entry_budget_pct | `10` |
+| max_entries | `100` |
+| max_daily_fills | `5` |
+| tick | `1` |
+| stop_ticks | `2000` |
+| target_ticks | `4000` |
+| Taxa por lado | `0.001` |
 | Passo de quantidade (BTC; política do motor) | `0.000001` |
 | Saídas protetivas após o limite diário | Permitidas |
 
 **Cálculo do exemplo:** Gap O>H anterior para compra; gap O<L anterior para saída. Adições em candles verdes.
 
-**Execução e adaptações:** alvo de 4.000 ticks (4.000 USDT/BTC) e stop de 2.000 ticks (2.000 USDT/BTC), relativos ao preço médio das compras sem taxas. Até 100 entradas por posição; limite diário de 5 preenchimentos bloqueia novas compras, mantendo saídas permitidas. Cada compra usa até 10% do caixa inicial, limitada ao caixa disponível. Taxa de 0,10% e slippage de 0,05% por lado; passo de quantidade de 0,000001 BTC. Política final `keep_open`; não houve posição aberta no fim desta janela.
+**Execução e adaptações:** alvo de 4000 ticks (4000 USDT/BTC) e stop de 2000 ticks (2000 USDT/BTC), relativos ao preço médio das compras sem taxas. Até 100 entradas por posição; limite diário de 5 preenchimentos bloqueia novas compras, mantendo saídas permitidas. Cada compra usa até 10% do caixa inicial, limitada ao caixa disponível. Taxa de 0,10% e slippage de 0,05% por lado; passo de quantidade de 0.000001 BTC. Política final `keep_open`; posição final de 0 BTC.
 
 ### Exemplo gráfico com dados reais
 
@@ -493,7 +494,7 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Período de negociação | 2025-11-07 16:00 | 2025-11-10 15:00 | 72 |
 | Intervalo completo, incluindo aquecimento | 2025-10-28 16:00 | 2025-11-10 15:00 | 312 |
 
-Intervalos, parâmetros e execuções reproduzidos em **13/12/2026** conforme o [processamento da sessão Greedy](http://localhost:5173/#/sessions/2e1a1263170c4ddc8dccf1fbf0bf6a47) (`a4083a44acdb4813bb26e273ae7cc228`). O resumo e os 100 eventos do recálculo coincidem com o [snapshot da sessão](fontes/06-greedy-sessao.json).
+Intervalos, parâmetros e execuções reproduzidos em **13/12/2026** conforme o [processamento da sessão Greedy](http://localhost:5173/#/sessions/2e1a1263170c4ddc8dccf1fbf0bf6a47?run=a4083a44acdb4813bb26e273ae7cc228) (`a4083a44acdb4813bb26e273ae7cc228`). O resumo e os 100 eventos do recálculo coincidem com o [snapshot da sessão](fontes/06-greedy-sessao.json). As séries de patrimônio, preço médio, proteções e contagens coincidem nas 312 observações.
 
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/06-greedy-strategy-klines-warmup-240.json).
 

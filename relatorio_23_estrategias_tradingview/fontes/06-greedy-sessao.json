@@ -51,7 +51,7 @@
   },
   "initial_cash": "10000",
   "fee_rate": "0.001",
-  "url": "http://localhost:5173/#/sessions/2e1a1263170c4ddc8dccf1fbf0bf6a47",
+  "url": "http://localhost:5173/#/sessions/2e1a1263170c4ddc8dccf1fbf0bf6a47?run=a4083a44acdb4813bb26e273ae7cc228",
   "verified_on": "2026-12-13",
   "events": [
     {
@@ -1755,5 +1755,20 @@
       "reason": "POSITION_CLOSED_BY_RISK",
       "order_type": "REPORT_MARKET_RISK@1"
     }
-  ]
+  ],
+  "dataset": {
+    "id": "275a7ddcf967b8a32ef77df3ad6547baba73843e44d2ae4fe3a41c9d371129e1",
+    "name": "btcusdt_1h_2025-10-28T1600Z_2025-11-10T1500Z",
+    "source": "BINANCE_SPOT",
+    "symbol": "BTCUSDT",
+    "interval": "1h",
+    "base_asset": "BTC",
+    "quote_asset": "USDT",
+    "display_symbol": "BTC/USDT",
+    "candle_count": 312,
+    "first_open_time_ms": 1761667200000,
+    "last_open_time_ms": 1762786800000,
+    "content_hash": "35fd7255185adb11a87943bd9fdc08cde02dcc290c4c89e7d50728a9ad3c5070",
+    "imported_at": "2026-12-12T13:40:22.908115+00:00"
+  }
 }

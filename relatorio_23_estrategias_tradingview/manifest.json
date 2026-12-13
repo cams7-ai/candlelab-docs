@@ -12,8 +12,8 @@
   "artifacts": [
     {
       "path": "README.md",
-      "bytes": 5454,
-      "sha256": "b3705636132be0f1f2181edf14455e2f9cb59fdcb948342fd4e124ad385b613d"
+      "bytes": 5459,
+      "sha256": "18eee2d87dca82264efc7afc4745694c639f4611797ed2fd9d3449eb47cda7af"
     },
     {
       "path": "calculos/01-bar-up-down-strategy-busca.json",
@@ -227,8 +227,8 @@
     },
     {
       "path": "calculos/06-greedy-strategy-warmup-240-completo.json.gz",
-      "bytes": 14265,
-      "sha256": "1f5997ce83117924eed3ff27eaa138ffe9114db7f6946b66938318b2e2a91e37"
+      "bytes": 14273,
+      "sha256": "04e52f6f1ea77e2a17a6f2265ef8dd703bbd9fa6b71fb569278883568e8c226e"
     },
     {
       "path": "calculos/06-greedy-strategy-warmup-240-parametros.json",
@@ -1397,8 +1397,8 @@
     },
     {
       "path": "candles_com_aquecimento_240.md",
-      "bytes": 12410,
-      "sha256": "4885e011551010bf8fbae3e30f6047187183b9625a1d334ed25ee26190dcc665"
+      "bytes": 12447,
+      "sha256": "03bc9b5e62e31f593300108551b26ef9e99c1c20c5d85130fefd3950ff1ca4df"
     },
     {
       "path": "data/01-bar-up-down-strategy-exemplo.json",
@@ -1517,8 +1517,8 @@
     },
     {
       "path": "data/06-greedy-strategy-warmup-240-exemplo.json",
-      "bytes": 13191,
-      "sha256": "e31ece8f01d25092d132cb435b18c679bfbd6f03f7c769ef413e7f3a4619f4fa"
+      "bytes": 13228,
+      "sha256": "fda9f8ad92659042757dc6a6f2a925d131c53417fbbfafe5a187facc8cf72c17"
     },
     {
       "path": "data/07-inside-bar-strategy-exemplo.json",
@@ -1907,8 +1907,8 @@
     },
     {
       "path": "fontes/06-greedy-sessao.json",
-      "bytes": 46443,
-      "sha256": "f136758254a1020ab06f4f99b11cb4e9b66dfe365d1c76c3998c92ae22e8e54a"
+      "bytes": 47049,
+      "sha256": "d008872d27274bf340a64ddbf4265c46ee3b275a07424f53b42acc8034a82d2d"
     },
     {
       "path": "fontes/arquivos/BTCUSDT-1h-2017-08.zip",
@@ -3097,8 +3097,8 @@
     },
     {
       "path": "images/06-greedy-strategy-warmup-240.png",
-      "bytes": 163712,
-      "sha256": "00184abbc629f51b1d2006468c9e985833f4a5636817c27d45566499897b1083"
+      "bytes": 163029,
+      "sha256": "4a69964b646ec7cbb54cff9a57e4f36083b7ac0d4d4d633f7cec9843d5eea4d0"
     },
     {
       "path": "images/06-greedy-strategy.png",
@@ -3277,13 +3277,13 @@
     },
     {
       "path": "metodologia_calculos.md",
-      "bytes": 38132,
-      "sha256": "277f2e0bdac68f1b17a4b99f1bc6d32dacc2ab510d7cf99468f03ec51eabcf84"
+      "bytes": 38443,
+      "sha256": "e8030e05dff4fbc8b892ea7b745faa943283a1c3049a3426266af6b11cc60a61"
     },
     {
       "path": "relatorio_23_estrategias_tradingview.md",
-      "bytes": 137691,
-      "sha256": "c845b8798690414a4bdbfb4294145ed1f1248dd13eeab193b89e598b4bf5794e"
+      "bytes": 137812,
+      "sha256": "1fbf5d89a15a4ba5b540a1688ae03113d98225888a83559106bfd573399a093e"
     },
     {
       "path": "requirements.txt",
@@ -3322,8 +3322,8 @@
     },
     {
       "path": "scripts/atualizar_greedy_sessao.py",
-      "bytes": 8355,
-      "sha256": "ea350ad39e53ebedb897ba281a86b480c8ccc1116036c3fd1cb308bd47098576"
+      "bytes": 10877,
+      "sha256": "b4544ef8313f209f481d8f4881e99b6c32d566cb3c45c60a9f74101aabb3f482"
     },
     {
       "path": "scripts/consolidar_bollinger.py",
