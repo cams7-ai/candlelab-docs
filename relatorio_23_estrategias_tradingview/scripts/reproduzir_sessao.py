@@ -74,6 +74,11 @@ def reproduce(api_root, source_path, input_path, strategy_number, strategy_name)
                                reason=reason, time_resolution=e.get('time_resolution'),
                                trigger_price=float(e['trigger_price']) if e.get('trigger_price') else None,
                                source_signal_id=e['signal_id']))
+            if stop_mode and e.get('reason') == 'NO_FUTURE_BAR':
+                # This is a cancellation at the last close, not a same-bar fill.
+                orders[-1].update(cancellation_at_end=True,
+                                  valid_open_time_ms=signal['valid_open_time_ms'],
+                                  occurred_at_ms=e['occurred_at_ms'])
             if e['kind'] != 'fill':
                 continue
             by_bar[t].append(ledger[e['id']])

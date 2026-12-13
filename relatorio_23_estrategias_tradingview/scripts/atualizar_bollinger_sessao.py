@@ -12,6 +12,7 @@ import re
 
 import atualizar_exemplos_warmup as w
 from reproduzir_sessao import reproduce, reproduce_analysis
+from consolidar_bollinger import consolidate, verify_equivalence
 
 R = w.R
 STEM = '02-bollinger-bands-strategy'
@@ -86,6 +87,7 @@ def main(default_example=2):
     example_path = f'data/{stem}-warmup-240-exemplo.json'
     image_path = f'images/{stem}-warmup-240.png'
     source, kl, result, series = reproduce(args.api_root, source_path, input_path, number, name)
+    verify_equivalence({number: result})
     analysis_source = analysis_path = None
     if 'analysis_snapshot' in source:
         analysis_source, analysis = reproduce_analysis(args.api_root, source['analysis_snapshot'], input_path)
@@ -122,74 +124,56 @@ def main(default_example=2):
     chart(kl, result, series, number, name, image_path)
     report = R/'relatorio_23_estrategias_tradingview.md'
     doc = report.read_text()
-    start = doc.index(f'<a id="estrategia-{number:02d}"></a>')
-    end = doc.index(f'<a id="estrategia-{number+1:02d}"></a>')
-    section = w.update_section(doc[start:end], stem, kl, result, example_path, calc_path, image_path)
-    revision_date = date.fromisoformat(source['verified_on']).strftime('%d/%m/%Y')
-    provenance = (f"Intervalos, parâmetros e execuções reproduzidos em **{revision_date}** "
-                  f"conforme o [processamento da sessão Bollinger]({source['url']}) (`{source['id']}`). "
-                  f"O resumo e os {len(source['events'])} eventos do recálculo coincidem com o [snapshot da sessão]({source_path}). "
-                  'Os 295 candles e seus intervalos coincidem com o arquivo já publicado; o recálculo usa as ordens stop, a alocação e os custos da sessão.\n\n')
-    if analysis_source:
-        provenance = (f"Intervalos, parâmetros e resultados reproduzidos em **{revision_date}** conforme o "
-                      f"[backtest indicado]({source['url']}) (`{source['id']}`), referência principal deste exemplo. "
-                      f"Os 295 candles, o resumo, os {len(source['events'])} eventos e as séries de patrimônio e indicadores "
-                      f"coincidem com o processamento. Os intervalos e os valores financeiros permanecem iguais aos da revisão anterior, "
-                      f"que já utilizava esse backtest. A [análise complementar]({analysis_source['url']}) "
-                      f"(`{analysis_source['id']}`) confere `BOLLINGER@1` e `SMA@1`, sem ordens ou resultado financeiro; "
-                      'a SMA20 independente coincide com a média central em todas as 295 observações.\n\n')
-    section = section.replace('1 operações encerradas naturalmente, das quais 1 com lucro e 0 com perda.',
-                              '1 operação encerrada naturalmente, com lucro e nenhuma perda.')
-    section = section.replace('[Importar candles', provenance+'[Importar candles', 1)
-    table = '| Parâmetro | Valor utilizado |\n|---|---|\n'
-    table += ''.join(f'| {key} | `{value}` |\n' for key, value in source['parameters'].items())
-    table += ('| Desvio padrão | Populacional (`ddof=0`) |\n'
-              '| Alocação | Todo o caixa disponível, incluindo a taxa de compra |\n'
-              f"| Taxa por lado | `{source['fee_rate']}` |\n"
-              f"| Slippage por lado | `{source['policy']['slippage']}` |\n"
-              '| Política final | `keep_open` |\n'
-              f"| Passo de quantidade (BTC; política do motor) | `{source['policy']['quantity_step']}` |\n\n")
-    section = re.sub(r'(?<=### Parâmetros usados\n\n).*?(?=\*\*Cálculo do exemplo:)', lambda _: table, section, flags=re.S)
-    execution = ('**Execução e adaptações:** ordens stop nas bandas calculadas no fechamento do sinal, '
-                 'válidas somente no candle seguinte. Na compra, executa ao maior valor entre abertura e gatilho; '
-                 'na venda, ao menor valor entre abertura e gatilho, se o stop for alcançado. '
-                 'Usa todo o caixa disponível, reservando a taxa de compra; taxa de 0,10% por lado, slippage zero '
-                 'e passo de quantidade de 0,000001 BTC. Política final `keep_open`; sem posição aberta no fim da janela.')
-    section = re.sub(r'\*\*Execução e adaptações:\*\*[^\n]*', lambda _: execution, section)
-    if number == 3:
-        execution_note = (' A sessão utiliza o executor canônico `TV_BOLLINGER_STOP@1`, sem parâmetro `direction`. '
-                          'Ele opera somente comprado Spot e emite rótulos `TV_02_STOP_*`; o alias histórico mantém seus rótulos próprios.')
-        section = section.replace(execution, execution+execution_note)
-    section = section.replace(f'- [Parâmetros completos — JSON](calculos/{stem}-parametros.json)',
-                              f'- [Parâmetros e política do exemplo atual — JSON]({params_path})\n'
-                              f'- [Parâmetros do teste contínuo histórico — JSON](calculos/{stem}-parametros.json)')
-    if analysis_source and analysis_path not in section:
-        section = section.replace('### Arquivos para conferir\n\n',
-                                  '### Arquivos para conferir\n\n'
-                                  f"- [Snapshot da análise indicada — JSON]({source['analysis_snapshot']})\n"
-                                  f'- [Análise reproduzida: bandas e SMA20 — JSON compactado]({analysis_path})\n'
-                                  f'- [Snapshot do backtest da sessão — JSON]({source_path})\n')
-    if analysis_source:
-        section = section.replace('Snapshot da análise indicada — JSON', 'Snapshot da análise complementar — JSON')
-    historical_note = (' O teste contínuo acima preserva a alocação histórica de 95%, o slippage de 0,05% por lado '
-                       'e o passo de 0,00001 BTC; não foi recalculado com a política da sessão atual.')
-    if historical_note not in section:
-        section = re.sub(r'(\*\*Limitação do método:\*\*[^\n]*)', lambda m: m[1].rstrip('.')+'.'+historical_note, section)
-    doc = doc[:start]+section+doc[end:]
+    if number == 2:
+        start = doc.index(f'<a id="estrategia-{number:02d}"></a>')
+        end = doc.index(f'<a id="estrategia-{number+1:02d}"></a>')
+        section = w.update_section(doc[start:end], stem, kl, result, example_path, calc_path, image_path)
+        revision_date = date.fromisoformat(source['verified_on']).strftime('%d/%m/%Y')
+        provenance = (f"Intervalos, parâmetros e execuções reproduzidos em **{revision_date}** "
+                      f"conforme o [processamento da sessão Bollinger]({source['url']}) (`{source['id']}`). "
+                      f"O resumo e os {len(source['events'])} eventos do recálculo coincidem com o [snapshot da sessão]({source_path}). "
+                      'Os 295 candles e seus intervalos coincidem com o arquivo já publicado; o recálculo usa as ordens stop, a alocação e os custos da sessão.\n\n')
+        section = section.replace('1 operações encerradas naturalmente, das quais 1 com lucro e 0 com perda.',
+                                  '1 operação encerrada naturalmente, com lucro e nenhuma perda.')
+        section = section.replace('[Importar candles', provenance+'[Importar candles', 1)
+        table = '| Parâmetro | Valor utilizado |\n|---|---|\n'
+        table += ''.join(f'| {key} | `{value}` |\n' for key, value in source['parameters'].items())
+        table += ('| Desvio padrão | Populacional (`ddof=0`) |\n'
+                  '| Alocação | Todo o caixa disponível, incluindo a taxa de compra |\n'
+                  f"| Taxa por lado | `{source['fee_rate']}` |\n"
+                  f"| Slippage por lado | `{source['policy']['slippage']}` |\n"
+                  '| Política final | `keep_open` |\n'
+                  f"| Passo de quantidade (BTC; política do motor) | `{source['policy']['quantity_step']}` |\n\n")
+        section = re.sub(r'(?<=### Parâmetros usados\n\n).*?(?=\*\*Cálculo do exemplo:)', lambda _: table, section, flags=re.S)
+        execution = ('**Execução e adaptações:** ordens stop nas bandas calculadas no fechamento do sinal, '
+                     'válidas somente no candle seguinte. Na compra, executa ao maior valor entre abertura e gatilho; '
+                     'na venda, ao menor valor entre abertura e gatilho, se o stop for alcançado. '
+                     'Usa todo o caixa disponível, reservando a taxa de compra; taxa de 0,10% por lado, slippage zero '
+                     'e passo de quantidade de 0,000001 BTC. Política final `keep_open`; sem posição aberta no fim da janela.')
+        section = re.sub(r'\*\*Execução e adaptações:\*\*[^\n]*', lambda _: execution, section)
+        section = section.replace(f'- [Parâmetros completos — JSON](calculos/{stem}-parametros.json)',
+                                  f'- [Parâmetros e política do exemplo atual — JSON]({params_path})\n'
+                                  f'- [Parâmetros do teste contínuo histórico — JSON](calculos/{stem}-parametros.json)')
+        historical_note = (' O teste contínuo acima preserva a alocação histórica de 95%, o slippage de 0,05% por lado '
+                           'e o passo de 0,00001 BTC; não foi recalculado com a política da sessão atual.')
+        if historical_note not in section:
+            section = re.sub(r'(\*\*Limitação do método:\*\*[^\n]*)', lambda m: m[1].rstrip('.')+'.'+historical_note, section)
+        doc = doc[:start]+section+doc[end:]
     tr = result['summary']['selected_latest_profitable_trade']
     exit_time = w.date(kl[tr['exit_index']][0]) if tr else 'Não encontrado'
     pnl = f"{tr['pnl_net_usdt']:+.4f}" if tr else '—'
     doc, count = re.subn(rf'^(\| {number:02d} \| .*? \| .*? \| )[^|]+\|[^|]+\|$',
                           lambda m: m[1]+f'{exit_time} | {pnl} |', doc, flags=re.M)
     assert count == 1
-    report.write_text(doc)
+    report.write_text(consolidate(doc, {number: result}))
     rows = json.loads((R/'calculos/resumo_exemplos_warmup_240.json').read_text())
     rows[number-1] = dict(input_file=input_path, example_file=example_path, calculation_file=calc_path, **result['summary'])
     w.m.dump('calculos/resumo_exemplos_warmup_240.json', rows)
     path = R/'manifest.json'
     manifest = json.loads(path.read_text())
     existing = {a['path'] for a in manifest['artifacts']}
-    artifacts = [source_path, params_path, 'scripts/atualizar_bollinger_sessao.py', 'scripts/reproduzir_sessao.py']
+    artifacts = [source_path, params_path, 'scripts/atualizar_bollinger_sessao.py', 'scripts/reproduzir_sessao.py',
+                 'scripts/consolidar_bollinger.py']
     if analysis_source:
         artifacts += [source['analysis_snapshot'], analysis_path, 'scripts/atualizar_bollinger_directed_sessao.py']
     for artifact in artifacts:
@@ -199,6 +183,7 @@ def main(default_example=2):
                                                              source_session_id=source['session_id'], source_run_id=source['id'])
     if analysis_source:
         manifest['example_revisions'][f'{number:02d}']['source_analysis_run_id'] = analysis_source['id']
+    manifest['shared_example_content'] = {'03': '02'}
     path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+'\n')
     w.refresh_integrity(rows)
     print(f"OK: {len(kl)} candles, resumo e {len(source['events'])} eventos idênticos à sessão; "

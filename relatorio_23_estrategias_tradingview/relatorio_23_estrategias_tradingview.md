@@ -10,7 +10,7 @@ Os candles são reais; **as execuções e os custos são simulados**. Cada exemp
 
 Foram carregados **81.149 candles**, de **2017-08-17T04:00:00Z** até **2026-11-24T15:59:59.999000Z**, com 111 arquivos mensais conferidos por SHA-256 e complemento da API. Somente candles fechados foram usados. A coleta terminou em **2026-11-24T16:25:04.366473+00:00**. Há **29 lacunas** registradas; não foram criados candles para preenchê-las. Confira os períodos exatos e a origem em [origem dos dados](data/origem_dados.json).
 
-**Exemplos atualizados em 11/12/2026:** cada ficha foi recalculada exclusivamente com o respectivo arquivo `data/*-klines-warmup-240.json`, em uma sessão independente de **10.000 USDT**, sem BTC inicial. Os indicadores são inicializados no primeiro candle do arquivo; os **240 primeiros candles são reservados ao aquecimento**, sem ordens. A negociação começa no candle de índice local 240 (índices começam em zero). Os parâmetros, custos e regras do motor local foram mantidos. **Exceções — fichas 01 e 06 revisadas em 13/12/2026:** os exemplos Bar up/down e Greedy usam os dados, parâmetros e políticas das sessões indicadas nas fichas, reproduzidos com `CANDLELAB_ENGINE@4` e `REPORT_MARKET_RISK@1`. Consulte os scripts de reprodução de [Bar up/down](scripts/atualizar_bar_up_down_sessao.py) e [Greedy](scripts/atualizar_greedy_sessao.py). **Fichas 02 e 03 revisadas em 13/12/2026:** Bollinger e Bollinger directed usam `CANDLELAB_ENGINE@3` e `NEXT_BAR_STOP_ALL_IN_KEEP_OPEN@1`, com todo o caixa disponível e slippage zero, conforme as sessões indicadas. Consulte os scripts [Bollinger](scripts/atualizar_bollinger_sessao.py) e [Bollinger directed](scripts/atualizar_bollinger_directed_sessao.py). A ficha 03 usa o backtest indicado como referência principal; a análise de indicadores da mesma sessão é uma conferência complementar.
+**Exemplos atualizados em 11/12/2026:** cada ficha foi recalculada exclusivamente com o respectivo arquivo `data/*-klines-warmup-240.json`, em uma sessão independente de **10.000 USDT**, sem BTC inicial. Os indicadores são inicializados no primeiro candle do arquivo; os **240 primeiros candles são reservados ao aquecimento**, sem execuções. A negociação começa no candle de índice local 240 (índices começam em zero). Os parâmetros, custos e regras do motor local foram mantidos. **Exceções — fichas 01 e 06 revisadas em 13/12/2026:** os exemplos Bar up/down e Greedy usam os dados, parâmetros e políticas das sessões indicadas nas fichas, reproduzidos com `CANDLELAB_ENGINE@4` e `REPORT_MARKET_RISK@1`. Consulte os scripts de reprodução de [Bar up/down](scripts/atualizar_bar_up_down_sessao.py) e [Greedy](scripts/atualizar_greedy_sessao.py). **Fichas 02, 03 e 04 revisadas em 13/12/2026:** Bollinger, Bollinger directed e Channel breakout usam `CANDLELAB_ENGINE@3` e `NEXT_BAR_STOP_ALL_IN_KEEP_OPEN@1`, com todo o caixa disponível e slippage zero, conforme as sessões indicadas. Consulte os scripts [Bollinger](scripts/atualizar_bollinger_sessao.py), [Bollinger directed](scripts/atualizar_bollinger_directed_sessao.py) e [Channel breakout](scripts/atualizar_channel_breakout_sessao.py). A ficha 03 usa o backtest indicado como referência principal; a análise de indicadores da mesma sessão é uma conferência complementar.
 
 O cálculo avança do passado para o futuro e seleciona a **última saída natural lucrativa dentro da própria janela**, quando existente. Não há busca por outra janela nem alteração dos limites dos arquivos para obter lucro. Encerramentos no fim da amostra são contábeis, entram no patrimônio final e não contam como vencedores. Cada gráfico mostra todos os candles do arquivo e destaca o aquecimento. O resultado da operação selecionada e o retorno total da sessão são apresentados separadamente; não se somam retornos de sessões independentes como se fossem uma carteira única.
 
@@ -22,16 +22,16 @@ O **teste contínuo do histórico completo** e a **busca trimestral da edição 
 |---|---|
 | Mercado / par / intervalo | Binance Spot / BTCUSDT / 1h |
 | Capital independente por estratégia | 10.000 USDT |
-| Alocação normal | 95% do caixa disponível por entrada; nos exemplos 02 e 03 atuais: todo o caixa disponível, incluindo a taxa de compra |
+| Alocação normal | 95% do caixa disponível por entrada; nos exemplos 02, 03 e 04 atuais: todo o caixa disponível, incluindo a taxa de compra |
 | Alocação Greedy | Até 10% do caixa inicial por adição, limitada ao caixa disponível |
 | Taxa assumida | 0,10% na compra e 0,10% na venda, em USDT |
-| Spread e slippage adversos combinados | 0,05% sobre cada preço de referência, por lado; nos exemplos 02 e 03 atuais: zero |
-| Tick / passo de quantidade assumidos | 0,01 USDT / 0,00001 BTC; nos exemplos 01, 02, 03 e 06 atuais: passo de 0,000001 BTC; no 06: tick de 1 USDT |
-| Mínimo de operação assumido | 5 USDT; não aplicado pelo motor de ordens stop dos exemplos 02 e 03 atuais |
-| Aquecimento | 240 candles de cada trecho sem lacunas; sem ordens nesse trecho |
+| Spread e slippage adversos combinados | 0,05% sobre cada preço de referência, por lado; nos exemplos 02, 03 e 04 atuais: zero |
+| Tick / passo de quantidade assumidos | 0,01 USDT / 0,00001 BTC; nos exemplos 01, 02, 03, 04 e 06 atuais: passo de 0,000001 BTC; no 06: tick de 1 USDT |
+| Mínimo de operação assumido | 5 USDT; não aplicado pelo motor de ordens stop dos exemplos 02, 03 e 04 atuais |
+| Aquecimento | 240 candles de cada trecho sem lacunas; sem execuções nesse trecho |
 | Direção / alavancagem | Somente comprado / nenhuma |
 | Otimização de parâmetros | Nenhuma; parâmetros fixos antes da busca |
-| Fechamento forçado final | Apenas contabilidade; não participa da escolha do exemplo lucrativo. Exemplos 01, 02, 03 e 06: `keep_open`, sem liquidação forçada |
+| Fechamento forçado final | Apenas contabilidade; não participa da escolha do exemplo lucrativo. Exemplos 01, 02, 03, 04 e 06: `keep_open`, sem liquidação forçada |
 
 Taxas, spread, slippage e filtros são **hipóteses explícitas**, não uma reconstrução dos custos da sua conta ou dos filtros históricos da Binance. Não foram usados livro de ofertas, fila, latência ou impostos. USDT não é convertido para reais. Veja os [parâmetros em JSON](calculos/parametros_comuns.json).
 
@@ -76,8 +76,8 @@ Os valores abaixo pertencem exclusivamente às operações selecionadas nas jane
 |---|---|---|---|---|
 | 01 | [Bar up/down strategy](#estrategia-01) | `TV_BAR_UP_DOWN@1` | 2026-11-22 13:00 | +137.5878 |
 | 02 | [Bollinger Bands strategy](#estrategia-02) | `TV_BOLLINGER_STOP@1` | 2026-11-04 18:00 | +492.9539 |
-| 03 | [Bollinger Bands strategy directed](#estrategia-03) | `TV_BOLLINGER_STOP@1` (ver configuração na ficha) | 2026-11-04 18:00 | +492.9539 |
-| 04 | [Channel breakout strategy](#estrategia-04) | `TV_CHANNEL_BREAKOUT@1` | 2026-11-23 02:00 | +149.9288 |
+| 03 | [Bollinger Bands strategy directed — complemento da 02](#estrategia-03) | `TV_BOLLINGER_STOP@1` (ver configuração na ficha) | 2026-11-04 18:00 | +492.9539 |
+| 04 | [Channel breakout strategy](#estrategia-04) | `TV_CHANNEL_BREAKOUT@1` | 2026-11-23 02:00 | +168.5223 |
 | 05 | [Consecutive up/down strategy](#estrategia-05) | `TV_CONSECUTIVE_UP_DOWN@1` | 2026-11-23 12:00 | +19.9649 |
 | 06 | [Greedy strategy](#estrategia-06) | `TV_GREEDY@1` | 2025-11-10 01:00 | +363.9434 |
 | 07 | [Inside bar strategy](#estrategia-07) | `TV_INSIDE_BAR@1` | 2026-11-22 11:00 | +411.3409 |
@@ -182,6 +182,8 @@ O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com 
 
 **Categoria:** Retorno à faixa de Bollinger · **Dados:** BTC/USDT Spot, 1h, Binance real.
 
+**Conteúdo comum às fichas 02 e 03:** esta ficha reúne regras, parâmetros, intervalos, resultados, gráfico e cálculos do exemplo atual de Bollinger. A [ficha 03](#estrategia-03) apresenta as diferenças de direção na referência e a compatibilidade do contrato, além dos processamentos e anexos próprios. A equivalência foi conferida nos dados, parâmetros, políticas de execução e resultados das duas sessões.
+
 ### Ideia e regras de referência
 
 Procura recuperação após um excesso em relação às bandas. A média central e a dispersão definem a faixa de referência.
@@ -255,88 +257,36 @@ O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com 
 <a id="estrategia-03"></a>
 ## 03 — Bollinger Bands strategy directed
 
-**Código para novas configurações no CandleLab:** `TV_BOLLINGER_STOP@1`.
+**Complemento da [ficha 02 — Bollinger Bands strategy](#estrategia-02).** As regras de cálculo, parâmetros, intervalos, resultados e gráfico do exemplo atual estão centralizados na ficha 02. As duas sessões usam os mesmos candles, executor, parâmetros e políticas e produzem as mesmas operações e resultados. Essa equivalência vale para as configurações conferidas; mudanças nos dados, parâmetros ou execução exigem nova comparação. Os resultados das duas sessões não devem ser somados como se fossem uma carteira única.
 
-**Compatibilidade:** O alias histórico `TV_BOLLINGER_DIRECTED_STOP@1` mantém `direction=1`, seu schema e os rótulos dos eventos da ficha 03. O contrato canônico opera somente comprado Spot e não recebe o campo `direction`; conserve período, desvios e aquecimento do exemplo.
+### Direção e compatibilidade
 
-**Categoria:** Bollinger com restrição de direção · **Dados:** BTC/USDT Spot, 1h, Binance real.
+Na referência, a variante directed acrescenta um seletor de direção:
 
-### Ideia e regras de referência
+- `direction=1`: permite somente posições compradas.
+- `direction=-1`: permite somente posições vendidas.
+- `direction=0`: permite ambos os lados.
 
-Acrescenta um seletor de direção à lógica de retorno às bandas. No código publicado, a compra usa crossover da banda inferior e a venda, crossunder da superior.
+Uma entrada contrária proibida pode encerrar a posição existente sem abrir a direção bloqueada. Por exemplo, um sinal vendedor poderia encerrar uma compra, mas não abrir um short quando `direction=1`. Essa restrição pode alterar os resultados em um ambiente que permita posições compradas e vendidas.
 
-- **Compra:** Permitida quando direção=0 ou 1 e ocorre o cruzamento de alta da banda inferior.
-- **Short na referência:** Permitida quando direção=0 ou -1 e ocorre o cruzamento de baixa da banda superior.
-- **Saída e gestão na referência:** A restrição permite ambos os lados, somente compras ou somente vendas. Uma entrada contrária proibida pode encerrar a posição sem abrir a direção bloqueada.
+**Código para novas configurações no CandleLab:** `TV_BOLLINGER_STOP@1`. O executor canônico opera somente comprado Spot, não recebe `direction` e emite rótulos `TV_02_STOP_*`. Por isso, a restrição de direção não acrescenta operações nem modifica o resultado do exemplo atual em relação à ficha 02.
 
-Na simulação Spot deste pacote, short significa **vender o BTC já comprado e aguardar**. Não há empréstimo nem posição vendida. A documentação de referência acima pode descrever inversões long/short que esta adaptação não executa.
+**Alias histórico:** `TV_BOLLINGER_DIRECTED_STOP@1` mantém `direction=1`, seu schema e seus rótulos próprios. Os valores `0` e `-1` acima descrevem a referência; não são configurações disponíveis nesse alias local.
 
-### Parâmetros usados
+### Processamentos e anexos próprios
 
-| Parâmetro | Valor utilizado |
-|---|---|
-| warmup_bars | `240` |
-| period | `20` |
-| deviations | `2` |
-| Desvio padrão | Populacional (`ddof=0`) |
-| Alocação | Todo o caixa disponível, incluindo a taxa de compra |
-| Taxa por lado | `0.001` |
-| Slippage por lado | `0` |
-| Política final | `keep_open` |
-| Passo de quantidade (BTC; política do motor) | `0.000001` |
+O [backtest da ficha 03](http://localhost:5173/#/sessions/0d1764d55ba84402b2de066570d652a0?run=40c24b11f5cf4e2c8a0aa3cc49b27cee) é a referência das suas operações. A [análise de Bollinger e SMA20](http://localhost:5173/#/sessions/0d1764d55ba84402b2de066570d652a0?run=2a14711f947b45ed836af5c3c8bebe84) confere os indicadores, sem ordens ou resultado financeiro; a SMA20 independente coincide com a média central de Bollinger. A sessão da ficha 03 continua rastreável pelos anexos abaixo, com o conteúdo comum centralizado na ficha 02.
 
-**Cálculo do exemplo:** Mesmo cálculo de Bollinger; direção somente comprada.
+- [Snapshot do backtest](fontes/03-bollinger-directed-sessao.json) e [parâmetros e política](calculos/03-bollinger-bands-strategy-directed-warmup-240-parametros.json).
+- [Candles da sessão](data/03-bollinger-bands-strategy-directed-klines-warmup-240.json), [cálculos completos](calculos/03-bollinger-bands-strategy-directed-warmup-240-completo.json.gz) e [exemplo e séries em JSON](data/03-bollinger-bands-strategy-directed-warmup-240-exemplo.json).
+- [Snapshot da análise](fontes/03-bollinger-directed-analise.json) e [bandas e SMA20 reproduzidas](calculos/03-bollinger-bands-strategy-directed-warmup-240-analise.json.gz).
 
-**Execução e adaptações:** ordens stop nas bandas calculadas no fechamento do sinal, válidas somente no candle seguinte. Na compra, executa ao maior valor entre abertura e gatilho; na venda, ao menor valor entre abertura e gatilho, se o stop for alcançado. Usa todo o caixa disponível, reservando a taxa de compra; taxa de 0,10% por lado, slippage zero e passo de quantidade de 0,000001 BTC. Política final `keep_open`; sem posição aberta no fim da janela. A sessão utiliza o executor canônico `TV_BOLLINGER_STOP@1`, sem parâmetro `direction`. Ele opera somente comprado Spot e emite rótulos `TV_02_STOP_*`; o alias histórico mantém seus rótulos próprios.
+Os anexos históricos da ficha 03 foram preservados com seus parâmetros de execução originais:
 
-**Quando os resultados poderiam diferir da estratégia 02:** Nas regras de referência, em um ambiente que permita posições compradas e vendidas, o seletor de direção pode bloquear operações que a estratégia sem restrição executaria. Com `direction=1`, a directed permite somente posições compradas; com `direction=-1`, somente vendidas; com `direction=0`, permite ambos os lados e, mantendo as demais regras e parâmetros iguais, não introduz diferença por direção.
+- [Parâmetros históricos](calculos/03-bollinger-bands-strategy-directed-parametros.json), [busca trimestral](calculos/03-bollinger-bands-strategy-directed-busca.json) e [sessão trimestral histórica](calculos/busca-trimestral/03-bollinger-bands-strategy-directed/2026Q4-completo.json.gz).
+- [Teste contínuo histórico](calculos/03-bollinger-bands-strategy-directed-completo.json.gz), [operações](calculos/03-bollinger-bands-strategy-directed-operacoes.csv) e [patrimônio](calculos/03-bollinger-bands-strategy-directed-patrimonio.csv.gz).
 
-Por exemplo, após um cruzamento de baixa da banda superior, a estratégia sem restrição poderia encerrar uma compra e abrir um short. A directed com `direction=1` poderia encerrar a compra, mas bloquearia o short e ficaria em caixa. A evolução posterior do preço produziria resultados diferentes se esse short tivesse lucro ou prejuízo.
-
-Neste exemplo do CandleLab, ambas operam somente comprado Spot, sem empréstimo ou posição vendida, por isso o seletor não altera as operações nem os resultados. Os valores `0` e `-1` acima descrevem a referência, não configurações disponíveis no contrato local: o canônico `TV_BOLLINGER_STOP@1` não recebe `direction`, e o alias histórico mantém `direction=1`. Alterar período, multiplicador, dados, aquecimento, custos ou regras de execução também pode mudar os resultados, mas a diferença viria dessas configurações, não do nome directed.
-
-### Exemplo gráfico com dados reais
-
-**Intervalos do exemplo — BTC/USDT, candles de 1h (UTC):**
-
-| Trecho | Início (UTC) | Fim (UTC) | Candles |
-|---|---|---|---:|
-| Aquecimento | 2026-10-24 08:00 | 2026-11-03 07:00 | 240 |
-| Período de negociação | 2026-11-03 08:00 | 2026-11-05 14:00 | 55 |
-| Intervalo completo, incluindo aquecimento | 2026-10-24 08:00 | 2026-11-05 14:00 | 295 |
-
-Intervalos, parâmetros e resultados reproduzidos em **13/12/2026** conforme o [backtest indicado](http://localhost:5173/#/sessions/0d1764d55ba84402b2de066570d652a0?run=40c24b11f5cf4e2c8a0aa3cc49b27cee) (`40c24b11f5cf4e2c8a0aa3cc49b27cee`), referência principal deste exemplo. Os 295 candles, o resumo, os 4 eventos e as séries de patrimônio e indicadores coincidem com o processamento. Os intervalos e os valores financeiros permanecem iguais aos da revisão anterior, que já utilizava esse backtest. A [análise complementar](http://localhost:5173/#/sessions/0d1764d55ba84402b2de066570d652a0?run=2a14711f947b45ed836af5c3c8bebe84) (`2a14711f947b45ed836af5c3c8bebe84`) confere `BOLLINGER@1` e `SMA@1`, sem ordens ou resultado financeiro; a SMA20 independente coincide com a média central em todas as 295 observações.
-
-[Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/03-bollinger-bands-strategy-directed-klines-warmup-240.json).
-
-![Bollinger Bands strategy directed — candles reais BTC/USDT 1h e execução simulada](images/03-bollinger-bands-strategy-directed-warmup-240.png)
-
-**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-04T04:00:00Z**, por **76496.05 USDT/BTC**; venda no candle de **2026-11-04T18:00:00Z**, por **80427.65 USDT/BTC**. Resultado líquido: **+492.9539 USDT (+4.93% sobre o custo da posição)**. Motivo da saída: `TV_02_STOP_SELL`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
-
-**Resultado da sessão deste arquivo:** 1 operação encerrada naturalmente, com lucro e nenhuma perda. Patrimônio final: **10492.9539 USDT**; retorno líquido da sessão: **+4.93%**; drawdown máximo por fechamentos: **-0.40%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
-
-### Resultado do teste contínuo do histórico completo
-
-O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **862 operações encerradas naturalmente**, sendo **521 lucrativas** e **341 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-86.45%**; drawdown máximo por fechamentos: **-91.49%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
-
-**Limitação do método:** O texto resumido do artigo é menos preciso que o código; o gráfico segue os cruzamentos do código. O gráfico atual marca os gatilhos stop e as execuções do backtest canônico; não há posição vendida. O teste contínuo acima preserva a alocação histórica de 95%, o slippage de 0,05% por lado e o passo de 0,00001 BTC; não foi recalculado com a política da sessão atual.
-
-### Arquivos para conferir
-
-- [Snapshot da análise complementar — JSON](fontes/03-bollinger-directed-analise.json)
-- [Análise reproduzida: bandas e SMA20 — JSON compactado](calculos/03-bollinger-bands-strategy-directed-warmup-240-analise.json.gz)
-- [Snapshot do backtest da sessão — JSON](fontes/03-bollinger-directed-sessao.json)
-- [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/03-bollinger-bands-strategy-directed-klines-warmup-240.json)
-- [Exemplo recalculado e séries desenhadas — JSON](data/03-bollinger-bands-strategy-directed-warmup-240-exemplo.json)
-- [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/03-bollinger-bands-strategy-directed-warmup-240-completo.json.gz)
-- [Parâmetros e política do exemplo atual — JSON](calculos/03-bollinger-bands-strategy-directed-warmup-240-parametros.json)
-- [Parâmetros do teste contínuo histórico — JSON](calculos/03-bollinger-bands-strategy-directed-parametros.json)
-- [Busca trimestral da edição histórica — JSON](calculos/03-bollinger-bands-strategy-directed-busca.json)
-- [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/03-bollinger-bands-strategy-directed/2026Q4-completo.json.gz)
-- [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/03-bollinger-bands-strategy-directed-completo.json.gz)
-- [Operações do teste contínuo histórico — CSV](calculos/03-bollinger-bands-strategy-directed-operacoes.csv)
-- [Patrimônio do teste contínuo histórico por candle — CSV compactado](calculos/03-bollinger-bands-strategy-directed-patrimonio.csv.gz)
-- [Fonte oficial da estratégia](https://www.tradingview.com/support/solutions/43000599826-bollinger-bands-strategy-directed/)
+[Fonte oficial da estratégia directed](https://www.tradingview.com/support/solutions/43000599826-bollinger-bands-strategy-directed/).
 
 [Voltar ao índice](#indice)
 
@@ -361,12 +311,19 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 
 | Parâmetro | Valor utilizado |
 |---|---|
-| length | `5` |
-| tick_offset | `1` |
+| warmup_bars | `240` |
+| tick | `0.01` |
+| lookback | `5` |
+| Indicador de referência | `DONCHIAN@3`, período `5`, janela `including_current` |
+| Alocação | Todo o caixa disponível, incluindo a taxa de compra |
+| Taxa por lado | `0.001` |
+| Slippage por lado | `0` |
+| Política final | `keep_open` |
+| Passo de quantidade (BTC; política do motor) | `0.000001` |
 
 **Cálculo do exemplo:** Canal5; stop HH5+0,01 / LL5−0,01.
 
-**Execução e adaptações:** Níveis calculados no fechamento anterior e atualizados a cada barra.
+**Execução e adaptações:** canal Donchian de cinco candles, incluindo o candle do sinal. No fechamento, arma stop comprador em HH5+0,01 ou stop vendedor em LL5−0,01, válido somente na barra seguinte; o candle que executa a ordem não entra no cálculo desse gatilho. Na compra, executa ao maior valor entre abertura e stop; na venda, ao menor, se o nível for alcançado. Usa todo o caixa disponível, reservando a taxa de compra; taxa de 0,10% por lado, slippage zero e passo de 0,000001 BTC. Sem execuções nas 240 barras de aquecimento; a primeira ordem pode ser armada no fechamento da última delas. Política final `keep_open`, sem posição aberta no fim. A ordem criada no último fechamento é cancelada por `NO_FUTURE_BAR`; não representa uma execução.
 
 ### Exemplo gráfico com dados reais
 
@@ -378,26 +335,32 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Período de negociação | 2026-11-21 12:00 | 2026-11-23 22:00 | 59 |
 | Intervalo completo, incluindo aquecimento | 2026-11-11 12:00 | 2026-11-23 22:00 | 299 |
 
+Intervalos, parâmetros e resultados reproduzidos em **13/12/2026** conforme o [backtest indicado](http://localhost:5173/#/sessions/9c3613b6767d4e7cb6969ef813b3eaa3?run=06f31728c5ae43d5b0a678e6484d0c1d) (`06f31728c5ae43d5b0a678e6484d0c1d`). Os 299 candles, o resumo, os 120 eventos e as séries de patrimônio e indicadores coincidem com o processamento. A [análise de indicadores](http://localhost:5173/#/sessions/9c3613b6767d4e7cb6969ef813b3eaa3?run=156791b0365d43f59c691a4ecfe36305) (`156791b0365d43f59c691a4ecfe36305`) usa `DONCHIAN@3`, com cinco períodos e janela `including_current`; seus limites superior e inferior coincidem exatamente com o canal da estratégia nas 299 observações. Os intervalos já publicados permanecem corretos.
+
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/04-channel-breakout-strategy-klines-warmup-240.json).
 
 ![Channel breakout strategy — candles reais BTC/USDT 1h e execução simulada](images/04-channel-breakout-strategy-warmup-240.png)
 
-**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-22T08:00:00Z**, por **59697.86 USDT/BTC**; venda no candle de **2026-11-23T02:00:00Z**, por **60743.16 USDT/BTC**. Resultado líquido: **+149.9288 USDT (+1.55% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-11-22T08:00:00Z**, por **59668.03 USDT/BTC**; venda no candle de **2026-11-23T02:00:00Z**, por **60773.55 USDT/BTC**. Resultado líquido: **+168.5223 USDT (+1.65% sobre o custo da posição)**. Motivo da saída: `TV_04_STOP_SELL`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
 
-**Resultado da sessão deste arquivo:** 4 operações encerradas naturalmente, das quais 2 com lucro e 2 com perda. Patrimônio final: **10129.4110 USDT**; retorno líquido da sessão: **+1.29%**; drawdown máximo por fechamentos: **-3.99%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
+**Resultado da sessão deste arquivo:** 4 operações encerradas naturalmente, das quais 2 com lucro e 2 com perda. Patrimônio final: **10176.6575 USDT**; retorno líquido da sessão: **+1.77%**; drawdown máximo por fechamentos: **-4.14%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
 
 ### Resultado do teste contínuo do histórico completo
 
 O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **3503 operações encerradas naturalmente**, sendo **916 lucrativas** e **2587 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **-99.95%**; drawdown máximo por fechamentos: **-99.97%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **549 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
-**Limitação do método:** Stop de entrada abre exposição; não é proteção de uma posição existente. Toque dos dois lados na mesma barra exige dados intrabar ou hipótese de execução explícita.
+**Limitação do método:** Stop de entrada abre exposição; não é proteção de uma posição existente. Toque dos dois lados na mesma barra exige dados intrabar ou hipótese de execução explícita. O teste contínuo acima preserva a alocação histórica de 95%, o slippage de 0,05% por lado e o passo de 0,00001 BTC; não foi recalculado com a política da sessão atual.
 
 ### Arquivos para conferir
 
+- [Snapshot da análise de indicadores — JSON](fontes/04-channel-breakout-analise.json)
+- [Análise reproduzida: canal Donchian5 — JSON compactado](calculos/04-channel-breakout-strategy-warmup-240-analise.json.gz)
+- [Snapshot do backtest da sessão — JSON](fontes/04-channel-breakout-sessao.json)
 - [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/04-channel-breakout-strategy-klines-warmup-240.json)
 - [Exemplo recalculado e séries desenhadas — JSON](data/04-channel-breakout-strategy-warmup-240-exemplo.json)
 - [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/04-channel-breakout-strategy-warmup-240-completo.json.gz)
-- [Parâmetros completos — JSON](calculos/04-channel-breakout-strategy-parametros.json)
+- [Parâmetros e política do exemplo atual — JSON](calculos/04-channel-breakout-strategy-warmup-240-parametros.json)
+- [Parâmetros do teste contínuo histórico — JSON](calculos/04-channel-breakout-strategy-parametros.json)
 - [Busca trimestral da edição histórica — JSON](calculos/04-channel-breakout-strategy-busca.json)
 - [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/04-channel-breakout-strategy/2026Q4-completo.json.gz)
 - [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/04-channel-breakout-strategy-completo.json.gz)

@@ -12,8 +12,8 @@
   "artifacts": [
     {
       "path": "README.md",
-      "bytes": 4377,
-      "sha256": "fae515ec5be87c22dbc4402b66df182b1b9b8c036a5236ca6aace3904890fefb"
+      "bytes": 4956,
+      "sha256": "1e85c4f459fedc0d62627b1122fe95fdabf174e050ba3e580e987a6d59e65900"
     },
     {
       "path": "calculos/01-bar-up-down-strategy-busca.json",
@@ -151,9 +151,19 @@
       "sha256": "48dc74f764eda5fe922d1e666e9790c584ad15586dc96f8fddced1209e13df6d"
     },
     {
+      "path": "calculos/04-channel-breakout-strategy-warmup-240-analise.json.gz",
+      "bytes": 3232,
+      "sha256": "37c8ed7aad23271c303d6fa9be00e8f3ff34fe766a44d9b29a8cf6864e1dc01b"
+    },
+    {
       "path": "calculos/04-channel-breakout-strategy-warmup-240-completo.json.gz",
-      "bytes": 7592,
-      "sha256": "34f76b4915be227e3ea2236a33e8f225b8ccd5d07ddaefa26e4c32f698d8ac5f"
+      "bytes": 15518,
+      "sha256": "2c845525ae35e9972473eb3dbadc1327544baa4ddce0b4d53796515186ac55bc"
+    },
+    {
+      "path": "calculos/04-channel-breakout-strategy-warmup-240-parametros.json",
+      "bytes": 544,
+      "sha256": "7385d8595708e3a3578973e8fe1ba12e7deb4d5c67f84407448072a086fb2c9b"
     },
     {
       "path": "calculos/05-consecutive-up-down-strategy-busca.json",
@@ -1362,8 +1372,8 @@
     },
     {
       "path": "calculos/resumo_exemplos_warmup_240.json",
-      "bytes": 30661,
-      "sha256": "cf2daf8d46118dde4842940a2ab918196de42fdc0fcfb6b63069ba7d8aa4670f"
+      "bytes": 30459,
+      "sha256": "3ecec7ea0e712c1a4188e44451b4e101cdb0fd8b923f3a1e99132e82f076e74a"
     },
     {
       "path": "calculos/resumo_resultados.csv",
@@ -1382,8 +1392,8 @@
     },
     {
       "path": "candles_com_aquecimento_240.md",
-      "bytes": 10915,
-      "sha256": "59eaed4dcb33e84c5030b681393083573ca8ac17d8773ec539388c62f739774b"
+      "bytes": 11782,
+      "sha256": "f05eb286f6a06d95edef415eaee0335e420beed6df780d0d5eee63a17a570166"
     },
     {
       "path": "data/01-bar-up-down-strategy-exemplo.json",
@@ -1462,8 +1472,8 @@
     },
     {
       "path": "data/04-channel-breakout-strategy-warmup-240-exemplo.json",
-      "bytes": 10428,
-      "sha256": "9b9a1eeaec7abb8a1d72742836e88a2132eb4982297a99db9b0bf585e37541ce"
+      "bytes": 9041,
+      "sha256": "172acfb8abafffd386cf10238c883d531e6d2beba0646c683b45c0b682b768d2"
     },
     {
       "path": "data/05-consecutive-up-down-strategy-exemplo.json",
@@ -1874,6 +1884,16 @@
       "path": "fontes/03-bollinger-directed-sessao.json",
       "bytes": 4386,
       "sha256": "ab433298eedd86e892088bdb8a3189538b6f86c68953a65908cb4fa60e09e088"
+    },
+    {
+      "path": "fontes/04-channel-breakout-analise.json",
+      "bytes": 48088,
+      "sha256": "7ffaf6151f1ef824912799ae4ad605003da80ea6efd49ba74d7b7e2a75b2b548"
+    },
+    {
+      "path": "fontes/04-channel-breakout-sessao.json",
+      "bytes": 59584,
+      "sha256": "b4417763fb2ba4efd72f3ce0bd7a217f0a439ff5ea2696ebc2592c86f4fc2745"
     },
     {
       "path": "fontes/06-greedy-sessao.json",
@@ -3047,8 +3067,8 @@
     },
     {
       "path": "images/04-channel-breakout-strategy-warmup-240.png",
-      "bytes": 206096,
-      "sha256": "323f93742ea0ee2ddbc6822b6f0f2fbf7d8552549eb951be85cb0dd34c475635"
+      "bytes": 242954,
+      "sha256": "b6c8d046b397e29efdb069c8dd9e93ce8ee395621efe3d61853e21a3533f0e4d"
     },
     {
       "path": "images/04-channel-breakout-strategy.png",
@@ -3247,13 +3267,13 @@
     },
     {
       "path": "metodologia_calculos.md",
-      "bytes": 35039,
-      "sha256": "bd8b41e2499d58fc14e65f74f01d7397648ae53d4d6e1522f617b52a30520294"
+      "bytes": 37018,
+      "sha256": "0460f09eccb731b6c39c4804d31702662f3477c0faeb779633f4ff596ed28156"
     },
     {
       "path": "relatorio_23_estrategias_tradingview.md",
-      "bytes": 137980,
-      "sha256": "79ddf47d4e79949cd3d519bab8f096febd381a832bf2958552ee0d2c8faaf396"
+      "bytes": 135479,
+      "sha256": "4e7fbf2299d6922cfe27b1b6ed6fe9ef3d38b999746fbdb872d95f1f47a586db"
     },
     {
       "path": "requirements.txt",
@@ -3272,18 +3292,28 @@
     },
     {
       "path": "scripts/atualizar_bollinger_sessao.py",
-      "bytes": 14812,
-      "sha256": "eaddf67939a23e06f9aa29fb60c1e20e7da456d66715e527775e8ea266c19f46"
+      "bytes": 13318,
+      "sha256": "8040bb1be193345c5163945f0ed6ec48450e0806e00e70045a6b17882b713165"
+    },
+    {
+      "path": "scripts/atualizar_channel_breakout_sessao.py",
+      "bytes": 13845,
+      "sha256": "5de34f872b57d2bc13374c47ef6694c9eaea04d8e6abfc83de7a95f9c32e8d65"
     },
     {
       "path": "scripts/atualizar_exemplos_warmup.py",
-      "bytes": 14351,
-      "sha256": "280d5d685ed42c900ed6bb918134bb80dbfd7526e696a31ff1e4e5ae8a5d6baf"
+      "bytes": 14450,
+      "sha256": "eedc59592d1b957ef788f9cf06dd200b1b2d985eedd8c585b0ce722a10b0e7ac"
     },
     {
       "path": "scripts/atualizar_greedy_sessao.py",
       "bytes": 8355,
       "sha256": "ea350ad39e53ebedb897ba281a86b480c8ccc1116036c3fd1cb308bd47098576"
+    },
+    {
+      "path": "scripts/consolidar_bollinger.py",
+      "bytes": 5800,
+      "sha256": "fa3f8ba357126c25242297c2a1f8caeceeeef0d417819749a6d4d96655fb1cce"
     },
     {
       "path": "scripts/descompactar_anexos.py",
@@ -3297,8 +3327,8 @@
     },
     {
       "path": "scripts/reproduzir_sessao.py",
-      "bytes": 9984,
-      "sha256": "96d3dd6694abf862ea26881cad142c448e6abe47d264f74f7d6892953f02caca"
+      "bytes": 10343,
+      "sha256": "76898fe5a3c079f3a1e484e761b17926ece165d82aa1b90296c5854275224244"
     },
     {
       "path": "scripts/testar_motor.py",
@@ -3307,8 +3337,8 @@
     },
     {
       "path": "scripts/validar_exemplos_warmup.py",
-      "bytes": 7809,
-      "sha256": "0c720340d2a8d263febed4d6bfe61039daaf40464a1ef62d1b4ce6993d3f25d2"
+      "bytes": 9876,
+      "sha256": "0486daaf564ed3fca52f2c24ab68d7594180c07ba8f2a959a065a1d1ce82eae7"
     },
     {
       "path": "scripts/validar_pacote.py",
@@ -3341,6 +3371,15 @@
       "source_session_id": "0d1764d55ba84402b2de066570d652a0",
       "source_run_id": "40c24b11f5cf4e2c8a0aa3cc49b27cee",
       "source_analysis_run_id": "2a14711f947b45ed836af5c3c8bebe84"
+    },
+    "04": {
+      "date": "2026-12-13",
+      "source_session_id": "9c3613b6767d4e7cb6969ef813b3eaa3",
+      "source_run_id": "06f31728c5ae43d5b0a678e6484d0c1d",
+      "source_analysis_run_id": "156791b0365d43f59c691a4ecfe36305"
     }
+  },
+  "shared_example_content": {
+    "03": "02"
   }
 }

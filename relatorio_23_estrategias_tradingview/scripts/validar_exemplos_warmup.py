@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 import re
+from consolidar_bollinger import verify_equivalence
 
 R = Path(__file__).resolve().parents[1]
 
@@ -43,7 +44,13 @@ def main():
             t = order['bar_index']
             assert 240 <= t < n
             if order['signal_index'] is not None:
-                assert 0 <= order['signal_index'] < t
+                if order.get('cancellation_at_end'):
+                    assert order['status'] == 'skipped' and order['reason'] == 'NO_FUTURE_BAR'
+                    assert order['signal_index'] == t == n-1
+                    assert order['valid_open_time_ms'] == kl[-1][0]+3600000
+                    assert order['occurred_at_ms'] == kl[-1][6]
+                else:
+                    assert 0 <= order['signal_index'] < t
             if order['status'] != 'filled':
                 continue
             gross = order['execution_price']*order['quantity_btc']
@@ -109,26 +116,50 @@ def main():
                 for actual, reference in zip(native['indicators'], points['indicators']):
                     assert actual['open_time_ms'] == reference['open_time_ms']
                     values = reference['values']
-                    assert actual['values'] == {'sma': values['indicador_1__mean'],
-                                               'bollinger_lower': values['indicador_1__lower'],
-                                               'bollinger_upper': values['indicador_1__upper']}
-                    assert values['indicador_2__value'] == values['indicador_1__mean']
+                    if 'series_mapping' in analysis:
+                        assert actual['values'] == {key: values[value] for key, value in analysis['series_mapping'].items()}
+                    else:
+                        assert actual['values'] == {'sma': values['indicador_1__mean'],
+                                                   'bollinger_lower': values['indicador_1__lower'],
+                                                   'bollinger_upper': values['indicador_1__upper']}
+                        assert values['indicador_2__value'] == values['indicador_1__mean']
+                if row['strategy_id'] == 4:
+                    from decimal import Decimal
+                    levels = {p['open_time_ms']: p['values'] for p in native['indicators']}
+                    tick = Decimal(source['parameters']['tick'])
+                    for event in native['events']:
+                        if event['kind'] != 'signal':
+                            continue
+                        channel = levels[event['open_time_ms']]
+                        trigger = (Decimal(channel['channel_upper'])+tick if event['side'] == 'BUY'
+                                   else Decimal(channel['channel_lower'])-tick)
+                        assert Decimal(event['trigger_price']) == trigger
+                        assert event['valid_open_time_ms'] == event['open_time_ms']+3600000
         k = row['strategy_id']
         section = doc.split(f'<a id="estrategia-{k:02d}"></a>', 1)[1].split('<a id="estrategia-', 1)[0]
         assert row['input_file'] in section and row['example_file'] in section and row['calculation_file'] in section
-        assert f"{row['final_equity_usdt']:.4f} USDT" in section
+        content = section
+        if k == 3:
+            verify_equivalence()
+            assert '[ficha 02 — Bollinger Bands strategy](#estrategia-02)' in section
+            assert '### Parâmetros usados' not in section and '| Trecho |' not in section
+            assert '![' not in section and '**Resultado da sessão deste arquivo:**' not in section
+            assert 'direction=1' in section and 'TV_BOLLINGER_DIRECTED_STOP@1' in section
+            content = doc.split('<a id="estrategia-02"></a>', 1)[1].split('<a id="estrategia-03"></a>', 1)[0]
+        assert f"{row['final_equity_usdt']:.4f} USDT" in content
         if selected:
-            assert f"{selected['pnl_net_usdt']:+.4f} USDT" in section
-            assert selected['entry_open_utc'] in section and selected['exit_bar_open_utc'] in section
+            assert f"{selected['pnl_net_usdt']:+.4f} USDT" in content
+            assert selected['entry_open_utc'] in content and selected['exit_bar_open_utc'] in content
             index_row = re.search(rf'^\| {k:02d} \|.*$', doc, re.M)[0]
             assert f"{selected['pnl_net_usdt']:+.4f}" in index_row
         else:
-            assert 'Nenhuma operação naturalmente encerrada com lucro líquido foi encontrada nesta janela' in section
+            assert 'Nenhuma operação naturalmente encerrada com lucro líquido foi encontrada nesta janela' in content
         print(f'OK {k:02d}: {n} candles, aquecimento, caixa, custos, seleção e ficha')
     for link in re.findall(r'\]\(([^)]+)\)', doc):
         if not link.startswith(('https://', 'http://', '#')):
             assert (R/link.split('#')[0]).is_file(), link
     manifest = read('manifest.json')
+    assert manifest['shared_example_content'] == {'03': '02'}
     for artifact in manifest['artifacts']:
         p = R/artifact['path']
         assert artifact['bytes'] == p.stat().st_size
