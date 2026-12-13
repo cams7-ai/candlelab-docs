@@ -140,16 +140,36 @@ def main():
                 assert not any(points[key] for key in ('events', 'equity', 'ledger', 'evaluations'))
                 assert len(points['indicators']) == n
                 assert points['indicators'] == analysis_source['indicators']
+                comparison = analysis.get('series_comparison')
+                if comparison:
+                    from decimal import Decimal, localcontext
+                    assert row['strategy_id'] == 8
+                    assert comparison['absolute_tolerance'] == '1e-24'
+                    differences = {key: Decimal(0) for key in analysis['series_mapping']}
                 for actual, reference in zip(native['indicators'], points['indicators']):
                     assert actual['open_time_ms'] == reference['open_time_ms']
                     values = reference['values']
                     if 'series_mapping' in analysis:
-                        assert actual['values'] == {key: values[value] for key, value in analysis['series_mapping'].items()}
+                        if comparison:
+                            with localcontext() as context:
+                                context.prec = 120
+                                for key, alias in analysis['series_mapping'].items():
+                                    left, right = actual['values'][key], values[alias]
+                                    assert (left is None) == (right is None)
+                                    if left is not None:
+                                        difference = abs(Decimal(left)-Decimal(right))
+                                        assert difference <= Decimal(comparison['absolute_tolerance'])
+                                        differences[key] = max(differences[key], difference)
+                        else:
+                            assert actual['values'] == {key: values[value] for key, value in analysis['series_mapping'].items()}
                     else:
                         assert actual['values'] == {'sma': values['indicador_1__mean'],
                                                    'bollinger_lower': values['indicador_1__lower'],
                                                    'bollinger_upper': values['indicador_1__upper']}
                         assert values['indicador_2__value'] == values['indicador_1__mean']
+                if comparison:
+                    assert differences == {key: Decimal(value) for key, value in comparison['max_abs_difference'].items()}
+                    assert differences['atr'] == 0
                 if row['strategy_id'] == 4:
                     from decimal import Decimal
                     levels = {p['open_time_ms']: p['values'] for p in native['indicators']}
