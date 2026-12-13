@@ -143,7 +143,7 @@ def main():
                 comparison = analysis.get('series_comparison')
                 if comparison:
                     from decimal import Decimal, localcontext
-                    assert row['strategy_id'] == 8
+                    assert row['strategy_id'] in (8, 9)
                     assert comparison['absolute_tolerance'] == '1e-24'
                     differences = {key: Decimal(0) for key in analysis['series_mapping']}
                 for actual, reference in zip(native['indicators'], points['indicators']):
@@ -169,7 +169,18 @@ def main():
                         assert values['indicador_2__value'] == values['indicador_1__mean']
                 if comparison:
                     assert differences == {key: Decimal(value) for key, value in comparison['max_abs_difference'].items()}
-                    assert differences['atr'] == 0
+                    if row['strategy_id'] == 8:
+                        assert differences['atr'] == 0
+                if row['strategy_id'] == 9:
+                    from decimal import Decimal
+                    hist = native['indicators']
+                    for i, evaluation in enumerate(native['evaluations']):
+                        current = Decimal(hist[i]['values']['macd_histogram'])
+                        previous = Decimal(hist[i-1]['values']['macd_histogram']) if i else None
+                        expected = None
+                        if evaluation['ready'] and previous is not None:
+                            expected = 'BUY' if current > 0 and previous <= 0 else 'SELL' if current < 0 and previous >= 0 else None
+                        assert evaluation['side'] == expected
                 if row['strategy_id'] == 4:
                     from decimal import Decimal
                     levels = {p['open_time_ms']: p['values'] for p in native['indicators']}

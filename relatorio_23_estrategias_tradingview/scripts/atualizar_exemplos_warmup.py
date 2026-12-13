@@ -140,6 +140,7 @@ def main():
             6: ('fontes/06-greedy-sessao.json', 'atualizar_greedy_sessao.py'),
             7: ('fontes/07-inside-bar-sessao.json', 'atualizar_inside_bar_sessao.py'),
             8: ('fontes/08-keltner-sessao.json', 'atualizar_keltner_sessao.py'),
+            9: ('fontes/09-macd-sessao.json', 'atualizar_macd_sessao.py'),
         }
         if k in session_revisions and (R/session_revisions[k][0]).exists():
             # These examples use their session's versioned engine and parameters.
