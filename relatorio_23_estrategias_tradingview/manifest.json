@@ -12,8 +12,8 @@
   "artifacts": [
     {
       "path": "README.md",
-      "bytes": 4956,
-      "sha256": "1e85c4f459fedc0d62627b1122fe95fdabf174e050ba3e580e987a6d59e65900"
+      "bytes": 5454,
+      "sha256": "b3705636132be0f1f2181edf14455e2f9cb59fdcb948342fd4e124ad385b613d"
     },
     {
       "path": "calculos/01-bar-up-down-strategy-busca.json",
@@ -192,8 +192,13 @@
     },
     {
       "path": "calculos/05-consecutive-up-down-strategy-warmup-240-completo.json.gz",
-      "bytes": 3311,
-      "sha256": "1e55d4a079864390ebb261df641081c58886301f4807f01fd699d70090cafb33"
+      "bytes": 9942,
+      "sha256": "6d7a9f04bbddd7aebf42ba600ea951b9866b2d5791eb276d48cd0b155b99f6e2"
+    },
+    {
+      "path": "calculos/05-consecutive-up-down-strategy-warmup-240-parametros.json",
+      "bytes": 497,
+      "sha256": "86cfc659aaf432e4cad9c5cf7d3cec30c9b9938ed3067610a55c3a41323dca84"
     },
     {
       "path": "calculos/06-greedy-strategy-busca.json",
@@ -1372,8 +1377,8 @@
     },
     {
       "path": "calculos/resumo_exemplos_warmup_240.json",
-      "bytes": 30459,
-      "sha256": "3ecec7ea0e712c1a4188e44451b4e101cdb0fd8b923f3a1e99132e82f076e74a"
+      "bytes": 30416,
+      "sha256": "a9987e3d0950c03dc836afb6520d064e26213fa9a812649c6187b080eeba27b8"
     },
     {
       "path": "calculos/resumo_resultados.csv",
@@ -1392,8 +1397,8 @@
     },
     {
       "path": "candles_com_aquecimento_240.md",
-      "bytes": 11782,
-      "sha256": "f05eb286f6a06d95edef415eaee0335e420beed6df780d0d5eee63a17a570166"
+      "bytes": 12410,
+      "sha256": "4885e011551010bf8fbae3e30f6047187183b9625a1d334ed25ee26190dcc665"
     },
     {
       "path": "data/01-bar-up-down-strategy-exemplo.json",
@@ -1492,8 +1497,8 @@
     },
     {
       "path": "data/05-consecutive-up-down-strategy-warmup-240-exemplo.json",
-      "bytes": 6133,
-      "sha256": "def16b5c4e4b15ddc40d88493514f66ebf3af69647232fd3bb2bac7c1d42afd8"
+      "bytes": 6348,
+      "sha256": "c9aff28d2f4f7de74dd103f19cb64a26164f5075efe6fdd4411b992de30f1f08"
     },
     {
       "path": "data/06-greedy-strategy-exemplo.json",
@@ -1894,6 +1899,11 @@
       "path": "fontes/04-channel-breakout-sessao.json",
       "bytes": 59584,
       "sha256": "b4417763fb2ba4efd72f3ce0bd7a217f0a439ff5ea2696ebc2592c86f4fc2745"
+    },
+    {
+      "path": "fontes/05-consecutive-up-down-sessao.json",
+      "bytes": 13159,
+      "sha256": "306084266c5b691d0409e8d3d4414cb26390e60d459e1ef881dcf764d228fe04"
     },
     {
       "path": "fontes/06-greedy-sessao.json",
@@ -3077,8 +3087,8 @@
     },
     {
       "path": "images/05-consecutive-up-down-strategy-warmup-240.png",
-      "bytes": 243449,
-      "sha256": "b6916b46c30a9a2e280f2695dc924ff7c930c1bc7da06bf8d6257e119bb10f8c"
+      "bytes": 288152,
+      "sha256": "273b59e4e5e22905ca8ce581b0e614ea0832ad90329345d6d2f2e0de050c1c88"
     },
     {
       "path": "images/05-consecutive-up-down-strategy.png",
@@ -3267,13 +3277,13 @@
     },
     {
       "path": "metodologia_calculos.md",
-      "bytes": 37018,
-      "sha256": "0460f09eccb731b6c39c4804d31702662f3477c0faeb779633f4ff596ed28156"
+      "bytes": 38132,
+      "sha256": "277f2e0bdac68f1b17a4b99f1bc6d32dacc2ab510d7cf99468f03ec51eabcf84"
     },
     {
       "path": "relatorio_23_estrategias_tradingview.md",
-      "bytes": 135479,
-      "sha256": "4e7fbf2299d6922cfe27b1b6ed6fe9ef3d38b999746fbdb872d95f1f47a586db"
+      "bytes": 137691,
+      "sha256": "c845b8798690414a4bdbfb4294145ed1f1248dd13eeab193b89e598b4bf5794e"
     },
     {
       "path": "requirements.txt",
@@ -3301,9 +3311,14 @@
       "sha256": "5de34f872b57d2bc13374c47ef6694c9eaea04d8e6abfc83de7a95f9c32e8d65"
     },
     {
+      "path": "scripts/atualizar_consecutive_sessao.py",
+      "bytes": 10963,
+      "sha256": "51009f3fc508a2d9dde06161598e03becb99025a6461906c0bc16233c99a3434"
+    },
+    {
       "path": "scripts/atualizar_exemplos_warmup.py",
-      "bytes": 14450,
-      "sha256": "eedc59592d1b957ef788f9cf06dd200b1b2d985eedd8c585b0ce722a10b0e7ac"
+      "bytes": 14547,
+      "sha256": "00563aec708c453a4a667d6e743f31760f55ce9593b2f61f42fd3c2dd7e4af2b"
     },
     {
       "path": "scripts/atualizar_greedy_sessao.py",
@@ -3327,8 +3342,8 @@
     },
     {
       "path": "scripts/reproduzir_sessao.py",
-      "bytes": 10343,
-      "sha256": "76898fe5a3c079f3a1e484e761b17926ece165d82aa1b90296c5854275224244"
+      "bytes": 12075,
+      "sha256": "94c114e6cecd1db45f2effe3de6ce711958fe80171376f9ab10fd2c859525776"
     },
     {
       "path": "scripts/testar_motor.py",
@@ -3337,8 +3352,8 @@
     },
     {
       "path": "scripts/validar_exemplos_warmup.py",
-      "bytes": 9876,
-      "sha256": "0486daaf564ed3fca52f2c24ab68d7594180c07ba8f2a959a065a1d1ce82eae7"
+      "bytes": 11047,
+      "sha256": "c8f0bd691988ce2a38f3b65779db03e133eeab58cff62768f6171fe08396e9cf"
     },
     {
       "path": "scripts/validar_pacote.py",
@@ -3377,6 +3392,11 @@
       "source_session_id": "9c3613b6767d4e7cb6969ef813b3eaa3",
       "source_run_id": "06f31728c5ae43d5b0a678e6484d0c1d",
       "source_analysis_run_id": "156791b0365d43f59c691a4ecfe36305"
+    },
+    "05": {
+      "date": "2026-12-13",
+      "source_session_id": "c4d8912a655947dab50b1fd2d560a26b",
+      "source_run_id": "d5f5aaa20ea84c40ae6e1ba41c91a22e"
     }
   },
   "shared_example_content": {

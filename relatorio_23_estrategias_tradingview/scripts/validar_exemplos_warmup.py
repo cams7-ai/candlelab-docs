@@ -45,7 +45,7 @@ def main():
             assert 240 <= t < n
             if order['signal_index'] is not None:
                 if order.get('cancellation_at_end'):
-                    assert order['status'] == 'skipped' and order['reason'] == 'NO_FUTURE_BAR'
+                    assert order['status'] == 'skipped' and order['reason'] in ('NO_FUTURE_BAR', 'NO_FUTURE_OPEN')
                     assert order['signal_index'] == t == n-1
                     assert order['valid_open_time_ms'] == kl[-1][0]+3600000
                     assert order['occurred_at_ms'] == kl[-1][6]
@@ -62,9 +62,16 @@ def main():
                 cash += gross-order['fee_usdt']
                 qty -= order['quantity_btc']
             assert cash >= -1e-7 and qty >= -1e-7
-        close(qty, 0.)
-        close(cash, row['final_equity_usdt'])
-        close(row['net_return_pct'], 100*(cash/10000-1))
+        expected_qty = float(calc.get('native_result', {}).get('summary', {}).get('final_position_qty', 0))
+        close(qty, expected_qty)
+        close(cash+qty*float(kl[-1][4]), row['final_equity_usdt'])
+        close(row['net_return_pct'], 100*(row['final_equity_usdt']/10000-1))
+        if expected_qty:
+            position = calc['open_position']
+            close(position['quantity_btc'], qty)
+            close(position['market_value_usdt'], qty*float(kl[-1][4]))
+            close(position['unrealized_pnl_usdt'], position['market_value_usdt']-position['total_cost_usdt'])
+            assert not row['last_open_position_liquidated_for_accounting']
         natural = [t for t in calc['trades'] if not t['forced_exit']]
         wins = [t for t in natural if t['pnl_net_usdt'] > 1e-8]
         assert len(natural) == row['natural_closed_trades']
@@ -80,6 +87,14 @@ def main():
             params = read(row['calculation_file'].replace('-completo.json.gz', '-parametros.json'))
             source = read(params['source_snapshot'])
             native = calc['native_result']
+            close(cash, float(native['summary']['final_cash']))
+            close(sum(t['pnl_net_usdt'] for t in calc['trades']), float(native['summary']['realized_pnl']))
+            close(row['final_equity_usdt']-10000,
+                  float(native['summary']['realized_pnl'])+float(native['summary']['unrealized_pnl']))
+            assert len(calc['trades']) == native['summary']['closed_trades']
+            if expected_qty:
+                close(calc['open_position']['total_cost_usdt'], float(native['ledger'][-1]['cost_basis_after']))
+                assert example['open_position'] == calc['open_position']
             assert calc['source_run_id'] == example['source_run_id'] == source['id']
             assert calc['specific_parameters'] == example['parameters'] == params['parameters'] == source['parameters']
             assert calc['execution_policy'] == params['policy'] == source['policy']

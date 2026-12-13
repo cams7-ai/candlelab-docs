@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Converte sessões de risco e de ordens stop em anexos, conferindo sua origem."""
+"""Converte sessões Spot em anexos, preservando execuções e posições abertas."""
 from collections import defaultdict
 from decimal import Decimal as D, localcontext
 import hashlib
@@ -14,9 +14,9 @@ R = w.R
 def reproduce(api_root, source_path, input_path, strategy_number, strategy_name):
     sys.path.insert(0, str(api_root))
     from candlelab.domain.candles import parse_candles
-    from candlelab.domain.engine import simulate
+    from candlelab.domain.engine import simulate, ENGINE_VERSION, EXECUTION_POLICY
     from candlelab.domain.numbers import MONEY_CONTEXT
-    from candlelab.domain.report_final_strategies import RISK_ENGINE_VERSION, RISK_EXECUTION_POLICY
+    from candlelab.domain.report_final_strategies import RISK_ENGINE_VERSION, RISK_EXECUTION_POLICY, PROTECTED_IDS
     from candlelab.domain.report_stop_strategies import is_stop_strategy
     from candlelab.domain.stop_orders import STOP_ENGINE_VERSION, STOP_EXECUTION_POLICY
 
@@ -34,7 +34,9 @@ def reproduce(api_root, source_path, input_path, strategy_number, strategy_name)
     warmup = source['parameters']['warmup_bars']
     stop_mode = is_stop_strategy(source['strategy_id'])
     engine_version, execution_policy = ((STOP_ENGINE_VERSION, STOP_EXECUTION_POLICY) if stop_mode else
-                                        (RISK_ENGINE_VERSION, RISK_EXECUTION_POLICY))
+                                        (RISK_ENGINE_VERSION, RISK_EXECUTION_POLICY)
+                                        if source['strategy_id'] in PROTECTED_IDS else (ENGINE_VERSION, EXECUTION_POLICY))
+    market_mode = engine_version == ENGINE_VERSION
     assert source['policy']['engine_version'] == engine_version
     assert source['policy']['execution_policy'] == execution_policy
     native = simulate(parse_candles(kl, '1h', 1000), source['strategy_id'], source['parameters'],
@@ -60,24 +62,28 @@ def reproduce(api_root, source_path, input_path, strategy_number, strategy_name)
             signal = events[e['signal_id']]
             execution_time = (e.get('valid_open_time_ms', e['open_time_ms'])
                               if stop_mode and e['kind'] == 'skipped' else e['open_time_ms'])
+            if market_mode and e['kind'] == 'skipped':
+                execution_time = e['occurred_at_ms']//3600000*3600000
             t = positions.get(execution_time, len(kl)-1)
             # Protection may be armed during the entry bar; it is not a close signal.
+            order_type = signal.get('order_type', 'MARKET')
             j = (positions[signal['open_time_ms']]
-                 if signal['order_type'] in ('REPORT_MARKET_RISK@1', 'STOP_NEXT_BAR@1') else None)
+                 if order_type in ('REPORT_MARKET_RISK@1', 'STOP_NEXT_BAR@1', 'MARKET') else None)
             reason = e.get('reason') or signal.get('reason')
+            resolution = e.get('time_resolution') or ('OPEN' if market_mode and e['kind'] == 'fill' else None)
             orders.append(dict(order_id=e['id'], signal_index=j, bar_index=t,
-                               side=e['side'].lower(), type=e['order_type'],
+                               side=e['side'].lower(), type=e.get('order_type', 'MARKET'),
                                status='filled' if e['kind'] == 'fill' else 'skipped',
                                execution_price=float(e['price']) if e.get('price') else None,
                                quantity_btc=float(e['quantity']) if e.get('quantity') else None,
                                fee_usdt=float(e['fee']) if e.get('fee') else None,
-                               reason=reason, time_resolution=e.get('time_resolution'),
+                               reason=reason, time_resolution=resolution,
                                trigger_price=float(e['trigger_price']) if e.get('trigger_price') else None,
                                source_signal_id=e['signal_id']))
-            if stop_mode and e.get('reason') == 'NO_FUTURE_BAR':
+            if e.get('reason') in ('NO_FUTURE_BAR', 'NO_FUTURE_OPEN'):
                 # This is a cancellation at the last close, not a same-bar fill.
                 orders[-1].update(cancellation_at_end=True,
-                                  valid_open_time_ms=signal['valid_open_time_ms'],
+                                  valid_open_time_ms=signal.get('valid_open_time_ms', signal['open_time_ms']+3600000),
                                   occurred_at_ms=e['occurred_at_ms'])
             if e['kind'] != 'fill':
                 continue
@@ -101,9 +107,21 @@ def reproduce(api_root, source_path, input_path, strategy_number, strategy_name)
                                pnl_net_usdt=float(net-cost), return_on_cost_pct=float(100*(net-cost)/cost),
                                entries_in_position=len(entries), exit_reason=reason,
                                forced_exit=reason in ('END_OF_DATASET', 'END_LIQUIDATION'),
-                               intrabar_time_known=e['time_resolution']!='INTRABAR_UNKNOWN'))
+                               intrabar_time_known=resolution!='INTRABAR_UNKNOWN'))
             entries = []
-    assert not entries and D(native['summary']['final_position_qty']) == 0
+    open_position = None
+    with localcontext(MONEY_CONTEXT):
+        remaining = sum((D(e['quantity']) for e in entries), D(0))
+        assert remaining == D(native['summary']['final_position_qty'])
+        if remaining:
+            cost = sum(D(e['gross'])+D(e['fee']) for e in entries)
+            value = remaining*D(kl[-1][4])
+            assert value-cost == D(native['summary']['unrealized_pnl'])
+            open_position = dict(entry_index=positions[entries[0]['open_time_ms']],
+                                 entry_open_utc=w.m.utc(entries[0]['open_time_ms']),
+                                 quantity_btc=float(remaining), total_cost_usdt=float(cost),
+                                 market_value_usdt=float(value), unrealized_pnl_usdt=float(value-cost),
+                                 marked_at_bar_index=len(kl)-1, entries_in_position=len(entries))
     equity = []
     cash, qty = float(source['initial_cash']), 0.
     for t, point in enumerate(native['equity']):
@@ -139,6 +157,11 @@ def reproduce(api_root, source_path, input_path, strategy_number, strategy_name)
                   specific_parameters=source['parameters'], execution_policy=source['policy'],
                   selection_rule=w.RULE, source_session=source['url'], source_run_id=source['id'],
                   native_result=native)
+    if open_position:
+        result['open_position'] = open_position
+        summary.update(final_cash_usdt=float(s['final_cash']), final_position_qty_btc=float(s['final_position_qty']),
+                       final_position_value_usdt=float(s['final_position_value']), realized_pnl_usdt=float(s['realized_pnl']),
+                       unrealized_pnl_usdt=float(s['unrealized_pnl']))
     return source, kl, result, series
 
 
