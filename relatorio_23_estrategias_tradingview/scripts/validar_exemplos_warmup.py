@@ -317,6 +317,38 @@ def main():
                         trigger = Decimal(kl[i][2])+tick if buy else Decimal(kl[i][3])-tick
                         assert Decimal(event['trigger_price']) == trigger
                         assert event['valid_open_time_ms'] == event['open_time_ms']+3600000
+                if row['strategy_id'] == 20:
+                    from decimal import Decimal
+                    first_state = True
+                    for i, point in enumerate(native['indicators']):
+                        values = point['values']
+                        state = None if values['supertrend_state'] is None else Decimal(values['supertrend_state'])
+                        complementary = points['indicators'][i]['values']
+                        if state is None:
+                            assert values['supertrend'] is values['atr'] is None
+                            assert complementary['indicador_1__upper'] is complementary['indicador_1__lower'] is None
+                        else:
+                            assert state in (-1, 1) and Decimal(values['atr']) >= 0
+                            if first_state:
+                                assert state == -1
+                                first_state = False
+                            band = 'indicador_1__lower' if state == 1 else 'indicador_1__upper'
+                            assert Decimal(values['supertrend']) == Decimal(complementary[band])
+                        old = native['indicators'][i-1]['values']['supertrend_state'] if i else None
+                        previous = None if old is None else Decimal(old)
+                        expected = None
+                        evaluation = native['evaluations'][i]
+                        if evaluation['ready']:
+                            expected = 'BUY' if state == 1 and previous == -1 else 'SELL' if state == -1 and previous == 1 else None
+                        assert evaluation['side'] == expected
+                    positions = {c[0]: i for i, c in enumerate(kl)}
+                    events = {e['id']: e for e in native['events']}
+                    for event in native['events']:
+                        if event['kind'] != 'fill':
+                            continue
+                        i = positions[event['open_time_ms']]
+                        assert i == positions[events[event['signal_id']]['open_time_ms']]+1
+                        assert Decimal(event['price']) == Decimal(kl[i][1])
                 if row['strategy_id'] == 19:
                     from decimal import Decimal
                     oversold, overbought = Decimal(source['parameters']['oversold']), Decimal(source['parameters']['overbought'])

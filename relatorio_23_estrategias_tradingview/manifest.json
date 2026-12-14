@@ -12,8 +12,8 @@
   "artifacts": [
     {
       "path": "README.md",
-      "bytes": 11822,
-      "sha256": "fe50df78e9f89a85ced7854e96dcfbb86412639e393041547d579078ad69c549"
+      "bytes": 12306,
+      "sha256": "e1b78b52acc5a32d09577158e2bfe015b9f44bdf827496931fe367f6cf61e496"
     },
     {
       "path": "calculos/01-bar-up-down-strategy-busca.json",
@@ -771,9 +771,19 @@
       "sha256": "46cecac3a673c1c2121858125d9f83aac473c0bdaae4c5dae5e4dd9c65fe4e43"
     },
     {
+      "path": "calculos/20-supertrend-strategy-warmup-240-analise.json.gz",
+      "bytes": 18224,
+      "sha256": "03c6668927d89e8fc0f681179eba7335991f269d4cccce66bbf30089b01acc95"
+    },
+    {
       "path": "calculos/20-supertrend-strategy-warmup-240-completo.json.gz",
-      "bytes": 2862,
-      "sha256": "a70b6392b44f24babc3630469314730b882b9ce4f26de3d186d20e579cc412d8"
+      "bytes": 22725,
+      "sha256": "68787fe7c2168c41c39cd4233ef496f6eda06382eae11a61d84021f7bb2958bc"
+    },
+    {
+      "path": "calculos/20-supertrend-strategy-warmup-240-parametros.json",
+      "bytes": 489,
+      "sha256": "e46b55c0812514905c5d63d8848aaa702ae733d6aa4aaa24133b51ff9de18f52"
     },
     {
       "path": "calculos/21-technical-ratings-strategy-busca.json",
@@ -1497,8 +1507,8 @@
     },
     {
       "path": "calculos/resumo_exemplos_warmup_240.json",
-      "bytes": 28168,
-      "sha256": "7cdcc1b8f09c1945be264db24b7f573be7e91bf362e2d663ec3b1bf5d8420fda"
+      "bytes": 27964,
+      "sha256": "ee1eef57c3f66d0bf7deb2c6837004a2f91519a5acb6787f2ee1b9360c9d78fa"
     },
     {
       "path": "calculos/resumo_resultados.csv",
@@ -1517,8 +1527,8 @@
     },
     {
       "path": "candles_com_aquecimento_240.md",
-      "bytes": 22943,
-      "sha256": "22f99fe11ba23bc6a62b18b8c1c7eb884a08e4ab1f31914c9b2cb86a40184265"
+      "bytes": 23772,
+      "sha256": "2ca0a6d94d3b1d176671270a78dc8db233fed15d4642644167e0d137a6ddc38e"
     },
     {
       "path": "data/01-bar-up-down-strategy-exemplo.json",
@@ -1917,8 +1927,8 @@
     },
     {
       "path": "data/20-supertrend-strategy-warmup-240-exemplo.json",
-      "bytes": 9833,
-      "sha256": "ebf46808e2be82c7e6550e5208d75a0f5907842dd183ef28662199eda362bc27"
+      "bytes": 17262,
+      "sha256": "fdec7e8180335cdf2b386aafae8f810954709ae39d25c6ccf29a8a731b26557c"
     },
     {
       "path": "data/21-technical-ratings-strategy-exemplo.json",
@@ -2149,6 +2159,16 @@
       "path": "fontes/19-stochastic-slow-sessao.json",
       "bytes": 5034,
       "sha256": "9fe42247c242eada2c9862e244eeb241ce0c2a160063fca18ebb52449acafa18"
+    },
+    {
+      "path": "fontes/20-supertrend-analise.json",
+      "bytes": 145245,
+      "sha256": "690eceedbf8b6465d0becb0116c2a2fbb5f4aad50b9d415530dce9b40598ca05"
+    },
+    {
+      "path": "fontes/20-supertrend-sessao.json",
+      "bytes": 3617,
+      "sha256": "06f2a7e5690a1c3fdf9ea5fa2a811ca246bb7cf57edeb0ef83658481679336ab"
     },
     {
       "path": "fontes/arquivos/BTCUSDT-1h-2017-08.zip",
@@ -3477,8 +3497,8 @@
     },
     {
       "path": "images/20-supertrend-strategy-warmup-240.png",
-      "bytes": 169810,
-      "sha256": "1664d5a7c0dda263f71faf883ade8c27ee50d90fc04438a635e3484bbafa05ec"
+      "bytes": 261490,
+      "sha256": "46f46adfff095eb8e9b0efbce5e062d15c5e22b9e92594c7d241423c5c286ceb"
     },
     {
       "path": "images/20-supertrend-strategy.png",
@@ -3517,13 +3537,13 @@
     },
     {
       "path": "metodologia_calculos.md",
-      "bytes": 56557,
-      "sha256": "93ac16882b8e2f485da693035f1663ed4db6e1b3a5f98e72dccdb6c0209b29c2"
+      "bytes": 58119,
+      "sha256": "eb47bb00612bbe437ce00277256d5ac50272c963b45908fd17d3383516fdc99f"
     },
     {
       "path": "relatorio_23_estrategias_tradingview.md",
-      "bytes": 172059,
-      "sha256": "0714f864dc40ec42452c9563677b4df550976d8395382dd21de1b51958e5fb24"
+      "bytes": 174781,
+      "sha256": "bc711eacff1cabce6abd2d4d66f3ef8f3496cb018853ad451a1293328639a3d2"
     },
     {
       "path": "requirements.txt",
@@ -3562,8 +3582,8 @@
     },
     {
       "path": "scripts/atualizar_exemplos_warmup.py",
-      "bytes": 15706,
-      "sha256": "3da0ce00f4aa9b9e1d1d44bc1bdfcb4d9a4bdf1d13209dc3afb69eec2cf9b904"
+      "bytes": 15794,
+      "sha256": "30810487594c6f66ef7df7fa5cdfb6042b2d4d8940e69b8fd1cbde9dc5b3dd0b"
     },
     {
       "path": "scripts/atualizar_greedy_sessao.py",
@@ -3631,6 +3651,11 @@
       "sha256": "c5c0dfabf4532faf47ea5e7a62c0e17a5e1402c62c3e761e0d28b12ee6e12dad"
     },
     {
+      "path": "scripts/atualizar_supertrend_sessao.py",
+      "bytes": 14095,
+      "sha256": "e7fe836d4cc674f6f1371f683d4efa8beccdbd7f68c962ebcadd778f5eb925c6"
+    },
+    {
       "path": "scripts/consolidar_bollinger.py",
       "bytes": 5800,
       "sha256": "fa3f8ba357126c25242297c2a1f8caeceeeef0d417819749a6d4d96655fb1cce"
@@ -3657,8 +3682,8 @@
     },
     {
       "path": "scripts/validar_exemplos_warmup.py",
-      "bytes": 32137,
-      "sha256": "722b9a11fae0e9ceef9ed8c99cef767189ee7daf75c42aa6264751399b58ab65"
+      "bytes": 34296,
+      "sha256": "db72e9464286028974ad7d27d6545e9bf16b1d423328e46c4921681671102a8e"
     },
     {
       "path": "scripts/validar_pacote.py",
@@ -3778,6 +3803,12 @@
       "source_session_id": "ec3640086b1940bf9d0da88cca287da2",
       "source_run_id": "de86aeed30cb4a5ebf68f121a369c5a5",
       "source_analysis_run_id": "f6dd4e71b472479b8eaf0469c3cc7ee8"
+    },
+    "20": {
+      "date": "2026-12-14",
+      "source_session_id": "3b7a65c099d749818f9321223fd6c54f",
+      "source_run_id": "d99b5a1a2cf9469d891551efbe99cc8b",
+      "source_analysis_run_id": "834f6f647e6243a7bd3eec44a12b7457"
     }
   },
   "shared_example_content": {

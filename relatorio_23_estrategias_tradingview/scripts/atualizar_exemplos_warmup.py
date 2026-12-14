@@ -151,6 +151,7 @@ def main():
             17: ('fontes/17-adx-breakout-sessao.json', 'atualizar_adx_breakout_sessao.py'),
             18: ('fontes/18-rsi-sessao.json', 'atualizar_rsi_sessao.py'),
             19: ('fontes/19-stochastic-slow-sessao.json', 'atualizar_stochastic_slow_sessao.py'),
+            20: ('fontes/20-supertrend-sessao.json', 'atualizar_supertrend_sessao.py'),
         }
         if k in session_revisions and (R/session_revisions[k][0]).exists():
             # These examples use their session's versioned engine and parameters.
