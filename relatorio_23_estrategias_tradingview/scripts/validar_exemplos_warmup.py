@@ -313,9 +313,36 @@ def main():
                         trigger = Decimal(kl[i][2])+tick if buy else Decimal(kl[i][3])-tick
                         assert Decimal(event['trigger_price']) == trigger
                         assert event['valid_open_time_ms'] == event['open_time_ms']+3600000
-                if row['strategy_id'] == 4:
+                if row['strategy_id'] in (4, 16):
                     from decimal import Decimal
                     levels = {p['open_time_ms']: p['values'] for p in native['indicators']}
+                    lookback = source['parameters']['lookback']
+                    for i, point in enumerate(native['indicators']):
+                        high = low = None
+                        if i >= lookback-1:
+                            window = kl[i-lookback+1:i+1]
+                            high = max(Decimal(c[2]) for c in window)
+                            low = min(Decimal(c[3]) for c in window)
+                        values = point['values']
+                        assert (None if values['channel_upper'] is None else Decimal(values['channel_upper'])) == high
+                        assert (None if values['channel_lower'] is None else Decimal(values['channel_lower'])) == low
+                    positions = {c[0]: i for i, c in enumerate(kl)}
+                    events = {e['id']: e for e in native['events']}
+                    for event in native['events']:
+                        if event['kind'] != 'fill':
+                            continue
+                        signal = events[event['signal_id']]
+                        i, j = positions[event['open_time_ms']], positions[signal['open_time_ms']]
+                        assert i == j+1
+                        assert event['valid_open_time_ms'] == signal['valid_open_time_ms'] == kl[i][0]
+                        trigger, opening = Decimal(signal['trigger_price']), Decimal(kl[i][1])
+                        if event['side'] == 'BUY':
+                            assert Decimal(kl[i][2]) >= trigger
+                            price = max(opening, trigger)
+                        else:
+                            assert Decimal(kl[i][3]) <= trigger
+                            price = min(opening, trigger)
+                        assert Decimal(event['price']) == price
                     tick = Decimal(source['parameters']['tick'])
                     for event in native['events']:
                         if event['kind'] != 'signal':

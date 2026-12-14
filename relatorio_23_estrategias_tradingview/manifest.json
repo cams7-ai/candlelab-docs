@@ -12,8 +12,8 @@
   "artifacts": [
     {
       "path": "README.md",
-      "bytes": 9856,
-      "sha256": "c5634b68f7756a54639ab45269f34e78b71e5d27fd03034f05537b0e43396fe4"
+      "bytes": 10403,
+      "sha256": "5175d8214b8df070dc74b10b362d6a0d42dbf429e003a5527de6afe3afbb7bb1"
     },
     {
       "path": "calculos/01-bar-up-down-strategy-busca.json",
@@ -611,9 +611,19 @@
       "sha256": "e37bddc40b3b7eceedfd5df563b3cc8800b2219bd99e56b8becb691a127ca688"
     },
     {
+      "path": "calculos/16-price-channel-strategy-warmup-240-analise.json.gz",
+      "bytes": 2637,
+      "sha256": "e929731e831fc3b44d2b33cbeacd43536a444e73aa35798ae59b10ca8ffc8b69"
+    },
+    {
       "path": "calculos/16-price-channel-strategy-warmup-240-completo.json.gz",
-      "bytes": 7168,
-      "sha256": "0dfb6a9e4c30bdca8b40267fb0d2351ffd730bb8abcf0555f930868042a14608"
+      "bytes": 16660,
+      "sha256": "39b9e9ff014b0f255e0153320c00d5f9185c8e6e5bd204d3aa0edb3238ff1227"
+    },
+    {
+      "path": "calculos/16-price-channel-strategy-warmup-240-parametros.json",
+      "bytes": 536,
+      "sha256": "10f7044518b03b4d48c79850bbb833cd79f8e5880faa9c10d51686d959ec4b56"
     },
     {
       "path": "calculos/17-rob-booker-adx-breakout-busca.json",
@@ -1457,8 +1467,8 @@
     },
     {
       "path": "calculos/resumo_exemplos_warmup_240.json",
-      "bytes": 29030,
-      "sha256": "94fb04f3a4f18ae898c33124946a56fb2d4b417bfd16f8ee641c06b72a12ef87"
+      "bytes": 28815,
+      "sha256": "1e552ea36c4f31c3af171d1ed66bc6ca23c500ef3239a49842fcc54fb4cbb0c2"
     },
     {
       "path": "calculos/resumo_resultados.csv",
@@ -1477,8 +1487,8 @@
     },
     {
       "path": "candles_com_aquecimento_240.md",
-      "bytes": 19623,
-      "sha256": "a6dbc6760cbdfa6fc45d38c7be76daa3c551a3b1cad865982bf6da9b7c292d66"
+      "bytes": 20447,
+      "sha256": "fccc34c2c5066b582f1a21ecb2ac011064a90f6e9cfdbc998fc9a725e7a89c01"
     },
     {
       "path": "data/01-bar-up-down-strategy-exemplo.json",
@@ -1797,8 +1807,8 @@
     },
     {
       "path": "data/16-price-channel-strategy-warmup-240-exemplo.json",
-      "bytes": 9549,
-      "sha256": "175d3d10a25c62029636f02c46bce83e6346814094d7a9212fe416572d1016a7"
+      "bytes": 9655,
+      "sha256": "042d8229555ac6b2f302aa684d80eda0e2e781583bcb45573e15d7a44102c10d"
     },
     {
       "path": "data/17-rob-booker-adx-breakout-exemplo.json",
@@ -2069,6 +2079,16 @@
       "path": "fontes/15-pivot-reversal-sessao.json",
       "bytes": 55289,
       "sha256": "65ecf94b55f48697293213523d72e1d4322559b8252c25b48fad08517c4676fa"
+    },
+    {
+      "path": "fontes/16-price-channel-analise.json",
+      "bytes": 53520,
+      "sha256": "fec0e2f66ea2d6329559a368973423548aeaee041f5979df60589e1b70ccfdb3"
+    },
+    {
+      "path": "fontes/16-price-channel-sessao.json",
+      "bytes": 94025,
+      "sha256": "89a1934a63273695aa55617d8768dabaf3407e2d28a549e186ee7b924d465d90"
     },
     {
       "path": "fontes/arquivos/BTCUSDT-1h-2017-08.zip",
@@ -3357,8 +3377,8 @@
     },
     {
       "path": "images/16-price-channel-strategy-warmup-240.png",
-      "bytes": 180109,
-      "sha256": "d75df2f58bf222b6b8565c1fe4181140eaa481c58819f5bf61535cb7f6561162"
+      "bytes": 217315,
+      "sha256": "8f36231c5cc99ddce1bead4b40f75162a22e650f6900350f15e8438caa70233c"
     },
     {
       "path": "images/16-price-channel-strategy.png",
@@ -3437,13 +3457,13 @@
     },
     {
       "path": "metodologia_calculos.md",
-      "bytes": 50488,
-      "sha256": "547c77bc189f49c79897271ace85700ca6f7e5801ac53cdb148f518d01057861"
+      "bytes": 52076,
+      "sha256": "6c09ed3a10b034e103d18752bfe80e45a7d485d4b44285178c82896568566c57"
     },
     {
       "path": "relatorio_23_estrategias_tradingview.md",
-      "bytes": 161208,
-      "sha256": "fc3cf9989e4ead7fa49819b76f0f888a6bcb0ee875c83185eca5ad326573c6d6"
+      "bytes": 164273,
+      "sha256": "397d0f9dfcf9fbf21e10241094f52989322c90f273ac91df9b39f8914828a1a1"
     },
     {
       "path": "requirements.txt",
@@ -3477,8 +3497,8 @@
     },
     {
       "path": "scripts/atualizar_exemplos_warmup.py",
-      "bytes": 15348,
-      "sha256": "b801163d7cf696291100ad73a02b879340e7320f0e75674352776f28959026e4"
+      "bytes": 15442,
+      "sha256": "9672ee1e834187a13d0fca2ea5ed5bd435c12e7bb013721305c85ef8430301a7"
     },
     {
       "path": "scripts/atualizar_greedy_sessao.py",
@@ -3531,6 +3551,11 @@
       "sha256": "44acf58e66f108d876874793ac51a15cb63d87549430c684e239e6614cec38d0"
     },
     {
+      "path": "scripts/atualizar_price_channel_sessao.py",
+      "bytes": 14733,
+      "sha256": "b5e0cc379d560c17f207f0339bc6e7c792ac59225a7c6ad8d956dd3abe53228d"
+    },
+    {
       "path": "scripts/consolidar_bollinger.py",
       "bytes": 5800,
       "sha256": "fa3f8ba357126c25242297c2a1f8caeceeeef0d417819749a6d4d96655fb1cce"
@@ -3557,8 +3582,8 @@
     },
     {
       "path": "scripts/validar_exemplos_warmup.py",
-      "bytes": 23806,
-      "sha256": "c300d288cd5603b89dd4926fcf951c7a56ea713d83d566e3f29465fae7515d52"
+      "bytes": 25576,
+      "sha256": "5935968e5b6065af62e09157b4d8f2a6b33146de97ca92ef861484bcaa5533b7"
     },
     {
       "path": "scripts/validar_pacote.py",
@@ -3654,6 +3679,12 @@
       "source_session_id": "106415e8a5eb4bf78fe02bd50b793c85",
       "source_run_id": "a846cd441cfc4306bc22206a91aa13dd",
       "source_analysis_run_id": "9337a3e23ff3453e969a7f94e4cfb06b"
+    },
+    "16": {
+      "date": "2026-12-14",
+      "source_session_id": "c7c5caa60b2a41cfbea5c730fa50b193",
+      "source_run_id": "a485e04644c14446b25430da339578f2",
+      "source_analysis_run_id": "9221ec73978d484ea25fa0d5ae1fd2ef"
     }
   },
   "shared_example_content": {
