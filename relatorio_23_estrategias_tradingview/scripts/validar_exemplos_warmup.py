@@ -191,6 +191,21 @@ def main():
                         if evaluation['ready'] and previous is not None:
                             expected = 'BUY' if current > 0 and previous <= 0 else 'SELL' if current < 0 and previous >= 0 else None
                         assert evaluation['side'] == expected
+                if row['strategy_id'] == 13:
+                    from decimal import Decimal
+                    assert analysis['series_mapping'] == {'sar': 'indicador_1__value'}
+                    assert points['indicators'][0]['values']['indicador_1__state'] == '1'
+                    assert Decimal(native['indicators'][0]['values']['sar']) == Decimal(kl[0][3])
+                    for i, evaluation in enumerate(native['evaluations']):
+                        state = Decimal(points['indicators'][i]['values']['indicador_1__state'])
+                        assert state in (-1, 1)
+                        expected = None
+                        if evaluation['ready'] and i:
+                            closing, old_close = Decimal(kl[i][4]), Decimal(kl[i-1][4])
+                            sar = Decimal(native['indicators'][i]['values']['sar'])
+                            old_sar = Decimal(native['indicators'][i-1]['values']['sar'])
+                            expected = 'BUY' if closing > sar and old_close <= old_sar else 'SELL' if closing < sar and old_close >= old_sar else None
+                        assert evaluation['side'] == expected
                 if row['strategy_id'] == 11:
                     from decimal import Decimal
                     above = below = 0

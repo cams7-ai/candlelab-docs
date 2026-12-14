@@ -1,0 +1,2220 @@
+{
+  "id": "fd8f909b34f149009adb562aebe6b02b",
+  "session_id": "8e773035b69448e487f18382bca17d00",
+  "strategy_id": "INDICATOR_ANALYSIS@1",
+  "parameters": {
+    "indicators_json": "{\"indicators\":[{\"key\":\"indicador_1\",\"indicator_id\":\"PARABOLIC_SAR@1\",\"parameters\":{\"start\":\"0.02\",\"increment\":\"0.02\",\"maximum\":\"0.2\"}}]}"
+  },
+  "policy": {
+    "engine_version": "CANDLELAB_ANALYSIS@1",
+    "execution_policy": "NO_ORDERS@1",
+    "analysis_contract": "INDICATOR_ANALYSIS@1",
+    "numeric_policy": "DECIMAL50_HALF_EVEN_MONEY120_V1",
+    "quantity_step": "0.000001",
+    "instrument_version": "SIMULATED_STEP_V1",
+    "strategy_data_policy": "OHLCV_CLOSE@1",
+    "slippage": "0"
+  },
+  "summary": null,
+  "dataset_snapshot": {
+    "id": "6f9c93c49990f77737aa21bbd602453051909df34dbdb843a0222a64c2e375d1",
+    "content_hash": "f6608bf0919580c2156f7c5bc32a1826ad43c091c68df7a04f9217cf66b6430d",
+    "symbol": "BTCUSDT",
+    "interval": "1h"
+  },
+  "url": "http://localhost:5173/#/sessions/8e773035b69448e487f18382bca17d00?run=fd8f909b34f149009adb562aebe6b02b",
+  "verified_on": "2026-12-14",
+  "indicators": [
+    {
+      "open_time_ms": 1794405600000,
+      "values": {
+        "indicador_1__value": "73390.13",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794409200000,
+      "values": {
+        "indicador_1__value": "73390.13",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794412800000,
+      "values": {
+        "indicador_1__value": "73390.13",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794416400000,
+      "values": {
+        "indicador_1__value": "73400",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794420000000,
+      "values": {
+        "indicador_1__value": "73482.8",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794423600000,
+      "values": {
+        "indicador_1__value": "73560.632",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794427200000,
+      "values": {
+        "indicador_1__value": "73633.79408",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794430800000,
+      "values": {
+        "indicador_1__value": "73702.5664352",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794434400000,
+      "values": {
+        "indicador_1__value": "73791.277120384",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794438000000,
+      "values": {
+        "indicador_1__value": "74811.45",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794441600000,
+      "values": {
+        "indicador_1__value": "74784.821",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794445200000,
+      "values": {
+        "indicador_1__value": "74758.72458",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794448800000,
+      "values": {
+        "indicador_1__value": "74733.1500884",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794452400000,
+      "values": {
+        "indicador_1__value": "74708.087086632",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794456000000,
+      "values": {
+        "indicador_1__value": "74683.52534489936",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794459600000,
+      "values": {
+        "indicador_1__value": "74659.4548380013728",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794463200000,
+      "values": {
+        "indicador_1__value": "74635.865741241345344",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794466800000,
+      "values": {
+        "indicador_1__value": "74587.31111159169153024",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794470400000,
+      "values": {
+        "indicador_1__value": "74540.6986671280238690304",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794474000000,
+      "values": {
+        "indicador_1__value": "74495.950720442902914269184",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794477600000,
+      "values": {
+        "indicador_1__value": "74421.79367721632873941303296",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794481200000,
+      "values": {
+        "indicador_1__value": "74352.0860565833490150482509824",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794484800000,
+      "values": {
+        "indicador_1__value": "74227.039172056681093844390903808",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794488400000,
+      "values": {
+        "indicador_1__value": "74077.8062548510129844599518134272",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794492000000,
+      "values": {
+        "indicador_1__value": "73856.549504268891426324757595815936",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794495600000,
+      "values": {
+        "indicador_1__value": "73497.68477367124662663929153240170496",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794499200000,
+      "values": {
+        "indicador_1__value": "73138.8584098838471663770048872174321664",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794502800000,
+      "values": {
+        "indicador_1__value": "72837.444264302431619756684105262643019776",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794506400000,
+      "values": {
+        "indicador_1__value": "72584.25638201404256059561464842062013661184",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794510000000,
+      "values": {
+        "indicador_1__value": "72371.5785608917957509003163046733209147539456",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794513600000,
+      "values": {
+        "indicador_1__value": "72192.929191149108430756265695925589568393314304",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794517200000,
+      "values": {
+        "indicador_1__value": "72042.86372056525108183526318457749523745038401536",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794520800000,
+      "values": {
+        "indicador_1__value": "71916.808725274810908741621075045095999458322572902",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794524400000,
+      "values": {
+        "indicador_1__value": "71810.922529230841163342961703037880639544990961238",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794528000000,
+      "values": {
+        "indicador_1__value": "71685.307273969289753941228596491062124426892588215",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794531600000,
+      "values": {
+        "indicador_1__value": "71540.01",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794535200000,
+      "values": {
+        "indicador_1__value": "71514.01",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794538800000,
+      "values": {
+        "indicador_1__value": "71234.01",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794542400000,
+      "values": {
+        "indicador_1__value": "70970.01",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794546000000,
+      "values": {
+        "indicador_1__value": "70481.586",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794549600000,
+      "values": {
+        "indicador_1__value": "69898.8688",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794553200000,
+      "values": {
+        "indicador_1__value": "69432.69504",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794556800000,
+      "values": {
+        "indicador_1__value": "69371.19",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794560400000,
+      "values": {
+        "indicador_1__value": "69371.19",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794564000000,
+      "values": {
+        "indicador_1__value": "67568",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794567600000,
+      "values": {
+        "indicador_1__value": "67606.5572",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794571200000,
+      "values": {
+        "indicador_1__value": "67685.149712",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794574800000,
+      "values": {
+        "indicador_1__value": "67760.59852352",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794578400000,
+      "values": {
+        "indicador_1__value": "67907.8212121088",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794582000000,
+      "values": {
+        "indicador_1__value": "68046.210539382272",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794585600000,
+      "values": {
+        "indicador_1__value": "68103",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794589200000,
+      "values": {
+        "indicador_1__value": "68103",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794592800000,
+      "values": {
+        "indicador_1__value": "68229.6786",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794596400000,
+      "values": {
+        "indicador_1__value": "68348.756484",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794600000000,
+      "values": {
+        "indicador_1__value": "68460.68969496",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794603600000,
+      "values": {
+        "indicador_1__value": "70214.31",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794607200000,
+      "values": {
+        "indicador_1__value": "70171.5984",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794610800000,
+      "values": {
+        "indicador_1__value": "70083.934464",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794614400000,
+      "values": {
+        "indicador_1__value": "69950.79839616",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794618000000,
+      "values": {
+        "indicador_1__value": "69825.6504923904",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794621600000,
+      "values": {
+        "indicador_1__value": "69708.011462846976",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794625200000,
+      "values": {
+        "indicador_1__value": "69484.57054581921792",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794628800000,
+      "values": {
+        "indicador_1__value": "69197.468491237296128",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794632400000,
+      "values": {
+        "indicador_1__value": "68868.49227228882059264",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794636000000,
+      "values": {
+        "indicador_1__value": "68578.9931996141621215232",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794639600000,
+      "values": {
+        "indicador_1__value": "68324.234015660462666940416",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794643200000,
+      "values": {
+        "indicador_1__value": "68100.04593378120714690756608",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794646800000,
+      "values": {
+        "indicador_1__value": "67902.7604217274622892786581504",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794650400000,
+      "values": {
+        "indicador_1__value": "67729.149171120166814565219172352",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794654000000,
+      "values": {
+        "indicador_1__value": "67576.37127058574679681739287166976",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794657600000,
+      "values": {
+        "indicador_1__value": "67441.9267181154571811993057270693888",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794661200000,
+      "values": {
+        "indicador_1__value": "67365.27",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794664800000,
+      "values": {
+        "indicador_1__value": "67322.87",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794668400000,
+      "values": {
+        "indicador_1__value": "67110.0504",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794672000000,
+      "values": {
+        "indicador_1__value": "66873.14",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794675600000,
+      "values": {
+        "indicador_1__value": "66535.9748",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794679200000,
+      "values": {
+        "indicador_1__value": "66259.499336",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794682800000,
+      "values": {
+        "indicador_1__value": "66189.88",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794686400000,
+      "values": {
+        "indicador_1__value": "66082.67",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794690000000,
+      "values": {
+        "indicador_1__value": "65884.01",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794693600000,
+      "values": {
+        "indicador_1__value": "65884.01",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794697200000,
+      "values": {
+        "indicador_1__value": "65371.208",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794700800000,
+      "values": {
+        "indicador_1__value": "64960.9664",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794704400000,
+      "values": {
+        "indicador_1__value": "64632.77312",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794708000000,
+      "values": {
+        "indicador_1__value": "62006",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794711600000,
+      "values": {
+        "indicador_1__value": "62006",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794715200000,
+      "values": {
+        "indicador_1__value": "62149.5908",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794718800000,
+      "values": {
+        "indicador_1__value": "62287.437968",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794722400000,
+      "values": {
+        "indicador_1__value": "62419.77124928",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794726000000,
+      "values": {
+        "indicador_1__value": "62546.8111993088",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794729600000,
+      "values": {
+        "indicador_1__value": "62668.769551336448",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794733200000,
+      "values": {
+        "indicador_1__value": "62785.84956928299008",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794736800000,
+      "values": {
+        "indicador_1__value": "62986.6191951260106752",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794740400000,
+      "values": {
+        "indicador_1__value": "63175.342643418450034688",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794744000000,
+      "values": {
+        "indicador_1__value": "63352.74268481334303260672",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794747600000,
+      "values": {
+        "indicador_1__value": "63519.4987237245424506503168",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794751200000,
+      "values": {
+        "indicador_1__value": "63676.249400301069903611297792",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794754800000,
+      "values": {
+        "indicador_1__value": "63823.59503628300570939461992448",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794758400000,
+      "values": {
+        "indicador_1__value": "63962.0999341060253668309427290112",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794762000000,
+      "values": {
+        "indicador_1__value": "64092.294538059663844821086165270528",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794765600000,
+      "values": {
+        "indicador_1__value": "64214.67746577608401413182099535429632",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794769200000,
+      "values": {
+        "indicador_1__value": "64329.7174178295189732839117356330385408",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794772800000,
+      "values": {
+        "indicador_1__value": "64437.854972759747834886877031495056228352",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794776400000,
+      "values": {
+        "indicador_1__value": "64539.50427439416296479366440960535285465088",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794780000000,
+      "values": {
+        "indicador_1__value": "64635.0546179305131869060445450290316833718272",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794783600000,
+      "values": {
+        "indicador_1__value": "64724.871940854682395691681872327289782369517568",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794787200000,
+      "values": {
+        "indicador_1__value": "66132.01",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794790800000,
+      "values": {
+        "indicador_1__value": "66102.8208",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794794400000,
+      "values": {
+        "indicador_1__value": "66039.912768",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794798000000,
+      "values": {
+        "indicador_1__value": "65979.52105728",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794801600000,
+      "values": {
+        "indicador_1__value": "65921.5450149888",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794805200000,
+      "values": {
+        "indicador_1__value": "65865.888014389248",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794808800000,
+      "values": {
+        "indicador_1__value": "65775.04633352589312",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794812400000,
+      "values": {
+        "indicador_1__value": "65656.5714268438216704",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794816000000,
+      "values": {
+        "indicador_1__value": "65547.574512696315936768",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794819600000,
+      "values": {
+        "indicador_1__value": "65447.29735168061066182656",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794823200000,
+      "values": {
+        "indicador_1__value": "65315.367616512549595643904",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794826800000,
+      "values": {
+        "indicador_1__value": "65196.6308548612946360795136",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794830400000,
+      "values": {
+        "indicador_1__value": "65089.76776937516517247156224",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794834000000,
+      "values": {
+        "indicador_1__value": "64947.5968370501453517749747712",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794837600000,
+      "values": {
+        "indicador_1__value": "63905.01",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794841200000,
+      "values": {
+        "indicador_1__value": "63940.833",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794844800000,
+      "values": {
+        "indicador_1__value": "63975.93954",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794848400000,
+      "values": {
+        "indicador_1__value": "64010.3439492",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794852000000,
+      "values": {
+        "indicador_1__value": "64044.060270216",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794855600000,
+      "values": {
+        "indicador_1__value": "64077.10226481168",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794859200000,
+      "values": {
+        "indicador_1__value": "64109.4834195154464",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794862800000,
+      "values": {
+        "indicador_1__value": "64141.216951125137472",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794866400000,
+      "values": {
+        "indicador_1__value": "64172.31581210263472256",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794870000000,
+      "values": {
+        "indicador_1__value": "64202.7926958605820281088",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794873600000,
+      "values": {
+        "indicador_1__value": "64232.660041943370387546624",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794877200000,
+      "values": {
+        "indicador_1__value": "64261.93004110450297979569152",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794880800000,
+      "values": {
+        "indicador_1__value": "64290.6146402824129201997776896",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794884400000,
+      "values": {
+        "indicador_1__value": "64318.725547476764661795782135808",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794888000000,
+      "values": {
+        "indicador_1__value": "64346.27423652722936855986649309184",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794891600000,
+      "values": {
+        "indicador_1__value": "64373.2719517966847811886691632300032",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794895200000,
+      "values": {
+        "indicador_1__value": "65696.16",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794898800000,
+      "values": {
+        "indicador_1__value": "65668.3096",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794902400000,
+      "values": {
+        "indicador_1__value": "65641.016208",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794906000000,
+      "values": {
+        "indicador_1__value": "65587.37555968",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794909600000,
+      "values": {
+        "indicador_1__value": "65503.2246260992",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794913200000,
+      "values": {
+        "indicador_1__value": "65389.353056011264",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794916800000,
+      "values": {
+        "indicador_1__value": "65284.59121153036288",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794920400000,
+      "values": {
+        "indicador_1__value": "65188.2103146079338496",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794924000000,
+      "values": {
+        "indicador_1__value": "64079.83",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794927600000,
+      "values": {
+        "indicador_1__value": "65447",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794931200000,
+      "values": {
+        "indicador_1__value": "65447",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794934800000,
+      "values": {
+        "indicador_1__value": "65404.78",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794938400000,
+      "values": {
+        "indicador_1__value": "65363.4044",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794942000000,
+      "values": {
+        "indicador_1__value": "65322.856312",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794945600000,
+      "values": {
+        "indicador_1__value": "65283.11918576",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794949200000,
+      "values": {
+        "indicador_1__value": "65244.1768020448",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794952800000,
+      "values": {
+        "indicador_1__value": "65206.013266003904",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1794956400000,
+      "values": {
+        "indicador_1__value": "63336",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794960000000,
+      "values": {
+        "indicador_1__value": "63374.64",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794963600000,
+      "values": {
+        "indicador_1__value": "63412.5072",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794967200000,
+      "values": {
+        "indicador_1__value": "63449.617056",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794970800000,
+      "values": {
+        "indicador_1__value": "63485.98471488",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794974400000,
+      "values": {
+        "indicador_1__value": "63521.6250205824",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794978000000,
+      "values": {
+        "indicador_1__value": "63556.552520170752",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794981600000,
+      "values": {
+        "indicador_1__value": "63590.78146976733696",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794985200000,
+      "values": {
+        "indicador_1__value": "63624.3258403719902208",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794988800000,
+      "values": {
+        "indicador_1__value": "63657.199323564550416384",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794992400000,
+      "values": {
+        "indicador_1__value": "63689.41533709325940805632",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794996000000,
+      "values": {
+        "indicador_1__value": "63720.9870303513942198951936",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1794999600000,
+      "values": {
+        "indicador_1__value": "63751.927289744366335497289728",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795003200000,
+      "values": {
+        "indicador_1__value": "63782.24874394947900878734393344",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795006800000,
+      "values": {
+        "indicador_1__value": "63811.9637690704894286115970547712",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795010400000,
+      "values": {
+        "indicador_1__value": "65268",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795014000000,
+      "values": {
+        "indicador_1__value": "65224.34",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795017600000,
+      "values": {
+        "indicador_1__value": "65135.3692",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795021200000,
+      "values": {
+        "indicador_1__value": "64964.008648",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795024800000,
+      "values": {
+        "indicador_1__value": "64802.92972912",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795028400000,
+      "values": {
+        "indicador_1__value": "64651.5155453728",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795032000000,
+      "values": {
+        "indicador_1__value": "64509.186212650432",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795035600000,
+      "values": {
+        "indicador_1__value": "64375.39663989140608",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795039200000,
+      "values": {
+        "indicador_1__value": "64249.6344414979217152",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795042800000,
+      "values": {
+        "indicador_1__value": "64074.701286178087977984",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795046400000,
+      "values": {
+        "indicador_1__value": "63913.76278328384093974528",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795050000000,
+      "values": {
+        "indicador_1__value": "63765.6993606211336645656576",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795053600000,
+      "values": {
+        "indicador_1__value": "63629.481011771442971400404992",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795057200000,
+      "values": {
+        "indicador_1__value": "63504.16013082972753368837259264",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795060800000,
+      "values": {
+        "indicador_1__value": "62062.97",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795064400000,
+      "values": {
+        "indicador_1__value": "62096.9124",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795068000000,
+      "values": {
+        "indicador_1__value": "62130.175952",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795071600000,
+      "values": {
+        "indicador_1__value": "62195.39811392",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795075200000,
+      "values": {
+        "indicador_1__value": "62296.4142270848",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795078800000,
+      "values": {
+        "indicador_1__value": "62391.369373459712",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795082400000,
+      "values": {
+        "indicador_1__value": "62515.37422358293504",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795086000000,
+      "values": {
+        "indicador_1__value": "62661.837801224641536",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795089600000,
+      "values": {
+        "indicador_1__value": "62832.11326507768455168",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795093200000,
+      "values": {
+        "indicador_1__value": "62981.9556732683624054784",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795096800000,
+      "values": {
+        "indicador_1__value": "63113.816992476158916820992",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795100400000,
+      "values": {
+        "indicador_1__value": "64080.8",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795104000000,
+      "values": {
+        "indicador_1__value": "64060.01",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795107600000,
+      "values": {
+        "indicador_1__value": "64001.8724",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795111200000,
+      "values": {
+        "indicador_1__value": "63895.428056",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795114800000,
+      "values": {
+        "indicador_1__value": "63795.37037264",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795118400000,
+      "values": {
+        "indicador_1__value": "63701.3161502816",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795122000000,
+      "values": {
+        "indicador_1__value": "63546.030858259072",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795125600000,
+      "values": {
+        "indicador_1__value": "63334.2537724331648",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795129200000,
+      "values": {
+        "indicador_1__value": "63143.65439518984832",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795132800000,
+      "values": {
+        "indicador_1__value": "62972.114955670863488",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795136400000,
+      "values": {
+        "indicador_1__value": "62817.7294601037771392",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795140000000,
+      "values": {
+        "indicador_1__value": "62639.52",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795143600000,
+      "values": {
+        "indicador_1__value": "62639.52",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795147200000,
+      "values": {
+        "indicador_1__value": "62450.6684",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795150800000,
+      "values": {
+        "indicador_1__value": "62403.62",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795154400000,
+      "values": {
+        "indicador_1__value": "62247.7944",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795158000000,
+      "values": {
+        "indicador_1__value": "62113.784384",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795161600000,
+      "values": {
+        "indicador_1__value": "61290.58",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795165200000,
+      "values": {
+        "indicador_1__value": "61306.1482",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795168800000,
+      "values": {
+        "indicador_1__value": "61321.405036",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795172400000,
+      "values": {
+        "indicador_1__value": "61362.22643456",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795176000000,
+      "values": {
+        "indicador_1__value": "62341.94",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795179600000,
+      "values": {
+        "indicador_1__value": "62319.7012",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795183200000,
+      "values": {
+        "indicador_1__value": "62297.907176",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795186800000,
+      "values": {
+        "indicador_1__value": "62276.54903248",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795190400000,
+      "values": {
+        "indicador_1__value": "62179.45",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795194000000,
+      "values": {
+        "indicador_1__value": "61974.8068",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795197600000,
+      "values": {
+        "indicador_1__value": "61782.442192",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795201200000,
+      "values": {
+        "indicador_1__value": "61484.24681664",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795204800000,
+      "values": {
+        "indicador_1__value": "61113.657134976",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795208400000,
+      "values": {
+        "indicador_1__value": "60780.1264214784",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795212000000,
+      "values": {
+        "indicador_1__value": "60479.94877933056",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795215600000,
+      "values": {
+        "indicador_1__value": "60209.788901397504",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795219200000,
+      "values": {
+        "indicador_1__value": "59966.6450112577536",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795222800000,
+      "values": {
+        "indicador_1__value": "59747.81551013197824",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795226400000,
+      "values": {
+        "indicador_1__value": "59550.868959118780416",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795230000000,
+      "values": {
+        "indicador_1__value": "59373.6170632069023744",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795233600000,
+      "values": {
+        "indicador_1__value": "59081.17",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795237200000,
+      "values": {
+        "indicador_1__value": "58589.23",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795240800000,
+      "values": {
+        "indicador_1__value": "58164.5148",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795244400000,
+      "values": {
+        "indicador_1__value": "55130",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795248000000,
+      "values": {
+        "indicador_1__value": "55130",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795251600000,
+      "values": {
+        "indicador_1__value": "55200.841",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795255200000,
+      "values": {
+        "indicador_1__value": "55270.26518",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795258800000,
+      "values": {
+        "indicador_1__value": "55338.3008764",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795262400000,
+      "values": {
+        "indicador_1__value": "55404.975858872",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795266000000,
+      "values": {
+        "indicador_1__value": "55555.77682451712",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795269600000,
+      "values": {
+        "indicador_1__value": "55878.2626150460928",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795273200000,
+      "values": {
+        "indicador_1__value": "56287.681605842405376",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795276800000,
+      "values": {
+        "indicador_1__value": "56664.34707737501294592",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795280400000,
+      "values": {
+        "indicador_1__value": "57010.8793111850119102464",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795284000000,
+      "values": {
+        "indicador_1__value": "57329.688966290210957426688",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795287600000,
+      "values": {
+        "indicador_1__value": "57622.99384898699408083255296",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795291200000,
+      "values": {
+        "indicador_1__value": "57892.8343410680345543659487232",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795294800000,
+      "values": {
+        "indicador_1__value": "58141.087593782591790016672825344",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795298400000,
+      "values": {
+        "indicador_1__value": "58369.48058627998444681533899931648",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795302000000,
+      "values": {
+        "indicador_1__value": "58579.6021393775856910701118793711616",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795305600000,
+      "values": {
+        "indicador_1__value": "58772.913968227378835784502929021468672",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795309200000,
+      "values": {
+        "indicador_1__value": "58950.76085076918852892174269469975117824",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795312800000,
+      "values": {
+        "indicador_1__value": "59114.3799827076534466080032791237710839808",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795316400000,
+      "values": {
+        "indicador_1__value": "60996",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795320000000,
+      "values": {
+        "indicador_1__value": "60958.6798",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795323600000,
+      "values": {
+        "indicador_1__value": "60922.106004",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795327200000,
+      "values": {
+        "indicador_1__value": "60835.96216384",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795330800000,
+      "values": {
+        "indicador_1__value": "60753.2640772864",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795334400000,
+      "values": {
+        "indicador_1__value": "60673.873914194944",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795338000000,
+      "values": {
+        "indicador_1__value": "58768.51",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795341600000,
+      "values": {
+        "indicador_1__value": "58820.4446",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795345200000,
+      "values": {
+        "indicador_1__value": "58871.340508",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795348800000,
+      "values": {
+        "indicador_1__value": "58921.21849784",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795352400000,
+      "values": {
+        "indicador_1__value": "59031.1693579264",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795356000000,
+      "values": {
+        "indicador_1__value": "59136.722183609344",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795359600000,
+      "values": {
+        "indicador_1__value": "59238.05289626497024",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795363200000,
+      "values": {
+        "indicador_1__value": "59335.3303804143714304",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795366800000,
+      "values": {
+        "indicador_1__value": "59428.716765197796573184",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795370400000,
+      "values": {
+        "indicador_1__value": "59518.36769458988471025664",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795374000000,
+      "values": {
+        "indicador_1__value": "59604.4325868062893218463744",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795377600000,
+      "values": {
+        "indicador_1__value": "59687.054883334037748972519424",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795381200000,
+      "values": {
+        "indicador_1__value": "59766.37228800067623901361864704",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795384800000,
+      "values": {
+        "indicador_1__value": "59842.5169964806491894530739011584",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795388400000,
+      "values": {
+        "indicador_1__value": "59915.615916621423221874950945112064",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795392000000,
+      "values": {
+        "indicador_1__value": "59985.79087995656629299995290730758144",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795395600000,
+      "values": {
+        "indicador_1__value": "60053.1588447583036412799547910152781824",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795399200000,
+      "values": {
+        "indicador_1__value": "60117.832090967971495628756599374667055104",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795402800000,
+      "values": {
+        "indicador_1__value": "60179.91840732925263580360633539968037289984",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795406400000,
+      "values": {
+        "indicador_1__value": "60286.7191028894974776553899552756995505258496",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795410000000,
+      "values": {
+        "indicador_1__value": "60387.111756716127628996066557959157577494298624",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795413600000,
+      "values": {
+        "indicador_1__value": "60481.48085131315997125630256448160812284464070656",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795417200000,
+      "values": {
+        "indicador_1__value": "60570.187800234370372980924410612711635473962264166",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795420800000,
+      "values": {
+        "indicador_1__value": "60653.572332220308150602068945975948937345524528316",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795424400000,
+      "values": {
+        "indicador_1__value": "60731.953792287089661565944809217392001104793056617",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795428000000,
+      "values": {
+        "indicador_1__value": "60805.63236474986428187198812066434848103850547322",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795431600000,
+      "values": {
+        "indicador_1__value": "60874.890222864872424959668833424487572176195144827",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795435200000,
+      "values": {
+        "indicador_1__value": "60939.992609492980079462088703419018317845623436137",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795438800000,
+      "values": {
+        "indicador_1__value": "61001.188852923401274694363381213877218774886029969",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795442400000,
+      "values": {
+        "indicador_1__value": "61070",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795446000000,
+      "values": {
+        "indicador_1__value": "61075.38",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795449600000,
+      "values": {
+        "indicador_1__value": "61428.154",
+        "indicador_1__state": "1"
+      }
+    },
+    {
+      "open_time_ms": 1795453200000,
+      "values": {
+        "indicador_1__value": "64603.12",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795456800000,
+      "values": {
+        "indicador_1__value": "64536.2022",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795460400000,
+      "values": {
+        "indicador_1__value": "64470.622756",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795464000000,
+      "values": {
+        "indicador_1__value": "64322.33344576",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795467600000,
+      "values": {
+        "indicador_1__value": "64179.9757079296",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795471200000,
+      "values": {
+        "indicador_1__value": "64043.312279612416",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795474800000,
+      "values": {
+        "indicador_1__value": "63912.11538842791936",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795478400000,
+      "values": {
+        "indicador_1__value": "63786.1663728908025856",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795482000000,
+      "values": {
+        "indicador_1__value": "63665.255317975170482176",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795485600000,
+      "values": {
+        "indicador_1__value": "63549.18070525616366288896",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795489200000,
+      "values": {
+        "indicador_1__value": "63340.6068629407938431156224",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795492800000,
+      "values": {
+        "indicador_1__value": "63029.783113905530335666372608",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795496400000,
+      "values": {
+        "indicador_1__value": "62743.82526479308790881306279936",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795500000000,
+      "values": {
+        "indicador_1__value": "62480.7440436096408761080177754112",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795503600000,
+      "values": {
+        "indicador_1__value": "62238.709320120869606019376353378304",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795507200000,
+      "values": {
+        "indicador_1__value": "62016.03737451120003753782624510803968",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795510800000,
+      "values": {
+        "indicador_1__value": "61811.1791845503040345348001454993965056",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795514400000,
+      "values": {
+        "indicador_1__value": "61622.709649786279711772016133859444785152",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795518000000,
+      "values": {
+        "indicador_1__value": "61399.5246848076517405948145204735003066368",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795521600000,
+      "values": {
+        "indicador_1__value": "61198.65821632688656653533306842615027597312",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795525200000,
+      "values": {
+        "indicador_1__value": "61017.878394694197909881799761583535248375808",
+        "indicador_1__state": "-1"
+      }
+    },
+    {
+      "open_time_ms": 1795528800000,
+      "values": {
+        "indicador_1__value": "60855.1765552247781188936197854251817235382272",
+        "indicador_1__state": "-1"
+      }
+    }
+  ]
+}
