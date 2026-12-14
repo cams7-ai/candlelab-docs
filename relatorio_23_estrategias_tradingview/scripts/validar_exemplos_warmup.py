@@ -178,6 +178,10 @@ def main():
                                 assert set(mapped) == {'adx', 'plus_di', 'minus_di', 'range_upper', 'range_lower'}
                                 assert set(actual['values']) == set(mapped)|{'box_upper', 'box_lower'}
                                 assert {key: actual['values'][key] for key in mapped} == mapped
+                            elif row['strategy_id'] == 21:
+                                assert analysis['series_mapping'] == {'rating': 'indicador_1__rating', 'atr': 'indicador_2__value'}
+                                assert set(actual['values']) == {'rating', 'atr', 'entry_atr', 'protective_stop', 'trailing_stop'}
+                                assert {key: actual['values'][key] for key in mapped} == mapped
                             else:
                                 assert actual['values'] == mapped
                     else:
@@ -317,6 +321,71 @@ def main():
                         trigger = Decimal(kl[i][2])+tick if buy else Decimal(kl[i][3])-tick
                         assert Decimal(event['trigger_price']) == trigger
                         assert event['valid_open_time_ms'] == event['open_time_ms']+3600000
+                if row['strategy_id'] == 21:
+                    from decimal import Decimal, localcontext
+                    assert source['strategy_id'] == 'TV_TECHNICAL_RATINGS@2'
+                    configuration = json.loads(analysis_source['parameters']['indicators_json'])['indicators']
+                    assert configuration[0]['indicator_id'] == 'TECHNICAL_RATINGS@3'
+                    assert configuration[0]['parameters'] == {'group': 'all', 'ma_rules': 'confirmed_cloud'}
+                    assert configuration[1]['indicator_id'] == 'ATR@2'
+                    params = source['parameters']
+                    threshold_buy, threshold_sell = Decimal(params['buy_threshold']), Decimal(params['sell_threshold'])
+                    events = {e['id']: e for e in native['events']}
+                    positions = {c[0]: i for i, c in enumerate(kl)}
+                    fills = [e for e in native['events'] if e['kind'] == 'fill']
+                    current_buy = None
+                    by_bar = {}
+                    for fill in fills:
+                        by_bar.setdefault(positions[fill['open_time_ms']], []).append(fill)
+                    for i, point in enumerate(native['indicators']):
+                        for fill in by_bar.get(i, []):
+                            current_buy = fill if fill['side'] == 'BUY' else None
+                        values = point['values']
+                        score = None if values['rating'] is None else Decimal(values['rating'])
+                        assert score is None or -1 <= score <= 1
+                        evaluation = native['evaluations'][i]
+                        expected = ('SELL' if score < threshold_sell else 'BUY' if score > threshold_buy else None) if evaluation['ready'] else None
+                        assert evaluation['side'] == expected
+                        if calc['equity'][i][2] == 0:
+                            assert all(values[key] is None for key in ('entry_atr', 'protective_stop', 'trailing_stop'))
+                            continue
+                        assert current_buy is not None
+                        start = positions[current_buy['open_time_ms']]
+                        signal_bar = positions[events[current_buy['signal_id']]['open_time_ms']]
+                        frozen = Decimal(native['indicators'][signal_bar]['values']['atr'])
+                        assert Decimal(values['entry_atr']) == frozen
+                        with localcontext() as context:
+                            context.prec = 50
+                            entry = Decimal(current_buy['price'])
+                            initial = entry-Decimal(params['stop_atr'])*frozen
+                            peak = max(entry, max(Decimal(c[2]) for c in kl[start:i+1]))
+                            trailing = peak-Decimal(params['trail_distance_atr'])*frozen if peak >= entry+Decimal(params['trail_activation_atr'])*frozen else None
+                            assert (None if values['trailing_stop'] is None else Decimal(values['trailing_stop'])) == trailing
+                            assert Decimal(values['protective_stop']) == (max(initial, trailing) if trailing is not None else initial)
+                    with localcontext() as context:
+                        context.prec = 120
+                        cash = Decimal(source['initial_cash'])
+                        step, fee = Decimal(source['policy']['quantity_step']), Decimal(source['fee_rate'])
+                        slip = Decimal(source['policy']['slippage'])
+                        for fill in fills:
+                            i = positions[fill['open_time_ms']]
+                            opening = Decimal(kl[i][1])
+                            gross, charge = Decimal(fill['gross']), Decimal(fill['fee'])
+                            assert Decimal(fill['quantity']) % step == 0
+                            if fill['side'] == 'BUY':
+                                assert i == positions[events[fill['signal_id']]['open_time_ms']]+1
+                                assert Decimal(fill['price']) == opening*(1+slip)
+                                budget = cash*Decimal(params['allocation_pct'])/100
+                                assert gross >= Decimal(params['min_notional'])
+                                assert 0 <= budget-gross-charge < step*Decimal(fill['price'])*(1+fee)
+                                cash -= gross+charge
+                            else:
+                                assert fill['reason'] == 'PROTECTIVE_STOP_GAP' and fill['time_resolution'] == 'OPEN'
+                                assert opening <= Decimal(fill['trigger_price'])
+                                assert events[fill['signal_id']]['valid_open_time_ms'] <= fill['open_time_ms']
+                                assert Decimal(fill['price']) == opening*(1-slip)
+                                cash += gross-charge
+                        assert cash == Decimal(native['summary']['final_cash'])
                 if row['strategy_id'] == 20:
                     from decimal import Decimal
                     first_state = True
