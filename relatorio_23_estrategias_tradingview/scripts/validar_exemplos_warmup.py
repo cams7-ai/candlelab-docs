@@ -170,6 +170,10 @@ def main():
                                 assert analysis['series_mapping'] == {'sma': 'indicador_1__value'}
                                 assert set(actual['values']) == {'sma', 'above_count', 'below_count'}
                                 assert actual['values']['sma'] == mapped['sma']
+                            elif row['strategy_id'] == 15:
+                                assert analysis['series_mapping'] == {'pivot_high': 'indicador_1__high', 'pivot_low': 'indicador_1__low'}
+                                assert set(actual['values']) == {'pivot_high', 'pivot_low', 'pivot_buy_stop', 'pivot_sell_stop'}
+                                assert {key: actual['values'][key] for key in mapped} == mapped
                             else:
                                 assert actual['values'] == mapped
                     else:
@@ -191,7 +195,7 @@ def main():
                         if evaluation['ready'] and previous is not None:
                             expected = 'BUY' if current > 0 and previous <= 0 else 'SELL' if current < 0 and previous >= 0 else None
                         assert evaluation['side'] == expected
-                if row['strategy_id'] == 14:
+                if row['strategy_id'] in (14, 15):
                     from decimal import Decimal
                     left, right = source['parameters']['left'], source['parameters']['right']
                     for i, point in enumerate(native['indicators']):
@@ -208,14 +212,54 @@ def main():
                         assert (None if values['pivot_low'] is None else Decimal(values['pivot_low'])) == (None if low is None else Decimal(low))
                         timestamp = points['indicators'][i]['values']['indicador_1__pivot_time_ms']
                         assert (None if timestamp is None else Decimal(timestamp)) == origin
-                        evaluation = native['evaluations'][i]
-                        expected = None
-                        if evaluation['ready']:
-                            if high is not None and low is not None:
-                                expected = 'SELL' if calc['equity'][i][2] > 0 else 'BUY'
-                            else:
-                                expected = 'SELL' if high is not None else 'BUY' if low is not None else None
-                        assert evaluation['side'] == expected
+                        if row['strategy_id'] == 14:
+                            evaluation = native['evaluations'][i]
+                            expected = None
+                            if evaluation['ready']:
+                                if high is not None and low is not None:
+                                    expected = 'SELL' if calc['equity'][i][2] > 0 else 'BUY'
+                                else:
+                                    expected = 'SELL' if high is not None else 'BUY' if low is not None else None
+                            assert evaluation['side'] == expected
+                if row['strategy_id'] == 15:
+                    from decimal import Decimal
+                    tick = Decimal(source['parameters']['tick'])
+                    levels = {'BUY': None, 'SELL': None}
+                    tokens = {'BUY': None, 'SELL': None}
+                    token_by_bar = []
+                    for i, point in enumerate(native['indicators']):
+                        values = point['values']
+                        for side, key, stop in [('BUY', 'pivot_high', 'pivot_buy_stop'), ('SELL', 'pivot_low', 'pivot_sell_stop')]:
+                            if values[key] is not None:
+                                levels[side] = Decimal(values[key])+(tick if side == 'BUY' else -tick)
+                                tokens[side] = i
+                            assert (None if values[stop] is None else Decimal(values[stop])) == levels[side]
+                        token_by_bar.append(dict(tokens))
+                    positions = {c[0]: i for i, c in enumerate(kl)}
+                    events = {e['id']: e for e in native['events']}
+                    activated = set()
+                    for event in native['events']:
+                        if event['kind'] == 'signal':
+                            i = positions[event['open_time_ms']]
+                            key = 'pivot_buy_stop' if event['side'] == 'BUY' else 'pivot_sell_stop'
+                            assert Decimal(event['trigger_price']) == Decimal(native['indicators'][i]['values'][key])
+                            assert event['valid_open_time_ms'] == event['open_time_ms']+3600000
+                        if event['kind'] != 'fill':
+                            continue
+                        signal = events[event['signal_id']]
+                        i, j = positions[event['open_time_ms']], positions[signal['open_time_ms']]
+                        assert i == j+1 and event['valid_open_time_ms'] == signal['valid_open_time_ms']
+                        token = (event['side'], token_by_bar[j][event['side']])
+                        assert token[1] is not None and token not in activated
+                        activated.add(token)
+                        trigger, opening = Decimal(signal['trigger_price']), Decimal(kl[i][1])
+                        if event['side'] == 'BUY':
+                            assert Decimal(kl[i][2]) >= trigger
+                            price = max(opening, trigger)
+                        else:
+                            assert Decimal(kl[i][3]) <= trigger
+                            price = min(opening, trigger)
+                        assert Decimal(event['price']) == price
                 if row['strategy_id'] == 13:
                     from decimal import Decimal
                     assert analysis['series_mapping'] == {'sar': 'indicador_1__value'}
