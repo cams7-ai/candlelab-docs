@@ -161,7 +161,13 @@ def main():
                                         assert difference <= Decimal(comparison['absolute_tolerance'])
                                         differences[key] = max(differences[key], difference)
                         else:
-                            assert actual['values'] == {key: values[value] for key, value in analysis['series_mapping'].items()}
+                            mapped = {key: values[value] for key, value in analysis['series_mapping'].items()}
+                            if row['strategy_id'] == 11:
+                                assert analysis['series_mapping'] == {'sma': 'indicador_1__value'}
+                                assert set(actual['values']) == {'sma', 'above_count', 'below_count'}
+                                assert actual['values']['sma'] == mapped['sma']
+                            else:
+                                assert actual['values'] == mapped
                     else:
                         assert actual['values'] == {'sma': values['indicador_1__mean'],
                                                    'bollinger_lower': values['indicador_1__lower'],
@@ -180,6 +186,21 @@ def main():
                         expected = None
                         if evaluation['ready'] and previous is not None:
                             expected = 'BUY' if current > 0 and previous <= 0 else 'SELL' if current < 0 and previous >= 0 else None
+                        assert evaluation['side'] == expected
+                if row['strategy_id'] == 11:
+                    from decimal import Decimal
+                    above = below = 0
+                    confirmations = source['parameters']['confirmations']
+                    for i, point in enumerate(native['indicators']):
+                        values = point['values']
+                        sma = None if values['sma'] is None else Decimal(values['sma'])
+                        closing = Decimal(kl[i][4])
+                        above = above+1 if sma is not None and closing > sma else 0
+                        below = below+1 if sma is not None and closing < sma else 0
+                        assert Decimal(values['above_count']) == above
+                        assert Decimal(values['below_count']) == below
+                        evaluation = native['evaluations'][i]
+                        expected = ('BUY' if above >= confirmations else 'SELL' if below >= confirmations else None) if evaluation['ready'] else None
                         assert evaluation['side'] == expected
                 if row['strategy_id'] == 10:
                     from decimal import Decimal

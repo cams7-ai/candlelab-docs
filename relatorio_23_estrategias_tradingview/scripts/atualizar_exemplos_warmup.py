@@ -142,6 +142,7 @@ def main():
             8: ('fontes/08-keltner-sessao.json', 'atualizar_keltner_sessao.py'),
             9: ('fontes/09-macd-sessao.json', 'atualizar_macd_sessao.py'),
             10: ('fontes/10-momentum-sessao.json', 'atualizar_momentum_sessao.py'),
+            11: ('fontes/11-moving-average-sessao.json', 'atualizar_moving_average_sessao.py'),
         }
         if k in session_revisions and (R/session_revisions[k][0]).exists():
             # These examples use their session's versioned engine and parameters.
