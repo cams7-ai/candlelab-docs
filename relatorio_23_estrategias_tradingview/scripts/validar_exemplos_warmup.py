@@ -317,6 +317,29 @@ def main():
                         trigger = Decimal(kl[i][2])+tick if buy else Decimal(kl[i][3])-tick
                         assert Decimal(event['trigger_price']) == trigger
                         assert event['valid_open_time_ms'] == event['open_time_ms']+3600000
+                if row['strategy_id'] == 18:
+                    from decimal import Decimal
+                    oversold, overbought = Decimal(source['parameters']['oversold']), Decimal(source['parameters']['overbought'])
+                    for i, point in enumerate(native['indicators']):
+                        value = point['values']['rsi']
+                        current = None if value is None else Decimal(value)
+                        if current is not None:
+                            assert 0 <= current <= 100
+                        old = native['indicators'][i-1]['values']['rsi'] if i else None
+                        previous = None if old is None else Decimal(old)
+                        expected = None
+                        evaluation = native['evaluations'][i]
+                        if evaluation['ready'] and previous is not None and current is not None:
+                            expected = 'SELL' if current < overbought and previous >= overbought else 'BUY' if current > oversold and previous <= oversold else None
+                        assert evaluation['side'] == expected
+                    positions = {c[0]: i for i, c in enumerate(kl)}
+                    events = {e['id']: e for e in native['events']}
+                    for event in native['events']:
+                        if event['kind'] != 'fill':
+                            continue
+                        i = positions[event['open_time_ms']]
+                        assert i == positions[events[event['signal_id']]['open_time_ms']]+1
+                        assert Decimal(event['price']) == Decimal(kl[i][1])
                 if row['strategy_id'] == 17:
                     from decimal import Decimal
                     limit = Decimal(source['parameters']['adx_limit'])
