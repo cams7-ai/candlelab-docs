@@ -148,6 +148,7 @@ def main():
             14: ('fontes/14-pivot-extension-sessao.json', 'atualizar_pivot_extension_sessao.py'),
             15: ('fontes/15-pivot-reversal-sessao.json', 'atualizar_pivot_reversal_sessao.py'),
             16: ('fontes/16-price-channel-sessao.json', 'atualizar_price_channel_sessao.py'),
+            17: ('fontes/17-adx-breakout-sessao.json', 'atualizar_adx_breakout_sessao.py'),
         }
         if k in session_revisions and (R/session_revisions[k][0]).exists():
             # These examples use their session's versioned engine and parameters.

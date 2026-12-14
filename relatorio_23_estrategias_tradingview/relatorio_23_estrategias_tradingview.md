@@ -10,7 +10,7 @@ Os candles são reais; **as execuções e os custos são simulados**. Cada exemp
 
 Foram carregados **81.149 candles**, de **2017-08-17T04:00:00Z** até **2026-11-24T15:59:59.999000Z**, com 111 arquivos mensais conferidos por SHA-256 e complemento da API. Somente candles fechados foram usados. A coleta terminou em **2026-11-24T16:25:04.366473+00:00**. Há **29 lacunas** registradas; não foram criados candles para preenchê-las. Confira os períodos exatos e a origem em [origem dos dados](data/origem_dados.json).
 
-**Exemplos atualizados em 11/12/2026:** cada ficha foi recalculada exclusivamente com o respectivo arquivo `data/*-klines-warmup-240.json`, em uma sessão independente de **10.000 USDT**, sem BTC inicial. Os indicadores são inicializados no primeiro candle do arquivo; os **240 primeiros candles são reservados ao aquecimento**, sem execuções. A negociação começa no candle de índice local 240 (índices começam em zero). Os parâmetros, custos e regras do motor local foram mantidos. **Exceções — fichas 01 e 06 revisadas em 13/12/2026:** os exemplos Bar up/down e Greedy usam os dados, parâmetros e políticas das sessões indicadas nas fichas, reproduzidos com `CANDLELAB_ENGINE@4` e `REPORT_MARKET_RISK@1`. Consulte os scripts de reprodução de [Bar up/down](scripts/atualizar_bar_up_down_sessao.py) e [Greedy](scripts/atualizar_greedy_sessao.py). **Fichas 02, 03, 04 e 10 revisadas em 13/12/2026:** Bollinger, Bollinger directed, Channel breakout e Momentum usam `CANDLELAB_ENGINE@3` e `NEXT_BAR_STOP_ALL_IN_KEEP_OPEN@1`, com todo o caixa disponível e slippage zero, conforme as sessões indicadas. Consulte os scripts [Bollinger](scripts/atualizar_bollinger_sessao.py), [Bollinger directed](scripts/atualizar_bollinger_directed_sessao.py), [Channel breakout](scripts/atualizar_channel_breakout_sessao.py) e [Momentum](scripts/atualizar_momentum_sessao.py). A ficha 03 usa o backtest indicado como referência principal; a análise de indicadores da mesma sessão é uma conferência complementar. **Ficha 05 revisada em 13/12/2026:** Consecutive up/down usa `CANDLELAB_ENGINE@1` e `NEXT_OPEN_ALL_IN_KEEP_OPEN@1`, com todo o caixa disponível, slippage zero e posição aberta marcada ao último fechamento. Consulte o [script de reprodução](scripts/atualizar_consecutive_sessao.py). **Ficha 07 revisada em 13/12/2026:** Inside bar usa `CANDLELAB_ENGINE@1` e `NEXT_OPEN_ALL_IN_KEEP_OPEN@1`, com todo o caixa disponível, slippage zero e marcações do padrão derivadas do OHLC. Consulte o [script Inside bar](scripts/atualizar_inside_bar_sessao.py). **Ficha 08 revisada em 13/12/2026:** Keltner usa multiplicador 0,5, os parâmetros dos processamentos indicados e execução `NEXT_OPEN_ALL_IN_KEEP_OPEN@1`. Consulte o [script Keltner](scripts/atualizar_keltner_sessao.py). **Ficha 09 revisada em 13/12/2026:** MACD usa períodos 12/26/9, inicialização `first_close` e execução `NEXT_OPEN_ALL_IN_KEEP_OPEN@1`, com todo o caixa disponível e slippage zero. A segunda compra permanece aberta, marcada ao último fechamento. Consulte o [script MACD](scripts/atualizar_macd_sessao.py). **Ficha 10 revisada em 13/12/2026:** Momentum usa período 24 e tick de 0,01 USDT, conforme os dois processamentos indicados na ficha. **Ficha 11 revisada em 14/12/2026:** Moving average crossover usa SMA9 e três barras de confirmação, com `CANDLELAB_ENGINE@1`, `NEXT_OPEN_ALL_IN_KEEP_OPEN@1`, todo o caixa disponível e slippage zero. A terceira compra permanece aberta. Consulte o [script Moving average](scripts/atualizar_moving_average_sessao.py). **Ficha 12 revisada em 14/12/2026:** Outside bar usa `CANDLELAB_ENGINE@1` e `NEXT_OPEN_ALL_IN_KEEP_OPEN@1`, com todo o caixa disponível, slippage zero e padrão estrito derivado do OHLC. Consulte o [script Outside bar](scripts/atualizar_outside_bar_sessao.py). **Ficha 13 revisada em 14/12/2026:** Parabolic SAR usa aceleração inicial 0,02, incremento 0,02 e máximo 0,20, com `CANDLELAB_ENGINE@1`, `NEXT_OPEN_ALL_IN_KEEP_OPEN@1`, todo o caixa disponível e slippage zero. Consulte o [script Parabolic SAR](scripts/atualizar_parabolic_sar_sessao.py). **Ficha 14 revisada em 14/12/2026:** Pivot extension usa quatro barras à esquerda e sete à direita, com `CANDLELAB_ENGINE@1`, `NEXT_OPEN_ALL_IN_KEEP_OPEN@1`, todo o caixa disponível e slippage zero. Consulte o [script Pivot extension](scripts/atualizar_pivot_extension_sessao.py). **Ficha 15 revisada em 14/12/2026:** Pivot reversal usa pivôs 4/2 e tick de 0,01 USDT, com `CANDLELAB_ENGINE@3`, `NEXT_BAR_STOP_ALL_IN_KEEP_OPEN@1`, todo o caixa disponível e slippage zero. A segunda compra permanece aberta. Consulte o [script Pivot reversal](scripts/atualizar_pivot_reversal_sessao.py). **Ficha 16 revisada em 14/12/2026:** Price channel usa `TV_CHANNEL_BREAKOUT@1`, Donchian20 e tick zero, com `CANDLELAB_ENGINE@3`, `NEXT_BAR_STOP_ALL_IN_KEEP_OPEN@1`, todo o caixa disponível e slippage zero. Consulte o [script Price channel](scripts/atualizar_price_channel_sessao.py).
+**Exemplos atualizados em 11/12/2026:** cada ficha foi recalculada exclusivamente com o respectivo arquivo `data/*-klines-warmup-240.json`, em uma sessão independente de **10.000 USDT**, sem BTC inicial. Os indicadores são inicializados no primeiro candle do arquivo; os **240 primeiros candles são reservados ao aquecimento**, sem execuções. A negociação começa no candle de índice local 240 (índices começam em zero). Os parâmetros, custos e regras do motor local foram mantidos. **Exceções — fichas 01 e 06 revisadas em 13/12/2026:** os exemplos Bar up/down e Greedy usam os dados, parâmetros e políticas das sessões indicadas nas fichas, reproduzidos com `CANDLELAB_ENGINE@4` e `REPORT_MARKET_RISK@1`. Consulte os scripts de reprodução de [Bar up/down](scripts/atualizar_bar_up_down_sessao.py) e [Greedy](scripts/atualizar_greedy_sessao.py). **Fichas 02, 03, 04 e 10 revisadas em 13/12/2026:** Bollinger, Bollinger directed, Channel breakout e Momentum usam `CANDLELAB_ENGINE@3` e `NEXT_BAR_STOP_ALL_IN_KEEP_OPEN@1`, com todo o caixa disponível e slippage zero, conforme as sessões indicadas. Consulte os scripts [Bollinger](scripts/atualizar_bollinger_sessao.py), [Bollinger directed](scripts/atualizar_bollinger_directed_sessao.py), [Channel breakout](scripts/atualizar_channel_breakout_sessao.py) e [Momentum](scripts/atualizar_momentum_sessao.py). A ficha 03 usa o backtest indicado como referência principal; a análise de indicadores da mesma sessão é uma conferência complementar. **Ficha 05 revisada em 13/12/2026:** Consecutive up/down usa `CANDLELAB_ENGINE@1` e `NEXT_OPEN_ALL_IN_KEEP_OPEN@1`, com todo o caixa disponível, slippage zero e posição aberta marcada ao último fechamento. Consulte o [script de reprodução](scripts/atualizar_consecutive_sessao.py). **Ficha 07 revisada em 13/12/2026:** Inside bar usa `CANDLELAB_ENGINE@1` e `NEXT_OPEN_ALL_IN_KEEP_OPEN@1`, com todo o caixa disponível, slippage zero e marcações do padrão derivadas do OHLC. Consulte o [script Inside bar](scripts/atualizar_inside_bar_sessao.py). **Ficha 08 revisada em 13/12/2026:** Keltner usa multiplicador 0,5, os parâmetros dos processamentos indicados e execução `NEXT_OPEN_ALL_IN_KEEP_OPEN@1`. Consulte o [script Keltner](scripts/atualizar_keltner_sessao.py). **Ficha 09 revisada em 13/12/2026:** MACD usa períodos 12/26/9, inicialização `first_close` e execução `NEXT_OPEN_ALL_IN_KEEP_OPEN@1`, com todo o caixa disponível e slippage zero. A segunda compra permanece aberta, marcada ao último fechamento. Consulte o [script MACD](scripts/atualizar_macd_sessao.py). **Ficha 10 revisada em 13/12/2026:** Momentum usa período 24 e tick de 0,01 USDT, conforme os dois processamentos indicados na ficha. **Ficha 11 revisada em 14/12/2026:** Moving average crossover usa SMA9 e três barras de confirmação, com `CANDLELAB_ENGINE@1`, `NEXT_OPEN_ALL_IN_KEEP_OPEN@1`, todo o caixa disponível e slippage zero. A terceira compra permanece aberta. Consulte o [script Moving average](scripts/atualizar_moving_average_sessao.py). **Ficha 12 revisada em 14/12/2026:** Outside bar usa `CANDLELAB_ENGINE@1` e `NEXT_OPEN_ALL_IN_KEEP_OPEN@1`, com todo o caixa disponível, slippage zero e padrão estrito derivado do OHLC. Consulte o [script Outside bar](scripts/atualizar_outside_bar_sessao.py). **Ficha 13 revisada em 14/12/2026:** Parabolic SAR usa aceleração inicial 0,02, incremento 0,02 e máximo 0,20, com `CANDLELAB_ENGINE@1`, `NEXT_OPEN_ALL_IN_KEEP_OPEN@1`, todo o caixa disponível e slippage zero. Consulte o [script Parabolic SAR](scripts/atualizar_parabolic_sar_sessao.py). **Ficha 14 revisada em 14/12/2026:** Pivot extension usa quatro barras à esquerda e sete à direita, com `CANDLELAB_ENGINE@1`, `NEXT_OPEN_ALL_IN_KEEP_OPEN@1`, todo o caixa disponível e slippage zero. Consulte o [script Pivot extension](scripts/atualizar_pivot_extension_sessao.py). **Ficha 15 revisada em 14/12/2026:** Pivot reversal usa pivôs 4/2 e tick de 0,01 USDT, com `CANDLELAB_ENGINE@3`, `NEXT_BAR_STOP_ALL_IN_KEEP_OPEN@1`, todo o caixa disponível e slippage zero. A segunda compra permanece aberta. Consulte o [script Pivot reversal](scripts/atualizar_pivot_reversal_sessao.py). **Ficha 16 revisada em 14/12/2026:** Price channel usa `TV_CHANNEL_BREAKOUT@1`, Donchian20 e tick zero, com `CANDLELAB_ENGINE@3`, `NEXT_BAR_STOP_ALL_IN_KEEP_OPEN@1`, todo o caixa disponível e slippage zero. Consulte o [script Price channel](scripts/atualizar_price_channel_sessao.py). **Ficha 17 revisada em 14/12/2026:** ADX breakout usa DMI14, limite ADX 25 e caixa HH20/LL20 após 20 barras de consolidação, com `CANDLELAB_ENGINE@1`, `NEXT_OPEN_ALL_IN_KEEP_OPEN@1`, todo o caixa disponível e slippage zero. Consulte o [script ADX breakout](scripts/atualizar_adx_breakout_sessao.py).
 
 O cálculo avança do passado para o futuro e seleciona a **última saída natural lucrativa dentro da própria janela**, quando existente. Não há busca por outra janela nem alteração dos limites dos arquivos para obter lucro. Encerramentos no fim da amostra são contábeis, entram no patrimônio final e não contam como vencedores. Cada gráfico mostra todos os candles do arquivo e destaca o aquecimento. O resultado da operação selecionada e o retorno total da sessão são apresentados separadamente; não se somam retornos de sessões independentes como se fossem uma carteira única.
 
@@ -22,16 +22,16 @@ O **teste contínuo do histórico completo** e a **busca trimestral da edição 
 |---|---|
 | Mercado / par / intervalo | Binance Spot / BTCUSDT / 1h |
 | Capital independente por estratégia | 10.000 USDT |
-| Alocação normal | 95% do caixa disponível por entrada; nos exemplos 02, 03, 04, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15 e 16 atuais: todo o caixa disponível, incluindo a taxa de compra |
+| Alocação normal | 95% do caixa disponível por entrada; nos exemplos 02, 03, 04, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16 e 17 atuais: todo o caixa disponível, incluindo a taxa de compra |
 | Alocação Greedy | Até 10% do caixa inicial por adição, limitada ao caixa disponível |
 | Taxa assumida | 0,10% na compra e 0,10% na venda, em USDT |
-| Spread e slippage adversos combinados | 0,05% sobre cada preço de referência, por lado; nos exemplos 02, 03, 04, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15 e 16 atuais: zero |
-| Tick / passo de quantidade assumidos | 0,01 USDT / 0,00001 BTC; nos exemplos 01 a 16 atuais: passo de 0,000001 BTC; no 06: tick de 1 USDT |
-| Mínimo de operação assumido | 5 USDT; não aplicado pelos motores dos exemplos 02, 03, 04, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15 e 16 atuais |
+| Spread e slippage adversos combinados | 0,05% sobre cada preço de referência, por lado; nos exemplos 02, 03, 04, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16 e 17 atuais: zero |
+| Tick / passo de quantidade assumidos | 0,01 USDT / 0,00001 BTC; nos exemplos 01 a 17 atuais: passo de 0,000001 BTC; no 06: tick de 1 USDT |
+| Mínimo de operação assumido | 5 USDT; não aplicado pelos motores dos exemplos 02, 03, 04, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16 e 17 atuais |
 | Aquecimento | 240 candles de cada trecho sem lacunas; sem execuções nesse trecho |
 | Direção / alavancagem | Somente comprado / nenhuma |
 | Otimização de parâmetros | Nenhuma; parâmetros fixos antes da busca |
-| Fechamento forçado final | Apenas contabilidade; não participa da escolha do exemplo lucrativo. Exemplos 01 a 16: `keep_open`, sem liquidação forçada |
+| Fechamento forçado final | Apenas contabilidade; não participa da escolha do exemplo lucrativo. Exemplos 01 a 17: `keep_open`, sem liquidação forçada |
 
 Taxas, spread, slippage e filtros são **hipóteses explícitas**, não uma reconstrução dos custos da sua conta ou dos filtros históricos da Binance. Não foram usados livro de ofertas, fila, latência ou impostos. USDT não é convertido para reais. Veja os [parâmetros em JSON](calculos/parametros_comuns.json).
 
@@ -90,7 +90,7 @@ Os valores abaixo pertencem exclusivamente às operações selecionadas nas jane
 | 14 | [Pivot extension strategy](#estrategia-14) | `TV_PIVOT_EXTENSION@1` | 2026-11-23 11:00 | +71.1755 |
 | 15 | [Pivot reversal strategy](#estrategia-15) | `TV_PIVOT_REVERSAL@1` | 2026-11-22 02:00 | +203.8568 |
 | 16 | [Price channel strategy](#estrategia-16) | `TV_CHANNEL_BREAKOUT@1` (ver configuração na ficha) | 2026-11-24 02:00 | +177.5578 |
-| 17 | [Rob Booker — ADX breakout](#estrategia-17) | `TV_ADX_BREAKOUT@1` | 2026-09-27 23:00 | +805.2814 |
+| 17 | [Rob Booker — ADX breakout](#estrategia-17) | `TV_ADX_BREAKOUT@1` | 2026-09-27 23:00 | +858.5236 |
 | 18 | [RSI strategy](#estrategia-18) | `TV_RSI@1` | 2026-09-30 14:00 | +163.0871 |
 | 19 | [Stochastic slow strategy](#estrategia-19) | `TV_STOCHASTIC_SLOW@1` | 2026-11-22 13:00 | +240.8221 |
 | 20 | [Supertrend strategy](#estrategia-20) | `TV_SUPERTREND@1` | 2026-11-24 02:00 | +329.5936 |
@@ -1347,17 +1347,21 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 
 | Parâmetro | Valor utilizado |
 |---|---|
-| adapted_not_native | `true` |
-| di_length | `14` |
-| adx_length | `14` |
-| adx_threshold | `25` |
-| consecutive_low_adx_bars | `20` |
-| box_length | `20` |
-| trigger | `"close_cross_frozen_box"` |
+| warmup_bars | `240` |
+| period | `14` |
+| consolidation_bars | `20` |
+| lookback | `20` |
+| adx_limit | `25` |
+| Indicador de referência | `DMI@1` (14) e `DONCHIAN@3` (20, `including_current`) |
+| Alocação | Todo o caixa disponível, incluindo a taxa de compra |
+| Taxa por lado | `0.001` |
+| Slippage por lado | `0` |
+| Política final | `keep_open` |
+| Passo de quantidade (BTC; política do motor) | `0.000001` |
 
-**Cálculo do exemplo:** ADX14 Wilder; após20 barras comADX<25, guarda e atualiza caixaHH20/LL20.
+**Cálculo do exemplo:** ADX14 de Wilder e canal HH20/LL20 incluindo o candle atual. Após 20 barras consecutivas com ADX<25, guarda ou atualiza a caixa no fechamento, disponível a partir da barra seguinte; fora dessa condição, conserva as últimas bordas.
 
-**Execução e adaptações:** Adaptação explícita: caixa congelada fora da fase de consolidação; fechamento cruzando borda gera mercado na abertura seguinte. Não é réplica nativa RobBooker.
+**Execução e adaptações:** adaptação por caixa de consolidação, sem afirmar réplica nativa Rob Booker. O sinal usa a caixa conhecida antes do candle: compra com Cₜ>caixa_superiorₜ e Cₜ₋₁≤caixa_superiorₜ₋₁; vende com Cₜ<caixa_inferiorₜ e Cₜ₋₁≥caixa_inferiorₜ₋₁. Confirma no fechamento e executa a mercado na abertura seguinte; ADX cruzar 25 ou +DI cruzar −DI não gera ordem isoladamente. Uma caixa atualizada no fechamento não altera retroativamente o sinal desse candle. Usa todo o caixa disponível, reservando a taxa de compra; taxa de 0,10% por lado, slippage zero e passo de 0,000001 BTC. Política final `keep_open`, sem posição aberta no fim e sem venda forçada.
 
 ### Exemplo gráfico com dados reais
 
@@ -1369,26 +1373,32 @@ Na simulação Spot deste pacote, short significa **vender o BTC já comprado e 
 | Período de negociação | 2026-09-17 08:00 | 2026-09-28 19:00 | 276 |
 | Intervalo completo, incluindo aquecimento | 2026-09-07 08:00 | 2026-09-28 19:00 | 516 |
 
+Intervalos, parâmetros e resultados reproduzidos em **14/12/2026** conforme o [backtest indicado](http://localhost:5173/#/sessions/8d5828bbb464470f91024d5d0457e7f5?run=1c59e0a7927f42368a9cc98793d0660c) (`1c59e0a7927f42368a9cc98793d0660c`). Os 516 candles, o resumo, os 20 eventos e as séries de patrimônio e indicadores coincidem com o processamento. A [análise de indicadores](http://localhost:5173/#/sessions/8d5828bbb464470f91024d5d0457e7f5?run=073b2bda96ba4232a6cb5dcf3a3eff0d) (`073b2bda96ba4232a6cb5dcf3a3eff0d`) usa `DONCHIAN@3` de 20 períodos, com janela `including_current`, e `DMI@1` de 14 períodos: ADX no nó `indicador_2` e +DI/−DI no nó `indicador_3`. As cinco séries coincidem exatamente nas 516 observações. As bordas da caixa são estado da estratégia, derivado da consolidação e distinto do canal móvel da análise. Os intervalos já publicados permanecem corretos.
+
 [Importar candles do exemplo com 240 barras de aquecimento — JSON Binance](data/17-rob-booker-adx-breakout-klines-warmup-240.json).
 
 ![Rob Booker — ADX breakout — candles reais BTC/USDT 1h e execução simulada](images/17-rob-booker-adx-breakout-warmup-240.png)
 
-**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-09-18T04:00:00Z**, por **77422.16 USDT/BTC**; venda no candle de **2026-09-27T23:00:00Z**, por **84153.17 USDT/BTC**. Resultado líquido: **+805.2814 USDT (+8.48% sobre o custo da posição)**. Motivo da saída: `sinal_oposto`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
+**Exemplo lucrativo recalculado na janela com aquecimento:** compra no candle de **2026-09-18T04:00:00Z**, por **77383.47 USDT/BTC**; venda no candle de **2026-09-27T23:00:00Z**, por **84195.27 USDT/BTC**. Resultado líquido: **+858.5236 USDT (+8.59% sobre o custo da posição)**. Motivo da saída: `TV_17_SELL`. É a última saída natural lucrativa deste arquivo. Os timestamps identificam os candles; horários intrabar não são inferidos. O percentual é da operação, não do capital inicial.
 
-**Resultado da sessão deste arquivo:** 1 operações encerradas naturalmente, das quais 1 com lucro e 0 com perda. Patrimônio final: **10805.2814 USDT**; retorno líquido da sessão: **+8.05%**; drawdown máximo por fechamentos: **-4.28%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O patrimônio e o retorno incluem eventuais liquidações contábeis.
+**Resultado da sessão deste arquivo:** 1 operação encerrada naturalmente, com lucro e nenhuma perda. Patrimônio final: **10858.5236 USDT**; retorno líquido da sessão: **+8.59%**; drawdown máximo por fechamentos: **-4.48%**. Liquidação contábil no fim da amostra: **não**. Ocorrências de ambiguidade: **0**. O saldo final está integralmente em caixa; não houve liquidação forçada.
 
 ### Resultado do teste contínuo do histórico completo
 
 O teste contínuo (sem reposição de caixa, distinto da sessão do exemplo com aquecimento) teve **404 operações encerradas naturalmente**, sendo **121 lucrativas** e **283 com perda**. Retorno líquido da carteira no período completo, incluindo liquidações contábeis: **+501.34%**; drawdown máximo por fechamentos: **-62.88%**. Os valores não são comparáveis a um teste com empréstimo/short. Houve **0 ocorrências registradas de ambiguidade**. Uma operação selecionada positiva pode coexistir com retorno total negativo.
 
-**Limitação do método:** Não comprar apenas porque ADX cruza 25. A documentação explica força de tendência, mas não especifica todas as ordens; o gráfico é uma adaptação didática identificada.
+**Limitação do método:** Não comprar apenas porque ADX cruza 25. A documentação explica força de tendência, mas não especifica todas as ordens; o gráfico é uma adaptação didática identificada. O teste contínuo acima preserva suas regras de formação da caixa, a alocação histórica de 95%, o slippage de 0,05% por lado, o passo de 0,00001 BTC e suas liquidações contábeis; não foi recalculado com a política da sessão atual.
 
 ### Arquivos para conferir
 
+- [Snapshot da análise de indicadores — JSON](fontes/17-adx-breakout-analise.json)
+- [Análise reproduzida: Donchian, ADX e DIs — JSON compactado](calculos/17-rob-booker-adx-breakout-warmup-240-analise.json.gz)
+- [Snapshot do backtest da sessão — JSON](fontes/17-adx-breakout-sessao.json)
 - [Candles do exemplo com 240 barras de aquecimento — JSON Binance de 12 campos](data/17-rob-booker-adx-breakout-klines-warmup-240.json)
 - [Exemplo recalculado e séries desenhadas — JSON](data/17-rob-booker-adx-breakout-warmup-240-exemplo.json)
 - [Cálculos completos da sessão com aquecimento — JSON compactado](calculos/17-rob-booker-adx-breakout-warmup-240-completo.json.gz)
-- [Parâmetros completos — JSON](calculos/17-rob-booker-adx-breakout-parametros.json)
+- [Parâmetros e política do exemplo atual — JSON](calculos/17-rob-booker-adx-breakout-warmup-240-parametros.json)
+- [Parâmetros do teste contínuo histórico — JSON](calculos/17-rob-booker-adx-breakout-parametros.json)
 - [Busca trimestral da edição histórica — JSON](calculos/17-rob-booker-adx-breakout-busca.json)
 - [Cálculos da sessão trimestral histórica](calculos/busca-trimestral/17-rob-booker-adx-breakout/2026Q3-completo.json.gz)
 - [Teste contínuo histórico: cálculos, sinais, ordens, operações e patrimônio — JSON compactado](calculos/17-rob-booker-adx-breakout-completo.json.gz)

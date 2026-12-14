@@ -174,6 +174,10 @@ def main():
                                 assert analysis['series_mapping'] == {'pivot_high': 'indicador_1__high', 'pivot_low': 'indicador_1__low'}
                                 assert set(actual['values']) == {'pivot_high', 'pivot_low', 'pivot_buy_stop', 'pivot_sell_stop'}
                                 assert {key: actual['values'][key] for key in mapped} == mapped
+                            elif row['strategy_id'] == 17:
+                                assert set(mapped) == {'adx', 'plus_di', 'minus_di', 'range_upper', 'range_lower'}
+                                assert set(actual['values']) == set(mapped)|{'box_upper', 'box_lower'}
+                                assert {key: actual['values'][key] for key in mapped} == mapped
                             else:
                                 assert actual['values'] == mapped
                     else:
@@ -313,6 +317,41 @@ def main():
                         trigger = Decimal(kl[i][2])+tick if buy else Decimal(kl[i][3])-tick
                         assert Decimal(event['trigger_price']) == trigger
                         assert event['valid_open_time_ms'] == event['open_time_ms']+3600000
+                if row['strategy_id'] == 17:
+                    from decimal import Decimal
+                    limit = Decimal(source['parameters']['adx_limit'])
+                    lookback = source['parameters']['lookback']
+                    count = 0
+                    stored_upper = stored_lower = None
+                    for i, point in enumerate(native['indicators']):
+                        values = {key: None if value is None else Decimal(value) for key, value in point['values'].items()}
+                        high = low = None
+                        if i >= lookback-1:
+                            high = max(Decimal(c[2]) for c in kl[i-lookback+1:i+1])
+                            low = min(Decimal(c[3]) for c in kl[i-lookback+1:i+1])
+                        assert values['range_upper'] == high and values['range_lower'] == low
+                        assert values['box_upper'] == stored_upper and values['box_lower'] == stored_lower
+                        expected = None
+                        evaluation = native['evaluations'][i]
+                        if evaluation['ready'] and i:
+                            previous = native['indicators'][i-1]['values']
+                            if all(previous[key] is not None for key in ('box_upper', 'box_lower')):
+                                closing, old_close = Decimal(kl[i][4]), Decimal(kl[i-1][4])
+                                buy = closing > stored_upper and old_close <= Decimal(previous['box_upper'])
+                                sell = closing < stored_lower and old_close >= Decimal(previous['box_lower'])
+                                expected = 'SELL' if sell else 'BUY' if buy else None
+                        assert evaluation['side'] == expected
+                        count = count+1 if values['adx'] is not None and values['adx'] < limit else 0
+                        if count >= source['parameters']['consolidation_bars'] and high is not None:
+                            stored_upper, stored_lower = high, low
+                    positions = {c[0]: i for i, c in enumerate(kl)}
+                    events = {e['id']: e for e in native['events']}
+                    for event in native['events']:
+                        if event['kind'] != 'fill':
+                            continue
+                        i = positions[event['open_time_ms']]
+                        assert i == positions[events[event['signal_id']]['open_time_ms']]+1
+                        assert Decimal(event['price']) == Decimal(kl[i][1])
                 if row['strategy_id'] in (4, 16):
                     from decimal import Decimal
                     levels = {p['open_time_ms']: p['values'] for p in native['indicators']}

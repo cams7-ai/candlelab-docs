@@ -12,8 +12,8 @@
   "artifacts": [
     {
       "path": "README.md",
-      "bytes": 10403,
-      "sha256": "5175d8214b8df070dc74b10b362d6a0d42dbf429e003a5527de6afe3afbb7bb1"
+      "bytes": 10877,
+      "sha256": "747fbae91f09b503ce1bed29ae40944c619b41a32767b08c3a1db1e4ec5dcb30"
     },
     {
       "path": "calculos/01-bar-up-down-strategy-busca.json",
@@ -651,9 +651,19 @@
       "sha256": "4bdb0b6fd993e8da9770f76b4a6b5dc36c9d7653e479bed325e70107c9ea72a8"
     },
     {
+      "path": "calculos/17-rob-booker-adx-breakout-warmup-240-analise.json.gz",
+      "bytes": 46624,
+      "sha256": "9c4c7e01a81996625296b1459fe63efb7c65de52b7348e6196ffeebe0d46dc73"
+    },
+    {
       "path": "calculos/17-rob-booker-adx-breakout-warmup-240-completo.json.gz",
-      "bytes": 5049,
-      "sha256": "f46a8b2d146d24153cede1e768acbdddfb88b5933404071ebe48d05e7bd00ca3"
+      "bytes": 60797,
+      "sha256": "3bd2f4b49f6a7b90e3240f67fa9d509a4d73dd40dcdf167278f6c49a2805415c"
+    },
+    {
+      "path": "calculos/17-rob-booker-adx-breakout-warmup-240-parametros.json",
+      "bytes": 539,
+      "sha256": "92333d6c4a726f0851a8d1ddc9ad3798c048682f398de55b8955721bd3d4c33f"
     },
     {
       "path": "calculos/18-rsi-strategy-busca.json",
@@ -1467,8 +1477,8 @@
     },
     {
       "path": "calculos/resumo_exemplos_warmup_240.json",
-      "bytes": 28815,
-      "sha256": "1e552ea36c4f31c3af171d1ed66bc6ca23c500ef3239a49842fcc54fb4cbb0c2"
+      "bytes": 28602,
+      "sha256": "d70233713f900fbd191a63fcc4c791c72d0f32ee22dfd4b963c5f01737f99720"
     },
     {
       "path": "calculos/resumo_resultados.csv",
@@ -1487,8 +1497,8 @@
     },
     {
       "path": "candles_com_aquecimento_240.md",
-      "bytes": 20447,
-      "sha256": "fccc34c2c5066b582f1a21ecb2ac011064a90f6e9cfdbc998fc9a725e7a89c01"
+      "bytes": 21289,
+      "sha256": "b2638889312991a50f1007d36ca551fd951ad7fc90628e15234c9fd7bb70b69b"
     },
     {
       "path": "data/01-bar-up-down-strategy-exemplo.json",
@@ -1827,8 +1837,8 @@
     },
     {
       "path": "data/17-rob-booker-adx-breakout-warmup-240-exemplo.json",
-      "bytes": 22127,
-      "sha256": "352a24feda496c2296f9729d45ec2cc772635ef79d6b2456fc26787c9859eb26"
+      "bytes": 49737,
+      "sha256": "3d3f282263a63d7357efe6735389919705d22ca2e0704b52e7e0f14510eda860"
     },
     {
       "path": "data/18-rsi-strategy-exemplo.json",
@@ -2089,6 +2099,16 @@
       "path": "fontes/16-price-channel-sessao.json",
       "bytes": 94025,
       "sha256": "89a1934a63273695aa55617d8768dabaf3407e2d28a549e186ee7b924d465d90"
+    },
+    {
+      "path": "fontes/17-adx-breakout-analise.json",
+      "bytes": 212559,
+      "sha256": "cc399a86eb68d25479a8c440f98ba18f8b4a616ebed223e1cc05e32989393b83"
+    },
+    {
+      "path": "fontes/17-adx-breakout-sessao.json",
+      "bytes": 9133,
+      "sha256": "18ffabf019d21671d075d31610e0e63b0f5e1789df6611329eff1b09ccd37a12"
     },
     {
       "path": "fontes/arquivos/BTCUSDT-1h-2017-08.zip",
@@ -3387,8 +3407,8 @@
     },
     {
       "path": "images/17-rob-booker-adx-breakout-warmup-240.png",
-      "bytes": 214743,
-      "sha256": "e34646914a1cb40ef175ff4785a6a5be4f4bc4cae99a352da45a7e94f5f2090d"
+      "bytes": 412923,
+      "sha256": "655c5cd1de7f62df1f73fd64a60e572026ee726e0e5dd4c15758b1925b02361f"
     },
     {
       "path": "images/17-rob-booker-adx-breakout.png",
@@ -3457,18 +3477,23 @@
     },
     {
       "path": "metodologia_calculos.md",
-      "bytes": 52076,
-      "sha256": "6c09ed3a10b034e103d18752bfe80e45a7d485d4b44285178c82896568566c57"
+      "bytes": 53821,
+      "sha256": "3486a2b63ede828ba5255e0c225c7dbac5739881c8cb660cfcd31a7e9021271a"
     },
     {
       "path": "relatorio_23_estrategias_tradingview.md",
-      "bytes": 164273,
-      "sha256": "397d0f9dfcf9fbf21e10241094f52989322c90f273ac91df9b39f8914828a1a1"
+      "bytes": 167066,
+      "sha256": "dced7d6841d93910a3ef5028e763eb8fb26d980a728c43e0333f1770bc3b7efe"
     },
     {
       "path": "requirements.txt",
       "bytes": 46,
       "sha256": "4a3b8f655b2cbaa5e7a06fea1584c7553e94ef3ff58161798cb4c120fd627c3a"
+    },
+    {
+      "path": "scripts/atualizar_adx_breakout_sessao.py",
+      "bytes": 15022,
+      "sha256": "34d548e4dbf447271674807bf7c18626b434c34381791830dbe0899d010d2010"
     },
     {
       "path": "scripts/atualizar_bar_up_down_sessao.py",
@@ -3497,8 +3522,8 @@
     },
     {
       "path": "scripts/atualizar_exemplos_warmup.py",
-      "bytes": 15442,
-      "sha256": "9672ee1e834187a13d0fca2ea5ed5bd435c12e7bb013721305c85ef8430301a7"
+      "bytes": 15534,
+      "sha256": "a7261ceef4d12d239e82297242161e1837bb2915ea51be78213b84be093ff40d"
     },
     {
       "path": "scripts/atualizar_greedy_sessao.py",
@@ -3582,8 +3607,8 @@
     },
     {
       "path": "scripts/validar_exemplos_warmup.py",
-      "bytes": 25576,
-      "sha256": "5935968e5b6065af62e09157b4d8f2a6b33146de97ca92ef861484bcaa5533b7"
+      "bytes": 28475,
+      "sha256": "f0d218ad5581542e6bc2eb6ca86a05e89a78fb40bbd52a72f72817052777bc10"
     },
     {
       "path": "scripts/validar_pacote.py",
@@ -3685,6 +3710,12 @@
       "source_session_id": "c7c5caa60b2a41cfbea5c730fa50b193",
       "source_run_id": "a485e04644c14446b25430da339578f2",
       "source_analysis_run_id": "9221ec73978d484ea25fa0d5ae1fd2ef"
+    },
+    "17": {
+      "date": "2026-12-14",
+      "source_session_id": "8d5828bbb464470f91024d5d0457e7f5",
+      "source_run_id": "1c59e0a7927f42368a9cc98793d0660c",
+      "source_analysis_run_id": "073b2bda96ba4232a6cb5dcf3a3eff0d"
     }
   },
   "shared_example_content": {
