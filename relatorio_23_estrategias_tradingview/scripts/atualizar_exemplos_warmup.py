@@ -145,6 +145,7 @@ def main():
             11: ('fontes/11-moving-average-sessao.json', 'atualizar_moving_average_sessao.py'),
             12: ('fontes/12-outside-bar-sessao.json', 'atualizar_outside_bar_sessao.py'),
             13: ('fontes/13-parabolic-sar-sessao.json', 'atualizar_parabolic_sar_sessao.py'),
+            14: ('fontes/14-pivot-extension-sessao.json', 'atualizar_pivot_extension_sessao.py'),
         }
         if k in session_revisions and (R/session_revisions[k][0]).exists():
             # These examples use their session's versioned engine and parameters.

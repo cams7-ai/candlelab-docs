@@ -1,0 +1,2285 @@
+{
+  "id": "c4bc7734e9854d4297465a388abd7cce",
+  "session_id": "e12fbb1e3ce247e590aabc50fd46e47d",
+  "strategy_id": "INDICATOR_ANALYSIS@1",
+  "parameters": {
+    "indicators_json": "{\"indicators\":[{\"key\":\"indicador_1\",\"indicator_id\":\"PIVOTS@1\",\"parameters\":{\"left\":4,\"right\":7}}]}"
+  },
+  "policy": {
+    "engine_version": "CANDLELAB_ANALYSIS@1",
+    "execution_policy": "NO_ORDERS@1",
+    "analysis_contract": "INDICATOR_ANALYSIS@1",
+    "numeric_policy": "DECIMAL50_HALF_EVEN_MONEY120_V1",
+    "quantity_step": "0.000001",
+    "instrument_version": "SIMULATED_STEP_V1",
+    "strategy_data_policy": "OHLCV_CLOSE@1",
+    "slippage": "0"
+  },
+  "summary": null,
+  "dataset_snapshot": {
+    "id": "ae6fbf9191fb535a8e782b68bb5ae633e616051bf99c3085c0694738a2769135",
+    "content_hash": "e239af8f5c6faf43db2f822abc8aea153bb8668fdd8096366538bd618428c037",
+    "symbol": "BTCUSDT",
+    "interval": "1h"
+  },
+  "url": "http://localhost:5173/#/sessions/e12fbb1e3ce247e590aabc50fd46e47d?run=c4bc7734e9854d4297465a388abd7cce",
+  "verified_on": "2026-12-14",
+  "indicators": [
+    {
+      "open_time_ms": 1794474000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794477600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794481200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794484800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794488400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794492000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794495600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794499200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794502800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794506400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794510000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794513600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794517200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794520800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": "71255.02",
+        "indicador_1__pivot_time_ms": "1794495600000"
+      }
+    },
+    {
+      "open_time_ms": 1794524400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794528000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794531600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794535200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794538800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794542400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794546000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794549600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794553200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794556800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794560400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794564000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794567600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794571200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": "67568",
+        "indicador_1__pivot_time_ms": "1794546000000"
+      }
+    },
+    {
+      "open_time_ms": 1794574800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794578400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794582000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794585600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794589200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794592800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794596400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794600000000,
+      "values": {
+        "indicador_1__high": "70214.31",
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": "1794574800000"
+      }
+    },
+    {
+      "open_time_ms": 1794603600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794607200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794610800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794614400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794618000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794621600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794625200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794628800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794632400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794636000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794639600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794643200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794646800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794650400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794654000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": "66456",
+        "indicador_1__pivot_time_ms": "1794628800000"
+      }
+    },
+    {
+      "open_time_ms": 1794657600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794661200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794664800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794668400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794672000000,
+      "values": {
+        "indicador_1__high": "67523.05",
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": "1794646800000"
+      }
+    },
+    {
+      "open_time_ms": 1794675600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794679200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794682800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794686400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794690000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794693600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794697200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794700800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794704400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794708000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794711600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794715200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794718800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794722400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794726000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794729600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": "62006",
+        "indicador_1__pivot_time_ms": "1794704400000"
+      }
+    },
+    {
+      "open_time_ms": 1794733200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794736800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794740400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794744000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794747600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794751200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": "63777",
+        "indicador_1__pivot_time_ms": "1794726000000"
+      }
+    },
+    {
+      "open_time_ms": 1794754800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794758400000,
+      "values": {
+        "indicador_1__high": "66132.01",
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": "1794733200000"
+      }
+    },
+    {
+      "open_time_ms": 1794762000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794765600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794769200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794772800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794776400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794780000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794783600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": "64257.65",
+        "indicador_1__pivot_time_ms": "1794758400000"
+      }
+    },
+    {
+      "open_time_ms": 1794787200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794790800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794794400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794798000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794801600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794805200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794808800000,
+      "values": {
+        "indicador_1__high": "65508.86",
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": "1794783600000"
+      }
+    },
+    {
+      "open_time_ms": 1794812400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794816000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794819600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794823200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794826800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794830400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794834000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794837600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794841200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794844800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794848400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794852000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794855600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": "63905.01",
+        "indicador_1__pivot_time_ms": "1794830400000"
+      }
+    },
+    {
+      "open_time_ms": 1794859200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794862800000,
+      "values": {
+        "indicador_1__high": "65696.16",
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": "1794837600000"
+      }
+    },
+    {
+      "open_time_ms": 1794866400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794870000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794873600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794877200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794880800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794884400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794888000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794891600000,
+      "values": {
+        "indicador_1__high": "65534.94",
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": "1794866400000"
+      }
+    },
+    {
+      "open_time_ms": 1794895200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794898800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794902400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794906000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794909600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794913200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794916800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794920400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794924000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794927600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794931200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794934800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794938400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794942000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794945600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794949200000,
+      "values": {
+        "indicador_1__high": "65447",
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": "1794924000000"
+      }
+    },
+    {
+      "open_time_ms": 1794952800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": "63336",
+        "indicador_1__pivot_time_ms": "1794927600000"
+      }
+    },
+    {
+      "open_time_ms": 1794956400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794960000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794963600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794967200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794970800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794974400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794978000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794981600000,
+      "values": {
+        "indicador_1__high": "65268",
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": "1794956400000"
+      }
+    },
+    {
+      "open_time_ms": 1794985200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794988800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794992400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": "64136",
+        "indicador_1__pivot_time_ms": "1794967200000"
+      }
+    },
+    {
+      "open_time_ms": 1794996000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1794999600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795003200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795006800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795010400000,
+      "values": {
+        "indicador_1__high": "64952.92",
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": "1794985200000"
+      }
+    },
+    {
+      "open_time_ms": 1795014000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795017600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795021200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795024800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795028400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795032000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795035600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795039200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795042800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795046400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795050000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795053600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795057200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795060800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795064400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": "62062.97",
+        "indicador_1__pivot_time_ms": "1795039200000"
+      }
+    },
+    {
+      "open_time_ms": 1795068000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795071600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795075200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795078800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795082400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795086000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795089600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795093200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795096800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795100400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795104000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795107600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795111200000,
+      "values": {
+        "indicador_1__high": "64080.8",
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": "1795086000000"
+      }
+    },
+    {
+      "open_time_ms": 1795114800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795118400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795122000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795125600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795129200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795132800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795136400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795140000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795143600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795147200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795150800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795154400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795158000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795161600000,
+      "values": {
+        "indicador_1__high": "62639.52",
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": "1795136400000"
+      }
+    },
+    {
+      "open_time_ms": 1795165200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": "61290.58",
+        "indicador_1__pivot_time_ms": "1795140000000"
+      }
+    },
+    {
+      "open_time_ms": 1795168800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795172400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795176000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795179600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795183200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795186800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795190400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795194000000,
+      "values": {
+        "indicador_1__high": "62341.94",
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": "1795168800000"
+      }
+    },
+    {
+      "open_time_ms": 1795197600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795201200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795204800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795208400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795212000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795215600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795219200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795222800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795226400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": "57778.35",
+        "indicador_1__pivot_time_ms": "1795201200000"
+      }
+    },
+    {
+      "open_time_ms": 1795230000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795233600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795237200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795240800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795244400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795248000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795251600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795255200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795258800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795262400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795266000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": "55130",
+        "indicador_1__pivot_time_ms": "1795240800000"
+      }
+    },
+    {
+      "open_time_ms": 1795269600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795273200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795276800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795280400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795284000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795287600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795291200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795294800000,
+      "values": {
+        "indicador_1__high": "60996",
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": "1795269600000"
+      }
+    },
+    {
+      "open_time_ms": 1795298400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795302000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795305600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795309200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795312800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795316400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795320000000,
+      "values": {
+        "indicador_1__high": "60568.01",
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": "1795294800000"
+      }
+    },
+    {
+      "open_time_ms": 1795323600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795327200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795330800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795334400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795338000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795341600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795345200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795348800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": "58768.51",
+        "indicador_1__pivot_time_ms": "1795323600000"
+      }
+    },
+    {
+      "open_time_ms": 1795352400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795356000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795359600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795363200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795366800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795370400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795374000000,
+      "values": {
+        "indicador_1__high": "61669.99",
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": "1795348800000"
+      }
+    },
+    {
+      "open_time_ms": 1795377600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795381200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795384800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795388400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795392000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795395600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": "60537.43",
+        "indicador_1__pivot_time_ms": "1795370400000"
+      }
+    },
+    {
+      "open_time_ms": 1795399200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795402800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795406400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795410000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795413600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795417200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795420800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795424400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": "60386",
+        "indicador_1__pivot_time_ms": "1795399200000"
+      }
+    },
+    {
+      "open_time_ms": 1795428000000,
+      "values": {
+        "indicador_1__high": "61959.93",
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": "1795402800000"
+      }
+    },
+    {
+      "open_time_ms": 1795431600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795435200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795438800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795442400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795446000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795449600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795453200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795456800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795460400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795464000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795467600000,
+      "values": {
+        "indicador_1__high": "64603.12",
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": "1795442400000"
+      }
+    },
+    {
+      "open_time_ms": 1795471200000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795474800000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795478400000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795482000000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    },
+    {
+      "open_time_ms": 1795485600000,
+      "values": {
+        "indicador_1__high": null,
+        "indicador_1__low": null,
+        "indicador_1__pivot_time_ms": null
+      }
+    }
+  ]
+}

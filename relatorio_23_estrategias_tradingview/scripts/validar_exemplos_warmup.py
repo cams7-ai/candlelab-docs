@@ -191,6 +191,31 @@ def main():
                         if evaluation['ready'] and previous is not None:
                             expected = 'BUY' if current > 0 and previous <= 0 else 'SELL' if current < 0 and previous >= 0 else None
                         assert evaluation['side'] == expected
+                if row['strategy_id'] == 14:
+                    from decimal import Decimal
+                    left, right = source['parameters']['left'], source['parameters']['right']
+                    for i, point in enumerate(native['indicators']):
+                        high = low = origin = None
+                        if i >= left+right:
+                            window = kl[i-left-right:i+1]
+                            pivot = kl[i-right]
+                            high = pivot[2] if Decimal(pivot[2]) == max(Decimal(c[2]) for c in window) else None
+                            low = pivot[3] if Decimal(pivot[3]) == min(Decimal(c[3]) for c in window) else None
+                            if high is not None or low is not None:
+                                origin = pivot[0]
+                        values = point['values']
+                        assert (None if values['pivot_high'] is None else Decimal(values['pivot_high'])) == (None if high is None else Decimal(high))
+                        assert (None if values['pivot_low'] is None else Decimal(values['pivot_low'])) == (None if low is None else Decimal(low))
+                        timestamp = points['indicators'][i]['values']['indicador_1__pivot_time_ms']
+                        assert (None if timestamp is None else Decimal(timestamp)) == origin
+                        evaluation = native['evaluations'][i]
+                        expected = None
+                        if evaluation['ready']:
+                            if high is not None and low is not None:
+                                expected = 'SELL' if calc['equity'][i][2] > 0 else 'BUY'
+                            else:
+                                expected = 'SELL' if high is not None else 'BUY' if low is not None else None
+                        assert evaluation['side'] == expected
                 if row['strategy_id'] == 13:
                     from decimal import Decimal
                     assert analysis['series_mapping'] == {'sar': 'indicador_1__value'}
