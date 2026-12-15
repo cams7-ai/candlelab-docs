@@ -1,0 +1,288 @@
+{
+  "uuid": "4d66d7d5-3af7-4c5e-8daf-ccb8836ab2ee",
+  "lastMigration": 33,
+  "name": "CandleLab — Binance Spot WebSocket (SINTÉTICO)",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3004,
+  "hostname": "127.0.0.1",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "5214efeb-1cb2-434c-92be-27be1751371d",
+      "type": "ws",
+      "documentation": "BTCUSDT sintético para testes. Não consulta a Binance nem reproduz histórico do tutorial.",
+      "method": "get",
+      "endpoint": "ws/btcusdt@bookTicker",
+      "responses": [
+        {
+          "uuid": "b70562eb-e754-4b83-8cc3-847362a0145c",
+          "body": "{{setGlobalVar 'bookIndex' (add (getGlobalVar 'bookIndex' '' 0) 1)}}\n{\n  \"u\": {{add (getGlobalVar 'bookIndex' '' 0) 1000}},\n  \"s\": \"BTCUSDT\",\n  \"b\": \"94922.26\",\n  \"B\": \"{{#if (eq (modulo (getGlobalVar 'bookIndex' '' 0) 2) 0)}}0.01{{else}}0.02{{/if}}\",\n  \"a\": \"94927.26\",\n  \"A\": \"{{#if (eq (modulo (getGlobalVar 'bookIndex' '' 0) 2) 0)}}0.01{{else}}0.02{{/if}}\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Demonstração sintética — ws/btcusdt@bookTicker",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": "BROADCAST",
+      "streamingInterval": 1000
+    },
+    {
+      "uuid": "51c2c4c5-705a-4435-9ac1-25b6e081ac85",
+      "type": "ws",
+      "documentation": "BTCUSDT sintético para testes. Não consulta a Binance nem reproduz histórico do tutorial.",
+      "method": "get",
+      "endpoint": "ws/btcusdt@depth",
+      "responses": [
+        {
+          "uuid": "1865847a-e094-416c-8382-723419d1eb3a",
+          "body": "{{setGlobalVar 'depthIndex' (add (getGlobalVar 'depthIndex' '' 0) 1)}}\n{\n  \"e\": \"depthUpdate\",\n  \"E\": {{now 'T'}},\n  \"s\": \"BTCUSDT\",\n  \"U\": {{add (getGlobalVar 'depthIndex' '' 0) 1000}},\n  \"u\": {{add (getGlobalVar 'depthIndex' '' 0) 1000}},\n  \"b\": [\n    [\n      \"94922.26\",\n      \"{{#if (eq (modulo (getGlobalVar 'depthIndex' '' 0) 2) 0)}}0.01{{else}}0.02{{/if}}\"\n    ]\n  ],\n  \"a\": [\n    [\n      \"94927.26\",\n      \"{{#if (eq (modulo (getGlobalVar 'depthIndex' '' 0) 2) 0)}}0.01{{else}}0.02{{/if}}\"\n    ]\n  ]\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Demonstração sintética — ws/btcusdt@depth",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": "BROADCAST",
+      "streamingInterval": 1000
+    },
+    {
+      "uuid": "291bdd9f-1ed4-4ce2-aea2-4d23fadc7d59",
+      "type": "ws",
+      "documentation": "BTCUSDT sintético para testes. Não consulta a Binance nem reproduz histórico do tutorial.",
+      "method": "get",
+      "endpoint": "ws/btcusdt@aggTrade",
+      "responses": [
+        {
+          "uuid": "e181ab71-6df2-45be-b23f-c8bfc3ef9344",
+          "body": "{{setGlobalVar 'tradeIndex' (add (getGlobalVar 'tradeIndex' '' 0) 1)}}{{setVar 'timestamp' (now 'T')}}\n{\n  \"e\": \"aggTrade\",\n  \"E\": {{@timestamp}},\n  \"s\": \"BTCUSDT\",\n  \"a\": {{add (getGlobalVar 'tradeIndex' '' 0) 1000000}},\n  \"p\": \"{{#if (eq (modulo (getGlobalVar 'tradeIndex' '' 0) 2) 1)}}94927.26{{else}}94922.26{{/if}}\",\n  \"q\": \"{{#if (eq (modulo (getGlobalVar 'tradeIndex' '' 0) 2) 1)}}0.006{{else}}0.004{{/if}}\",\n  \"f\": {{add (getGlobalVar 'tradeIndex' '' 0) 1000000}},\n  \"l\": {{add (getGlobalVar 'tradeIndex' '' 0) 1000000}},\n  \"T\": {{@timestamp}},\n  \"m\": {{#if (eq (modulo (getGlobalVar 'tradeIndex' '' 0) 2) 1)}}false{{else}}true{{/if}},\n  \"M\": true\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Demonstração sintética — ws/btcusdt@aggTrade",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": "BROADCAST",
+      "streamingInterval": 1000
+    },
+    {
+      "uuid": "adc9caae-e540-4dce-b0dc-e0c6b124fada",
+      "type": "http",
+      "documentation": "BTCUSDT sintético para testes. Não consulta a Binance nem reproduz histórico do tutorial.",
+      "method": "get",
+      "endpoint": "api/v3/depth",
+      "responses": [
+        {
+          "uuid": "c4014521-1bf5-4b8e-9860-14cadd07ae75",
+          "body": "{\n  \"lastUpdateId\": {{add (getGlobalVar 'depthIndex' '' 0) 1000}},\n  \"bids\": [\n    [\n      \"94922.26\",\n      \"{{#if (eq (modulo (getGlobalVar 'depthIndex' '' 0) 2) 0)}}0.01{{else}}0.02{{/if}}\"\n    ]\n  ],\n  \"asks\": [\n    [\n      \"94927.26\",\n      \"{{#if (eq (modulo (getGlobalVar 'depthIndex' '' 0) 2) 0)}}0.01{{else}}0.02{{/if}}\"\n    ]\n  ]\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Demonstração sintética — api/v3/depth",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "symbol",
+              "value": "BTCUSDT",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "dc4ed627-bd01-4267-8b2a-1a983fd5310e",
+          "body": "{\"code\": -1121, \"msg\": \"Invalid symbol. Mock supports BTCUSDT only.\"}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Ativo não suportado",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "9830d9f4-6135-4329-acfc-fa2bc823c5dc",
+      "type": "http",
+      "documentation": "BTCUSDT sintético para testes. Não consulta a Binance nem reproduz histórico do tutorial.",
+      "method": "get",
+      "endpoint": "v1/mock-info",
+      "responses": [
+        {
+          "uuid": "80974839-249b-437a-8843-8706d62da873",
+          "body": "{\"synthetic\": true, \"symbol\": \"BTCUSDT\", \"source\": \"MOCK_BINANCE_SPOT_STREAMS@1\", \"description\": \"Mensagens sintéticas no formato Binance Spot; sem dados reais, execução de ordens ou reprodução das 66 observações do tutorial.\"}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Demonstração sintética — v1/mock-info",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "5214efeb-1cb2-434c-92be-27be1751371d"
+    },
+    {
+      "type": "route",
+      "uuid": "51c2c4c5-705a-4435-9ac1-25b6e081ac85"
+    },
+    {
+      "type": "route",
+      "uuid": "291bdd9f-1ed4-4ce2-aea2-4d23fadc7d59"
+    },
+    {
+      "type": "route",
+      "uuid": "adc9caae-e540-4dce-b0dc-e0c6b124fada"
+    },
+    {
+      "type": "route",
+      "uuid": "9830d9f4-6135-4329-acfc-fa2bc823c5dc"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "data": [],
+  "callbacks": []
+}

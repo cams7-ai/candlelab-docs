@@ -1,0 +1,707 @@
+{
+  "uuid": "2bb94176-0a27-426b-8e75-ed38cb165e1e",
+  "lastMigration": 33,
+  "name": "CandleLab — Scalping 07 + Binance Spot REST/WebSocket (SINTÉTICO)",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3003,
+  "hostname": "127.0.0.1",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "f6d17cd0-5502-4de6-bc18-25f560f5329b",
+      "type": "http",
+      "documentation": "Tutorial 07, BTCUSDT/1h: 66 observações sintéticas, timestamps originais. Não é API Binance.",
+      "method": "get",
+      "endpoint": "v1/scalping",
+      "responses": [
+        {
+          "uuid": "c50c8012-8d7e-45ff-85a5-c0330b2d8c60",
+          "body": "[\n  {\n    \"open_time_ms\": 1768176000000,\n    \"bid\": \"94922.26\",\n    \"ask\": \"94927.26\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768179600000,\n    \"bid\": \"95006.45\",\n    \"ask\": \"95011.45\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768183200000,\n    \"bid\": \"95017.88\",\n    \"ask\": \"95022.88\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768186800000,\n    \"bid\": \"95207.48\",\n    \"ask\": \"95212.48\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768190400000,\n    \"bid\": \"95297.16\",\n    \"ask\": \"95302.16\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768194000000,\n    \"bid\": \"95170.70\",\n    \"ask\": \"95175.70\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768197600000,\n    \"bid\": \"95522.33\",\n    \"ask\": \"95527.33\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768201200000,\n    \"bid\": \"95501.40\",\n    \"ask\": \"95506.40\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768204800000,\n    \"bid\": \"95674.39\",\n    \"ask\": \"95679.39\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768208400000,\n    \"bid\": \"95593.13\",\n    \"ask\": \"95598.13\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768212000000,\n    \"bid\": \"95536.51\",\n    \"ask\": \"95541.51\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768215600000,\n    \"bid\": \"95603.08\",\n    \"ask\": \"95608.08\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768219200000,\n    \"bid\": \"95477.51\",\n    \"ask\": \"95482.51\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768222800000,\n    \"bid\": \"95614.79\",\n    \"ask\": \"95619.79\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768226400000,\n    \"bid\": \"95365.11\",\n    \"ask\": \"95370.11\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768230000000,\n    \"bid\": \"95297.63\",\n    \"ask\": \"95302.63\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768233600000,\n    \"bid\": \"95256.52\",\n    \"ask\": \"95261.52\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768237200000,\n    \"bid\": \"95330.91\",\n    \"ask\": \"95335.91\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768240800000,\n    \"bid\": \"95498.08\",\n    \"ask\": \"95503.08\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768244400000,\n    \"bid\": \"95194.07\",\n    \"ask\": \"95199.07\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768248000000,\n    \"bid\": \"95381.95\",\n    \"ask\": \"95386.95\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768251600000,\n    \"bid\": \"95323.73\",\n    \"ask\": \"95328.73\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768255200000,\n    \"bid\": \"95573.26\",\n    \"ask\": \"95578.26\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768258800000,\n    \"bid\": \"95413.13\",\n    \"ask\": \"95418.13\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768262400000,\n    \"bid\": \"95589.26\",\n    \"ask\": \"95594.26\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768266000000,\n    \"bid\": \"95733.68\",\n    \"ask\": \"95738.68\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768269600000,\n    \"bid\": \"95768.60\",\n    \"ask\": \"95773.60\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768273200000,\n    \"bid\": \"95750.71\",\n    \"ask\": \"95755.71\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768276800000,\n    \"bid\": \"96093.54\",\n    \"ask\": \"96098.54\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768280400000,\n    \"bid\": \"96121.94\",\n    \"ask\": \"96126.94\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768284000000,\n    \"bid\": \"96281.79\",\n    \"ask\": \"96286.79\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768287600000,\n    \"bid\": \"96227.28\",\n    \"ask\": \"96232.28\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768291200000,\n    \"bid\": \"96276.21\",\n    \"ask\": \"96281.21\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768294800000,\n    \"bid\": \"96229.50\",\n    \"ask\": \"96234.50\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768298400000,\n    \"bid\": \"96194.01\",\n    \"ask\": \"96199.01\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768302000000,\n    \"bid\": \"96297.95\",\n    \"ask\": \"96302.95\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768305600000,\n    \"bid\": \"96006.95\",\n    \"ask\": \"96011.95\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768309200000,\n    \"bid\": \"96031.46\",\n    \"ask\": \"96036.46\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768312800000,\n    \"bid\": \"96041.01\",\n    \"ask\": \"96046.01\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768316400000,\n    \"bid\": \"95891.27\",\n    \"ask\": \"95896.27\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768320000000,\n    \"bid\": \"95678.78\",\n    \"ask\": \"95683.78\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768323600000,\n    \"bid\": \"95801.33\",\n    \"ask\": \"95806.33\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768327200000,\n    \"bid\": \"95702.73\",\n    \"ask\": \"95707.73\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768330800000,\n    \"bid\": \"95680.50\",\n    \"ask\": \"95685.50\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768334400000,\n    \"bid\": \"95541.41\",\n    \"ask\": \"95546.41\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768338000000,\n    \"bid\": \"95658.57\",\n    \"ask\": \"95663.57\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768341600000,\n    \"bid\": \"95707.60\",\n    \"ask\": \"95712.60\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768345200000,\n    \"bid\": \"95707.91\",\n    \"ask\": \"95712.91\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768348800000,\n    \"bid\": \"95858.17\",\n    \"ask\": \"95863.17\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768352400000,\n    \"bid\": \"95922.32\",\n    \"ask\": \"95927.32\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768356000000,\n    \"bid\": \"95777.19\",\n    \"ask\": \"95782.19\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768359600000,\n    \"bid\": \"96005.14\",\n    \"ask\": \"96010.14\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768363200000,\n    \"bid\": \"96146.71\",\n    \"ask\": \"96151.71\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768366800000,\n    \"bid\": \"96464.52\",\n    \"ask\": \"96469.52\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768370400000,\n    \"bid\": \"96520.77\",\n    \"ask\": \"96525.77\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768374000000,\n    \"bid\": \"96565.69\",\n    \"ask\": \"96570.69\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768377600000,\n    \"bid\": \"96588.14\",\n    \"ask\": \"96593.14\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768381200000,\n    \"bid\": \"96458.86\",\n    \"ask\": \"96463.86\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768384800000,\n    \"bid\": \"96579.02\",\n    \"ask\": \"96584.02\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768388400000,\n    \"bid\": \"96578.14\",\n    \"ask\": \"96583.14\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768392000000,\n    \"bid\": \"96741.03\",\n    \"ask\": \"96746.03\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768395600000,\n    \"bid\": \"96610.05\",\n    \"ask\": \"96615.05\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768399200000,\n    \"bid\": \"96501.50\",\n    \"ask\": \"96506.50\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768402800000,\n    \"bid\": \"96536.78\",\n    \"ask\": \"96541.78\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768406400000,\n    \"bid\": \"96305.56\",\n    \"ask\": \"96310.56\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  },\n  {\n    \"open_time_ms\": 1768410000000,\n    \"bid\": \"96500.59\",\n    \"ask\": \"96505.59\",\n    \"flow\": \"0.2\",\n    \"capacity_base\": \"0.01\"\n  }\n]\n\n",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Scalping 07 — 66 observações sintéticas",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "3709db60-ccce-4a64-ab90-277f2b9374e3",
+      "type": "http",
+      "documentation": "Binance Spot — melhor compra e venda (sintético) — sintético, apenas BTCUSDT; estado compartilhado com os streams deste ambiente.",
+      "method": "get",
+      "endpoint": "api/v3/ticker/bookTicker",
+      "responses": [
+        {
+          "uuid": "f08f75ba-b98d-47cd-b6d6-6e772e6427c6",
+          "body": "{\n  \"symbol\": \"BTCUSDT\",\n  \"bidPrice\": \"94922.26\",\n  \"bidQty\": \"{{#if (eq (modulo (getGlobalVar 'depthIndex' '' 0) 2) 0)}}0.01{{else}}0.02{{/if}}\",\n  \"askPrice\": \"94927.26\",\n  \"askQty\": \"{{#if (eq (modulo (getGlobalVar 'depthIndex' '' 0) 2) 0)}}0.01{{else}}0.02{{/if}}\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Binance Spot — melhor compra e venda (sintético)",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "symbol",
+              "value": "BTCUSDT",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "5ccc6bd4-f4e8-4a39-937f-d80c01b5d0ee",
+          "body": "{\"code\": -1121, \"msg\": \"Invalid symbol. Mock supports BTCUSDT only.\"}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Ativo não suportado",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "455e1c69-509e-4ba1-afcf-fff81eac7a13",
+      "type": "http",
+      "documentation": "Binance Spot — snapshot do livro (sintético) — sintético, apenas BTCUSDT; estado compartilhado com os streams deste ambiente.",
+      "method": "get",
+      "endpoint": "api/v3/depth",
+      "responses": [
+        {
+          "uuid": "c1fd9d90-f315-425b-bcbc-e32081576123",
+          "body": "{\"code\": -1100, \"msg\": \"Invalid limit parameter.\"}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Parâmetro inválido: limit",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "limit",
+              "value": "",
+              "operator": "null",
+              "invert": true
+            },
+            {
+              "target": "query",
+              "modifier": "limit",
+              "value": "^(?:|[1-9][0-9]{0,2}|[1-6][0-9]{3}|7[0-4][0-9]{2}|7500)$",
+              "operator": "regex",
+              "invert": true
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "0cd42bf9-7b41-41cd-af4e-b32c8ced14dc",
+          "body": "{\n  \"lastUpdateId\": {{add (getGlobalVar 'depthIndex' '' 0) 1000}},\n  \"bids\": [\n    [\n      \"94922.26\",\n      \"{{#if (eq (modulo (getGlobalVar 'depthIndex' '' 0) 2) 0)}}0.01{{else}}0.02{{/if}}\"\n    ]\n  ],\n  \"asks\": [\n    [\n      \"94927.26\",\n      \"{{#if (eq (modulo (getGlobalVar 'depthIndex' '' 0) 2) 0)}}0.01{{else}}0.02{{/if}}\"\n    ]\n  ]\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Binance Spot — snapshot do livro (sintético)",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "symbol",
+              "value": "BTCUSDT",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "351477e8-b5b9-4029-b8d0-c63afb186e63",
+          "body": "{\"code\": -1121, \"msg\": \"Invalid symbol. Mock supports BTCUSDT only.\"}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Ativo não suportado",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "148d2e5c-a531-4a44-867a-c2fac39014af",
+      "type": "http",
+      "documentation": "Binance Spot — negócios emitidos pelo stream (sintético) — sintético, apenas BTCUSDT; estado compartilhado com os streams deste ambiente.",
+      "method": "get",
+      "endpoint": "api/v3/aggTrades",
+      "responses": [
+        {
+          "uuid": "eb35e938-ecb6-497e-8632-270a22081f81",
+          "body": "{\"code\": -1100, \"msg\": \"Invalid limit parameter.\"}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Parâmetro inválido: limit",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "limit",
+              "value": "",
+              "operator": "null",
+              "invert": true
+            },
+            {
+              "target": "query",
+              "modifier": "limit",
+              "value": "^(?:|[1-9][0-9]{0,2}|1000)$",
+              "operator": "regex",
+              "invert": true
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "fc13c5f6-0c9f-4947-a4b9-61e037ad5f87",
+          "body": "{\"code\": -1100, \"msg\": \"Invalid fromId parameter.\"}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Parâmetro inválido: fromId",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "fromId",
+              "value": "",
+              "operator": "null",
+              "invert": true
+            },
+            {
+              "target": "query",
+              "modifier": "fromId",
+              "value": "^(?:|[0-9]+)$",
+              "operator": "regex",
+              "invert": true
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "1a0524d6-51be-4b04-9757-bf3fb57f1f8d",
+          "body": "{\"code\": -1100, \"msg\": \"Invalid startTime parameter.\"}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Parâmetro inválido: startTime",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "startTime",
+              "value": "",
+              "operator": "null",
+              "invert": true
+            },
+            {
+              "target": "query",
+              "modifier": "startTime",
+              "value": "^(?:|[0-9]+)$",
+              "operator": "regex",
+              "invert": true
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "bf9dc01a-da2e-46c6-a7a2-37b39b53244a",
+          "body": "{\"code\": -1100, \"msg\": \"Invalid endTime parameter.\"}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Parâmetro inválido: endTime",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "endTime",
+              "value": "",
+              "operator": "null",
+              "invert": true
+            },
+            {
+              "target": "query",
+              "modifier": "endTime",
+              "value": "^(?:|[0-9]+)$",
+              "operator": "regex",
+              "invert": true
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "cd6cc2e8-145e-4240-adab-4ab408c0c2de",
+          "body": "{{setGlobalVar 'filteredTrades' (array)}}\n{{#each (getGlobalVar 'tradeHistory' '' (array))}}\n{{#if (gte a (parseInt (queryParam 'fromId' '0')))}}\n{{#if (gte T (parseInt (queryParam 'startTime' '0')))}}\n{{#if (lte T (parseInt (queryParam 'endTime' '8640000000000000')))}}\n{{setGlobalVar 'filteredTrades' (concat (getGlobalVar 'filteredTrades') (array this))}}\n{{/if}}{{/if}}{{/if}}{{/each}}\n{{#if (queryParam 'fromId')}}\n{{{stringify (slice (getGlobalVar 'filteredTrades') 0 (parseInt (queryParam 'limit' '500')))}}}\n{{else}}{{#if (queryParam 'startTime')}}\n{{{stringify (slice (getGlobalVar 'filteredTrades') 0 (parseInt (queryParam 'limit' '500')))}}}\n{{else}}{{#if (queryParam 'endTime')}}\n{{{stringify (slice (getGlobalVar 'filteredTrades') 0 (parseInt (queryParam 'limit' '500')))}}}\n{{else}}\n{{{stringify (slice (getGlobalVar 'filteredTrades') (subtract 0 (parseInt (queryParam 'limit' '500'))))}}}\n{{/if}}{{/if}}{{/if}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Binance Spot — negócios emitidos pelo stream (sintético)",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "symbol",
+              "value": "BTCUSDT",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "9ba60c32-5d92-42bf-9ce8-7df865cbded9",
+          "body": "{\"code\": -1121, \"msg\": \"Invalid symbol. Mock supports BTCUSDT only.\"}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Ativo não suportado",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "1eda8d7f-b0b3-4f89-bffb-e890693fd836",
+      "type": "ws",
+      "documentation": "BTCUSDT sintético para testes. Não consulta a Binance nem reproduz histórico do tutorial.",
+      "method": "get",
+      "endpoint": "ws/btcusdt@bookTicker",
+      "responses": [
+        {
+          "uuid": "153db456-7cda-4931-b5a3-dc51b3356092",
+          "body": "{\n  \"u\": {{add (getGlobalVar 'depthIndex' '' 0) 1000}},\n  \"s\": \"BTCUSDT\",\n  \"b\": \"94922.26\",\n  \"B\": \"{{#if (eq (modulo (getGlobalVar 'depthIndex' '' 0) 2) 0)}}0.01{{else}}0.02{{/if}}\",\n  \"a\": \"94927.26\",\n  \"A\": \"{{#if (eq (modulo (getGlobalVar 'depthIndex' '' 0) 2) 0)}}0.01{{else}}0.02{{/if}}\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Demonstração sintética — ws/btcusdt@bookTicker",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": "BROADCAST",
+      "streamingInterval": 1000
+    },
+    {
+      "uuid": "07b7045b-b3c4-4296-abb8-e6670daa18c7",
+      "type": "ws",
+      "documentation": "BTCUSDT sintético para testes. Não consulta a Binance nem reproduz histórico do tutorial.",
+      "method": "get",
+      "endpoint": "ws/btcusdt@depth",
+      "responses": [
+        {
+          "uuid": "1053281f-a1d4-47ea-b9d3-e405ee6b0761",
+          "body": "{{setGlobalVar 'depthIndex' (add (getGlobalVar 'depthIndex' '' 0) 1)}}\n{\n  \"e\": \"depthUpdate\",\n  \"E\": {{now 'T'}},\n  \"s\": \"BTCUSDT\",\n  \"U\": {{add (getGlobalVar 'depthIndex' '' 0) 1000}},\n  \"u\": {{add (getGlobalVar 'depthIndex' '' 0) 1000}},\n  \"b\": [\n    [\n      \"94922.26\",\n      \"{{#if (eq (modulo (getGlobalVar 'depthIndex' '' 0) 2) 0)}}0.01{{else}}0.02{{/if}}\"\n    ]\n  ],\n  \"a\": [\n    [\n      \"94927.26\",\n      \"{{#if (eq (modulo (getGlobalVar 'depthIndex' '' 0) 2) 0)}}0.01{{else}}0.02{{/if}}\"\n    ]\n  ]\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Demonstração sintética — ws/btcusdt@depth",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": "BROADCAST",
+      "streamingInterval": 1000
+    },
+    {
+      "uuid": "de231541-eb37-4044-bb65-03ad524ac185",
+      "type": "ws",
+      "documentation": "BTCUSDT sintético para testes. Não consulta a Binance nem reproduz histórico do tutorial.",
+      "method": "get",
+      "endpoint": "ws/btcusdt@aggTrade",
+      "responses": [
+        {
+          "uuid": "9f28f41e-2014-44e1-b827-0cd277abec32",
+          "body": "{{setGlobalVar 'tradeIndex' (add (getGlobalVar 'tradeIndex' '' 0) 1)}}\n{{setVar 'id' (add (getGlobalVar 'tradeIndex' '' 0) 1000000)}}\n{{setVar 'timestamp' (parseInt (now 'T'))}}\n{{setVar 'price' '94927.26'}}{{setVar 'quantity' '0.006'}}\n{{#if (eq (modulo (getGlobalVar 'tradeIndex' '' 0) 2) 0)}}{{setVar 'price' '94922.26'}}{{setVar 'quantity' '0.004'}}{{/if}}\n{{setVar 'trade' (object a=@id p=@price q=@quantity f=@id l=@id T=@timestamp m=(eq (modulo (getGlobalVar 'tradeIndex' '' 0) 2) 0) M=true)}}\n{{setGlobalVar 'tradeHistory' (slice (concat (getGlobalVar 'tradeHistory' '' (array)) (array @trade)) -1000)}}\n{{{stringify (objectMerge @trade (object e='aggTrade' E=@timestamp s='BTCUSDT'))}}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Demonstração sintética — ws/btcusdt@aggTrade",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": "BROADCAST",
+      "streamingInterval": 1000
+    },
+    {
+      "uuid": "8eae1fc8-474b-42ca-ab2e-99c7631aa5c4",
+      "type": "http",
+      "documentation": "BTCUSDT sintético para testes. Não consulta a Binance nem reproduz histórico do tutorial.",
+      "method": "get",
+      "endpoint": "v1/mock-info",
+      "responses": [
+        {
+          "uuid": "d4ce79f1-f3cd-4062-87a7-95821c7fc148",
+          "body": "{\"synthetic\": true, \"symbol\": \"BTCUSDT\", \"source\": \"MOCK_BINANCE_SPOT_REST_WS@1\", \"description\": \"REST e WebSocket compartilham estado sintético neste ambiente. /v1/scalping preserva separadamente o tutorial 07.\", \"trade_history_limit\": 1000}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Demonstração sintética — v1/mock-info",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "f6d17cd0-5502-4de6-bc18-25f560f5329b"
+    },
+    {
+      "type": "route",
+      "uuid": "3709db60-ccce-4a64-ab90-277f2b9374e3"
+    },
+    {
+      "type": "route",
+      "uuid": "455e1c69-509e-4ba1-afcf-fff81eac7a13"
+    },
+    {
+      "type": "route",
+      "uuid": "148d2e5c-a531-4a44-867a-c2fac39014af"
+    },
+    {
+      "type": "route",
+      "uuid": "1eda8d7f-b0b3-4f89-bffb-e890693fd836"
+    },
+    {
+      "type": "route",
+      "uuid": "07b7045b-b3c4-4296-abb8-e6670daa18c7"
+    },
+    {
+      "type": "route",
+      "uuid": "de231541-eb37-4044-bb65-03ad524ac185"
+    },
+    {
+      "type": "route",
+      "uuid": "8eae1fc8-474b-42ca-ab2e-99c7631aa5c4"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "data": [],
+  "callbacks": []
+}
