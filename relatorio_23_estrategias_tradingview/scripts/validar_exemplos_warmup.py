@@ -38,7 +38,8 @@ def main():
         assert all(len(v) == n for v in example['indicator_series'].values())
         assert len(calc['equity']) == n
         assert all(e[5] == (i >= 240) for i, e in enumerate(calc['equity']))
-        cash = 10000.
+        initial_cash = example['initial_cash_usdt']
+        cash = initial_cash
         qty = 0.
         for order in calc['orders']:
             t = order['bar_index']
@@ -65,7 +66,7 @@ def main():
         expected_qty = float(calc.get('native_result', {}).get('summary', {}).get('final_position_qty', 0))
         close(qty, expected_qty)
         close(cash+qty*float(kl[-1][4]), row['final_equity_usdt'])
-        close(row['net_return_pct'], 100*(row['final_equity_usdt']/10000-1))
+        close(row['net_return_pct'], 100*(row['final_equity_usdt']/initial_cash-1))
         if expected_qty:
             position = calc['open_position']
             close(position['quantity_btc'], qty)
@@ -87,9 +88,11 @@ def main():
             params = read(row['calculation_file'].replace('-completo.json.gz', '-parametros.json'))
             source = read(params['source_snapshot'])
             native = calc['native_result']
+            close(initial_cash, float(source['initial_cash']))
+            close(initial_cash, float(native['summary']['initial_cash']))
             close(cash, float(native['summary']['final_cash']))
             close(sum(t['pnl_net_usdt'] for t in calc['trades']), float(native['summary']['realized_pnl']))
-            close(row['final_equity_usdt']-10000,
+            close(row['final_equity_usdt']-initial_cash,
                   float(native['summary']['realized_pnl'])+float(native['summary']['unrealized_pnl']))
             assert len(calc['trades']) == native['summary']['closed_trades']
             if expected_qty:
@@ -178,6 +181,10 @@ def main():
                                 assert set(mapped) == {'adx', 'plus_di', 'minus_di', 'range_upper', 'range_lower'}
                                 assert set(actual['values']) == set(mapped)|{'box_upper', 'box_lower'}
                                 assert {key: actual['values'][key] for key in mapped} == mapped
+                            elif row['strategy_id'] == 23:
+                                assert analysis['series_mapping'] == {'true_range_mean': 'indicador_1__value'}
+                                assert set(actual['values']) == {'true_range_mean', 'expansion_upper', 'expansion_lower'}
+                                assert actual['values']['true_range_mean'] == mapped['true_range_mean']
                             elif row['strategy_id'] == 21:
                                 assert analysis['series_mapping'] == {'rating': 'indicador_1__rating', 'atr': 'indicador_2__value'}
                                 assert set(actual['values']) == {'rating', 'atr', 'entry_atr', 'protective_stop', 'trailing_stop'}
@@ -193,6 +200,48 @@ def main():
                     assert differences == {key: Decimal(value) for key, value in comparison['max_abs_difference'].items()}
                     if row['strategy_id'] == 8:
                         assert differences['atr'] == 0
+                if row['strategy_id'] == 23:
+                    from decimal import Decimal, localcontext
+                    ranges = []
+                    period = source['parameters']['period']
+                    with localcontext() as context:
+                        context.prec = 50
+                        for i, point in enumerate(native['indicators']):
+                            high, low, closing = map(Decimal, (kl[i][2], kl[i][3], kl[i][4]))
+                            tr = high-low if i == 0 else max(high-low, abs(high-Decimal(kl[i-1][4])), abs(low-Decimal(kl[i-1][4])))
+                            ranges.append(tr)
+                            mean = sum(ranges[-period:])/period if i >= period-1 else None
+                            width = mean*Decimal(source['parameters']['multiplier']) if mean is not None else None
+                            expected = {'true_range_mean': mean, 'expansion_upper': closing+width if width is not None else None,
+                                        'expansion_lower': closing-width if width is not None else None}
+                            assert {key: None if value is None else Decimal(value) for key, value in point['values'].items()} == expected
+                    positions = {c[0]: i for i, c in enumerate(kl)}
+                    events = {e['id']: e for e in native['events']}
+                    for event in native['events']:
+                        i = positions[event['open_time_ms']]
+                        if event['kind'] == 'signal':
+                            key = 'expansion_upper' if event['side'] == 'BUY' else 'expansion_lower'
+                            assert Decimal(event['trigger_price']) == Decimal(native['indicators'][i]['values'][key])
+                            assert event['valid_open_time_ms'] == kl[i][0]+3600000
+                        elif event['kind'] == 'fill':
+                            signal = events[event['signal_id']]
+                            assert i == positions[signal['open_time_ms']]+1
+                            trigger, opening = Decimal(signal['trigger_price']), Decimal(kl[i][1])
+                            if event['side'] == 'BUY':
+                                assert Decimal(kl[i][2]) >= trigger
+                                price = max(opening, trigger)
+                            else:
+                                assert Decimal(kl[i][3]) <= trigger
+                                price = min(opening, trigger)
+                            assert Decimal(event['price']) == price
+                    ambiguous = [o for o in calc['orders'] if o['reason'] == 'AMBIGUOUS_STOP_BAR']
+                    assert len(ambiguous) == row['ambiguous_bars'] == 1
+                    for order in ambiguous:
+                        i, j = order['bar_index'], order['signal_index']
+                        levels = native['indicators'][j]['values']
+                        assert order['side'] == 'buy' and order['status'] == 'skipped'
+                        assert Decimal(kl[i][2]) >= Decimal(levels['expansion_upper'])
+                        assert Decimal(kl[i][3]) <= Decimal(levels['expansion_lower'])
                 if row['strategy_id'] == 9:
                     from decimal import Decimal
                     hist = native['indicators']
