@@ -321,6 +321,40 @@ def main():
                         trigger = Decimal(kl[i][2])+tick if buy else Decimal(kl[i][3])-tick
                         assert Decimal(event['trigger_price']) == trigger
                         assert event['valid_open_time_ms'] == event['open_time_ms']+3600000
+                if row['strategy_id'] == 22:
+                    from decimal import Decimal, localcontext
+                    previous_fast = previous_slow = None
+                    for i, point in enumerate(native['indicators']):
+                        values = point['values']
+                        current = {}
+                        with localcontext() as context:
+                            context.prec = 50
+                            for key, parameter in [('sma_short', 'short_window'), ('sma_long', 'long_window')]:
+                                period = source['parameters'][parameter]
+                                expected = sum(Decimal(c[4]) for c in kl[i-period+1:i+1])/period if i >= period-1 else None
+                                actual = None if values[key] is None else Decimal(values[key])
+                                assert actual == expected
+                                current[key] = actual
+                        fast, slow = current['sma_short'], current['sma_long']
+                        crossing = None
+                        if fast is not None and slow is not None:
+                            crossing = 0
+                            if previous_fast is not None and previous_slow is not None:
+                                crossing = 1 if fast > slow and previous_fast <= previous_slow else -1 if fast < slow and previous_fast >= previous_slow else 0
+                        flag = points['indicators'][i]['values']['indicador_1__crossing']
+                        assert (None if flag is None else Decimal(flag)) == crossing
+                        evaluation = native['evaluations'][i]
+                        expected_side = ('BUY' if crossing == 1 else 'SELL' if crossing == -1 else None) if evaluation['ready'] else None
+                        assert evaluation['side'] == expected_side
+                        previous_fast, previous_slow = fast, slow
+                    positions = {c[0]: i for i, c in enumerate(kl)}
+                    events = {e['id']: e for e in native['events']}
+                    for event in native['events']:
+                        if event['kind'] != 'fill':
+                            continue
+                        i = positions[event['open_time_ms']]
+                        assert i == positions[events[event['signal_id']]['open_time_ms']]+1
+                        assert Decimal(event['price']) == Decimal(kl[i][1])
                 if row['strategy_id'] == 21:
                     from decimal import Decimal, localcontext
                     assert source['strategy_id'] == 'TV_TECHNICAL_RATINGS@2'
