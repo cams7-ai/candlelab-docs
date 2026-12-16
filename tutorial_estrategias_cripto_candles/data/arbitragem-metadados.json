@@ -3,29 +3,36 @@
   "intervalo": "1h",
   "timezone": "UTC",
   "natureza": "sintetico",
-  "origem": "Dados sinteticos exatos usados nas imagens do tutorial; NAO extraidos do JSON de mercado enviado pelo usuario",
+  "origem": "Candles sintéticos e auxiliar arbitragem-data-03.json de demonstração, conferidos integralmente contra a API local; sinais, série e resultados do processamento identificado.",
   "modelo_formato": "Binance /api/v3/klines (array 12 posicoes)",
   "convencao": "Todos os campos sao sinteticos; estrutura de 12 posicoes inspirada na Binance, sem representar resposta real da API. Volume no indice 5 preservado.",
   "arquivo_candles": "arbitragem-binance-klines.json",
   "grafico": "../images/arbitragem.png",
   "estrategia": "Arbitragem",
-  "indicadores": "Preço de execução em dois mercados",
+  "indicadores": "edge_bps bruto: maior diferença relativa entre bid de venda e ask de compra nas direções A→B e B→A, sem taxas (série exportada do processamento)",
   "sinais": [
     {
       "tipo": "COMPRA",
       "time_utc": "2026-01-13T02:00:00Z",
-      "preco_usdt": 94914.25
+      "preco_usdt": "94914.25",
+      "quantidade_btc": "0.01",
+      "taxa_usdt": "0.9491425",
+      "signal_id": "event-1",
+      "asset": "BTC"
     },
     {
       "tipo": "VENDA",
       "time_utc": "2026-01-13T02:00:00Z",
-      "preco_usdt": 95244.25
+      "preco_usdt": "95244.25",
+      "quantidade_btc": "0.01",
+      "taxa_usdt": "0.9524425",
+      "signal_id": "event-1",
+      "asset": "BTC"
     }
   ],
-  "retorno_liquido_hipotetico_percentual": 0.1472,
   "taxa_compra": 0.001,
   "taxa_venda": 0.001,
-  "aviso": "DADOS SINTÉTICOS. Entradas e saídas selecionadas para produzir exemplo lucrativo. Não constitui backtest nem execução real.",
+  "aviso": "DADOS SINTÉTICOS. Backtest com candles e auxiliar de demonstração; não representa mercado real nem recomendação de investimento.",
   "simulacao_campos_auxiliares": {
     "versao": 1,
     "indices": [
@@ -43,5 +50,31 @@
     "arredondamento": "Volumes com 8 casas decimais e ROUND_HALF_UP; numero de negocios inteiro",
     "script": "../simular_campos_klines.py",
     "limitacoes": "Hipoteses didaticas sem calibracao empirica; nao reconstruem negocios, fluxo agressor ou liquidez reais. Mesmo preco medio assumido para compras e vendas taker."
-  }
+  },
+  "parametros": {
+    "min_edge_bps": "1",
+    "transfer_rate": "0"
+  },
+  "arquivo_auxiliar": "arbitragem-data-03.json",
+  "resultado_processamento": {
+    "initial_cash": "1000",
+    "final_cash": "1001.398415",
+    "final_position_qty": "0",
+    "final_position_value": "0",
+    "initial_equity": "1000",
+    "final_equity": "1001.398415",
+    "total_fees": "1.901585",
+    "realized_pnl": "1.398415",
+    "unrealized_pnl": "0",
+    "return_pct": "0.1398415",
+    "buy_fills": 1,
+    "sell_fills": 1,
+    "closed_trades": 1,
+    "win_rate_pct": "100",
+    "max_drawdown_pct": "0"
+  },
+  "arquivo_processamento": "arbitragem-processamento.json",
+  "session_id": "85f47d97757740cda659ed4247432fab",
+  "run_id": "8fcc8e703366409896e02bae9cc1a247",
+  "strategy_id": "ARBITRAGE@1"
 }

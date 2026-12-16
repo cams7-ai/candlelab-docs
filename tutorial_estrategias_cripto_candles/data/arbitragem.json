@@ -1,28 +1,35 @@
 {
-  "aviso": "DADOS SINTÉTICOS. Entradas e saídas selecionadas para produzir exemplo lucrativo. Não constitui backtest nem execução real.",
+  "aviso": "DADOS SINTÉTICOS. Backtest com candles e auxiliar de demonstração; não representa mercado real nem recomendação de investimento.",
   "par": "BTC/USDT",
   "intervalo": "1h",
   "moeda_cotacao": "USDT",
   "estrategia": "Arbitragem",
-  "indicadores_explicativos": "Preço de execução em dois mercados",
+  "indicadores_explicativos": "edge_bps bruto: maior diferença relativa entre bid de venda e ask de compra nas direções A→B e B→A, sem taxas (série exportada do processamento)",
   "sinais": [
     {
       "tipo": "COMPRA",
       "time_utc": "2026-01-13T02:00:00Z",
-      "preco_usdt": 94914.25
+      "preco_usdt": "94914.25",
+      "quantidade_btc": "0.01",
+      "taxa_usdt": "0.9491425",
+      "signal_id": "event-1",
+      "asset": "BTC"
     },
     {
       "tipo": "VENDA",
       "time_utc": "2026-01-13T02:00:00Z",
-      "preco_usdt": 95244.25
+      "preco_usdt": "95244.25",
+      "quantidade_btc": "0.01",
+      "taxa_usdt": "0.9524425",
+      "signal_id": "event-1",
+      "asset": "BTC"
     }
   ],
-  "preco_medio_compra_usdt": 94914.25,
-  "preco_venda_usdt": 95244.25,
+  "preco_medio_compra_usdt": "94914.25",
+  "preco_venda_usdt": "95244.25",
   "taxa_compra": 0.001,
   "taxa_venda": 0.001,
-  "retorno_liquido_hipotetico_percentual": 0.1472,
-  "observacoes": "Sem spread/slippage/impostos; DCA assume aportes iguais em USDT; arbitragem requer dois mercados; pares e ranking requerem séries adicionais.",
+  "observacoes": "Uma operação atômica A→B, com compra no ask A e venda no bid B da mesma observação, quantidade 0.01 BTC limitada pela capacidade. Sinal no fechamento anterior e revalidação da margem líquida na abertura seguinte. Segundo sinal descartado por NET_EDGE_DISAPPEARED. Taxas de 0,10% por perna, transfer_rate zero e slippage zero. Candles e auxiliar originais preservados.",
   "ohlcv": [
     {
       "time_utc": "2026-01-12T00:00:00Z",
@@ -552,5 +559,28 @@
       "close": 96178.89,
       "volume_simulado": 72.4
     }
-  ]
+  ],
+  "parametros": {
+    "min_edge_bps": "1",
+    "transfer_rate": "0"
+  },
+  "arquivo_auxiliar": "arbitragem-data-03.json",
+  "resultado_processamento": {
+    "initial_cash": "1000",
+    "final_cash": "1001.398415",
+    "final_position_qty": "0",
+    "final_position_value": "0",
+    "initial_equity": "1000",
+    "final_equity": "1001.398415",
+    "total_fees": "1.901585",
+    "realized_pnl": "1.398415",
+    "unrealized_pnl": "0",
+    "return_pct": "0.1398415",
+    "buy_fills": 1,
+    "sell_fills": 1,
+    "closed_trades": 1,
+    "win_rate_pct": "100",
+    "max_drawdown_pct": "0"
+  },
+  "arquivo_processamento": "arbitragem-processamento.json"
 }

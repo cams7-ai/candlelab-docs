@@ -1,6 +1,6 @@
 # Tutorial de Estratégias de Trading de Criptomoedas — BTC/USDT
 
-> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 07** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
+> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 08** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
 
 ## Objetivo e como ler este documento
 
@@ -17,7 +17,7 @@ Este guia documenta **12 estratégias individuais** e **6 combinações**, com g
 - **Par:** BTC/USDT (Bitcoin precificado em Tether); **timeframe:** 1h; **fuso:** UTC.
 - **Taxas hipotéticas:** compra 0,10% e venda 0,10%; não inclui spread real, slippage, impostos nem impacto de mercado.
 - **Retorno líquido ilustrativo:** `((preco_venda * (1 - 0.001)) / (preco_medio_compra * (1 + 0.001)) - 1) * 100`.
-- **Ordens:** nos exemplos 01 a 07, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05 e 06, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid). Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
+- **Ordens:** nos exemplos 01 a 08, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05 e 06, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid); no exemplo 08, as duas pernas executam atomicamente nas quotes da mesma abertura, após revalidação da margem. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
 - **Limite de escopo:** arbitragem depende de dois livros de ofertas, pairs trading de um segundo ativo, ranking de vários ativos e market making de dados de livro; seus gráficos BTC/USDT não demonstram sozinhos a execução completa.
 
 ## Como preencher os dados no candlelab-web
@@ -786,45 +786,89 @@ O caixa residual após cada compra é **46,9230752**, **45,1600613** e **44,9020
 ## 08 — Arbitragem
 
 **Categoria:** Individual  
-**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** simulação
+**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** backtest sobre candles e quotes de demonstração sintéticos
 
-**Finalidade:** Comprar BTC/USDT em um mercado e vender simultaneamente em outro.
+**Referência:** [processamento no candlelab-web](http://localhost:5173/#/sessions/85f47d97757740cda659ed4247432fab?run=8fcc8e703366409896e02bae9cc1a247), concluído em **16/12/2026**, conferido pela API local na mesma data. Sessão `85f47d97757740cda659ed4247432fab`; processamento `8fcc8e703366409896e02bae9cc1a247`.
 
-**Quando utilizar:** Diferença líquida positiva entre plataformas.
+**Finalidade:** Comprar BTC/USDT em um mercado e vender no outro, capturando uma diferença de quotes que permaneça positiva após custos.
 
-**Indicadores:** Preço de execução em dois mercados.
+**Quando utilizar:** Oportunidade executável entre mercados, com saldos previamente disponíveis e capacidade nas duas pernas. Neste exemplo, a atomicidade é uma hipótese do simulador.
+
+**Candles:** 66 candles de 1 hora, de **12/01/2026 00:00** a **14/01/2026 17:00 UTC** (horários de abertura). O dataset `arbitragem-binance-klines.json` tem os mesmos timestamps e valores OHLCV do arquivo deste tutorial. São dados sintéticos importados no formato Binance. O OHLCV fornece o contexto e os timestamps; os preços de execução vêm das quotes auxiliares dos dois mercados.
+
+**Fonte auxiliar registrada:** `Demonstração — Arbitragem A/B · BTCUSDT`. O array de `parameters.auxiliary_json` é idêntico a [`data/arbitragem-data-03.json`](data/arbitragem-data-03.json): 66 observações com `bid`, `ask`, `bid_b`, `ask_b` e `capacity_base`, uma por abertura. A capacidade é **0,01 BTC** em toda a série. A oportunidade A→B existe nas observações de **13/01 às 01h e 02h**; as demais não têm margem bruta positiva. Não são quotes históricas autênticas de exchanges.
+
+**Indicador exportado:** **`edge_bps`**, a maior margem **bruta** entre as duas direções: `max(bid_b / ask - 1, bid / ask_b - 1) * 10000`. Esse indicador não desconta taxas nem transferência. Há um valor desde o primeiro candle; o sinal não exige aquecimento de indicadores OHLCV.
 
 ### Parâmetros de entrada no candlelab-web
 
-**Estratégia no catálogo:** `ARBITRAGE@1`. Exige `auxiliary_json` com os campos descritos em [Dados auxiliares por processamento](#dados-auxiliares-por-processamento).
+**Estratégia utilizada:** `ARBITRAGE@1`. Exige arquivo auxiliar; não possui `stop_pct`. Os valores abaixo são os efetivamente usados e coincidem com os padrões dos parâmetros escalares do catálogo.
 
-**Fonte no formulário:** em Novo processamento → ARBITRAGE@1 → Dados do processamento, use **Fonte de BTCUSDT → Carregar fonte → Consultar fonte**. Selecione **Binance + OKX oficiais · Spot** para coletar quotes reais dos mercados A e B, ou **Demonstração — Mockoon Arbitragem 08** para reproduzir as 66 observações de [`data/arbitragem-data-03.json`](data/arbitragem-data-03.json) com o dataset [`data/arbitragem-binance-klines.json`](data/arbitragem-binance-klines.json). A demonstração reproduz a operação ilustrada; os arquivos `01` e `02` mantêm spread positivo em toda a série. Veja o [guia de configuração e resultados](../docs/arbitragem_mockoon.md). A aba **Enviar JSON** permite importar observações e declarar sua origem. São exigidos `open_time_ms`, `bid`, `ask`, `bid_b`, `ask_b` e `capacity_base`, com uma observação por abertura, sem lacunas. As fontes ficam na biblioteca para reutilização; o snapshot selecionado acompanha o processamento em `parameters.auxiliary_json`. A consulta oficial exige coleta prévia e não recupera livros históricos. O rótulo acompanha o símbolo do dataset.
-
-| Parâmetro | Padrão | Limites / formato | Significado |
+| Parâmetro | Valor utilizado | Limites / formato | Significado |
 |---|---|---|---|
-| `auxiliary_json` | `"[]"` | String JSON; até 8 MiB | Array de observações serializado; preencher conforme a seção de dados auxiliares. |
-| `min_edge_bps` | `"1"` | 0 a 1000 | Margem líquida mínima em bps, após taxas e custo adicional. |
+| `auxiliary_json` | Conteúdo serializado de `arbitragem-data-03.json` | String JSON; até 8 MiB | Snapshot das 66 observações com quotes dos dois mercados e capacidade. |
+| `min_edge_bps` | `"1"` | 0 a 1000 | Mínimo estrito de margem líquida, em bps sobre o ask de compra, revalidado antes da execução; também participa do filtro bruto do sinal. |
 | `transfer_rate` | `"0"` | 0 a 0.5 | Custo adicional como fração do valor comprado; não executa transferências reais. |
 
-**Particularidades do processamento:** Não possui `stop_pct`. O simulador revalida a margem na abertura seguinte e supõe as duas pernas atômicas, com contas pré-financiadas.
+**Fonte no formulário:** em Novo processamento → `ARBITRAGE@1` → **Fonte de BTCUSDT → Carregar fonte**, usar **Enviar JSON** para importar [`data/arbitragem-data-03.json`](data/arbitragem-data-03.json), ou a consulta **Demonstração — Mockoon Arbitragem 08** com o replay configurado. Veja o [guia de configuração e resultados](../docs/arbitragem_mockoon.md). Os arquivos `01` e `02` mantêm oportunidade em toda a série e não reproduzem este processamento. A opção **Binance + OKX oficiais · Spot** coleta quotes reais, exige cobertura prévia e não recupera livros históricos; ela não substitui o snapshot de demonstração usado aqui. A fonte fica na biblioteca para reutilização. Na API, `parameters.auxiliary_json` é uma **string contendo o array serializado**, não um array aninhado; a exportação preserva a string exata usada.
 
-### Regras didáticas de operação
+**Sessão:** caixa inicial de **1.000 USDT** e taxa por preenchimento de **0,10%** (`fee_rate="0.001"`) em cada perna. **Políticas registradas:** `AUXILIARY_OPEN_SNAPSHOT@1` e `TUTORIAL_NEXT_OPEN_LIMITS_COLLATERAL@1`; passo de quantidade de **0,000001 BTC** e slippage **zero**. Transferência adicional: **zero**.
 
-- **Compra:** Spread entre ofertas executáveis supera taxas, transferência e riscos.
-- **Venda:** Executar pernas de compra e venda praticamente simultâneas.
-- **Gestão de risco:** delimitar perda máxima por operação, stop técnico e tamanho de posição antes da entrada.
+### Regras e operação registrada
 
-### Gráfico de candles com compra e venda
+- **Sinal:** no fechamento, avalia as quotes da observação daquele candle. Compara as margens brutas A→B e B→A, escolhe a maior e exige que ela supere `min_edge_bps / 10000 + transfer_rate`. O motivo registrado é `ARBITRAGE_BUY`; esse filtro inicial ainda não desconta as duas taxas.
+- **Revalidação:** na abertura seguinte, mantém a direção escolhida e recalcula `net = bid_venda * (1 - fee_rate) - ask_compra * (1 + fee_rate + transfer_rate)`. Só executa se `net / ask_compra * 10000 > min_edge_bps`. Caso contrário, registra `NET_EDGE_DISAPPEARED` e não executa nenhuma perna.
+- **Quantidade:** usa o menor valor entre a quantidade comprável pelo caixa, incluindo taxa e custo adicional, e `capacity_base`, arredondado ao passo. Nesta operação, a capacidade limita a compra a **0,01 BTC**.
+- **Execução:** compra no **ask A** e vende a mesma quantidade no **bid B**, na mesma abertura. As duas pernas compartilham o sinal de origem e são tratadas como atômicas; não há posição carregada entre candles nem sinal separado de venda.
 
-![Gráfico didático BTC/USDT de Arbitragem; candles verdes/vermelhos e marcações COMPRA e VENDA, com operação hipotética lucrativa.](images/arbitragem.png)
+As quotes relevantes são de **13/01/2026, UTC**:
 
-**Exemplo hipotético:** 1 entrada(s); compra média **94,914.25 USDT**; venda **95,244.25 USDT**; retorno líquido **+0.15%**, considerando exclusivamente taxas hipotéticas de 0,10% em cada lado. *Valores sintéticos, selecionados retrospectivamente.*
+| Observação (abertura) | Bid A | Ask A | Bid B | Ask B | `edge_bps` bruto | Margem líquida A→B, sobre ask A |
+|---|---:|---:|---:|---:|---:|---:|
+| 01:00 | 94.909,25 | 94.914,25 | 95.244,25 | 95.249,25 | 34,76822500 bps | 14,73345678 bps |
+| 02:00 | 94.909,25 | 94.914,25 | 95.244,25 | 95.249,25 | 34,76822500 bps | 14,73345678 bps |
+| 03:00 | 95.096,10 | 95.101,10 | 95.096,10 | 95.101,10 | -0,52575627 bps | -20,52523052 bps |
 
-**Riscos e limitações:** Execução de apenas uma ponta, liquidez e transferências; gráfico único é apenas ilustração.
+Preços em USDT. A margem líquida da tabela é **derivada das quotes, taxas e parâmetros**, não é a série `edge_bps` exportada. Os valores estão arredondados; a exportação preserva a precisão da API.
 
-**Dados para leitura por IA:** [`data/arbitragem.json`](data/arbitragem.json) · [Candles no formato Binance](data/arbitragem-binance-klines.json) · [Sinais e metadados](data/arbitragem-metadados.json) — contém candles OHLCV, timestamps UTC, entradas, saída, preços e retorno.
+| Etapa | Candle / instante UTC | Registro |
+|---|---|---|
+| Primeiro sinal | Candle de 13/01 01:00, decisão no fechamento | `ARBITRAGE_BUY`, direção A→B; agenda avaliação na abertura seguinte. |
+| Compra executada | 13/01 02:00 | **0,01 BTC** a **94.914,25 USDT**, no ask A; bruto **949,1425 USDT** e taxa **0,9491425 USDT**. |
+| Venda executada | 13/01 02:00, mesmo instante | **0,01 BTC** a **95.244,25 USDT**, no bid B; bruto **952,4425 USDT** e taxa **0,9524425 USDT**. |
+| Segundo sinal | Candle de 13/01 02:00, decisão no fechamento | Novo `ARBITRAGE_BUY` porque as quotes dessa observação ainda mostram a oportunidade. |
+| Segundo sinal descartado | 13/01 03:00 | `NET_EDGE_DISAPPEARED`: a margem líquida da abertura seguinte é negativa. Nenhuma nova compra ou venda. |
 
-**Nota específica:** o resultado usa diferença artificial entre Mercado A e Mercado B no mesmo instante. Não interpretar o intervalo entre marcadores como uma operação temporal.
+A exportação contém **2 sinais de compra, 2 preenchimentos e 1 registro sem execução**. Os dois preenchimentos pertencem ao primeiro sinal e formam **uma única operação encerrada**. O segundo sinal não representa uma segunda operação concluída.
+
+### Gráfico de candles, quotes, margem e execução
+
+![Backtest sintético BTC/USDT de 66 candles de 1h, quotes ask A e bid B, margem bruta em bps, margem líquida derivada, volume e patrimônio; compra e venda simultâneas em 13/01/2026 às 02h UTC.](images/arbitragem.png)
+
+Os triângulos **COMPRA A** e **VENDA B** ocupam o **mesmo timestamp**, nos respectivos preços de execução. Não há intervalo de exposição entre esses marcadores. A linha pontilhada identifica o candle do primeiro sinal; o descarte do segundo sinal é indicado às 03h. Candles, `edge_bps`, volume e patrimônio vêm da API; as quotes vêm do snapshot auxiliar e a curva de margem líquida A→B é calculada a partir dele com os custos registrados.
+
+### Resultado do processamento
+
+| Métrica | Resultado |
+|---|---:|
+| Compras / vendas / operações encerradas | 1 / 1 / 1 |
+| Caixa e patrimônio iniciais | 1.000 USDT |
+| Caixa e patrimônio finais | 1.001,398415 USDT |
+| Lucro bruto das duas pernas | +3,30 USDT |
+| Taxas totais | 1,901585 USDT |
+| Lucro realizado líquido | +1,398415 USDT |
+| Retorno líquido sobre o patrimônio inicial | **+0,1398415%** |
+| Posição final / lucro não realizado | 0 BTC / 0 USDT |
+| Operações vencedoras | 100% (apenas 1 operação) |
+| Drawdown máximo do patrimônio registrado | 0% |
+
+O desembolso de compra, incluindo taxa, é **950,0916425 USDT**, deixando caixa intermediário de **49,9083575 USDT** antes do crédito da venda na mesma operação atômica. O crédito líquido da venda é **951,4900575 USDT**. Assim, `3,30 - 1,901585 = 1,398415 USDT` de lucro, e o retorno sobre a carteira é `(1001,398415 / 1000 - 1) * 100 = 0,1398415%`.
+
+O retorno sobre o valor efetivamente aplicado, incluindo a taxa de compra, é aproximadamente **0,14718738%**. Esse era o denominador da ilustração anterior, arredondada para +0,15%; não é o retorno sobre os 1.000 USDT da sessão. O resumo deste exemplo usa o patrimônio inicial, a quantidade limitada pela capacidade e o caixa não aplicado.
+
+**Riscos e limitações:** Candles e quotes continuam sintéticos. A atomicidade e as contas pré-financiadas eliminam riscos que existem na execução real, como preenchimento de apenas uma perna, latência e mudança de liquidez. `transfer_rate=0` não demonstra transferência gratuita ou imediata entre exchanges. Uma operação vencedora e drawdown registrado de 0% não comprovam ausência de risco ou desempenho futuro. O simulador não envia ordens reais nem incorpora impostos ou impacto de mercado.
+
+**Dados para leitura por IA:** [OHLCV e execuções](data/arbitragem.json) · [Candles no formato Binance](data/arbitragem-binance-klines.json) · [Auxiliar exato](data/arbitragem-data-03.json) · [Sinais e metadados](data/arbitragem-metadados.json) · [Exportação do processamento](data/arbitragem-processamento.json). A exportação preserva sessão, dataset, parâmetros, snapshot auxiliar serializado, políticas, resumo, candles, indicador, eventos e patrimônio da API, sem depender da disponibilidade do link local. Para gerar novamente o PNG a partir dela, executar `python3 tutorial_estrategias_cripto_candles/gerar_grafico_arbitragem.py` com Matplotlib instalado.
 
 ---
 
