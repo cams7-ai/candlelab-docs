@@ -1,6 +1,6 @@
 # Tutorial de Estratégias de Trading de Criptomoedas — BTC/USDT
 
-> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 03** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
+> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 04** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
 
 ## Objetivo e como ler este documento
 
@@ -17,7 +17,7 @@ Este guia documenta **12 estratégias individuais** e **6 combinações**, com g
 - **Par:** BTC/USDT (Bitcoin precificado em Tether); **timeframe:** 1h; **fuso:** UTC.
 - **Taxas hipotéticas:** compra 0,10% e venda 0,10%; não inclui spread real, slippage, impostos nem impacto de mercado.
 - **Retorno líquido ilustrativo:** `((preco_venda * (1 - 0.001)) / (preco_medio_compra * (1 + 0.001)) - 1) * 100`.
-- **Ordens:** nos exemplos 01 a 03, sinais e preenchimentos são os registros dos processamentos indicados, com execução na abertura seguinte. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
+- **Ordens:** nos exemplos 01 a 04, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
 - **Limite de escopo:** arbitragem depende de dois livros de ofertas, pairs trading de um segundo ativo, ranking de vários ativos e market making de dados de livro; seus gráficos BTC/USDT não demonstram sozinhos a execução completa.
 
 ## Como preencher os dados no candlelab-web
@@ -411,41 +411,107 @@ O resultado considera a quantidade executada e o caixa residual de **0,065028744
 ## 04 — Grid Trading
 
 **Categoria:** Individual  
-**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** simulação
+**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** backtest sobre candles sintéticos
+
+**Referência:** [processamento no candlelab-web](http://localhost:5173/#/sessions/23731db374f34156a59253d89900d78a?run=96296b6c756349a3b90309d1d1836ce5), concluído em **15/12/2026**, conferido pela API local em **16/12/2026**. Sessão `23731db374f34156a59253d89900d78a`; processamento `96296b6c756349a3b90309d1d1836ce5`.
 
 **Finalidade:** Executar compras e vendas em níveis alternados de uma faixa.
 
-**Quando utilizar:** Consolidação de preço.
+**Quando utilizar:** Consolidação de preço, considerando que a ordem pode não ser executada e que o preço pode sair da faixa.
 
-**Indicadores:** Faixa de preços, níveis da grade.
+**Candles:** 66 candles de 1 hora, de **12/01/2026 00:00** a **14/01/2026 17:00 UTC** (horários de abertura). O dataset `grid-trading-binance-klines.json` do processamento tem os mesmos timestamps e valores OHLCV do arquivo deste tutorial. São dados sintéticos importados no formato Binance, sem comprovação de origem em mercado real.
+
+**Indicadores utilizados:** **limite inferior** (`grid_lower`), **centro** (`grid_center`) e **limite superior** (`grid_upper`) da faixa congelada. O processamento usa `spacing_mode="range"`, com **25 candles anteriores** e **2 níveis**. ATR não participa do espaçamento neste modo e não é uma série deste processamento. Os primeiros 25 candles têm `values={}`; os três níveis aparecem no 26º candle e permanecem constantes até o final.
 
 ### Parâmetros de entrada no candlelab-web
 
-**Estratégia no catálogo:** `GRID_TRADING@1`. Não exige arquivo auxiliar; utiliza o OHLCV da sessão.
+**Estratégia utilizada:** `GRID_TRADING@1`. Não exige arquivo auxiliar; utiliza o OHLCV da sessão. Os valores abaixo são os efetivamente usados; os padrões do catálogo para `lookback` e `levels` são 20 e 5.
 
-| Parâmetro | Padrão | Limites / formato | Significado |
+| Parâmetro | Valor utilizado | Limites / formato | Significado |
 |---|---|---|---|
 | `stop_pct` | `"3"` | 0.01 a 100 | Perda percentual em relação à entrada, observada no fechamento. |
-| `lookback` | `20` | 1 a 10000 | Janela anterior usada para extremos de preço; exclui o candle da decisão. |
-| `levels` | `5` | 1 a 10000 | Divisor da faixa para espaçamento e do caixa inicial para orçamento por lote; não cria ordens simultâneas. |
+| `lookback` | `25` | 1 a 10000 | Janela anterior usada para extremos de preço; exclui o candle da decisão. |
+| `levels` | `2` | 1 a 10000 | Divisor da faixa para espaçamento e do caixa inicial para orçamento por lote; não cria ordens simultâneas. |
+| `spacing_mode` | `"range"` | `"range"` ou `"atr"` | Usa a faixa dividida por `levels` para determinar o espaçamento. |
+| `atr_period` | `14` | 1 a 10000 | Parâmetro registrado; só determina o período do ATR no modo `"atr"`. |
+| `atr_multiple` | `"1"` | 0.1 a 20 | Parâmetro registrado; só multiplica o ATR no modo `"atr"`. |
 
-**Particularidades do processamento:** A faixa é congelada nos extremos da primeira janela pronta. O simulador mantém um lote e uma ordem por candle; não recebe preços mínimo/máximo manuais.
+**Sessão:** caixa inicial de **1.000 USDT** e taxa por preenchimento de **0,10%** (`fee_rate="0.001"`). **Execução registrada:** `TUTORIAL_NEXT_OPEN_LIMITS_COLLATERAL@1`, passo de quantidade de **0,000001 BTC** e slippage **zero**. O orçamento por lote é `caixa_inicial / levels = 500 USDT`, incluindo a taxa de compra e limitado pelo caixa disponível.
 
-### Regras didáticas de operação
+```json
+{
+  "strategy_id": "GRID_TRADING@1",
+  "parameters": {
+    "stop_pct": "3",
+    "lookback": 25,
+    "levels": 2,
+    "spacing_mode": "range",
+    "atr_period": 14,
+    "atr_multiple": "1"
+  }
+}
+```
 
-- **Compra:** Posicionar ordens limitadas abaixo do preço central da faixa e aguardar execução.
-- **Venda:** Vender as quantidades correspondentes nos níveis superiores da grade.
-- **Gestão de risco:** delimitar perda máxima por operação, stop técnico e tamanho de posição antes da entrada.
+### Formação da grade e regras de operação
 
-### Gráfico de candles com compra e venda
+A primeira janela pronta é avaliada no fechamento do candle de **13/01/2026 01:00 UTC**, usando exclusivamente os 25 candles anteriores, de 12/01 às 00h até 13/01 às 00h. Os extremos e o centro são congelados nesse momento:
 
-![Gráfico didático BTC/USDT de Grid Trading; candles verdes/vermelhos e marcações COMPRA e VENDA, com operação hipotética lucrativa.](images/grid-trading.png)
+| Referência | Valor (USDT) |
+|---|---:|
+| Limite inferior: menor mínima da janela anterior | 93.455,95 |
+| Limite superior: maior máxima da janela anterior | 97.499,40 |
+| Centro: `(inferior + superior) / 2` | 95.477,675 |
+| Espaçamento: `(superior - inferior) / 2` | 2.021,725 |
+| Limite de compra: `centro - espaçamento` | 93.455,95 |
+| Alvo de venda: `entrada_executada + espaçamento` | 95.452,635 |
 
-**Exemplo hipotético:** 1 entrada(s); compra média **93,621.34 USDT**; venda **97,144.91 USDT**; retorno líquido **+3.56%**, considerando exclusivamente taxas hipotéticas de 0,10% em cada lado. *Valores sintéticos, selecionados retrospectivamente.*
+- **Compra:** sem posição e com a grade ativa, gera uma ordem limitada no centro menos o espaçamento. A ordem é avaliada no candle seguinte: se a mínima tocar o limite, executa por `min(abertura, limite)`.
+- **Venda:** com posição e grade ativa, gera uma ordem limitada no preço efetivo de entrada mais o espaçamento. No candle seguinte, se a máxima tocar o alvo, executa por `max(abertura, alvo)`. Há um único lote e uma ordem por candle; ordens não executadas são registradas e podem ser emitidas novamente no fechamento seguinte.
+- **Desativação e stop:** um fechamento fora da faixa congelada desativa a grade; se houver posição, a saída ocorre na abertura seguinte. O stop percentual compara fechamento e entrada e também sai na abertura seguinte. Nesta operação, o limiar de 3% seria **90.627,9827 USDT**. A saída registrada atingiu o alvo limitado, sem desativação ou stop.
 
-**Riscos e limitações:** Queda persistente deixa posição acumulada; taxas e ordens não executadas reduzem o retorno.
+### Operação e tentativas registradas
 
-**Dados para leitura por IA:** [`data/grid-trading.json`](data/grid-trading.json) · [Candles no formato Binance](data/grid-trading-binance-klines.json) · [Sinais e metadados](data/grid-trading-metadados.json) — contém candles OHLCV, timestamps UTC, entradas, saída, preços e retorno.
+Todos os eventos abaixo ocorreram em **13/01/2026, UTC**, exceto a linha final. Os horários dos sinais identificam a **abertura do candle avaliado**; a decisão só existe no fechamento desse candle.
+
+| Etapa | Candle (abertura UTC) | Confirmação / execução |
+|---|---|---|
+| Sinal de compra | 01:00 | `GRID_TRADING_BUY`, limite **93.455,95 USDT**. O fechamento é **93.560,23 USDT**, dentro da faixa; a mínima abaixo da faixa não desativa a grade. |
+| Compra executada | 02:00 | Abertura **93.430,91 USDT**, abaixo do limite: compra **0,005346 BTC** a esse preço; bruto **499,48164486 USDT** e taxa **0,49948164486 USDT**. |
+| Tentativas de venda | Sinais às 02h, 03h e 04h; avaliação nos candles das 03h, 04h e 05h | As máximas **94.450,89**, **94.821,52** e **95.274,13 USDT** ficam abaixo do alvo **95.452,635 USDT**. Três registros `LIMIT_NOT_TOUCHED`. |
+| Sinal de venda executado | 05:00 | Novo `GRID_TRADING_SELL` no fechamento, mantendo o alvo **95.452,635 USDT**. |
+| Venda executada | 06:00 | Abertura **94.844,82 USDT**, abaixo do alvo; máxima **95.537,30 USDT**, acima dele. Venda **0,005346 BTC** a **95.452,635 USDT**; bruto **510,28978671 USDT** e taxa **0,51028978671 USDT**. |
+| Novas tentativas de compra | Sinais de 13/01 06h a 14/01 16h | 35 ordens não tocam o limite de compra no candle seguinte: `LIMIT_NOT_TOUCHED`; nenhuma nova posição é aberta. |
+| Último sinal de compra | 14/01 17:00 | `NO_FUTURE_OPEN`: não há candle seguinte para avaliar a ordem. |
+
+A venda é um preenchimento **dentro do candle das 06h**, registrado pela API em **06:59:59.999 UTC**. Esse timestamp é a convenção do simulador para execução ao tocar o limite pelo OHLC; não comprova o instante intrabar do toque. O preço de venda tem três casas decimais porque o espaçamento é derivado da faixa; o processamento registra passo de quantidade simulado, sem impor aqui um tick de preço real da Binance.
+
+A exportação contém **41 sinais**, **2 preenchimentos** e **39 registros de ordens não executadas**: 38 por `LIMIT_NOT_TOUCHED` (3 vendas e 35 compras) e 1 por `NO_FUTURE_OPEN`. Sinais não equivalem a operações concluídas.
+
+### Gráfico de candles, níveis e execuções
+
+![Backtest sintético BTC/USDT de 66 candles de 1h com faixa congelada dos 25 candles anteriores, centro, alvo de venda, compra no candle das 02h e venda no candle das 06h de 13/01/2026 UTC, volume e patrimônio.](images/grid-trading.png)
+
+Os triângulos **COMPRA** e **VENDA** marcam os preenchimentos no candle correspondente, ao preço registrado. As linhas pontilhadas verticais identificam somente os sinais que originaram esses dois preenchimentos; os demais sinais e tentativas estão na exportação. Os limites e o centro vêm das séries da API. O alvo de venda é uma referência derivada da entrada e do espaçamento, desenhada apenas durante a posição. Volume e patrimônio também são exportados da API.
+
+### Resultado do processamento
+
+| Métrica | Resultado |
+|---|---:|
+| Compras / vendas / operações encerradas | 1 / 1 / 1 |
+| Caixa e patrimônio iniciais | 1.000 USDT |
+| Caixa e patrimônio finais | 1.009,79837041843 USDT |
+| Lucro realizado líquido | +9,79837041843 USDT |
+| Retorno líquido sobre o patrimônio inicial | **+0,979837041843%** |
+| Taxas totais | 1,00977143157 USDT |
+| Posição final / lucro não realizado | 0 BTC / 0 USDT |
+| Operações vencedoras | 100% (apenas 1 operação) |
+| Drawdown máximo do patrimônio registrado | 0% |
+
+Após a compra, o caixa residual é **500,01887349514 USDT**. A compra usa **499,98112650486 USDT** incluindo taxa, respeitando o orçamento de 500 USDT e o arredondamento da quantidade. O retorno é `(patrimonio_final / 1000 - 1) * 100`; a fórmula ilustrativa de preços das convenções gerais não representa esse retorno sobre todo o patrimônio, pois parte do caixa permanece sem investimento.
+
+**Riscos e limitações:** Os candles continuam sintéticos. Uma operação vencedora e drawdown registrado de 0% não comprovam ausência de risco ou perdas intrabar. A simulação de limites pelo OHLC não reproduz fila, liquidez disponível ou preenchimentos parciais. A faixa congelada pode perder validade; ordens podem não executar e as taxas reduzem o resultado. O processamento usa slippage zero e não incorpora spread real, impostos ou impacto de mercado.
+
+**Dados para leitura por IA:** [OHLCV e execuções](data/grid-trading.json) · [Candles no formato Binance](data/grid-trading-binance-klines.json) · [Sinais e metadados](data/grid-trading-metadados.json) · [Exportação do processamento](data/grid-trading-processamento.json). A exportação preserva sessão, dataset, parâmetros, política de execução, resumo, candles, indicadores, todos os eventos e patrimônio da API, sem depender da disponibilidade do link local. Para gerar novamente o PNG a partir dela, executar `python3 tutorial_estrategias_cripto_candles/gerar_grafico_grid_trading.py` com Matplotlib instalado.
 
 ---
 

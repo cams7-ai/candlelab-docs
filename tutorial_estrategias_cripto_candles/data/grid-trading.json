@@ -1,28 +1,35 @@
 {
-  "aviso": "DADOS SINTÉTICOS. Entradas e saídas selecionadas para produzir exemplo lucrativo. Não constitui backtest nem execução real.",
+  "aviso": "DADOS SINTÉTICOS. Backtest do processamento identificado; não representa mercado real nem recomendação de investimento.",
   "par": "BTC/USDT",
   "intervalo": "1h",
   "moeda_cotacao": "USDT",
   "estrategia": "Grid Trading",
-  "indicadores_explicativos": "Faixa de preços, níveis da grade",
+  "indicadores_explicativos": "Faixa congelada dos 25 candles anteriores: grid_lower, grid_center e grid_upper; espaçamento por faixa com 2 níveis (séries exportadas do processamento)",
   "sinais": [
     {
       "tipo": "COMPRA",
-      "time_utc": "2026-01-13T00:00:00Z",
-      "preco_usdt": 93621.34
+      "time_utc": "2026-01-13T02:00:00.000Z",
+      "candle_open_time_utc": "2026-01-13T02:00:00.000Z",
+      "preco_usdt": "93430.91",
+      "quantidade_btc": "0.005346",
+      "taxa_usdt": "0.49948164486",
+      "signal_id": "event-1"
     },
     {
       "tipo": "VENDA",
-      "time_utc": "2026-01-13T18:00:00Z",
-      "preco_usdt": 97144.91
+      "time_utc": "2026-01-13T06:59:59.999Z",
+      "candle_open_time_utc": "2026-01-13T06:00:00.000Z",
+      "preco_usdt": "95452.635",
+      "quantidade_btc": "0.005346",
+      "taxa_usdt": "0.51028978671",
+      "signal_id": "event-9"
     }
   ],
-  "preco_medio_compra_usdt": 93621.34,
-  "preco_venda_usdt": 97144.91,
+  "preco_medio_compra_usdt": "93430.91",
+  "preco_venda_usdt": "95452.635",
   "taxa_compra": 0.001,
   "taxa_venda": 0.001,
-  "retorno_liquido_hipotetico_percentual": 3.5563,
-  "observacoes": "Sem spread/slippage/impostos; DCA assume aportes iguais em USDT; arbitragem requer dois mercados; pares e ranking requerem séries adicionais.",
+  "observacoes": "Ordens limitadas avaliadas no candle seguinte pelo OHLC. Compra na abertura abaixo do limite; venda ao tocar o alvo, registrada no fechamento do candle sem horário intrabar conhecido. Um lote, orçamento de 500 USDT incluindo taxa. Passo 0.000001 BTC; taxas de 0,10% e slippage zero. Candles sintéticos originais preservados.",
   "ohlcv": [
     {
       "time_utc": "2026-01-12T00:00:00Z",
@@ -552,5 +559,31 @@
       "close": 95536.67,
       "volume_simulado": 80.05
     }
-  ]
+  ],
+  "parametros": {
+    "stop_pct": "3",
+    "lookback": 25,
+    "levels": 2,
+    "spacing_mode": "range",
+    "atr_period": 14,
+    "atr_multiple": "1"
+  },
+  "resultado_processamento": {
+    "initial_cash": "1000",
+    "final_cash": "1009.79837041843",
+    "final_position_qty": "0",
+    "final_position_value": "0",
+    "initial_equity": "1000",
+    "final_equity": "1009.79837041843",
+    "total_fees": "1.00977143157",
+    "realized_pnl": "9.79837041843",
+    "unrealized_pnl": "0",
+    "return_pct": "0.979837041843",
+    "buy_fills": 1,
+    "sell_fills": 1,
+    "closed_trades": 1,
+    "win_rate_pct": "100",
+    "max_drawdown_pct": "0"
+  },
+  "arquivo_processamento": "grid-trading-processamento.json"
 }
