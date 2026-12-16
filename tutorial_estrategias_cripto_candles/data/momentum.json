@@ -1,28 +1,47 @@
 {
-  "aviso": "DADOS SINTÉTICOS. Entradas e saídas selecionadas para produzir exemplo lucrativo. Não constitui backtest nem execução real.",
+  "aviso": "DADOS SINTÉTICOS. Backtest do processamento identificado; não representa mercado real nem recomendação de investimento.",
   "par": "BTC/USDT",
   "intervalo": "1h",
   "moeda_cotacao": "USDT",
   "estrategia": "Momentum",
-  "indicadores_explicativos": "ROC(5), EMA(10)",
+  "indicadores_explicativos": "ROC(25), EMA(10) e média dos 20 volumes anteriores (séries exportadas do processamento)",
   "sinais": [
     {
       "tipo": "COMPRA",
-      "time_utc": "2026-01-12T19:00:00Z",
-      "preco_usdt": 95406.68
+      "time_utc": "2026-01-13T03:00:00Z",
+      "preco_usdt": "96263.31",
+      "quantidade_btc": "0.010377",
+      "taxa_usdt": "0.99892436787",
+      "signal_id": "event-1"
     },
     {
       "tipo": "VENDA",
-      "time_utc": "2026-01-13T21:00:00Z",
-      "preco_usdt": 99677.26
+      "time_utc": "2026-01-13T06:00:00Z",
+      "preco_usdt": "96997.78",
+      "quantidade_btc": "0.010377",
+      "taxa_usdt": "1.00654596306",
+      "signal_id": "event-3"
+    },
+    {
+      "tipo": "COMPRA",
+      "time_utc": "2026-01-13T07:00:00Z",
+      "preco_usdt": "96731.68",
+      "quantidade_btc": "0.010385",
+      "taxa_usdt": "1.0045584968",
+      "signal_id": "event-5"
+    },
+    {
+      "tipo": "VENDA",
+      "time_utc": "2026-01-13T19:00:00Z",
+      "preco_usdt": "98927.33",
+      "quantidade_btc": "0.010385",
+      "taxa_usdt": "1.02736032205",
+      "signal_id": "event-7"
     }
   ],
-  "preco_medio_compra_usdt": 95406.68,
-  "preco_venda_usdt": 99677.26,
   "taxa_compra": 0.001,
   "taxa_venda": 0.001,
-  "retorno_liquido_hipotetico_percentual": 4.2674,
-  "observacoes": "Sem spread/slippage/impostos; DCA assume aportes iguais em USDT; arbitragem requer dois mercados; pares e ranking requerem séries adicionais.",
+  "observacoes": "Duas operações encerradas. Decisões no fechamento; execução na abertura seguinte. Quantidade com passo de 0.000001 BTC; taxas de 0,10% por preenchimento e slippage zero. Candles sintéticos originais preservados.",
   "ohlcv": [
     {
       "time_utc": "2026-01-12T00:00:00Z",
@@ -552,5 +571,29 @@
       "close": 98598.49,
       "volume_simulado": 61.77
     }
-  ]
+  ],
+  "parametros": {
+    "stop_pct": "3",
+    "roc_period": 25,
+    "ema_period": 10,
+    "volume_period": 20
+  },
+  "resultado_processamento": {
+    "initial_cash": "1000",
+    "final_cash": "1026.38603129022",
+    "final_position_qty": "0",
+    "final_position_value": "0",
+    "initial_equity": "1000",
+    "final_equity": "1026.38603129022",
+    "total_fees": "4.03738914978",
+    "realized_pnl": "26.38603129022",
+    "unrealized_pnl": "0",
+    "return_pct": "2.638603129022",
+    "buy_fills": 2,
+    "sell_fills": 2,
+    "closed_trades": 2,
+    "win_rate_pct": "100",
+    "max_drawdown_pct": "0.162238419669890031554619367901054209578414172561125995680934917314179976151190745376199737273550854657687821110134627579"
+  },
+  "arquivo_processamento": "momentum-processamento.json"
 }

@@ -1,6 +1,6 @@
 # Tutorial de Estratégias de Trading de Criptomoedas — BTC/USDT
 
-> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. O **exemplo 01** foi atualizado em **16/12/2026** com um processamento reproduzível sobre os mesmos candles sintéticos; os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
+> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 e 02** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
 
 ## Objetivo e como ler este documento
 
@@ -17,7 +17,7 @@ Este guia documenta **12 estratégias individuais** e **6 combinações**, com g
 - **Par:** BTC/USDT (Bitcoin precificado em Tether); **timeframe:** 1h; **fuso:** UTC.
 - **Taxas hipotéticas:** compra 0,10% e venda 0,10%; não inclui spread real, slippage, impostos nem impacto de mercado.
 - **Retorno líquido ilustrativo:** `((preco_venda * (1 - 0.001)) / (preco_medio_compra * (1 + 0.001)) - 1) * 100`.
-- **Ordens:** no exemplo 01, sinais e preenchimentos são os registros do processamento indicado, com execução na abertura seguinte. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
+- **Ordens:** nos exemplos 01 e 02, sinais e preenchimentos são os registros dos processamentos indicados, com execução na abertura seguinte. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
 - **Limite de escopo:** arbitragem depende de dois livros de ofertas, pairs trading de um segundo ativo, ranking de vários ativos e market making de dados de livro; seus gráficos BTC/USDT não demonstram sozinhos a execução completa.
 
 ## Como preencher os dados no candlelab-web
@@ -234,40 +234,89 @@ O resultado considera a quantidade executada e o caixa residual de **0,093468916
 ## 02 — Momentum
 
 **Categoria:** Individual  
-**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** simulação
+**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** backtest sobre candles sintéticos
+
+**Referência:** [processamento no candlelab-web](http://localhost:5173/#/sessions/4c6ce76eaee34d61b23563ecb046f2ba?run=29c2e342116047d1ad0820b9b2417ef4), concluído em **15/12/2026**, conferido pela API local em **16/12/2026**. Sessão `4c6ce76eaee34d61b23563ecb046f2ba`; processamento `29c2e342116047d1ad0820b9b2417ef4`.
 
 **Finalidade:** Buscar continuidade após aumento de força do preço.
 
-**Quando utilizar:** Alta com aceleração e boa liquidez.
+**Quando utilizar:** Alta com aceleração e boa liquidez; a queda do ROC pode encerrar a posição mesmo que o preço continue acima da EMA.
 
-**Indicadores:** ROC(5), EMA(10).
+**Candles:** 66 candles de 1 hora, de **12/01/2026 00:00** a **14/01/2026 17:00 UTC** (horários de abertura). O dataset `momentum-binance-klines.json` do processamento tem os mesmos timestamps e valores OHLCV do arquivo deste tutorial. São dados sintéticos importados no formato Binance, sem comprovação de origem em mercado real.
+
+**Indicadores utilizados:** **ROC(25)** (`roc`, em percentual), **EMA(10)** (`ema`, em USDT) e **média dos 20 volumes anteriores** (`volume_mean`, em BTC). O ROC é `(fechamento_atual / fechamento_25_candles_atras - 1) * 100`. A média de volume exclui o candle da decisão. O gráfico usa as séries exportadas do processamento, com valores nulos durante o aquecimento: EMA a partir do décimo candle, média de volume no 21º e ROC no 26º. A regra também precisa do ROC e da EMA anteriores, ficando apta a avaliar a compra a partir do 27º candle.
 
 ### Parâmetros de entrada no candlelab-web
 
-**Estratégia no catálogo:** `MOMENTUM@1`. Não exige arquivo auxiliar; utiliza o OHLCV da sessão.
+**Estratégia no catálogo:** `MOMENTUM@1`. Não exige arquivo auxiliar; utiliza o OHLCV da sessão. Os valores abaixo são os efetivamente usados neste processamento; o padrão do catálogo para `roc_period` é 5.
 
-| Parâmetro | Padrão | Limites / formato | Significado |
+| Parâmetro | Valor utilizado | Limites / formato | Significado |
 |---|---|---|---|
 | `stop_pct` | `"3"` | 0.01 a 100 | Perda percentual em relação à entrada, observada no fechamento. |
-| `roc_period` | `5` | 1 a 10000 | Janela do ROC percentual, em candles. |
+| `roc_period` | `25` | 1 a 10000 | Janela do ROC percentual, em candles. |
 | `ema_period` | `10` | 1 a 10000 | Período da EMA, em candles. |
 | `volume_period` | `20` | 1 a 10000 | Janela da média de volume anterior; exclui o candle da decisão. |
 
-### Regras didáticas de operação
+**Sessão:** caixa inicial de **1.000 USDT** e taxa por preenchimento de **0,10%** (`fee_rate="0.001"`). **Execução registrada:** `TUTORIAL_NEXT_OPEN_LIMITS_COLLATERAL@1`, passo de quantidade de **0,000001 BTC** e slippage **zero**.
 
-- **Compra:** ROC(5) positivo e crescente, EMA(10) ascendente e filtro de volume; comprar após confirmação.
-- **Venda:** Sair quando o ROC desacelerar, o preço perder a EMA(10) ou o stop for atingido.
-- **Gestão de risco:** delimitar perda máxima por operação, stop técnico e tamanho de posição antes da entrada.
+```json
+{
+  "strategy_id": "MOMENTUM@1",
+  "parameters": {
+    "stop_pct": "3",
+    "roc_period": 25,
+    "ema_period": 10,
+    "volume_period": 20
+  }
+}
+```
 
-### Gráfico de candles com compra e venda
+### Regras e operações registradas
 
-![Gráfico didático BTC/USDT de Momentum; candles verdes/vermelhos e marcações COMPRA e VENDA, com operação hipotética lucrativa.](images/momentum.png)
+- **Compra:** após o aquecimento, ROC(25) positivo e maior que no candle anterior, EMA(10) maior que no candle anterior e volume do candle estritamente acima da média dos 20 volumes anteriores. O sinal é gerado no fechamento e a compra executa na abertura seguinte. A regra não exige cruzamento nem fechamento acima da EMA.
+- **Venda:** ROC(25) menor que no candle anterior, fechamento abaixo da EMA(10) ou perda de 3% em relação ao preço de entrada. A saída executa na abertura seguinte. As duas saídas registraram `MOMENTUM_SELL` por desaceleração do ROC, com fechamento ainda acima da EMA.
+- **Stop:** os limiares de 3% das duas entradas seriam **93.375,4107** e **93.829,7296 USDT**, respectivamente, observados no fechamento. Não foram os motivos das saídas e não garantem preenchimento nesses preços.
 
-**Exemplo hipotético:** 1 entrada(s); compra média **95,406.68 USDT**; venda **99,677.26 USDT**; retorno líquido **+4.27%**, considerando exclusivamente taxas hipotéticas de 0,10% em cada lado. *Valores sintéticos, selecionados retrospectivamente.*
+Todos os eventos abaixo ocorreram em **13/01/2026, UTC**. Os horários dos sinais identificam a **abertura do candle avaliado**; a decisão só existe no fechamento desse candle. Indicadores na tabela estão arredondados; a exportação preserva a precisão da API.
 
-**Riscos e limitações:** Compras tardias após movimentos esticados podem sofrer reversão.
+| Etapa | Candle (abertura UTC) | Confirmação / execução |
+|---|---|---|
+| Sinal de compra 1 | 02:00 | ROC **1,36673145%**, acima de **1,10682272%**; EMA **95.578,00674**, acima de **95.457,72158 USDT**; volume **105,21 BTC**, acima da média **67,1925 BTC**. |
+| Compra executada 1 | 03:00 | **0,010377 BTC** a **96.263,31 USDT**; bruto **998,92436787 USDT** e taxa **0,99892436787 USDT**. |
+| Sinal de venda 1 | 05:00 | ROC cai de **2,40156619%** para **2,20024025%**; fechamento **97.058,26**, acima da EMA **96.150,95158 USDT**. |
+| Venda executada 1 | 06:00 | **0,010377 BTC** a **96.997,78 USDT**; bruto **1.006,54596306 USDT** e taxa **1,00654596306 USDT**. |
+| Sinal de compra 2 | 06:00 | ROC sobe de **2,20024025%** para **2,20914150%**; EMA sobe de **96.150,95158** para **96.264,51311 USDT**; volume **75,61 BTC**, acima da média **69,9865 BTC**. |
+| Compra executada 2 | 07:00 | **0,010385 BTC** a **96.731,68 USDT**; bruto **1.004,5584968 USDT** e taxa **1,0045584968 USDT**. |
+| Sinal de venda 2 | 18:00 | ROC cai de **4,64646689%** para **4,51647308%**; fechamento **98.934,52**, acima da EMA **98.290,53500 USDT**. |
+| Venda executada 2 | 19:00 | **0,010385 BTC** a **98.927,33 USDT**; bruto **1.027,36032205 USDT** e taxa **1,02736032205 USDT**. |
 
-**Dados para leitura por IA:** [`data/momentum.json`](data/momentum.json) · [Candles no formato Binance](data/momentum-binance-klines.json) · [Sinais e metadados](data/momentum-metadados.json) — contém candles OHLCV, timestamps UTC, entradas, saída, preços e retorno.
+A primeira venda executa na abertura das 06h. O novo sinal de compra só surge no fechamento desse mesmo candle, e a segunda compra executa às 07h.
+
+### Gráfico de candles, indicadores e execuções
+
+![Backtest sintético BTC/USDT de 66 candles de 1h com EMA 10, ROC 25, volume e média dos 20 volumes anteriores, patrimônio e duas operações encerradas em 13/01/2026 UTC.](images/momentum.png)
+
+Os triângulos **COMPRA** e **VENDA** marcam os preenchimentos nos preços de abertura; as linhas verticais pontilhadas identificam os candles dos sinais. Os painéis mostram EMA(10), ROC(25), volume comparado à média anterior e patrimônio, usando as séries exportadas da API e seu aquecimento original.
+
+### Resultado do processamento
+
+| Métrica | Resultado |
+|---|---:|
+| Compras / vendas / operações encerradas | 2 / 2 / 2 |
+| Caixa e patrimônio iniciais | 1.000 USDT |
+| Caixa e patrimônio finais | 1.026,38603129022 USDT |
+| Lucro realizado líquido | +26,38603129022 USDT |
+| Retorno líquido sobre o patrimônio inicial | **+2,638603129022%** |
+| Taxas totais | 4,03738914978 USDT |
+| Posição final / lucro não realizado | 0 BTC / 0 USDT |
+| Operações vencedoras | 100% (apenas 2 operações) |
+| Drawdown máximo do patrimônio | 0,16223842% |
+
+O lucro líquido da primeira operação é **5,61612485907 USDT** e o da segunda, **20,76990643115 USDT**. A segunda usa o caixa disponível após a primeira; não representa um novo aporte. Após as compras, os caixas residuais são **0,07670776213** e **0,05306956227 USDT**, respectivamente. O retorno total é `(patrimonio_final / 1000 - 1) * 100`, considerando as duas operações, taxas e arredondamento da quantidade; a fórmula ilustrativa de uma única compra/venda das convenções gerais não substitui esse cálculo.
+
+**Riscos e limitações:** Os candles continuam sintéticos. Duas operações vencedoras não comprovam desempenho futuro nem robustez dos parâmetros. A desaceleração do ROC pode antecipar a saída durante uma alta; compras tardias podem sofrer reversão. A simulação usa slippage zero e não incorpora spread real, impostos ou impacto de mercado.
+
+**Dados para leitura por IA:** [OHLCV e execuções](data/momentum.json) · [Candles no formato Binance](data/momentum-binance-klines.json) · [Sinais e metadados](data/momentum-metadados.json) · [Exportação do processamento](data/momentum-processamento.json). A exportação preserva sessão, dataset, parâmetros, política de execução, resumo, candles, indicadores, eventos e patrimônio da API, sem depender da disponibilidade do link local. Para gerar novamente o PNG a partir dela, executar `python3 tutorial_estrategias_cripto_candles/gerar_grafico_momentum.py` com Matplotlib instalado.
 
 ---
 
