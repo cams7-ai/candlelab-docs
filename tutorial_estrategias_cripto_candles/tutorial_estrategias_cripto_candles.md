@@ -48,7 +48,7 @@ As entradas abaixo correspondem ao catálogo implementado na versão **0.2.0**, 
 
 ### Dados auxiliares por processamento
 
-As seis opções abaixo exigem **Importar dados auxiliares JSON** ou o preenchimento do campo **Dados auxiliares JSON** (`auxiliary_json`). As demais usam apenas os candles e seus parâmetros. O padrão `[]` é apenas o valor inicial do campo: não atende às estratégias que exigem observações.
+As seis opções abaixo exigem observações auxiliares em `auxiliary_json`. Scalping e Arbitragem usam **Carregar fonte**, com consulta ao provedor, importação JSON ou seleção na biblioteca; as demais usam **Importar dados auxiliares JSON** ou o preenchimento do campo **Dados auxiliares JSON**. As outras estratégias usam apenas os candles e seus parâmetros. O padrão `[]` é apenas o valor inicial do campo: não atende às estratégias que exigem observações.
 
 | Estratégia | Campos obrigatórios além de `open_time_ms` | Conteúdo e unidades |
 |---|---|---|
@@ -454,6 +454,8 @@ As tabelas seguintes detalham **todas as entradas editáveis** das 18 opções. 
 ### Parâmetros de entrada no candlelab-web
 
 **Estratégia no catálogo:** `ARBITRAGE@1`. Exige `auxiliary_json` com os campos descritos em [Dados auxiliares por processamento](#dados-auxiliares-por-processamento).
+
+**Fonte no formulário:** em Novo processamento → ARBITRAGE@1 → Dados do processamento, use **Fonte de BTCUSDT → Carregar fonte → Consultar fonte**. Selecione **Binance + OKX oficiais · Spot** para coletar quotes reais dos mercados A e B, ou **Demonstração — Mockoon Arbitragem 08** para reproduzir as 66 observações de [`data/arbitragem-data-03.json`](data/arbitragem-data-03.json) com o dataset [`data/arbitragem-binance-klines.json`](data/arbitragem-binance-klines.json). A demonstração reproduz a operação ilustrada; os arquivos `01` e `02` mantêm spread positivo em toda a série. Veja o [guia de configuração e resultados](../docs/arbitragem_mockoon.md). A aba **Enviar JSON** permite importar observações e declarar sua origem. São exigidos `open_time_ms`, `bid`, `ask`, `bid_b`, `ask_b` e `capacity_base`, com uma observação por abertura, sem lacunas. As fontes ficam na biblioteca para reutilização; o snapshot selecionado acompanha o processamento em `parameters.auxiliary_json`. A consulta oficial exige coleta prévia e não recupera livros históricos. O rótulo acompanha o símbolo do dataset.
 
 | Parâmetro | Padrão | Limites / formato | Significado |
 |---|---|---|---|
