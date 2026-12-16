@@ -1,6 +1,6 @@
 # Tutorial de Estratégias de Trading de Criptomoedas — BTC/USDT
 
-> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 e 02** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
+> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 03** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
 
 ## Objetivo e como ler este documento
 
@@ -17,7 +17,7 @@ Este guia documenta **12 estratégias individuais** e **6 combinações**, com g
 - **Par:** BTC/USDT (Bitcoin precificado em Tether); **timeframe:** 1h; **fuso:** UTC.
 - **Taxas hipotéticas:** compra 0,10% e venda 0,10%; não inclui spread real, slippage, impostos nem impacto de mercado.
 - **Retorno líquido ilustrativo:** `((preco_venda * (1 - 0.001)) / (preco_medio_compra * (1 + 0.001)) - 1) * 100`.
-- **Ordens:** nos exemplos 01 e 02, sinais e preenchimentos são os registros dos processamentos indicados, com execução na abertura seguinte. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
+- **Ordens:** nos exemplos 01 a 03, sinais e preenchimentos são os registros dos processamentos indicados, com execução na abertura seguinte. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
 - **Limite de escopo:** arbitragem depende de dois livros de ofertas, pairs trading de um segundo ativo, ranking de vários ativos e market making de dados de livro; seus gráficos BTC/USDT não demonstram sozinhos a execução completa.
 
 ## Como preencher os dados no candlelab-web
@@ -323,43 +323,88 @@ O lucro líquido da primeira operação é **5,61612485907 USDT** e o da segunda
 ## 03 — Mean Reversion
 
 **Categoria:** Individual  
-**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** simulação
+**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** backtest sobre candles sintéticos
+
+**Referência:** [processamento no candlelab-web](http://localhost:5173/#/sessions/f4ee7ecbb7854271b1a1281c3071a906?run=aa0cfbdf2b8440669c1611b1f302f07f), concluído em **15/12/2026**, conferido pela API local em **16/12/2026**. Sessão `f4ee7ecbb7854271b1a1281c3071a906`; processamento `aa0cfbdf2b8440669c1611b1f302f07f`.
 
 **Finalidade:** Comprar após desvio abaixo da média, visando recuperação.
 
-**Quando utilizar:** Mercado lateral com reversões.
+**Quando utilizar:** Mercado lateral com reversões e ADX abaixo do limite de entrada; o filtro não garante que a queda tenha terminado.
 
-**Indicadores:** Bollinger(20,2), SMA(20).
+**Candles:** 66 candles de 1 hora, de **12/01/2026 00:00** a **14/01/2026 17:00 UTC** (horários de abertura). O dataset `mean-reversion-binance-klines.json` do processamento tem os mesmos timestamps e valores OHLCV do arquivo deste tutorial. São dados sintéticos importados no formato Binance, sem comprovação de origem em mercado real.
+
+**Indicadores utilizados:** **Bollinger(32, 0,5)**, com linha central **SMA(32)** (`sma`) e bandas `bollinger_lower` e `bollinger_upper`, em USDT; **ADX(10)** (`adx`), com limite de entrada **25**. As bandas são `SMA(32) ± 0,5 * desvio_padrao_populacional(32)` sobre os fechamentos. O gráfico usa as séries exportadas do processamento, com valores nulos durante o aquecimento: ADX a partir do 20º candle e média/bandas a partir do 32º. A compra também exige a banda inferior do candle anterior, ficando apta a avaliar a recuperação a partir do 33º candle.
 
 ### Parâmetros de entrada no candlelab-web
 
-**Estratégia no catálogo:** `MEAN_REVERSION@1`. Não exige arquivo auxiliar; utiliza o OHLCV da sessão.
+**Estratégia utilizada:** **`MEAN_REVERSION@2`**. Não exige arquivo auxiliar; utiliza o OHLCV da sessão. Esta versão exige que o fechamento da recuperação também não ultrapasse a banda superior. Os valores abaixo são os efetivamente usados; os padrões do catálogo para `period`, `deviations` e `adx_period` são 20, `"2"` e 14, respectivamente.
 
-| Parâmetro | Padrão | Limites / formato | Significado |
+| Parâmetro | Valor utilizado | Limites / formato | Significado |
 |---|---|---|---|
 | `stop_pct` | `"3"` | 0.01 a 100 | Perda percentual em relação à entrada, observada no fechamento. |
-| `period` | `20` | 1 a 10000 | Janela da média e das bandas de Bollinger, em candles. |
-| `deviations` | `"2"` | 0.1 a 10 | Quantidade de desvios padrão populacionais das bandas. |
-| `adx_period` | `14` | 1 a 10000 | Período do ADX, em candles. |
-| `adx_limit` | `"25"` | 0 a 100 | ADX deve ser menor que este valor para permitir entrada. |
+| `period` | `32` | 1 a 10000 | Janela da média e das bandas de Bollinger, em candles. |
+| `deviations` | `"0.5"` | 0.1 a 10 | Quantidade de desvios padrão populacionais das bandas. |
+| `adx_period` | `10` | 1 a 10000 | Período do ADX, em candles. |
+| `adx_limit` | `"25"` | 0 a 100 | ADX deve ser estritamente menor que este valor para permitir entrada. |
 
-**Particularidades do processamento:** O motor exige ADX abaixo de `adx_limit` e realiza na média das bandas.
+**Sessão:** caixa inicial de **1.000 USDT** e taxa por preenchimento de **0,10%** (`fee_rate="0.001"`). **Execução registrada:** `TUTORIAL_NEXT_OPEN_LIMITS_COLLATERAL@1`, passo de quantidade de **0,000001 BTC** e slippage **zero**.
 
-### Regras didáticas de operação
+```json
+{
+  "strategy_id": "MEAN_REVERSION@2",
+  "parameters": {
+    "stop_pct": "3",
+    "period": 32,
+    "deviations": "0.5",
+    "adx_period": 10,
+    "adx_limit": "25"
+  }
+}
+```
 
-- **Compra:** Candle volta a fechar dentro da banda inferior e o regime não indica tendência forte.
-- **Venda:** Realizar próximo à SMA(20) ou à banda superior; stop abaixo do fundo.
-- **Gestão de risco:** delimitar perda máxima por operação, stop técnico e tamanho de posição antes da entrada.
+### Regras e operação registrada
 
-### Gráfico de candles com compra e venda
+- **Compra:** após o aquecimento, o fechamento anterior está estritamente abaixo da banda inferior anterior, e o fechamento atual volta para dentro das bandas, inclusive seus limites. O ADX(10) atual deve estar abaixo de 25. O sinal é gerado no fechamento e a compra executa na abertura seguinte.
+- **Venda:** o fechamento atinge ou supera a SMA(32), ou atinge perda de 3% em relação ao preço de entrada. A saída executa na abertura seguinte. Este processamento saiu por `MEAN_REVERSION_SELL` ao atingir a média; não espera a banda superior nem usa stop abaixo do fundo.
+- **Stop:** o limiar de 3% desta entrada seria **92.300,2433 USDT**, observado no fechamento. Não foi o motivo da saída e não garante preenchimento nesse preço.
 
-![Gráfico didático BTC/USDT de Mean Reversion; candles verdes/vermelhos e marcações COMPRA e VENDA, com operação hipotética lucrativa.](images/mean-reversion.png)
+Todos os eventos abaixo ocorreram em **13/01/2026, UTC**. Os horários dos sinais identificam a **abertura do candle avaliado**; a decisão só existe no fechamento desse candle. Os indicadores da tabela estão arredondados; a exportação preserva a precisão da API.
 
-**Exemplo hipotético:** 1 entrada(s); compra média **95,109.00 USDT**; venda **97,635.83 USDT**; retorno líquido **+2.45%**, considerando exclusivamente taxas hipotéticas de 0,10% em cada lado. *Valores sintéticos, selecionados retrospectivamente.*
+| Etapa | Candle (abertura UTC) | Confirmação / execução |
+|---|---|---|
+| Condição anterior à compra | 14:00 | Fechamento **94.934,26 USDT**, abaixo da banda inferior anterior de **95.117,28796 USDT**. |
+| Sinal de compra | 15:00 | Fechamento **95.121,34 USDT**, entre as bandas **95.080,49421** e **95.884,20329 USDT**; SMA **95.482,34875 USDT**; ADX **21,06806**, abaixo de 25. |
+| Compra executada | 16:00 | **0,010498 BTC** a **95.154,89 USDT**; bruto **998,93603522 USDT** e taxa **0,99893603522 USDT**. |
+| Sinal de venda | 18:00 | Fechamento **95.616,54 USDT**, acima da SMA **95.345,77 USDT** e ainda abaixo da banda superior **95.680,41135 USDT**. |
+| Venda executada | 19:00 | **0,010498 BTC** a **95.782,64 USDT**; bruto **1.005,52615472 USDT** e taxa **1,00552615472 USDT**. |
 
-**Riscos e limitações:** Em tendência forte de baixa, o ativo pode continuar caindo.
+A média e as bandas mudam a cada candle. A venda foi decidida ao atingir a média no fechamento das 18h e executada na abertura seguinte, a um preço diferente da média e do fechamento do sinal.
 
-**Dados para leitura por IA:** [`data/mean-reversion.json`](data/mean-reversion.json) · [Candles no formato Binance](data/mean-reversion-binance-klines.json) · [Sinais e metadados](data/mean-reversion-metadados.json) — contém candles OHLCV, timestamps UTC, entradas, saída, preços e retorno.
+### Gráfico de candles, indicadores e execuções
+
+![Backtest sintético BTC/USDT de 66 candles de 1h com Bollinger 32 e 0,5 desvio, SMA 32, ADX 10 com limite 25, volume, patrimônio e operação encerrada em 13/01/2026 UTC.](images/mean-reversion.png)
+
+Os triângulos **COMPRA** e **VENDA** marcam os preenchimentos nos preços de abertura; as linhas verticais pontilhadas identificam os candles dos sinais. Os painéis mostram as bandas e a média, ADX comparado ao limite 25, volume e patrimônio, usando as séries exportadas da API e seu aquecimento original.
+
+### Resultado do processamento
+
+| Métrica | Resultado |
+|---|---:|
+| Compras / vendas / operações encerradas | 1 / 1 / 1 |
+| Caixa e patrimônio iniciais | 1.000 USDT |
+| Caixa e patrimônio finais | 1.004,58565731006 USDT |
+| Lucro realizado líquido | +4,58565731006 USDT |
+| Retorno líquido sobre o patrimônio inicial | **+0,458565731006%** |
+| Taxas totais | 2,00446218994 USDT |
+| Posição final / lucro não realizado | 0 BTC / 0 USDT |
+| Operações vencedoras | 100% (apenas 1 operação) |
+| Drawdown máximo do patrimônio registrado | 0% |
+
+O resultado considera a quantidade executada e o caixa residual de **0,06502874478 USDT** após a compra. O retorno é `(patrimonio_final / 1000 - 1) * 100`; aplicar apenas a fórmula de preços das convenções gerais não reproduz exatamente o resumo, pois ela não considera o arredondamento da quantidade e o caixa não investido.
+
+**Riscos e limitações:** Os candles continuam sintéticos. Uma operação vencedora e drawdown registrado de 0% não comprovam ausência de risco ou perdas intrabar. Em tendência forte de baixa, o ativo pode continuar caindo mesmo após recuperar a banda inferior. As bandas estreitas de 0,5 desvio e o ADX limite 25 são os parâmetros desta execução, sem evidência de robustez. A simulação usa slippage zero e não incorpora spread real, impostos ou impacto de mercado.
+
+**Dados para leitura por IA:** [OHLCV e execuções](data/mean-reversion.json) · [Candles no formato Binance](data/mean-reversion-binance-klines.json) · [Sinais e metadados](data/mean-reversion-metadados.json) · [Exportação do processamento](data/mean-reversion-processamento.json). A exportação preserva sessão, dataset, parâmetros, política de execução, resumo, candles, indicadores, eventos e patrimônio da API, sem depender da disponibilidade do link local. Para gerar novamente o PNG a partir dela, executar `python3 tutorial_estrategias_cripto_candles/gerar_grafico_mean_reversion.py` com Matplotlib instalado.
 
 ---
 

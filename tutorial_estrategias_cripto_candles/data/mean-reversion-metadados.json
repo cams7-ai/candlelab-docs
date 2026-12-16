@@ -3,29 +3,34 @@
   "intervalo": "1h",
   "timezone": "UTC",
   "natureza": "sintetico",
-  "origem": "Dados sinteticos exatos usados nas imagens do tutorial; NAO extraidos do JSON de mercado enviado pelo usuario",
+  "origem": "Candles sintéticos originais do tutorial, conferidos integralmente contra a API local; sinais, séries e resultados do processamento identificado.",
   "modelo_formato": "Binance /api/v3/klines (array 12 posicoes)",
   "convencao": "Todos os campos sao sinteticos; estrutura de 12 posicoes inspirada na Binance, sem representar resposta real da API. Volume no indice 5 preservado.",
   "arquivo_candles": "mean-reversion-binance-klines.json",
   "grafico": "../images/mean-reversion.png",
   "estrategia": "Mean Reversion",
-  "indicadores": "Bollinger(20,2), SMA(20)",
+  "indicadores": "Bollinger(32,0.5), SMA(32) e ADX(10), com limite 25 (séries exportadas do processamento)",
   "sinais": [
     {
       "tipo": "COMPRA",
-      "time_utc": "2026-01-12T22:00:00Z",
-      "preco_usdt": 95109.0
+      "time_utc": "2026-01-13T16:00:00Z",
+      "preco_usdt": "95154.89",
+      "quantidade_btc": "0.010498",
+      "taxa_usdt": "0.99893603522",
+      "signal_id": "event-1"
     },
     {
       "tipo": "VENDA",
-      "time_utc": "2026-01-14T10:00:00Z",
-      "preco_usdt": 97635.83
+      "time_utc": "2026-01-13T19:00:00Z",
+      "preco_usdt": "95782.64",
+      "quantidade_btc": "0.010498",
+      "taxa_usdt": "1.00552615472",
+      "signal_id": "event-3"
     }
   ],
-  "retorno_liquido_hipotetico_percentual": 2.4517,
   "taxa_compra": 0.001,
   "taxa_venda": 0.001,
-  "aviso": "DADOS SINTÉTICOS. Entradas e saídas selecionadas para produzir exemplo lucrativo. Não constitui backtest nem execução real.",
+  "aviso": "DADOS SINTÉTICOS. Backtest do processamento identificado; não representa mercado real nem recomendação de investimento.",
   "simulacao_campos_auxiliares": {
     "versao": 1,
     "indices": [
@@ -43,5 +48,33 @@
     "arredondamento": "Volumes com 8 casas decimais e ROUND_HALF_UP; numero de negocios inteiro",
     "script": "../simular_campos_klines.py",
     "limitacoes": "Hipoteses didaticas sem calibracao empirica; nao reconstruem negocios, fluxo agressor ou liquidez reais. Mesmo preco medio assumido para compras e vendas taker."
-  }
+  },
+  "parametros": {
+    "stop_pct": "3",
+    "period": 32,
+    "deviations": "0.5",
+    "adx_period": 10,
+    "adx_limit": "25"
+  },
+  "resultado_processamento": {
+    "initial_cash": "1000",
+    "final_cash": "1004.58565731006",
+    "final_position_qty": "0",
+    "final_position_value": "0",
+    "initial_equity": "1000",
+    "final_equity": "1004.58565731006",
+    "total_fees": "2.00446218994",
+    "realized_pnl": "4.58565731006",
+    "unrealized_pnl": "0",
+    "return_pct": "0.458565731006",
+    "buy_fills": 1,
+    "sell_fills": 1,
+    "closed_trades": 1,
+    "win_rate_pct": "100",
+    "max_drawdown_pct": "0"
+  },
+  "arquivo_processamento": "mean-reversion-processamento.json",
+  "session_id": "f4ee7ecbb7854271b1a1281c3071a906",
+  "run_id": "aa0cfbdf2b8440669c1611b1f302f07f",
+  "strategy_id": "MEAN_REVERSION@2"
 }
