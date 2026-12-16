@@ -3,29 +3,26 @@
   "intervalo": "1h",
   "timezone": "UTC",
   "natureza": "sintetico",
-  "origem": "Dados sinteticos exatos usados nas imagens do tutorial; NAO extraidos do JSON de mercado enviado pelo usuario",
+  "origem": "Candles sintéticos originais do tutorial, conferidos integralmente contra a API local; sinais, séries e resultados do processamento identificado.",
   "modelo_formato": "Binance /api/v3/klines (array 12 posicoes)",
   "convencao": "Todos os campos sao sinteticos; estrutura de 12 posicoes inspirada na Binance, sem representar resposta real da API. Volume no indice 5 preservado.",
   "arquivo_candles": "breakout-binance-klines.json",
   "grafico": "../images/breakout.png",
   "estrategia": "Breakout",
-  "indicadores": "Resistência, ATR(14)",
+  "indicadores": "Resistência dos 20 candles anteriores, ATR(14) e trailing stop de 2 ATR (séries exportadas do processamento)",
   "sinais": [
     {
       "tipo": "COMPRA",
-      "time_utc": "2026-01-13T10:00:00Z",
-      "preco_usdt": 95876.03
-    },
-    {
-      "tipo": "VENDA",
-      "time_utc": "2026-01-14T13:00:00Z",
-      "preco_usdt": 101626.77
+      "time_utc": "2026-01-13T14:00:00Z",
+      "preco_usdt": "96043.2",
+      "quantidade_btc": "0.010401",
+      "taxa_usdt": "0.9989453232",
+      "signal_id": "event-1"
     }
   ],
-  "retorno_liquido_hipotetico_percentual": 5.7863,
   "taxa_compra": 0.001,
   "taxa_venda": 0.001,
-  "aviso": "DADOS SINTÉTICOS. Entradas e saídas selecionadas para produzir exemplo lucrativo. Não constitui backtest nem execução real.",
+  "aviso": "DADOS SINTÉTICOS. Backtest do processamento identificado; posição final aberta, sem venda nem lucro realizado. Não representa mercado real nem recomendação de investimento.",
   "simulacao_campos_auxiliares": {
     "versao": 1,
     "indices": [
@@ -43,5 +40,33 @@
     "arredondamento": "Volumes com 8 casas decimais e ROUND_HALF_UP; numero de negocios inteiro",
     "script": "../simular_campos_klines.py",
     "limitacoes": "Hipoteses didaticas sem calibracao empirica; nao reconstruem negocios, fluxo agressor ou liquidez reais. Mesmo preco medio assumido para compras e vendas taker."
-  }
+  },
+  "parametros": {
+    "stop_pct": "3",
+    "lookback": 20,
+    "atr_period": 14,
+    "atr_multiple": "2",
+    "min_atr_pct": "0.1"
+  },
+  "resultado_processamento": {
+    "initial_cash": "1000",
+    "final_cash": "0.0557314768",
+    "final_position_qty": "0.010401",
+    "final_position_value": "1060.35781968",
+    "initial_equity": "1000",
+    "final_equity": "1060.4135511568",
+    "total_fees": "0.9989453232",
+    "realized_pnl": "0",
+    "unrealized_pnl": "60.4135511568",
+    "return_pct": "6.04135511568",
+    "buy_fills": 1,
+    "sell_fills": 0,
+    "closed_trades": 0,
+    "win_rate_pct": null,
+    "max_drawdown_pct": "0.390954871867485635541354268584287011798372350164013465111481654250069351259332852336355146087914621255212551374124379904"
+  },
+  "arquivo_processamento": "breakout-processamento.json",
+  "session_id": "0db9a4a255d54c61ab3c86864c7d50ab",
+  "run_id": "84a49c7c7e4a4d5fa0a9830aaecca5fd",
+  "strategy_id": "BREAKOUT@1"
 }

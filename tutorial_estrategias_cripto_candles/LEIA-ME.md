@@ -33,7 +33,7 @@ As faixas são escolhas didáticas sem calibração com dados reais. Não permit
 
 Para reproduzir os valores, execute `python3 tutorial_estrategias_cripto_candles/simular_campos_klines.py` a partir da raiz do repositório. O script usa SHA-256 dos campos originais de cada candle, sem aleatoriedade variável entre execuções. Cada arquivo de metadados registra as fórmulas e suas limitações.
 
-O arquivo `data/<estrategia>-metadados.json` contém os sinais COMPRA/VENDA, a descrição da estratégia, resultado hipotético e a associação com a imagem. O arquivo original `data/<estrategia>.json` permanece preservado, exceto pelos sinais e resultados de Trend Following, Momentum, Mean Reversion e Grid Trading, atualizados conforme descrito abaixo.
+O arquivo `data/<estrategia>-metadados.json` contém os sinais COMPRA/VENDA, a descrição da estratégia, resultado hipotético e a associação com a imagem. O arquivo original `data/<estrategia>.json` permanece preservado, exceto pelos sinais e resultados de Trend Following, Momentum, Mean Reversion, Grid Trading e Breakout, atualizados conforme descrito abaixo.
 
 Não compare os resultados sintéticos com os 301 candles reais fornecidos: são períodos, intervalos e bases de preços diferentes. Caso a intenção seja analisar candles reais, será necessário refazer gráficos e exemplos, com regras de sinal verificáveis e sem garantia de trades lucrativos.
 
@@ -41,7 +41,7 @@ Não compare os resultados sintéticos com os 301 candles reais fornecidos: são
 
 Em 16/12/2026, o exemplo Trend Following foi alinhado ao processamento `4facc055a6bc402090803290d3d7e3e4` da sessão `34c8af5723004bf1ba54318e41e3b960`. Os 66 candles OHLCV e o arquivo `data/trend-following-binance-klines.json` foram conferidos contra a API e permanecem inalterados e sintéticos. As EMAs são **5/6**, a compra é em 12/01/2026 às 18h e a venda em 14/01/2026 às 02h UTC. O retorno de **4,291396991118%** é o retorno do backtest sobre 1.000 USDT, com taxas e arredondamento da quantidade.
 
-`data/trend-following-processamento.json` preserva a exportação da sessão, dataset, processamento, candles, indicadores, eventos e patrimônio. Os sinais de `trend-following.json` e `trend-following-metadados.json` são os preenchimentos dessa execução; `resultado_processamento` contém o resumo exato da API. Este exemplo não utiliza mais entradas/saídas escolhidas manualmente nem o campo `retorno_liquido_hipotetico_percentual`. Os exemplos 02 a 04 também foram atualizados conforme descrito abaixo; os demais mantêm seus sinais ilustrativos originais.
+`data/trend-following-processamento.json` preserva a exportação da sessão, dataset, processamento, candles, indicadores, eventos e patrimônio. Os sinais de `trend-following.json` e `trend-following-metadados.json` são os preenchimentos dessa execução; `resultado_processamento` contém o resumo exato da API. Este exemplo não utiliza mais entradas/saídas escolhidas manualmente nem o campo `retorno_liquido_hipotetico_percentual`. Os exemplos 02 a 05 também foram atualizados conforme descrito abaixo; os demais mantêm seus sinais ilustrativos originais.
 
 Para reproduzir o gráfico offline, com Matplotlib instalado: `python3 tutorial_estrategias_cripto_candles/gerar_grafico_trend_following.py`.
 
@@ -70,3 +70,13 @@ A compra executa na abertura do candle de 13/01/2026 às 02h por 93.430,91 USDT 
 `data/grid-trading-processamento.json` preserva sessão, dataset, processamento, candles, níveis, todos os eventos e patrimônio. Os sinais de `grid-trading.json` e `grid-trading-metadados.json` são os dois preenchimentos dessa execução; `time_utc` preserva o timestamp do registro e `candle_open_time_utc` identifica a abertura do candle correspondente. `resultado_processamento` contém o resumo exato da API e substitui `retorno_liquido_hipotetico_percentual`. As tentativas sem execução estão preservadas na exportação completa.
 
 Para reproduzir o gráfico offline, com Matplotlib instalado: `python3 tutorial_estrategias_cripto_candles/gerar_grafico_grid_trading.py`.
+
+## Exemplo 05 atualizado com processamento do CandleLab
+
+Em 16/12/2026, o exemplo Breakout foi alinhado ao processamento `84a49c7c7e4a4d5fa0a9830aaecca5fd` da sessão `0db9a4a255d54c61ab3c86864c7d50ab`. Os 66 candles OHLCV e `data/breakout-binance-klines.json` foram conferidos contra a API e permanecem inalterados e sintéticos. A estratégia é **BREAKOUT@1**, com resistência dos **20 candles anteriores**, **ATR(14)**, trailing stop de **2 ATR**, mínimo ATR de **0,1%** e stop percentual de **3%**.
+
+A compra executa em 13/01/2026 às 14h UTC por 96.043,20 USDT. Não houve venda: a posição final de 0,010401 BTC permanece aberta, avaliada no último fechamento de 101.947,68 USDT. O retorno patrimonial é **6,04135511568%** sobre 1.000 USDT, incluindo a taxa de compra e sem descontar uma venda futura. O lucro realizado é zero; o ganho registrado é não realizado.
+
+`data/breakout-processamento.json` preserva sessão, dataset, processamento, candles, indicadores, eventos e patrimônio. Os sinais de `breakout.json` e `breakout-metadados.json` contêm somente o preenchimento de compra; `resultado_processamento` contém o resumo exato da API. Os campos `preco_venda_usdt` e `retorno_liquido_hipotetico_percentual` foram removidos. As taxas configuradas de compra e venda nos metadados refletem a sessão; somente a taxa do preenchimento de compra foi efetivamente cobrada.
+
+Para reproduzir o gráfico offline, com Matplotlib instalado: `python3 tutorial_estrategias_cripto_candles/gerar_grafico_breakout.py`.
