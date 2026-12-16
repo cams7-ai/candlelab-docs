@@ -1,6 +1,6 @@
 # Tutorial de Estratégias de Trading de Criptomoedas — BTC/USDT
 
-> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações foram selecionadas para demonstrar casos positivos e **não** representam backtests históricos, resultados reproduzíveis ou recomendação de investimento.
+> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. O **exemplo 01** foi atualizado em **16/12/2026** com um processamento reproduzível sobre os mesmos candles sintéticos; os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
 
 ## Objetivo e como ler este documento
 
@@ -17,7 +17,7 @@ Este guia documenta **12 estratégias individuais** e **6 combinações**, com g
 - **Par:** BTC/USDT (Bitcoin precificado em Tether); **timeframe:** 1h; **fuso:** UTC.
 - **Taxas hipotéticas:** compra 0,10% e venda 0,10%; não inclui spread real, slippage, impostos nem impacto de mercado.
 - **Retorno líquido ilustrativo:** `((preco_venda * (1 - 0.001)) / (preco_medio_compra * (1 + 0.001)) - 1) * 100`.
-- **Ordens:** os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
+- **Ordens:** no exemplo 01, sinais e preenchimentos são os registros do processamento indicado, com execução na abertura seguinte. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
 - **Limite de escopo:** arbitragem depende de dois livros de ofertas, pairs trading de um segundo ativo, ranking de vários ativos e market making de dados de livro; seus gráficos BTC/USDT não demonstram sozinhos a execução completa.
 
 ## Como preencher os dados no candlelab-web
@@ -153,39 +153,81 @@ As tabelas seguintes detalham **todas as entradas editáveis** das 18 opções. 
 ## 01 — Trend Following
 
 **Categoria:** Individual  
-**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** simulação
+**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** backtest sobre candles sintéticos
+
+**Referência:** [processamento no candlelab-web](http://localhost:5173/#/sessions/34c8af5723004bf1ba54318e41e3b960?run=4facc055a6bc402090803290d3d7e3e4), concluído em **15/12/2026**, conferido pela API local em **16/12/2026**. Sessão `34c8af5723004bf1ba54318e41e3b960`; processamento `4facc055a6bc402090803290d3d7e3e4`.
 
 **Finalidade:** Acompanhar uma tendência em vez de tentar antecipar fundos.
 
-**Quando utilizar:** Tendência consistente de alta.
+**Quando utilizar:** Tendência consistente de alta; janelas curtas também aumentam a sensibilidade a ruído e cruzamentos falsos.
 
-**Indicadores:** EMA 8 e EMA 21.
+**Candles:** 66 candles de 1 hora, de **12/01/2026 00:00** a **14/01/2026 17:00 UTC** (horários de abertura). O dataset `trend-following-binance-klines.json` do processamento tem os mesmos timestamps e valores OHLCV do arquivo deste tutorial. São dados sintéticos importados no formato Binance, sem comprovação de origem em mercado real.
+
+**Indicadores utilizados:** **EMA(5)** (`ema_short`) e **EMA(6)** (`ema_long`), calculadas sobre os fechamentos. O gráfico usa as séries exportadas pelo processamento, inclusive os valores nulos durante o aquecimento: a EMA(5) começa no quinto candle e a EMA(6), no sexto. Não utiliza EMA 8/21.
 
 ### Parâmetros de entrada no candlelab-web
 
-**Estratégia no catálogo:** `TREND_FOLLOWING@1`. Não exige arquivo auxiliar; utiliza o OHLCV da sessão.
+**Estratégia no catálogo:** `TREND_FOLLOWING@1`. Não exige arquivo auxiliar; utiliza o OHLCV da sessão. Os valores abaixo são os efetivamente usados neste processamento; os padrões do catálogo para as janelas são 8 e 21.
 
-| Parâmetro | Padrão | Limites / formato | Significado |
+| Parâmetro | Valor utilizado | Limites / formato | Significado |
 |---|---|---|---|
 | `stop_pct` | `"3"` | 0.01 a 100 | Perda percentual em relação à entrada, observada no fechamento. |
-| `short_window` | `8` | 1 a 10000 | Período da EMA curta, em candles; deve ser menor que `long_window`. |
-| `long_window` | `21` | 1 a 10000 | Período da EMA longa, em candles. |
+| `short_window` | `5` | 1 a 10000 | Período da EMA curta, em candles; deve ser menor que `long_window`. |
+| `long_window` | `6` | 1 a 10000 | Período da EMA longa, em candles. |
 
-### Regras didáticas de operação
+**Sessão:** caixa inicial de **1.000 USDT** e taxa por preenchimento de **0,10%** (`fee_rate="0.001"`). **Execução registrada:** `TUTORIAL_NEXT_OPEN_LIMITS_COLLATERAL@1`, passo de quantidade de **0,000001 BTC** e slippage **zero**.
 
-- **Compra:** A EMA(8) cruza acima da EMA(21) com fechamento acima de ambas; entrar no candle seguinte.
-- **Venda:** Encerrar ao perder a EMA(21), pelo trailing stop ou em sinal de reversão.
-- **Gestão de risco:** delimitar perda máxima por operação, stop técnico e tamanho de posição antes da entrada.
+```json
+{
+  "strategy_id": "TREND_FOLLOWING@1",
+  "parameters": {
+    "stop_pct": "3",
+    "short_window": 5,
+    "long_window": 6
+  }
+}
+```
 
-### Gráfico de candles com compra e venda
+### Regras e operação registrada
 
-![Gráfico didático BTC/USDT de Trend Following; candles verdes/vermelhos e marcações COMPRA e VENDA, com operação hipotética lucrativa.](images/trend-following.png)
+- **Compra:** após o aquecimento, EMA(5) cruza acima da EMA(6) e o fechamento fica acima de ambas. O sinal é gerado no fechamento e a compra executa na abertura seguinte.
+- **Venda:** o fechamento fica abaixo da EMA(6), ou atinge perda de 3% em relação ao preço de entrada; a saída executa na abertura seguinte. Este processamento saiu por `TREND_FOLLOWING_SELL`, ao perder a EMA(6). Não há trailing stop nesta estratégia.
+- **Stop:** o limiar de 3% desta entrada seria **92.165,9274 USDT** no fechamento; não foi o motivo da saída. Não garante preenchimento nesse preço.
 
-**Exemplo hipotético:** 1 entrada(s); compra média **95,278.78 USDT**; venda **99,838.75 USDT**; retorno líquido **+4.58%**, considerando exclusivamente taxas hipotéticas de 0,10% em cada lado. *Valores sintéticos, selecionados retrospectivamente.*
+| Etapa | Candle de referência (abertura UTC) | Confirmação / execução |
+|---|---|---|
+| Sinal de compra | 12/01/2026 17:00 | No fechamento: preço **94.916,54**, EMA(5) **94.675,95617** e EMA(6) **94.665,60461** USDT; no candle anterior, EMA(5) estava abaixo da EMA(6). |
+| Compra executada | 12/01/2026 18:00 | **0,010513 BTC** a **95.016,42 USDT**; valor bruto **998,90762346 USDT** e taxa **0,99890762346 USDT**. |
+| Sinal de venda | 14/01/2026 01:00 | No fechamento: preço **99.329,52** abaixo da EMA(6) de **99.375,44083 USDT**; EMA(5) de **99.410,35834 USDT**. Não foi necessário cruzamento baixista das EMAs. |
+| Venda executada | 14/01/2026 02:00 | **0,010513 BTC** a **99.292,72 USDT**; valor bruto **1.043,86436536 USDT** e taxa **1,04386436536 USDT**. |
 
-**Riscos e limitações:** Em congestão há muitos cruzamentos falsos.
+Os horários dos sinais na tabela identificam a **abertura do candle avaliado**; a decisão só existe no fechamento desse candle. As EMAs da tabela estão arredondadas; a exportação preserva a precisão da API.
 
-**Dados para leitura por IA:** [`data/trend-following.json`](data/trend-following.json) · [Candles no formato Binance](data/trend-following-binance-klines.json) · [Sinais e metadados](data/trend-following-metadados.json) — contém candles OHLCV, timestamps UTC, entradas, saída, preços e retorno.
+### Gráfico de candles, indicadores e execuções
+
+![Backtest sintético BTC/USDT de 66 candles de 1h com EMA 5 e EMA 6; compra em 12/01 às 18h, venda em 14/01 às 02h UTC, volume e patrimônio do processamento.](images/trend-following.png)
+
+Os triângulos **COMPRA** e **VENDA** marcam os preenchimentos nos preços de abertura, e as linhas verticais pontilhadas identificam os candles dos sinais. Volume e patrimônio são os dados exportados da API; as EMAs mantêm seu aquecimento original.
+
+### Resultado do processamento
+
+| Métrica | Resultado |
+|---|---:|
+| Compras / vendas / operações encerradas | 1 / 1 / 1 |
+| Caixa e patrimônio iniciais | 1.000 USDT |
+| Caixa e patrimônio finais | 1.042,91396991118 USDT |
+| Lucro realizado líquido | +42,91396991118 USDT |
+| Retorno líquido sobre o patrimônio inicial | **+4,291396991118%** |
+| Taxas totais | 2,04277198882 USDT |
+| Posição final / lucro não realizado | 0 BTC / 0 USDT |
+| Operações vencedoras | 100% (apenas 1 operação) |
+| Drawdown máximo do patrimônio | 0,64630743% |
+
+O resultado considera a quantidade executada e o caixa residual de **0,09346891654 USDT** após a compra. O retorno é `(patrimonio_final / 1000 - 1) * 100`; aplicar apenas a fórmula de preços das convenções gerais não reproduz exatamente o resumo, pois ela não considera o arredondamento da quantidade e o caixa não investido.
+
+**Riscos e limitações:** Os candles continuam sintéticos. Um único trade vencedor não comprova desempenho futuro. As janelas 5/6 são as do processamento consultado, sem evidência de otimização ou robustez; congestão pode produzir muitos sinais falsos. A simulação usa slippage zero e não incorpora spread real, impostos ou impacto de mercado.
+
+**Dados para leitura por IA:** [OHLCV e execuções](data/trend-following.json) · [Candles no formato Binance](data/trend-following-binance-klines.json) · [Sinais e metadados](data/trend-following-metadados.json) · [Exportação do processamento](data/trend-following-processamento.json). A exportação preserva sessão, dataset, parâmetros, política de execução, resumo, candles, EMAs, eventos e patrimônio da API, sem depender da disponibilidade do link local. Para gerar novamente o PNG a partir dela, executar `python3 tutorial_estrategias_cripto_candles/gerar_grafico_trend_following.py` com Matplotlib instalado.
 
 ---
 

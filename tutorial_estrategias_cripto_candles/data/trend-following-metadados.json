@@ -3,29 +3,34 @@
   "intervalo": "1h",
   "timezone": "UTC",
   "natureza": "sintetico",
-  "origem": "Dados sinteticos exatos usados nas imagens do tutorial; NAO extraidos do JSON de mercado enviado pelo usuario",
+  "origem": "Candles sintéticos originais do tutorial, conferidos integralmente contra a API local; sinais, séries e resultados do processamento identificado.",
   "modelo_formato": "Binance /api/v3/klines (array 12 posicoes)",
   "convencao": "Todos os campos sao sinteticos; estrutura de 12 posicoes inspirada na Binance, sem representar resposta real da API. Volume no indice 5 preservado.",
   "arquivo_candles": "trend-following-binance-klines.json",
   "grafico": "../images/trend-following.png",
   "estrategia": "Trend Following",
-  "indicadores": "EMA 8 e EMA 21",
+  "indicadores": "EMA 5 e EMA 6",
   "sinais": [
     {
       "tipo": "COMPRA",
-      "time_utc": "2026-01-12T19:00:00Z",
-      "preco_usdt": 95278.78
+      "time_utc": "2026-01-12T18:00:00Z",
+      "preco_usdt": "95016.42",
+      "quantidade_btc": "0.010513",
+      "taxa_usdt": "0.99890762346",
+      "signal_id": "event-1"
     },
     {
       "tipo": "VENDA",
-      "time_utc": "2026-01-13T21:00:00Z",
-      "preco_usdt": 99838.75
+      "time_utc": "2026-01-14T02:00:00Z",
+      "preco_usdt": "99292.72",
+      "quantidade_btc": "0.010513",
+      "taxa_usdt": "1.04386436536",
+      "signal_id": "event-3"
     }
   ],
-  "retorno_liquido_hipotetico_percentual": 4.5766,
   "taxa_compra": 0.001,
   "taxa_venda": 0.001,
-  "aviso": "DADOS SINTÉTICOS. Entradas e saídas selecionadas para produzir exemplo lucrativo. Não constitui backtest nem execução real.",
+  "aviso": "DADOS SINTÉTICOS. Backtest do processamento identificado; não representa mercado real nem recomendação de investimento.",
   "simulacao_campos_auxiliares": {
     "versao": 1,
     "indices": [
@@ -43,5 +48,30 @@
     "arredondamento": "Volumes com 8 casas decimais e ROUND_HALF_UP; numero de negocios inteiro",
     "script": "../simular_campos_klines.py",
     "limitacoes": "Hipoteses didaticas sem calibracao empirica; nao reconstruem negocios, fluxo agressor ou liquidez reais. Mesmo preco medio assumido para compras e vendas taker."
-  }
+  },
+  "parametros": {
+    "stop_pct": "3",
+    "short_window": 5,
+    "long_window": 6
+  },
+  "resultado_processamento": {
+    "initial_cash": "1000",
+    "final_cash": "1042.91396991118",
+    "final_position_qty": "0",
+    "final_position_value": "0",
+    "initial_equity": "1000",
+    "final_equity": "1042.91396991118",
+    "total_fees": "2.04277198882",
+    "realized_pnl": "42.91396991118",
+    "unrealized_pnl": "0",
+    "return_pct": "4.291396991118",
+    "buy_fills": 1,
+    "sell_fills": 1,
+    "closed_trades": 1,
+    "win_rate_pct": "100",
+    "max_drawdown_pct": "0.646307428867422169147157228106387245569982022974440751263459299320763597150923156638389317205602596866847625672343705061"
+  },
+  "arquivo_processamento": "trend-following-processamento.json",
+  "session_id": "34c8af5723004bf1ba54318e41e3b960",
+  "run_id": "4facc055a6bc402090803290d3d7e3e4"
 }

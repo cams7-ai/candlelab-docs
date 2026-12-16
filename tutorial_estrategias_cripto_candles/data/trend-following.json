@@ -1,28 +1,33 @@
 {
-  "aviso": "DADOS SINTÉTICOS. Entradas e saídas selecionadas para produzir exemplo lucrativo. Não constitui backtest nem execução real.",
+  "aviso": "DADOS SINTÉTICOS. Backtest do processamento identificado; não representa mercado real nem recomendação de investimento.",
   "par": "BTC/USDT",
   "intervalo": "1h",
   "moeda_cotacao": "USDT",
   "estrategia": "Trend Following",
-  "indicadores_explicativos": "EMA 8 e EMA 21",
+  "indicadores_explicativos": "EMA 5 e EMA 6 (séries exportadas do processamento)",
   "sinais": [
     {
       "tipo": "COMPRA",
-      "time_utc": "2026-01-12T19:00:00Z",
-      "preco_usdt": 95278.78
+      "time_utc": "2026-01-12T18:00:00Z",
+      "preco_usdt": "95016.42",
+      "quantidade_btc": "0.010513",
+      "taxa_usdt": "0.99890762346",
+      "signal_id": "event-1"
     },
     {
       "tipo": "VENDA",
-      "time_utc": "2026-01-13T21:00:00Z",
-      "preco_usdt": 99838.75
+      "time_utc": "2026-01-14T02:00:00Z",
+      "preco_usdt": "99292.72",
+      "quantidade_btc": "0.010513",
+      "taxa_usdt": "1.04386436536",
+      "signal_id": "event-3"
     }
   ],
-  "preco_medio_compra_usdt": 95278.78,
-  "preco_venda_usdt": 99838.75,
+  "preco_medio_compra_usdt": "95016.42",
+  "preco_venda_usdt": "99292.72",
   "taxa_compra": 0.001,
   "taxa_venda": 0.001,
-  "retorno_liquido_hipotetico_percentual": 4.5766,
-  "observacoes": "Sem spread/slippage/impostos; DCA assume aportes iguais em USDT; arbitragem requer dois mercados; pares e ranking requerem séries adicionais.",
+  "observacoes": "Decisões no fechamento; execução na abertura seguinte. Quantidade com passo de 0.000001 BTC; taxas de 0,10% por preenchimento e slippage zero. Candles sintéticos originais preservados.",
   "ohlcv": [
     {
       "time_utc": "2026-01-12T00:00:00Z",
@@ -552,5 +557,28 @@
       "close": 98762.92,
       "volume_simulado": 70.8
     }
-  ]
+  ],
+  "parametros": {
+    "stop_pct": "3",
+    "short_window": 5,
+    "long_window": 6
+  },
+  "resultado_processamento": {
+    "initial_cash": "1000",
+    "final_cash": "1042.91396991118",
+    "final_position_qty": "0",
+    "final_position_value": "0",
+    "initial_equity": "1000",
+    "final_equity": "1042.91396991118",
+    "total_fees": "2.04277198882",
+    "realized_pnl": "42.91396991118",
+    "unrealized_pnl": "0",
+    "return_pct": "4.291396991118",
+    "buy_fills": 1,
+    "sell_fills": 1,
+    "closed_trades": 1,
+    "win_rate_pct": "100",
+    "max_drawdown_pct": "0.646307428867422169147157228106387245569982022974440751263459299320763597150923156638389317205602596866847625672343705061"
+  },
+  "arquivo_processamento": "trend-following-processamento.json"
 }
