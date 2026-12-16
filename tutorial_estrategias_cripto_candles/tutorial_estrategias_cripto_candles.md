@@ -1,6 +1,6 @@
 # Tutorial de Estratégias de Trading de Criptomoedas — BTC/USDT
 
-> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 05** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
+> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 06** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
 
 ## Objetivo e como ler este documento
 
@@ -17,7 +17,7 @@ Este guia documenta **12 estratégias individuais** e **6 combinações**, com g
 - **Par:** BTC/USDT (Bitcoin precificado em Tether); **timeframe:** 1h; **fuso:** UTC.
 - **Taxas hipotéticas:** compra 0,10% e venda 0,10%; não inclui spread real, slippage, impostos nem impacto de mercado.
 - **Retorno líquido ilustrativo:** `((preco_venda * (1 - 0.001)) / (preco_medio_compra * (1 + 0.001)) - 1) * 100`.
-- **Ordens:** nos exemplos 01 a 05, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03 e 05, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
+- **Ordens:** nos exemplos 01 a 06, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05 e 06, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
 - **Limite de escopo:** arbitragem depende de dois livros de ofertas, pairs trading de um segundo ativo, ranking de vários ativos e market making de dados de livro; seus gráficos BTC/USDT não demonstram sozinhos a execução completa.
 
 ## Como preencher os dados no candlelab-web
@@ -609,41 +609,87 @@ O patrimônio final é `0,0557314768 + 0,010401 * 101947,68 = 1060,4135511568 US
 ## 06 — Swing Trading
 
 **Categoria:** Individual  
-**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** simulação
+**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** backtest sobre candles sintéticos
+
+**Referência:** [processamento no candlelab-web](http://localhost:5173/#/sessions/bfb53781c5704a238989127949db1b70?run=592fe9902c7946edb37533c7f7164f5a), concluído em **15/12/2026**, conferido pela API local em **16/12/2026**. Sessão `bfb53781c5704a238989127949db1b70`; processamento `592fe9902c7946edb37533c7f7164f5a`.
 
 **Finalidade:** Explorar movimento entre suporte e resistência dentro de contexto favorável.
 
-**Quando utilizar:** Oscilações de vários candles ou dias.
+**Quando utilizar:** Oscilações entre extremos de uma janela, com reação de preço perto do suporte e relação retorno/risco suficiente para a regra escolhida.
 
-**Indicadores:** SMA(20), suportes e resistências.
+**Candles:** 66 candles de 1 hora, de **12/01/2026 00:00** a **14/01/2026 17:00 UTC** (horários de abertura). O dataset `swing-trading-binance-klines.json` do processamento tem os mesmos timestamps e valores OHLCV do arquivo deste tutorial. São dados sintéticos importados no formato Binance, sem comprovação de origem em mercado real.
+
+**Indicadores utilizados:** **suporte dos 14 candles anteriores** (`support`, menor mínima), **resistência dos 14 candles anteriores** (`resistance`, maior máxima) e **SMA(20)** (`sma`) dos fechamentos, em USDT. Os extremos excluem o candle da decisão; a SMA inclui seu fechamento. O gráfico usa as séries exportadas da API, preservando o aquecimento: suporte/resistência a partir do 15º candle e SMA a partir do 20º, quando todos os indicadores necessários ficam disponíveis.
 
 ### Parâmetros de entrada no candlelab-web
 
-**Estratégia no catálogo:** `SWING_TRADING@1`. Não exige arquivo auxiliar; utiliza o OHLCV da sessão.
+**Estratégia utilizada:** `SWING_TRADING@1`. Não exige arquivo auxiliar; utiliza o OHLCV da sessão. Os valores abaixo são os efetivamente usados; os padrões do catálogo para `lookback` e `min_reward_risk` são 20 e `"2"`.
 
-| Parâmetro | Padrão | Limites / formato | Significado |
+| Parâmetro | Valor utilizado | Limites / formato | Significado |
 |---|---|---|---|
 | `stop_pct` | `"3"` | 0.01 a 100 | Perda percentual em relação à entrada, observada no fechamento. |
-| `lookback` | `20` | 1 a 10000 | Janela anterior usada para extremos de preço; exclui o candle da decisão. |
-| `min_reward_risk` | `"2"` | 0.1 a 20 | Relação mínima entre ganho potencial até a resistência e distância ao suporte. |
+| `lookback` | `14` | 1 a 10000 | Janela anterior usada para extremos de preço; exclui o candle da decisão. |
+| `min_reward_risk` | `"0.5"` | 0.1 a 20 | Relação mínima `(resistencia - fechamento) / (fechamento - suporte)`, com denominador positivo. |
 
-**Particularidades do processamento:** A SMA(20) e a tolerância de proximidade ao suporte (1%) são fixas no motor atual; não são campos do formulário.
+**Indicadores e critérios fixos:** SMA(20) e tolerância de proximidade ao suporte de **1%**. Não são campos editáveis desta estratégia; a tolerância compara a **mínima do candle** com `suporte * 1,01`.
 
-### Regras didáticas de operação
+**Sessão:** caixa inicial de **1.000 USDT** e taxa por preenchimento de **0,10%** (`fee_rate="0.001"`). **Execução registrada:** `TUTORIAL_NEXT_OPEN_LIMITS_COLLATERAL@1`, passo de quantidade de **0,000001 BTC** e slippage **zero**.
 
-- **Compra:** Reação confirmada próximo ao suporte, com relação retorno/risco aceitável.
-- **Venda:** Saída junto à resistência, por invalidação ou stop.
-- **Gestão de risco:** delimitar perda máxima por operação, stop técnico e tamanho de posição antes da entrada.
+```json
+{
+  "strategy_id": "SWING_TRADING@1",
+  "parameters": {
+    "stop_pct": "3",
+    "lookback": 14,
+    "min_reward_risk": "0.5"
+  }
+}
+```
 
-### Gráfico de candles com compra e venda
+### Regras e operação registrada
 
-![Gráfico didático BTC/USDT de Swing Trading; candles verdes/vermelhos e marcações COMPRA e VENDA, com operação hipotética lucrativa.](images/swing-trading.png)
+- **Compra:** após o aquecimento, exige simultaneamente: fechamento acima do suporte; mínima menor ou igual a `suporte * 1,01`; fechamento acima do fechamento anterior e da SMA(20); relação retorno/risco maior ou igual a 0,5. O sinal é gerado no fechamento e a compra executa na abertura seguinte. A regra não exige que a SMA esteja subindo.
+- **Alvo de saída:** guarda a resistência do sinal de entrada. Com posição, um fechamento que atinja ou supere esse alvo gera venda na abertura seguinte. A resistência móvel continua sendo calculada, mas não substitui o alvo guardado da posição. Um toque intrabar, sem confirmação no fechamento, não executa a venda.
+- **Invalidação e stop:** fechamento abaixo do suporte móvel ou perda de 3% em relação ao preço de entrada também gera saída na abertura seguinte. Nesta entrada, o limiar percentual seria **92.825,799 USDT**. A operação registrada saiu por `SWING_TRADING_SELL`, ao superar o alvo no fechamento, sem invalidação ou stop percentual.
 
-**Exemplo hipotético:** 1 entrada(s); compra média **96,735.97 USDT**; venda **97,648.18 USDT**; retorno líquido **+0.74%**, considerando exclusivamente taxas hipotéticas de 0,10% em cada lado. *Valores sintéticos, selecionados retrospectivamente.*
+Todos os eventos abaixo ocorreram em **14/01/2026, UTC**. Os horários dos sinais e indicadores identificam a **abertura do candle avaliado**; a decisão só existe no fechamento desse candle. Indicadores na tabela estão arredondados; a exportação preserva a precisão da API.
 
-**Riscos e limitações:** Gaps, quedas durante a posição e exposição prolongada.
+| Etapa | Candle (abertura UTC) | Confirmação / execução |
+|---|---|---|
+| Sinal de compra | 13:00 | Suporte **94.973,91 USDT**; mínima **95.439,68 USDT**, abaixo do limite de proximidade **95.923,6491 USDT**. Fechamento **95.850,21 USDT**, acima do suporte, da SMA **95.715,877 USDT** e do fechamento anterior **95.735,20 USDT**. |
+| Relação retorno/risco do sinal | 13:00 | Resistência **96.316,56 USDT**; potencial até ela **466,35 USDT** e distância ao suporte **876,30 USDT**. Relação **0,53218076**, acima do mínimo de 0,5. Essa é a relação do sinal, calculada com o fechamento, sem taxas. |
+| Compra executada | 14:00 | **0,010439 BTC** a **95.696,70 USDT**; bruto **998,9778513 USDT** e taxa **0,9989778513 USDT**. |
+| Posição mantida | 14:00 | Máxima **96.470,80 USDT** toca o alvo guardado **96.316,56 USDT**, mas o fechamento **96.210,06 USDT** fica abaixo dele. Não há venda; superar a resistência móvel desse candle, **96.050,46 USDT**, também não substitui a confirmação pelo alvo guardado. |
+| Sinal de venda | 16:00 | Fechamento **96.617,26 USDT**, acima do alvo **96.316,56 USDT**; suporte móvel **94.973,91 USDT**. |
+| Venda executada | 17:00 | **0,010439 BTC** a **96.557,04 USDT**; bruto **1.007,95894056 USDT** e taxa **1,00795894056 USDT**. A posição termina zerada. |
 
-**Dados para leitura por IA:** [`data/swing-trading.json`](data/swing-trading.json) · [Candles no formato Binance](data/swing-trading-binance-klines.json) · [Sinais e metadados](data/swing-trading-metadados.json) — contém candles OHLCV, timestamps UTC, entradas, saída, preços e retorno.
+O alvo corresponde à resistência no sinal das 13h. O preço efetivo de compra pode diferir do fechamento usado na relação retorno/risco; o preço de venda é a abertura posterior à confirmação, sem garantia de execução exatamente no alvo ou no stop.
+
+### Gráfico de candles, indicadores e execuções
+
+![Backtest sintético BTC/USDT de 66 candles de 1h com SMA 20, suporte e resistência dos 14 candles anteriores, compra em 14/01/2026 às 14h e venda às 17h UTC, volume e patrimônio.](images/swing-trading.png)
+
+Os triângulos **COMPRA** e **VENDA** marcam os preenchimentos nos preços de abertura; as linhas verticais pontilhadas identificam os candles dos sinais. SMA, suporte, resistência, volume e patrimônio vêm das séries da API. O alvo horizontal é uma referência derivada da resistência do sinal de entrada, mantida até a venda; não é uma série adicional exportada pelo motor.
+
+### Resultado do processamento
+
+| Métrica | Resultado |
+|---|---:|
+| Compras / vendas / operações encerradas | 1 / 1 / 1 |
+| Caixa e patrimônio iniciais | 1.000 USDT |
+| Caixa e patrimônio finais | 1.006,97415246814 USDT |
+| Lucro realizado líquido | +6,97415246814 USDT |
+| Retorno líquido sobre o patrimônio inicial | **+0,697415246814%** |
+| Taxas totais | 2,00693679186 USDT |
+| Posição final / lucro não realizado | 0 BTC / 0 USDT |
+| Operações vencedoras | 100% (apenas 1 operação) |
+| Drawdown máximo do patrimônio | 0,16226235% |
+
+O resultado considera a quantidade executada e o caixa residual de **0,0231708487 USDT** após a compra. O retorno é `(patrimonio_final / 1000 - 1) * 100`; aplicar apenas a fórmula de preços das convenções gerais não reproduz exatamente o resumo, pois ela não considera o arredondamento da quantidade e o caixa não investido.
+
+**Riscos e limitações:** Os candles continuam sintéticos. Uma operação vencedora não comprova desempenho futuro nem robustez dos parâmetros. A relação mínima de 0,5 aceita potencial de ganho menor que a distância ao suporte e não inclui taxas nem gaps de execução. O suporte pode perder validade e a confirmação no fechamento pode atrasar a saída. O processamento usa slippage zero e não incorpora spread real, impostos ou impacto de mercado.
+
+**Dados para leitura por IA:** [OHLCV e execuções](data/swing-trading.json) · [Candles no formato Binance](data/swing-trading-binance-klines.json) · [Sinais e metadados](data/swing-trading-metadados.json) · [Exportação do processamento](data/swing-trading-processamento.json). A exportação preserva sessão, dataset, parâmetros, política de execução, resumo, candles, indicadores, eventos e patrimônio da API, sem depender da disponibilidade do link local. Para gerar novamente o PNG a partir dela, executar `python3 tutorial_estrategias_cripto_candles/gerar_grafico_swing_trading.py` com Matplotlib instalado.
 
 ---
 

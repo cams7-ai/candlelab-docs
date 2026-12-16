@@ -3,29 +3,34 @@
   "intervalo": "1h",
   "timezone": "UTC",
   "natureza": "sintetico",
-  "origem": "Dados sinteticos exatos usados nas imagens do tutorial; NAO extraidos do JSON de mercado enviado pelo usuario",
+  "origem": "Candles sintéticos originais do tutorial, conferidos integralmente contra a API local; sinais, séries e resultados do processamento identificado.",
   "modelo_formato": "Binance /api/v3/klines (array 12 posicoes)",
   "convencao": "Todos os campos sao sinteticos; estrutura de 12 posicoes inspirada na Binance, sem representar resposta real da API. Volume no indice 5 preservado.",
   "arquivo_candles": "swing-trading-binance-klines.json",
   "grafico": "../images/swing-trading.png",
   "estrategia": "Swing Trading",
-  "indicadores": "SMA(20), suportes e resistências",
+  "indicadores": "SMA(20) fixa, suporte e resistência dos 14 candles anteriores; relação mínima retorno/risco 0.5 (séries exportadas do processamento)",
   "sinais": [
     {
       "tipo": "COMPRA",
-      "time_utc": "2026-01-12T19:00:00Z",
-      "preco_usdt": 96735.97
+      "time_utc": "2026-01-14T14:00:00Z",
+      "preco_usdt": "95696.7",
+      "quantidade_btc": "0.010439",
+      "taxa_usdt": "0.9989778513",
+      "signal_id": "event-1"
     },
     {
       "tipo": "VENDA",
-      "time_utc": "2026-01-13T05:00:00Z",
-      "preco_usdt": 97648.18
+      "time_utc": "2026-01-14T17:00:00Z",
+      "preco_usdt": "96557.04",
+      "quantidade_btc": "0.010439",
+      "taxa_usdt": "1.00795894056",
+      "signal_id": "event-3"
     }
   ],
-  "retorno_liquido_hipotetico_percentual": 0.7413,
   "taxa_compra": 0.001,
   "taxa_venda": 0.001,
-  "aviso": "DADOS SINTÉTICOS. Entradas e saídas selecionadas para produzir exemplo lucrativo. Não constitui backtest nem execução real.",
+  "aviso": "DADOS SINTÉTICOS. Backtest do processamento identificado; não representa mercado real nem recomendação de investimento.",
   "simulacao_campos_auxiliares": {
     "versao": 1,
     "indices": [
@@ -43,5 +48,31 @@
     "arredondamento": "Volumes com 8 casas decimais e ROUND_HALF_UP; numero de negocios inteiro",
     "script": "../simular_campos_klines.py",
     "limitacoes": "Hipoteses didaticas sem calibracao empirica; nao reconstruem negocios, fluxo agressor ou liquidez reais. Mesmo preco medio assumido para compras e vendas taker."
-  }
+  },
+  "parametros": {
+    "stop_pct": "3",
+    "lookback": 14,
+    "min_reward_risk": "0.5"
+  },
+  "resultado_processamento": {
+    "initial_cash": "1000",
+    "final_cash": "1006.97415246814",
+    "final_position_qty": "0",
+    "final_position_value": "0",
+    "initial_equity": "1000",
+    "final_equity": "1006.97415246814",
+    "total_fees": "2.00693679186",
+    "realized_pnl": "6.97415246814",
+    "unrealized_pnl": "0",
+    "return_pct": "0.697415246814",
+    "buy_fills": 1,
+    "sell_fills": 1,
+    "closed_trades": 1,
+    "win_rate_pct": "100",
+    "max_drawdown_pct": "0.16226235183628398591658673167426670141722425282544642688749886752528314045195530623783031009351040794585768940248115608"
+  },
+  "arquivo_processamento": "swing-trading-processamento.json",
+  "session_id": "bfb53781c5704a238989127949db1b70",
+  "run_id": "592fe9902c7946edb37533c7f7164f5a",
+  "strategy_id": "SWING_TRADING@1"
 }

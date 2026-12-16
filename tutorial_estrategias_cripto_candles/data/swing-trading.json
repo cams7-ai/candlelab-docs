@@ -1,28 +1,33 @@
 {
-  "aviso": "DADOS SINTÉTICOS. Entradas e saídas selecionadas para produzir exemplo lucrativo. Não constitui backtest nem execução real.",
+  "aviso": "DADOS SINTÉTICOS. Backtest do processamento identificado; não representa mercado real nem recomendação de investimento.",
   "par": "BTC/USDT",
   "intervalo": "1h",
   "moeda_cotacao": "USDT",
   "estrategia": "Swing Trading",
-  "indicadores_explicativos": "SMA(20), suportes e resistências",
+  "indicadores_explicativos": "SMA(20) fixa, suporte e resistência dos 14 candles anteriores; relação mínima retorno/risco 0.5 (séries exportadas do processamento)",
   "sinais": [
     {
       "tipo": "COMPRA",
-      "time_utc": "2026-01-12T19:00:00Z",
-      "preco_usdt": 96735.97
+      "time_utc": "2026-01-14T14:00:00Z",
+      "preco_usdt": "95696.7",
+      "quantidade_btc": "0.010439",
+      "taxa_usdt": "0.9989778513",
+      "signal_id": "event-1"
     },
     {
       "tipo": "VENDA",
-      "time_utc": "2026-01-13T05:00:00Z",
-      "preco_usdt": 97648.18
+      "time_utc": "2026-01-14T17:00:00Z",
+      "preco_usdt": "96557.04",
+      "quantidade_btc": "0.010439",
+      "taxa_usdt": "1.00795894056",
+      "signal_id": "event-3"
     }
   ],
-  "preco_medio_compra_usdt": 96735.97,
-  "preco_venda_usdt": 97648.18,
+  "preco_medio_compra_usdt": "95696.7",
+  "preco_venda_usdt": "96557.04",
   "taxa_compra": 0.001,
   "taxa_venda": 0.001,
-  "retorno_liquido_hipotetico_percentual": 0.7413,
-  "observacoes": "Sem spread/slippage/impostos; DCA assume aportes iguais em USDT; arbitragem requer dois mercados; pares e ranking requerem séries adicionais.",
+  "observacoes": "SWING_TRADING@1. Uma operação encerrada. Alvo de saída guardado na resistência do sinal de entrada; confirmação pelo fechamento, execução na abertura seguinte. Passo 0.000001 BTC; taxas de 0,10% por preenchimento e slippage zero. Candles sintéticos originais preservados.",
   "ohlcv": [
     {
       "time_utc": "2026-01-12T00:00:00Z",
@@ -552,5 +557,28 @@
       "close": 96470.81,
       "volume_simulado": 77.64
     }
-  ]
+  ],
+  "parametros": {
+    "stop_pct": "3",
+    "lookback": 14,
+    "min_reward_risk": "0.5"
+  },
+  "resultado_processamento": {
+    "initial_cash": "1000",
+    "final_cash": "1006.97415246814",
+    "final_position_qty": "0",
+    "final_position_value": "0",
+    "initial_equity": "1000",
+    "final_equity": "1006.97415246814",
+    "total_fees": "2.00693679186",
+    "realized_pnl": "6.97415246814",
+    "unrealized_pnl": "0",
+    "return_pct": "0.697415246814",
+    "buy_fills": 1,
+    "sell_fills": 1,
+    "closed_trades": 1,
+    "win_rate_pct": "100",
+    "max_drawdown_pct": "0.16226235183628398591658673167426670141722425282544642688749886752528314045195530623783031009351040794585768940248115608"
+  },
+  "arquivo_processamento": "swing-trading-processamento.json"
 }
