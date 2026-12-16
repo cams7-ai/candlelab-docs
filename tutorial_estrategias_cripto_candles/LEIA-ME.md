@@ -33,7 +33,7 @@ As faixas são escolhas didáticas sem calibração com dados reais. Não permit
 
 Para reproduzir os valores, execute `python3 tutorial_estrategias_cripto_candles/simular_campos_klines.py` a partir da raiz do repositório. O script usa SHA-256 dos campos originais de cada candle, sem aleatoriedade variável entre execuções. Cada arquivo de metadados registra as fórmulas e suas limitações.
 
-O arquivo `data/<estrategia>-metadados.json` contém os sinais COMPRA/VENDA, a descrição da estratégia, resultado hipotético e a associação com a imagem. O arquivo original `data/<estrategia>.json` permanece preservado, exceto pelos sinais e resultados de Trend Following, Momentum, Mean Reversion, Grid Trading, Breakout e Swing Trading, atualizados conforme descrito abaixo.
+O arquivo `data/<estrategia>-metadados.json` contém os sinais COMPRA/VENDA, a descrição da estratégia, resultado hipotético e a associação com a imagem. O arquivo original `data/<estrategia>.json` permanece preservado, exceto pelos sinais e resultados dos exemplos 01 a 07, atualizados conforme descrito abaixo.
 
 Não compare os resultados sintéticos com os 301 candles reais fornecidos: são períodos, intervalos e bases de preços diferentes. Caso a intenção seja analisar candles reais, será necessário refazer gráficos e exemplos, com regras de sinal verificáveis e sem garantia de trades lucrativos.
 
@@ -41,7 +41,7 @@ Não compare os resultados sintéticos com os 301 candles reais fornecidos: são
 
 Em 16/12/2026, o exemplo Trend Following foi alinhado ao processamento `4facc055a6bc402090803290d3d7e3e4` da sessão `34c8af5723004bf1ba54318e41e3b960`. Os 66 candles OHLCV e o arquivo `data/trend-following-binance-klines.json` foram conferidos contra a API e permanecem inalterados e sintéticos. As EMAs são **5/6**, a compra é em 12/01/2026 às 18h e a venda em 14/01/2026 às 02h UTC. O retorno de **4,291396991118%** é o retorno do backtest sobre 1.000 USDT, com taxas e arredondamento da quantidade.
 
-`data/trend-following-processamento.json` preserva a exportação da sessão, dataset, processamento, candles, indicadores, eventos e patrimônio. Os sinais de `trend-following.json` e `trend-following-metadados.json` são os preenchimentos dessa execução; `resultado_processamento` contém o resumo exato da API. Este exemplo não utiliza mais entradas/saídas escolhidas manualmente nem o campo `retorno_liquido_hipotetico_percentual`. Os exemplos 02 a 06 também foram atualizados conforme descrito abaixo; os demais mantêm seus sinais ilustrativos originais.
+`data/trend-following-processamento.json` preserva a exportação da sessão, dataset, processamento, candles, indicadores, eventos e patrimônio. Os sinais de `trend-following.json` e `trend-following-metadados.json` são os preenchimentos dessa execução; `resultado_processamento` contém o resumo exato da API. Este exemplo não utiliza mais entradas/saídas escolhidas manualmente nem o campo `retorno_liquido_hipotetico_percentual`. Os exemplos 02 a 07 também foram atualizados conforme descrito abaixo; os demais mantêm seus sinais ilustrativos originais.
 
 Para reproduzir o gráfico offline, com Matplotlib instalado: `python3 tutorial_estrategias_cripto_candles/gerar_grafico_trend_following.py`.
 
@@ -90,3 +90,13 @@ A compra executa em 14/01/2026 às 14h UTC por 95.696,70 USDT e a venda às 17h 
 `data/swing-trading-processamento.json` preserva sessão, dataset, processamento, candles, indicadores, eventos e patrimônio. Os sinais de `swing-trading.json` e `swing-trading-metadados.json` são os preenchimentos dessa execução; `resultado_processamento` contém o resumo exato da API e substitui `retorno_liquido_hipotetico_percentual`.
 
 Para reproduzir o gráfico offline, com Matplotlib instalado: `python3 tutorial_estrategias_cripto_candles/gerar_grafico_swing_trading.py`.
+
+## Exemplo 07 atualizado com processamento do CandleLab
+
+Em 16/12/2026, o exemplo Scalping foi alinhado ao processamento `fe9669a6a72e404d92200589a3fc5706` da sessão `b1aef27d062d427291b6fd2ef7a0a0db`. Os 66 candles OHLCV, `data/scalping-binance-klines.json` e o auxiliar `data/scalping-data-01.json` foram conferidos contra a API e permanecem inalterados e sintéticos. A estratégia é **SCALPING@1**, com VWAP diária UTC, spread máximo **10 bps**, alvo **0,5%**, **max_hold 6** e stop de **3%**.
+
+As três operações compram no ask e vendem no bid das observações de abertura seguintes. A capacidade fixa de 0,01 BTC limita a quantidade de cada compra; o spread sintético de 5 USDT está incluído nos preços. As duas primeiras saídas satisfazem apenas o limite de tempo; a terceira satisfaz alvo e tempo. O retorno líquido total é **0,95932958%** sobre 1.000 USDT, com taxas totais de 5,7497042 USDT.
+
+`data/scalping-processamento.json` preserva sessão, dataset, processamento, a string exata de `parameters.auxiliary_json`, candles, indicadores, eventos e patrimônio. Os sinais de `scalping.json` e `scalping-metadados.json` são os seis preenchimentos; `resultado_processamento` contém o resumo da API. Os antigos campos de preço único de compra/venda e `retorno_liquido_hipotetico_percentual` foram removidos. Os parâmetros escalares e o caminho do auxiliar estão nos JSONs de apoio; o snapshot completo está na exportação.
+
+Para reproduzir o gráfico offline, com Matplotlib instalado: `python3 tutorial_estrategias_cripto_candles/gerar_grafico_scalping.py`.

@@ -1,6 +1,6 @@
 # Tutorial de Estratégias de Trading de Criptomoedas — BTC/USDT
 
-> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 06** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
+> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 07** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
 
 ## Objetivo e como ler este documento
 
@@ -17,7 +17,7 @@ Este guia documenta **12 estratégias individuais** e **6 combinações**, com g
 - **Par:** BTC/USDT (Bitcoin precificado em Tether); **timeframe:** 1h; **fuso:** UTC.
 - **Taxas hipotéticas:** compra 0,10% e venda 0,10%; não inclui spread real, slippage, impostos nem impacto de mercado.
 - **Retorno líquido ilustrativo:** `((preco_venda * (1 - 0.001)) / (preco_medio_compra * (1 + 0.001)) - 1) * 100`.
-- **Ordens:** nos exemplos 01 a 06, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05 e 06, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
+- **Ordens:** nos exemplos 01 a 07, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05 e 06, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid). Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
 - **Limite de escopo:** arbitragem depende de dois livros de ofertas, pairs trading de um segundo ativo, ranking de vários ativos e market making de dados de livro; seus gráficos BTC/USDT não demonstram sozinhos a execução completa.
 
 ## Como preencher os dados no candlelab-web
@@ -696,45 +696,90 @@ O resultado considera a quantidade executada e o caixa residual de **0,023170848
 ## 07 — Scalping
 
 **Categoria:** Individual  
-**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** simulação
+**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** backtest sobre candles e quotes auxiliares sintéticos
 
-**Finalidade:** Explorar pequenos deslocamentos de preço.
+**Referência:** [processamento no candlelab-web](http://localhost:5173/#/sessions/b1aef27d062d427291b6fd2ef7a0a0db?run=fe9669a6a72e404d92200589a3fc5706), concluído em **16/12/2026**, conferido pela API local na mesma data. Sessão `b1aef27d062d427291b6fd2ef7a0a0db`; processamento `fe9669a6a72e404d92200589a3fc5706`.
 
-**Quando utilizar:** Mercado muito líquido e baixa latência.
+**Finalidade:** Explorar pequenos deslocamentos de preço após recuperação da VWAP, com filtro de spread e fluxo.
 
-**Indicadores:** VWAP, spread e volume.
+**Quando utilizar:** A lógica pressupõe quotes e capacidade executável sincronizadas com os candles. Este exemplo de 1h demonstra a regra do simulador; não comprova execução de scalping em alta frequência nem baixa latência.
+
+**Candles:** 66 candles de 1 hora, de **12/01/2026 00:00** a **14/01/2026 17:00 UTC** (horários de abertura). O dataset `scalping-binance-klines.json` tem os mesmos timestamps e valores OHLCV do arquivo deste tutorial. São dados sintéticos importados no formato Binance.
+
+**Fonte auxiliar registrada:** `Demonstração — APIs Binance Spot · BTCUSDT · SPOT_TOP_BOOK_FLOW60S@1`. O array em `parameters.auxiliary_json` é idêntico a [`data/scalping-data-01.json`](data/scalping-data-01.json): 66 observações, uma por abertura, com `bid`, `ask`, `flow` e `capacity_base`. Em todas elas, **ask - bid = 5 USDT**, **flow = 0,2** e **capacity_base = 0,01 BTC**. Esse rótulo de demonstração e esses valores não representam quotes históricas autênticas nem fluxo observado em mercado real.
+
+**Indicadores utilizados:** **VWAP diária UTC** (`vwap`), calculada por `soma(((high + low + close) / 3) * volume_base) / soma(volume_base)` desde o início do dia; **spread** (`spread_bps`) por `(ask / bid - 1) * 10000`; e **fluxo auxiliar** (`flow`). A VWAP inclui o candle da decisão e reinicia em cada dia UTC. Ela aparece desde o primeiro candle; a regra de compra também exige fechamento e VWAP anteriores, podendo ser avaliada a partir do segundo. As séries do gráfico são as exportadas pela API.
 
 ### Parâmetros de entrada no candlelab-web
 
-**Estratégia no catálogo:** `SCALPING@1`. Exige `auxiliary_json` com os campos descritos em [Dados auxiliares por processamento](#dados-auxiliares-por-processamento).
+**Estratégia utilizada:** `SCALPING@1`. Exige arquivo auxiliar; OHLCV isolado não basta. Os valores abaixo são os efetivamente usados; o padrão do catálogo para `max_hold` é 3.
 
-| Parâmetro | Padrão | Limites / formato | Significado |
+| Parâmetro | Valor utilizado | Limites / formato | Significado |
 |---|---|---|---|
-| `auxiliary_json` | `"[]"` | String JSON; até 8 MiB | Array de observações serializado; preencher conforme a seção de dados auxiliares. |
-| `stop_pct` | `"3"` | 0.01 a 100 | Perda percentual em relação à entrada, observada no fechamento. |
-| `max_spread_bps` | `"10"` | 0 a 1000 | Spread máximo em bps: `(ask / bid - 1) × 10000`. |
-| `target_pct` | `"0.5"` | 0.01 a 100 | Alvo de ganho percentual sobre a entrada. |
-| `max_hold` | `3` | 1 a 10000 | Limite de permanência em candles com posição aberta. |
+| `auxiliary_json` | Conteúdo serializado de `scalping-data-01.json` | String JSON; até 8 MiB | Snapshot das 66 observações auxiliares, com cobertura exata do dataset. |
+| `stop_pct` | `"3"` | 0.01 a 100 | Perda percentual sobre a entrada, observada no fechamento. |
+| `max_spread_bps` | `"10"` | 0 a 1000 | Spread máximo permitido no candle do sinal, em bps. |
+| `target_pct` | `"0.5"` | 0.01 a 100 | Alvo percentual sobre o preço efetivo de entrada, observado no fechamento. |
+| `max_hold` | `6` | 1 a 10000 | Limite de permanência em candles com posição, contando o candle de entrada. |
 
-**Fonte no formulário:** em Novo processamento → SCALPING@1, use **Fonte de Scalping → Carregar fonte**. A aba **Enviar JSON** importa [`data/scalping-data-01.json`](data/scalping-data-01.json), que contém 66 observações sintéticas correspondentes a `scalping-binance-klines.json`. Em **Consultar fonte**, selecione **Demonstração — APIs Binance Spot** e inicie a coleta com o servidor de replay REST/WebSocket configurado na API. Veja o [guia de configuração](../docs/scalping_mockoon.md). As fontes ficam na biblioteca para reutilização, e o snapshot continua sendo enviado em `parameters.auxiliary_json`. O replay preserva os timestamps originais e exige cobertura completa da sessão; não reproduz necessariamente as operações ilustradas no gráfico.
+**Fonte no formulário:** em Novo processamento → `SCALPING@1`, usar **Fonte de Scalping → Carregar fonte → Enviar JSON** e importar [`data/scalping-data-01.json`](data/scalping-data-01.json). A consulta **Demonstração — APIs Binance Spot** usa o servidor de replay REST/WebSocket configurado na API; veja o [guia de configuração](../docs/scalping_mockoon.md). A fonte pode ser reutilizada na biblioteca. Para reproduzir este processamento, usar o snapshot exato e `max_hold=6`; a consulta por si só não garante o mesmo snapshot. Na API, `parameters.auxiliary_json` é uma **string contendo o array serializado**, não um array aninhado. A exportação deste exemplo preserva a string exata usada.
 
-**Particularidades do processamento:** VWAP diária com reinício em UTC e exigência de fluxo positivo são fixas; OHLCV isolado não basta para executar esta opção.
+**Sessão:** caixa inicial de **1.000 USDT** e taxa por preenchimento de **0,10%** (`fee_rate="0.001"`). **Políticas registradas:** `AUXILIARY_OPEN_SNAPSHOT@1` e `TUTORIAL_NEXT_OPEN_LIMITS_COLLATERAL@1`; passo de quantidade de **0,000001 BTC** e slippage **zero**. O spread sintético está incorporado aos preços ask/bid de execução.
 
-### Regras didáticas de operação
+### Regras e operações registradas
 
-- **Compra:** Recuperação da VWAP com spread estreito e fluxo favorável.
-- **Venda:** Alvo curto, stop rígido e limite de tempo em posição.
-- **Gestão de risco:** delimitar perda máxima por operação, stop técnico e tamanho de posição antes da entrada.
+- **Compra:** fechamento anterior menor ou igual à VWAP anterior, fechamento atual acima da VWAP atual, spread atual menor ou igual a 10 bps e fluxo atual estritamente positivo. A decisão usa o fechamento e agenda a compra para a observação auxiliar da abertura seguinte, pelo **ask**. Não há filtro adicional de volume acima de uma média; o volume entra no cálculo da VWAP.
+- **Quantidade:** calcula a compra possível pelo caixa, incluindo taxa e arredondamento ao passo, e limita-a à `capacity_base` da observação de execução. Nas três entradas, esse limite fixa a quantidade em **0,01 BTC**, deixando caixa residual.
+- **Venda:** gera sinal quando o fechamento atinge `entrada * 1,005` ou a posição completa 6 candles, incluindo o de entrada. A saída usa o **bid** da abertura seguinte. O stop de 3% também é avaliado no fechamento e executa no bid seguinte; não garante o preço do limiar. Capacidade insuficiente para vender o lote inteiro impediria o preenchimento.
+- **Virada do dia:** a VWAP reinicia, mas a regra ainda compara o fechamento anterior com a VWAP anterior. O terceiro sinal, em 14/01 às 00h, compara o candle das 23h do dia anterior com a VWAP daquele dia e o candle atual com a nova VWAP.
 
-### Gráfico de candles com compra e venda
+Os horários dos sinais na tabela identificam a **abertura do candle avaliado**, em UTC; a decisão só existe no fechamento. Indicadores estão arredondados; a exportação preserva a precisão da API.
 
-![Gráfico didático BTC/USDT de Scalping; candles verdes/vermelhos e marcações COMPRA e VENDA, com operação hipotética lucrativa.](images/scalping.png)
+| Sinal de compra | Confirmação |
+|---|---|
+| 12/01/2026 02:00 | Fechamento anterior **94.982,02** ≤ VWAP anterior **94.995,64454 USDT**; fechamento atual **95.351,93** > VWAP **95.076,20283 USDT**; spread **0,52621675 bps**, fluxo **0,2**. |
+| 12/01/2026 21:00 | Fechamento anterior **95.233,64** ≤ VWAP anterior **95.440,22612 USDT**; fechamento atual **95.503,66** > VWAP **95.444,02573 USDT**; spread **0,52452836 bps**, fluxo **0,2**. |
+| 14/01/2026 00:00 | Fechamento anterior **95.699,85** ≤ VWAP anterior **95.924,77876 USDT**; fechamento atual **95.928,13** > nova VWAP **95.918,80 USDT**; spread **0,52160395 bps**, fluxo **0,2**. |
 
-**Exemplo hipotético:** 1 entrada(s); compra média **95,482.41 USDT**; venda **96,594.87 USDT**; retorno líquido **+0.96%**, considerando exclusivamente taxas hipotéticas de 0,10% em cada lado. *Valores sintéticos, selecionados retrospectivamente.*
+| Operação | Compra executada (ask) | Venda executada (bid) | Quantidade | Taxa de compra / venda (USDT) | Lucro líquido (USDT) |
+|---|---|---|---:|---:|---:|
+| 1 | 12/01 03:00 · **95.212,48 USDT** | 12/01 09:00 · **95.593,13 USDT** | 0,01 BTC | 0,9521248 / 0,9559313 | +1,8984439 |
+| 2 | 12/01 22:00 · **95.578,26 USDT** | 13/01 04:00 · **96.093,54 USDT** | 0,01 BTC | 0,9557826 / 0,9609354 | +3,2360820 |
+| 3 | 14/01 01:00 · **95.927,32 USDT** | 14/01 07:00 · **96.565,69 USDT** | 0,01 BTC | 0,9592732 / 0,9656569 | +4,4587699 |
 
-**Riscos e limitações:** Custos e latência podem superar o ganho; gráfico OHLC não demonstra execuções reais.
+| Sinal de venda | Fechamento e alvo | Condição satisfeita |
+|---|---|---|
+| 12/01 08:00 | Fechamento **95.580,32 USDT** < alvo **95.688,5424 USDT** | Limite de 6 candles; alvo ainda não atingido. |
+| 13/01 03:00 | Fechamento **96.037,66 USDT** < alvo **96.056,1513 USDT** | Limite de 6 candles; alvo ainda não atingido. |
+| 14/01 06:00 | Fechamento **96.487,93 USDT** ≥ alvo **96.406,9566 USDT** | Alvo e limite de 6 candles satisfeitos simultaneamente. |
 
-**Dados para leitura por IA:** [`data/scalping.json`](data/scalping.json) · [Candles no formato Binance](data/scalping-binance-klines.json) · [Sinais e metadados](data/scalping-metadados.json) — contém candles OHLCV, timestamps UTC, entradas, saída, preços e retorno.
+Os três sinais de saída registram `SCALPING_SELL`; nenhum registra `STOP_CLOSE`. Os preços efetivos são os das quotes auxiliares seguintes, podendo diferir da abertura OHLCV, do fechamento do sinal e do alvo. Não são vendas garantidas a 0,5% de ganho.
+
+### Gráfico de candles, indicadores e execuções
+
+![Backtest sintético BTC/USDT de 66 candles de 1h com VWAP diária UTC, spread em bps, fluxo auxiliar, volume, patrimônio e três operações executadas no ask/bid das observações seguintes.](images/scalping.png)
+
+Os triângulos **COMPRA** e **VENDA**, numerados por operação, marcam os preenchimentos nos preços ask/bid registrados. As linhas verticais pontilhadas identificam os candles dos sinais. A VWAP é desenhada por dia, respeitando o reinício UTC. Os painéis de spread, fluxo, volume e patrimônio usam as séries da API; os limites de 10 bps e fluxo zero são referências da regra.
+
+### Resultado do processamento
+
+| Métrica | Resultado |
+|---|---:|
+| Compras / vendas / operações encerradas | 3 / 3 / 3 |
+| Caixa e patrimônio iniciais | 1.000 USDT |
+| Caixa e patrimônio finais | 1.009,5932958 USDT |
+| Lucro realizado líquido | +9,5932958 USDT |
+| Retorno líquido sobre o patrimônio inicial | **+0,95932958%** |
+| Taxas totais | 5,7497042 USDT |
+| Posição final / lucro não realizado | 0 BTC / 0 USDT |
+| Operações vencedoras | 100% (apenas 3 operações) |
+| Drawdown máximo do patrimônio | 0,32292037% |
+
+O caixa residual após cada compra é **46,9230752**, **45,1600613** e **44,9020527 USDT**, respectivamente. Cada operação reutiliza o caixa disponível após a anterior, sem novo aporte. O retorno total é `(patrimonio_final / 1000 - 1) * 100`, considerando as três operações, preços ask/bid, taxas e capacidade. O patrimônio durante a posição usa a avaliação pelo fechamento OHLCV; não representa uma liquidação imediata pelo bid. A fórmula ilustrativa de uma única compra/venda das convenções gerais não substitui esse cálculo.
+
+**Riscos e limitações:** Candles e observações auxiliares continuam sintéticos. Três operações vencedoras não comprovam desempenho futuro. Fluxo constante, capacidade fixa e quotes de demonstração não modelam profundidade, latência, fila ou liquidez histórica. O spread sintético está incluído; slippage é zero e não há simulação de impostos ou impacto de mercado. Candles de 1h não demonstram execução de scalping em baixa latência.
+
+**Dados para leitura por IA:** [OHLCV e execuções](data/scalping.json) · [Candles no formato Binance](data/scalping-binance-klines.json) · [Auxiliar exato](data/scalping-data-01.json) · [Sinais e metadados](data/scalping-metadados.json) · [Exportação do processamento](data/scalping-processamento.json). A exportação preserva sessão, dataset, parâmetros, snapshot auxiliar serializado, políticas, resumo, candles, indicadores, eventos e patrimônio da API, sem depender da disponibilidade do link local. Para gerar novamente o PNG a partir dela, executar `python3 tutorial_estrategias_cripto_candles/gerar_grafico_scalping.py` com Matplotlib instalado.
 
 ---
 

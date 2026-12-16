@@ -1,28 +1,63 @@
 {
-  "aviso": "DADOS SINTÉTICOS. Entradas e saídas selecionadas para produzir exemplo lucrativo. Não constitui backtest nem execução real.",
+  "aviso": "DADOS SINTÉTICOS. Backtest com candles e auxiliar de demonstração; não representa mercado real nem recomendação de investimento.",
   "par": "BTC/USDT",
   "intervalo": "1h",
   "moeda_cotacao": "USDT",
   "estrategia": "Scalping",
-  "indicadores_explicativos": "VWAP, spread e volume",
+  "indicadores_explicativos": "VWAP diária UTC (HLC3 ponderado pelo volume-base), spread em bps e fluxo auxiliar (séries exportadas do processamento)",
   "sinais": [
     {
       "tipo": "COMPRA",
-      "time_utc": "2026-01-12T22:00:00Z",
-      "preco_usdt": 95482.41
+      "time_utc": "2026-01-12T03:00:00Z",
+      "preco_usdt": "95212.48",
+      "quantidade_btc": "0.01",
+      "taxa_usdt": "0.9521248",
+      "signal_id": "event-1"
     },
     {
       "tipo": "VENDA",
-      "time_utc": "2026-01-14T10:00:00Z",
-      "preco_usdt": 96594.87
+      "time_utc": "2026-01-12T09:00:00Z",
+      "preco_usdt": "95593.13",
+      "quantidade_btc": "0.01",
+      "taxa_usdt": "0.9559313",
+      "signal_id": "event-3"
+    },
+    {
+      "tipo": "COMPRA",
+      "time_utc": "2026-01-12T22:00:00Z",
+      "preco_usdt": "95578.26",
+      "quantidade_btc": "0.01",
+      "taxa_usdt": "0.9557826",
+      "signal_id": "event-5"
+    },
+    {
+      "tipo": "VENDA",
+      "time_utc": "2026-01-13T04:00:00Z",
+      "preco_usdt": "96093.54",
+      "quantidade_btc": "0.01",
+      "taxa_usdt": "0.9609354",
+      "signal_id": "event-7"
+    },
+    {
+      "tipo": "COMPRA",
+      "time_utc": "2026-01-14T01:00:00Z",
+      "preco_usdt": "95927.32",
+      "quantidade_btc": "0.01",
+      "taxa_usdt": "0.9592732",
+      "signal_id": "event-9"
+    },
+    {
+      "tipo": "VENDA",
+      "time_utc": "2026-01-14T07:00:00Z",
+      "preco_usdt": "96565.69",
+      "quantidade_btc": "0.01",
+      "taxa_usdt": "0.9656569",
+      "signal_id": "event-11"
     }
   ],
-  "preco_medio_compra_usdt": 95482.41,
-  "preco_venda_usdt": 96594.87,
   "taxa_compra": 0.001,
   "taxa_venda": 0.001,
-  "retorno_liquido_hipotetico_percentual": 0.963,
-  "observacoes": "Sem spread/slippage/impostos; DCA assume aportes iguais em USDT; arbitragem requer dois mercados; pares e ranking requerem séries adicionais.",
+  "observacoes": "Três operações encerradas. Sinais no fechamento e execução nas quotes de abertura seguintes: compras no ask, vendas no bid. Capacidade de 0.01 BTC por observação; max_hold 6, contando o candle de entrada. Taxas de 0,10% por preenchimento e slippage zero; spread sintético das quotes incluído. Candles e auxiliar originais preservados.",
   "ohlcv": [
     {
       "time_utc": "2026-01-12T00:00:00Z",
@@ -552,5 +587,30 @@
       "close": 96223.68,
       "volume_simulado": 57.87
     }
-  ]
+  ],
+  "parametros": {
+    "stop_pct": "3",
+    "max_spread_bps": "10",
+    "target_pct": "0.5",
+    "max_hold": 6
+  },
+  "arquivo_auxiliar": "scalping-data-01.json",
+  "resultado_processamento": {
+    "initial_cash": "1000",
+    "final_cash": "1009.5932958",
+    "final_position_qty": "0",
+    "final_position_value": "0",
+    "initial_equity": "1000",
+    "final_equity": "1009.5932958",
+    "total_fees": "5.7497042",
+    "realized_pnl": "9.5932958",
+    "unrealized_pnl": "0",
+    "return_pct": "0.95932958",
+    "buy_fills": 3,
+    "sell_fills": 3,
+    "closed_trades": 3,
+    "win_rate_pct": "100",
+    "max_drawdown_pct": "0.322920367328232354276445979507125221487673530965178027012930783660319297424880247196119281125266537642558054878123665903"
+  },
+  "arquivo_processamento": "scalping-processamento.json"
 }
