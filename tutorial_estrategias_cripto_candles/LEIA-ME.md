@@ -33,7 +33,7 @@ As faixas são escolhas didáticas sem calibração com dados reais. Não permit
 
 Para reproduzir os valores, execute `python3 tutorial_estrategias_cripto_candles/simular_campos_klines.py` a partir da raiz do repositório. O script usa SHA-256 dos campos originais de cada candle, sem aleatoriedade variável entre execuções. Cada arquivo de metadados registra as fórmulas e suas limitações.
 
-O arquivo `data/<estrategia>-metadados.json` contém os sinais COMPRA/VENDA, a descrição da estratégia, resultado hipotético e a associação com a imagem. O arquivo original `data/<estrategia>.json` permanece preservado, exceto pelos sinais e resultados dos exemplos 01 a 11, atualizados conforme descrito abaixo.
+O arquivo `data/<estrategia>-metadados.json` contém os sinais COMPRA/VENDA, a descrição da estratégia, resultado hipotético e a associação com a imagem. O arquivo original `data/<estrategia>.json` permanece preservado, exceto pelos sinais e resultados dos exemplos 01 a 12, atualizados conforme descrito abaixo.
 
 Não compare os resultados sintéticos com os 301 candles reais fornecidos: são períodos, intervalos e bases de preços diferentes. Caso a intenção seja analisar candles reais, será necessário refazer gráficos e exemplos, com regras de sinal verificáveis e sem garantia de trades lucrativos.
 
@@ -41,7 +41,7 @@ Não compare os resultados sintéticos com os 301 candles reais fornecidos: são
 
 Em 16/12/2026, o exemplo Trend Following foi alinhado ao processamento `4facc055a6bc402090803290d3d7e3e4` da sessão `34c8af5723004bf1ba54318e41e3b960`. Os 66 candles OHLCV e o arquivo `data/trend-following-binance-klines.json` foram conferidos contra a API e permanecem inalterados e sintéticos. As EMAs são **5/6**, a compra é em 12/01/2026 às 18h e a venda em 14/01/2026 às 02h UTC. O retorno de **4,291396991118%** é o retorno do backtest sobre 1.000 USDT, com taxas e arredondamento da quantidade.
 
-`data/trend-following-processamento.json` preserva a exportação da sessão, dataset, processamento, candles, indicadores, eventos e patrimônio. Os sinais de `trend-following.json` e `trend-following-metadados.json` são os preenchimentos dessa execução; `resultado_processamento` contém o resumo exato da API. Este exemplo não utiliza mais entradas/saídas escolhidas manualmente nem o campo `retorno_liquido_hipotetico_percentual`. Os exemplos 02 a 11 também foram atualizados conforme descrito abaixo; os demais mantêm seus sinais ilustrativos originais.
+`data/trend-following-processamento.json` preserva a exportação da sessão, dataset, processamento, candles, indicadores, eventos e patrimônio. Os sinais de `trend-following.json` e `trend-following-metadados.json` são os preenchimentos dessa execução; `resultado_processamento` contém o resumo exato da API. Este exemplo não utiliza mais entradas/saídas escolhidas manualmente nem o campo `retorno_liquido_hipotetico_percentual`. Os exemplos 02 a 12 também foram atualizados conforme descrito abaixo; os demais mantêm seus sinais ilustrativos originais.
 
 Para reproduzir o gráfico offline, com Matplotlib instalado: `python3 tutorial_estrategias_cripto_candles/gerar_grafico_trend_following.py`.
 
@@ -140,3 +140,13 @@ A execução mantém BTC comprado e ETH vendido: um par é encerrado e outro per
 `data/pairs-trading-processamento.json` preserva sessão, dataset, processamento, auxiliar serializado, candles BTC, z-score, fechamento ETH, posições, eventos e patrimônio. Atenção ao nome `eth_price`: no auxiliar significa abertura ETH, mas na série de indicadores representa o fechamento ETH. Os JSONs de apoio contêm os seis preenchimentos, `resultado_processamento` e `custos_derivados`. Os antigos campos de preço único de compra/venda e `retorno_liquido_hipotetico_percentual` foram removidos. O gráfico representa as duas pernas; o snapshot ETH não contém OHLC completo.
 
 Para reproduzir o gráfico offline, com Matplotlib instalado: `python3 tutorial_estrategias_cripto_candles/gerar_grafico_pairs_trading.py`.
+
+## Exemplo 12 atualizado com processamento do CandleLab
+
+Em 17/12/2026, o exemplo Machine Learning foi alinhado ao processamento `c006fb8f6a9744f68869716b59a3a729` da sessão `e440a5dd93ef443aa4bfe40ad66c1406`. Os 66 candles de `data/machine-learning-binance-klines.json` e as probabilidades de `data/machine-learning-data-01.json` foram conferidos contra a API e permanecem inalterados e sintéticos. A estratégia é **MACHINE_LEARNING@1**, com compra acima de **0,6**, venda abaixo de **0,5** e stop de **3%**.
+
+O modelo declarado é `modelo-sintetico-momentum-5-v1-nao-treinado`; não há comprovação de treino ou calibração. A compra executa em 12/01/2026 às 21h UTC por **95.230,41 USDT** e a venda em 14/01 às 04h por **99.477,58 USDT**, quantidade **0,010490 BTC**. O retorno líquido é **4,25103264849%** sobre 1.000 USDT, com patrimônio final de **1.042,5103264849 USDT** e posição zerada.
+
+`data/machine-learning-processamento.json` preserva sessão, dataset, processamento, auxiliar serializado com `model_id` e `trained_until_ms`, candles, probabilidade, eventos e patrimônio. Os JSONs de apoio contêm os dois preenchimentos e `resultado_processamento`, que substitui `retorno_liquido_hipotetico_percentual`. A probabilidade é externa; o motor aplica os limiares no fechamento e executa na abertura seguinte, sem treinar o modelo nem revalidar a probabilidade do novo candle antes da ordem.
+
+Para reproduzir o gráfico offline, com Matplotlib instalado: `python3 tutorial_estrategias_cripto_candles/gerar_grafico_machine_learning.py`.

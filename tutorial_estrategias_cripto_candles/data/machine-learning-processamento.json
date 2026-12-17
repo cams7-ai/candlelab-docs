@@ -1,0 +1,1430 @@
+{
+  "consultado_em_utc": "2026-12-17",
+  "origem": "API local do CandleLab; exportação somente de leitura do processamento existente. Candles e probabilidades de demonstração sintéticos; modelo declarado não treinado.",
+  "url_processamento": "http://localhost:5173/#/sessions/e440a5dd93ef443aa4bfe40ad66c1406?run=c006fb8f6a9744f68869716b59a3a729",
+  "session": {
+    "name": "v3 - 12 - Machine Learning",
+    "dataset_id": "a28ec0488cbf0a983243e905d68d29aa6f28c5979a11e743ee4ad488a9fe2c4c",
+    "initial_cash": "1000",
+    "fee_rate": "0.001",
+    "id": "e440a5dd93ef443aa4bfe40ad66c1406"
+  },
+  "dataset": {
+    "id": "a28ec0488cbf0a983243e905d68d29aa6f28c5979a11e743ee4ad488a9fe2c4c",
+    "name": "machine-learning-binance-klines.json",
+    "source": "BINANCE_SPOT",
+    "symbol": "BTCUSDT",
+    "interval": "1h",
+    "base_asset": "BTC",
+    "quote_asset": "USDT",
+    "display_symbol": "BTC/USDT",
+    "candle_count": 66,
+    "first_open_time_ms": 1768176000000,
+    "last_open_time_ms": 1768410000000,
+    "content_hash": "eb619de25b34b17e471765af4bb9508b5af6a11f2d2ff97d1edaab9481e36e69",
+    "imported_at": "2026-12-17T19:22:58.522720+00:00"
+  },
+  "run": {
+    "kind": "backtest",
+    "series_metadata": {
+      "probability": {
+        "label": "probability",
+        "unit": "probability",
+        "pane": "probability",
+        "style": "line",
+        "bounds": null,
+        "threshold_parameters": []
+      }
+    },
+    "combination_snapshot": null,
+    "auxiliary_filename": "Demonstração — Mockoon Machine Learning 12",
+    "id": "c006fb8f6a9744f68869716b59a3a729",
+    "session_id": "e440a5dd93ef443aa4bfe40ad66c1406",
+    "strategy_id": "MACHINE_LEARNING@1",
+    "parameters": {
+      "auxiliary_json": "[{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768176000000,\"probability\":\"0.5000\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768179600000,\"probability\":\"0.5000\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768183200000,\"probability\":\"0.5000\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768186800000,\"probability\":\"0.5000\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768190400000,\"probability\":\"0.5000\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768194000000,\"probability\":\"0.5000\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768197600000,\"probability\":\"0.4952\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768201200000,\"probability\":\"0.4889\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768204800000,\"probability\":\"0.4868\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768208400000,\"probability\":\"0.4773\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768212000000,\"probability\":\"0.4518\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768215600000,\"probability\":\"0.5356\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768219200000,\"probability\":\"0.4588\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768222800000,\"probability\":\"0.4606\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768226400000,\"probability\":\"0.4777\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768230000000,\"probability\":\"0.4533\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768233600000,\"probability\":\"0.4029\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768237200000,\"probability\":\"0.5251\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768240800000,\"probability\":\"0.5840\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768244400000,\"probability\":\"0.5744\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768248000000,\"probability\":\"0.6020\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768251600000,\"probability\":\"0.6283\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768255200000,\"probability\":\"0.5909\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768258800000,\"probability\":\"0.5395\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768262400000,\"probability\":\"0.5745\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768266000000,\"probability\":\"0.5733\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768269600000,\"probability\":\"0.5964\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768273200000,\"probability\":\"0.5893\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768276800000,\"probability\":\"0.5934\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768280400000,\"probability\":\"0.5824\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768284000000,\"probability\":\"0.5805\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768287600000,\"probability\":\"0.5718\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768291200000,\"probability\":\"0.5847\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768294800000,\"probability\":\"0.5975\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768298400000,\"probability\":\"0.5908\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768302000000,\"probability\":\"0.6411\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768305600000,\"probability\":\"0.5810\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768309200000,\"probability\":\"0.5796\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768312800000,\"probability\":\"0.5639\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768316400000,\"probability\":\"0.5921\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768320000000,\"probability\":\"0.5598\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768323600000,\"probability\":\"0.6061\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768327200000,\"probability\":\"0.5825\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768330800000,\"probability\":\"0.5999\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768334400000,\"probability\":\"0.5773\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768338000000,\"probability\":\"0.5883\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768341600000,\"probability\":\"0.5740\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768345200000,\"probability\":\"0.5620\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768348800000,\"probability\":\"0.5282\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768352400000,\"probability\":\"0.5065\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768356000000,\"probability\":\"0.5121\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768359600000,\"probability\":\"0.4806\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768363200000,\"probability\":\"0.5080\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768366800000,\"probability\":\"0.5107\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768370400000,\"probability\":\"0.5010\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768374000000,\"probability\":\"0.4532\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768377600000,\"probability\":\"0.4804\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768381200000,\"probability\":\"0.4229\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768384800000,\"probability\":\"0.4462\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768388400000,\"probability\":\"0.4666\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768392000000,\"probability\":\"0.4684\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768395600000,\"probability\":\"0.4872\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768399200000,\"probability\":\"0.4968\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768402800000,\"probability\":\"0.4920\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768406400000,\"probability\":\"0.4655\",\"trained_until_ms\":1768175999999},{\"model_id\":\"modelo-sintetico-momentum-5-v1-nao-treinado\",\"open_time_ms\":1768410000000,\"probability\":\"0.4766\",\"trained_until_ms\":1768175999999}]",
+      "stop_pct": "3",
+      "buy_probability": "0.6",
+      "sell_probability": "0.5"
+    },
+    "status": "completed",
+    "created_at": "2026-12-17T19:52:54.319622+00:00",
+    "started_at": "2026-12-17T19:52:54.327253+00:00",
+    "first_started_at": "2026-12-17T19:52:54.327253+00:00",
+    "completed_at": "2026-12-17T19:52:54.387199+00:00",
+    "cancelled_at": null,
+    "worker_id": "qbex:315030",
+    "attempts": 1,
+    "processed_candles": 66,
+    "metrics": {
+      "prepare_seconds": 0.001792179999029031,
+      "read_seconds": 0.004065142999024829,
+      "compute_seconds": 0.015998599999875296,
+      "write_seconds": 0.02802371700090589,
+      "cache_seconds": 0.0,
+      "total_seconds": 0.05502447099934216,
+      "cpu_seconds": 0.03125107299999996,
+      "queue_wait_seconds": 0.007631,
+      "worker_peak_rss_mb": 51.35546875,
+      "candles_read": 66,
+      "intrabars_read": 0,
+      "analysis_cache_hit": false
+    },
+    "summary": {
+      "initial_cash": "1000",
+      "final_cash": "1042.5103264849",
+      "final_position_qty": "0",
+      "final_position_value": "0",
+      "initial_equity": "1000",
+      "final_equity": "1042.5103264849",
+      "total_fees": "2.0424868151",
+      "realized_pnl": "42.5103264849",
+      "unrealized_pnl": "0",
+      "return_pct": "4.25103264849",
+      "buy_fills": 1,
+      "sell_fills": 1,
+      "closed_trades": 1,
+      "win_rate_pct": "100",
+      "max_drawdown_pct": "0.293605263757109943966037696246337877644082366360731644401969068092356640900243855137684375495122726940509246920240052874"
+    },
+    "error": null,
+    "policy": {
+      "engine_version": "CANDLELAB_ENGINE@2",
+      "strategy_data_policy": "AUXILIARY_OPEN_SNAPSHOT@1",
+      "execution_policy": "TUTORIAL_NEXT_OPEN_LIMITS_COLLATERAL@1",
+      "numeric_policy": "DECIMAL50_HALF_EVEN_MONEY120_V1",
+      "quantity_step": "0.000001",
+      "instrument_version": "SIMULATED_STEP_V1",
+      "slippage": "0"
+    },
+    "dataset_snapshot": {
+      "id": "a28ec0488cbf0a983243e905d68d29aa6f28c5979a11e743ee4ad488a9fe2c4c",
+      "content_hash": "eb619de25b34b17e471765af4bb9508b5af6a11f2d2ff97d1edaab9481e36e69",
+      "symbol": "BTCUSDT",
+      "interval": "1h"
+    },
+    "diagnostics": []
+  },
+  "candles": [
+    {
+      "open_time_ms": 1768176000000,
+      "close_time_ms": 1768179599999,
+      "open": "94666.05",
+      "high": "94890.15",
+      "low": "94549.02",
+      "close": "94736.05",
+      "base_volume": "68.63"
+    },
+    {
+      "open_time_ms": 1768179600000,
+      "close_time_ms": 1768183199999,
+      "open": "94859.97",
+      "high": "95174.06",
+      "low": "94594.3",
+      "close": "94955.91",
+      "base_volume": "71.89"
+    },
+    {
+      "open_time_ms": 1768183200000,
+      "close_time_ms": 1768186799999,
+      "open": "95089.28",
+      "high": "95242.21",
+      "low": "94769.92",
+      "close": "94945.2",
+      "base_volume": "75.68"
+    },
+    {
+      "open_time_ms": 1768186800000,
+      "close_time_ms": 1768190399999,
+      "open": "95028.02",
+      "high": "95142.38",
+      "low": "94846.58",
+      "close": "94951.74",
+      "base_volume": "62.96"
+    },
+    {
+      "open_time_ms": 1768190400000,
+      "close_time_ms": 1768193999999,
+      "open": "95016.65",
+      "high": "95215.47",
+      "low": "94756.19",
+      "close": "95102.59",
+      "base_volume": "72.49"
+    },
+    {
+      "open_time_ms": 1768194000000,
+      "close_time_ms": 1768197599999,
+      "open": "95129.91",
+      "high": "95271.69",
+      "low": "94609.31",
+      "close": "94690.83",
+      "base_volume": "50.09"
+    },
+    {
+      "open_time_ms": 1768197600000,
+      "close_time_ms": 1768201199999,
+      "open": "94641.67",
+      "high": "94948.09",
+      "low": "94368.59",
+      "close": "94850.41",
+      "base_volume": "74.07"
+    },
+    {
+      "open_time_ms": 1768201200000,
+      "close_time_ms": 1768204799999,
+      "open": "95123.39",
+      "high": "95283.3",
+      "low": "94595.7",
+      "close": "94819.83",
+      "base_volume": "76.01"
+    },
+    {
+      "open_time_ms": 1768204800000,
+      "close_time_ms": 1768208399999,
+      "open": "94721.17",
+      "high": "94824.29",
+      "low": "94641.17",
+      "close": "94736.59",
+      "base_volume": "69.12"
+    },
+    {
+      "open_time_ms": 1768208400000,
+      "close_time_ms": 1768211999999,
+      "open": "94838.97",
+      "high": "94924.28",
+      "low": "94367.78",
+      "close": "94644.64",
+      "base_volume": "57.17"
+    },
+    {
+      "open_time_ms": 1768212000000,
+      "close_time_ms": 1768215599999,
+      "open": "94668.85",
+      "high": "95215.87",
+      "low": "94511.23",
+      "close": "95027.59",
+      "base_volume": "67.99"
+    },
+    {
+      "open_time_ms": 1768215600000,
+      "close_time_ms": 1768219199999,
+      "open": "95038",
+      "high": "95156.72",
+      "low": "94276.72",
+      "close": "94459.61",
+      "base_volume": "91.23"
+    },
+    {
+      "open_time_ms": 1768219200000,
+      "close_time_ms": 1768222799999,
+      "open": "94454.14",
+      "high": "94564.74",
+      "low": "94366.69",
+      "close": "94446.69",
+      "base_volume": "57.18"
+    },
+    {
+      "open_time_ms": 1768222800000,
+      "close_time_ms": 1768226399999,
+      "open": "94488.18",
+      "high": "94799.56",
+      "low": "94402.06",
+      "close": "94525.53",
+      "base_volume": "82.23"
+    },
+    {
+      "open_time_ms": 1768226400000,
+      "close_time_ms": 1768229999999,
+      "open": "94482.8",
+      "high": "94731.95",
+      "low": "94112.17",
+      "close": "94202.3",
+      "base_volume": "83.77"
+    },
+    {
+      "open_time_ms": 1768230000000,
+      "close_time_ms": 1768233599999,
+      "open": "94272.9",
+      "high": "94383.89",
+      "low": "93966.49",
+      "close": "94105.25",
+      "base_volume": "88.8"
+    },
+    {
+      "open_time_ms": 1768233600000,
+      "close_time_ms": 1768237199999,
+      "open": "94206.14",
+      "high": "94961.79",
+      "low": "93936.91",
+      "close": "94696.63",
+      "base_volume": "66.99"
+    },
+    {
+      "open_time_ms": 1768237200000,
+      "close_time_ms": 1768240799999,
+      "open": "94608.57",
+      "high": "95485.97",
+      "low": "94362.74",
+      "close": "95239.99",
+      "base_volume": "51.91"
+    },
+    {
+      "open_time_ms": 1768240800000,
+      "close_time_ms": 1768244399999,
+      "open": "95152.82",
+      "high": "95430.31",
+      "low": "95020.59",
+      "close": "95228.82",
+      "base_volume": "73.6"
+    },
+    {
+      "open_time_ms": 1768244400000,
+      "close_time_ms": 1768247999999,
+      "open": "95259.62",
+      "high": "95377.82",
+      "low": "95022.5",
+      "close": "95162.78",
+      "base_volume": "56.91"
+    },
+    {
+      "open_time_ms": 1768248000000,
+      "close_time_ms": 1768251599999,
+      "open": "95067.32",
+      "high": "95395.21",
+      "low": "94901.25",
+      "close": "95312.75",
+      "base_volume": "55.66"
+    },
+    {
+      "open_time_ms": 1768251600000,
+      "close_time_ms": 1768255199999,
+      "open": "95230.41",
+      "high": "95813.77",
+      "low": "95085",
+      "close": "95557.29",
+      "base_volume": "78.5"
+    },
+    {
+      "open_time_ms": 1768255200000,
+      "close_time_ms": 1768258799999,
+      "open": "95572.35",
+      "high": "95870.44",
+      "low": "95414.27",
+      "close": "95615.74",
+      "base_volume": "71.35"
+    },
+    {
+      "open_time_ms": 1768258800000,
+      "close_time_ms": 1768262399999,
+      "open": "95663.18",
+      "high": "96096.51",
+      "low": "95501.11",
+      "close": "95938.18",
+      "base_volume": "61.19"
+    },
+    {
+      "open_time_ms": 1768262400000,
+      "close_time_ms": 1768265999999,
+      "open": "96097.2",
+      "high": "96308.99",
+      "low": "95582.11",
+      "close": "95859.93",
+      "base_volume": "63.57"
+    },
+    {
+      "open_time_ms": 1768266000000,
+      "close_time_ms": 1768269599999,
+      "open": "95916.52",
+      "high": "96428.28",
+      "low": "95810.48",
+      "close": "96231.95",
+      "base_volume": "72.9"
+    },
+    {
+      "open_time_ms": 1768269600000,
+      "close_time_ms": 1768273199999,
+      "open": "96312.49",
+      "high": "96602.57",
+      "low": "96207.17",
+      "close": "96411.09",
+      "base_volume": "71.96"
+    },
+    {
+      "open_time_ms": 1768273200000,
+      "close_time_ms": 1768276799999,
+      "open": "96454.96",
+      "high": "96726.08",
+      "low": "96321.9",
+      "close": "96508.96",
+      "base_volume": "42.94"
+    },
+    {
+      "open_time_ms": 1768276800000,
+      "close_time_ms": 1768280399999,
+      "open": "96537.6",
+      "high": "96863.2",
+      "low": "96352.77",
+      "close": "96728.8",
+      "base_volume": "62.24"
+    },
+    {
+      "open_time_ms": 1768280400000,
+      "close_time_ms": 1768283999999,
+      "open": "96636.6",
+      "high": "96751.18",
+      "low": "96363.8",
+      "close": "96632.03",
+      "base_volume": "60.42"
+    },
+    {
+      "open_time_ms": 1768284000000,
+      "close_time_ms": 1768287599999,
+      "open": "96792.33",
+      "high": "97142.84",
+      "low": "96601.49",
+      "close": "96923.1",
+      "base_volume": "50.77"
+    },
+    {
+      "open_time_ms": 1768287600000,
+      "close_time_ms": 1768291199999,
+      "open": "96812.6",
+      "high": "97435.1",
+      "low": "96546.29",
+      "close": "97227.33",
+      "base_volume": "91.04"
+    },
+    {
+      "open_time_ms": 1768291200000,
+      "close_time_ms": 1768294799999,
+      "open": "97172.8",
+      "high": "97553.43",
+      "low": "97003.03",
+      "close": "97449.9",
+      "base_volume": "37.35"
+    },
+    {
+      "open_time_ms": 1768294800000,
+      "close_time_ms": 1768298399999,
+      "open": "97472.48",
+      "high": "97778.47",
+      "low": "97357.77",
+      "close": "97606.73",
+      "base_volume": "89.92"
+    },
+    {
+      "open_time_ms": 1768298400000,
+      "close_time_ms": 1768301999999,
+      "open": "97690.28",
+      "high": "98151.12",
+      "low": "97522.44",
+      "close": "97995.68",
+      "base_volume": "81.1"
+    },
+    {
+      "open_time_ms": 1768302000000,
+      "close_time_ms": 1768305599999,
+      "open": "97947.92",
+      "high": "98074.33",
+      "low": "97451.5",
+      "close": "97707.95",
+      "base_volume": "77.52"
+    },
+    {
+      "open_time_ms": 1768305600000,
+      "close_time_ms": 1768309199999,
+      "open": "97732.39",
+      "high": "98184.14",
+      "low": "97540.62",
+      "close": "98001.24",
+      "base_volume": "46.5"
+    },
+    {
+      "open_time_ms": 1768309200000,
+      "close_time_ms": 1768312799999,
+      "open": "97881.38",
+      "high": "98164.7",
+      "low": "97797.92",
+      "close": "98072.81",
+      "base_volume": "50.58"
+    },
+    {
+      "open_time_ms": 1768312800000,
+      "close_time_ms": 1768316399999,
+      "open": "97913.32",
+      "high": "98668.19",
+      "low": "97833.32",
+      "close": "98505.59",
+      "base_volume": "64.06"
+    },
+    {
+      "open_time_ms": 1768316400000,
+      "close_time_ms": 1768319999999,
+      "open": "98465.88",
+      "high": "98797.13",
+      "low": "98372.08",
+      "close": "98581.22",
+      "base_volume": "61.1"
+    },
+    {
+      "open_time_ms": 1768320000000,
+      "close_time_ms": 1768323599999,
+      "open": "98544.61",
+      "high": "98879.94",
+      "low": "98434.3",
+      "close": "98744.85",
+      "base_volume": "117.29"
+    },
+    {
+      "open_time_ms": 1768323600000,
+      "close_time_ms": 1768327199999,
+      "open": "98694.6",
+      "high": "99065.54",
+      "low": "98502.7",
+      "close": "98809.48",
+      "base_volume": "78.62"
+    },
+    {
+      "open_time_ms": 1768327200000,
+      "close_time_ms": 1768330799999,
+      "open": "98865.34",
+      "high": "99222.21",
+      "low": "98779.95",
+      "close": "99052.5",
+      "base_volume": "90.16"
+    },
+    {
+      "open_time_ms": 1768330800000,
+      "close_time_ms": 1768334399999,
+      "open": "99141.75",
+      "high": "99494.12",
+      "low": "98892.31",
+      "close": "99267.21",
+      "base_volume": "65.69"
+    },
+    {
+      "open_time_ms": 1768334400000,
+      "close_time_ms": 1768337999999,
+      "open": "99281.41",
+      "high": "99613.72",
+      "low": "99191.66",
+      "close": "99452.13",
+      "base_volume": "73.39"
+    },
+    {
+      "open_time_ms": 1768338000000,
+      "close_time_ms": 1768341599999,
+      "open": "99438.56",
+      "high": "99668.29",
+      "low": "99173.41",
+      "close": "99475.15",
+      "base_volume": "59"
+    },
+    {
+      "open_time_ms": 1768341600000,
+      "close_time_ms": 1768345199999,
+      "open": "99434.63",
+      "high": "99611.11",
+      "low": "99341.74",
+      "close": "99421.74",
+      "base_volume": "59.23"
+    },
+    {
+      "open_time_ms": 1768345200000,
+      "close_time_ms": 1768348799999,
+      "open": "99375.59",
+      "high": "99566.44",
+      "low": "99125.35",
+      "close": "99331.48",
+      "base_volume": "78.32"
+    },
+    {
+      "open_time_ms": 1768348800000,
+      "close_time_ms": 1768352399999,
+      "open": "99246.23",
+      "high": "99585.84",
+      "low": "99128.7",
+      "close": "99331.64",
+      "base_volume": "47.4"
+    },
+    {
+      "open_time_ms": 1768352400000,
+      "close_time_ms": 1768355999999,
+      "open": "99283.75",
+      "high": "99786.02",
+      "low": "99124.99",
+      "close": "99572.35",
+      "base_volume": "76.69"
+    },
+    {
+      "open_time_ms": 1768356000000,
+      "close_time_ms": 1768359599999,
+      "open": "99486.17",
+      "high": "99607.55",
+      "low": "99173.75",
+      "close": "99281.96",
+      "base_volume": "86.32"
+    },
+    {
+      "open_time_ms": 1768359600000,
+      "close_time_ms": 1768363199999,
+      "open": "99397.82",
+      "high": "99695.63",
+      "low": "99222.56",
+      "close": "99500.9",
+      "base_volume": "50.23"
+    },
+    {
+      "open_time_ms": 1768363200000,
+      "close_time_ms": 1768366799999,
+      "open": "99477.58",
+      "high": "99728.56",
+      "low": "99302.59",
+      "close": "99437.81",
+      "base_volume": "78.32"
+    },
+    {
+      "open_time_ms": 1768366800000,
+      "close_time_ms": 1768370399999,
+      "open": "99541.39",
+      "high": "99681.68",
+      "low": "99113.24",
+      "close": "99342.01",
+      "base_volume": "69.81"
+    },
+    {
+      "open_time_ms": 1768370400000,
+      "close_time_ms": 1768373999999,
+      "open": "99159.2",
+      "high": "99398.73",
+      "low": "98917.41",
+      "close": "99106.28",
+      "base_volume": "69.77"
+    },
+    {
+      "open_time_ms": 1768374000000,
+      "close_time_ms": 1768377599999,
+      "open": "99108.25",
+      "high": "99283.54",
+      "low": "98992.68",
+      "close": "99087.79",
+      "base_volume": "53.45"
+    },
+    {
+      "open_time_ms": 1768377600000,
+      "close_time_ms": 1768381199999,
+      "open": "99052.92",
+      "high": "99180.61",
+      "low": "98567.17",
+      "close": "98733.84",
+      "base_volume": "93.81"
+    },
+    {
+      "open_time_ms": 1768381200000,
+      "close_time_ms": 1768384799999,
+      "open": "98835.06",
+      "high": "99001.59",
+      "low": "98586.52",
+      "close": "98903.24",
+      "base_volume": "58.09"
+    },
+    {
+      "open_time_ms": 1768384800000,
+      "close_time_ms": 1768388399999,
+      "open": "98989.91",
+      "high": "99137.25",
+      "low": "98821.56",
+      "close": "99009.85",
+      "base_volume": "60.59"
+    },
+    {
+      "open_time_ms": 1768388400000,
+      "close_time_ms": 1768391999999,
+      "open": "99115.03",
+      "high": "99273.34",
+      "low": "98671.76",
+      "close": "98793.41",
+      "base_volume": "86.4"
+    },
+    {
+      "open_time_ms": 1768392000000,
+      "close_time_ms": 1768395599999,
+      "open": "98870.22",
+      "high": "99195.95",
+      "low": "98768.6",
+      "close": "98961.32",
+      "base_volume": "62.32"
+    },
+    {
+      "open_time_ms": 1768395600000,
+      "close_time_ms": 1768399199999,
+      "open": "99022.15",
+      "high": "99190.36",
+      "low": "98446.73",
+      "close": "98702.52",
+      "base_volume": "50.95"
+    },
+    {
+      "open_time_ms": 1768399200000,
+      "close_time_ms": 1768402799999,
+      "open": "98721.79",
+      "high": "98943.26",
+      "low": "98635.76",
+      "close": "98824.25",
+      "base_volume": "69.6"
+    },
+    {
+      "open_time_ms": 1768402800000,
+      "close_time_ms": 1768406399999,
+      "open": "98881.7",
+      "high": "99068.09",
+      "low": "98495.45",
+      "close": "98668.34",
+      "base_volume": "72.84"
+    },
+    {
+      "open_time_ms": 1768406400000,
+      "close_time_ms": 1768409999999,
+      "open": "98665.35",
+      "high": "98873.24",
+      "low": "98401.97",
+      "close": "98562.07",
+      "base_volume": "85.63"
+    },
+    {
+      "open_time_ms": 1768410000000,
+      "close_time_ms": 1768413599999,
+      "open": "98644.43",
+      "high": "98786.19",
+      "low": "98398.36",
+      "close": "98608.08",
+      "base_volume": "90.21"
+    }
+  ],
+  "indicators": [
+    {
+      "open_time_ms": 1768176000000,
+      "values": {
+        "probability": "0.5"
+      }
+    },
+    {
+      "open_time_ms": 1768179600000,
+      "values": {
+        "probability": "0.5"
+      }
+    },
+    {
+      "open_time_ms": 1768183200000,
+      "values": {
+        "probability": "0.5"
+      }
+    },
+    {
+      "open_time_ms": 1768186800000,
+      "values": {
+        "probability": "0.5"
+      }
+    },
+    {
+      "open_time_ms": 1768190400000,
+      "values": {
+        "probability": "0.5"
+      }
+    },
+    {
+      "open_time_ms": 1768194000000,
+      "values": {
+        "probability": "0.5"
+      }
+    },
+    {
+      "open_time_ms": 1768197600000,
+      "values": {
+        "probability": "0.4952"
+      }
+    },
+    {
+      "open_time_ms": 1768201200000,
+      "values": {
+        "probability": "0.4889"
+      }
+    },
+    {
+      "open_time_ms": 1768204800000,
+      "values": {
+        "probability": "0.4868"
+      }
+    },
+    {
+      "open_time_ms": 1768208400000,
+      "values": {
+        "probability": "0.4773"
+      }
+    },
+    {
+      "open_time_ms": 1768212000000,
+      "values": {
+        "probability": "0.4518"
+      }
+    },
+    {
+      "open_time_ms": 1768215600000,
+      "values": {
+        "probability": "0.5356"
+      }
+    },
+    {
+      "open_time_ms": 1768219200000,
+      "values": {
+        "probability": "0.4588"
+      }
+    },
+    {
+      "open_time_ms": 1768222800000,
+      "values": {
+        "probability": "0.4606"
+      }
+    },
+    {
+      "open_time_ms": 1768226400000,
+      "values": {
+        "probability": "0.4777"
+      }
+    },
+    {
+      "open_time_ms": 1768230000000,
+      "values": {
+        "probability": "0.4533"
+      }
+    },
+    {
+      "open_time_ms": 1768233600000,
+      "values": {
+        "probability": "0.4029"
+      }
+    },
+    {
+      "open_time_ms": 1768237200000,
+      "values": {
+        "probability": "0.5251"
+      }
+    },
+    {
+      "open_time_ms": 1768240800000,
+      "values": {
+        "probability": "0.584"
+      }
+    },
+    {
+      "open_time_ms": 1768244400000,
+      "values": {
+        "probability": "0.5744"
+      }
+    },
+    {
+      "open_time_ms": 1768248000000,
+      "values": {
+        "probability": "0.602"
+      }
+    },
+    {
+      "open_time_ms": 1768251600000,
+      "values": {
+        "probability": "0.6283"
+      }
+    },
+    {
+      "open_time_ms": 1768255200000,
+      "values": {
+        "probability": "0.5909"
+      }
+    },
+    {
+      "open_time_ms": 1768258800000,
+      "values": {
+        "probability": "0.5395"
+      }
+    },
+    {
+      "open_time_ms": 1768262400000,
+      "values": {
+        "probability": "0.5745"
+      }
+    },
+    {
+      "open_time_ms": 1768266000000,
+      "values": {
+        "probability": "0.5733"
+      }
+    },
+    {
+      "open_time_ms": 1768269600000,
+      "values": {
+        "probability": "0.5964"
+      }
+    },
+    {
+      "open_time_ms": 1768273200000,
+      "values": {
+        "probability": "0.5893"
+      }
+    },
+    {
+      "open_time_ms": 1768276800000,
+      "values": {
+        "probability": "0.5934"
+      }
+    },
+    {
+      "open_time_ms": 1768280400000,
+      "values": {
+        "probability": "0.5824"
+      }
+    },
+    {
+      "open_time_ms": 1768284000000,
+      "values": {
+        "probability": "0.5805"
+      }
+    },
+    {
+      "open_time_ms": 1768287600000,
+      "values": {
+        "probability": "0.5718"
+      }
+    },
+    {
+      "open_time_ms": 1768291200000,
+      "values": {
+        "probability": "0.5847"
+      }
+    },
+    {
+      "open_time_ms": 1768294800000,
+      "values": {
+        "probability": "0.5975"
+      }
+    },
+    {
+      "open_time_ms": 1768298400000,
+      "values": {
+        "probability": "0.5908"
+      }
+    },
+    {
+      "open_time_ms": 1768302000000,
+      "values": {
+        "probability": "0.6411"
+      }
+    },
+    {
+      "open_time_ms": 1768305600000,
+      "values": {
+        "probability": "0.581"
+      }
+    },
+    {
+      "open_time_ms": 1768309200000,
+      "values": {
+        "probability": "0.5796"
+      }
+    },
+    {
+      "open_time_ms": 1768312800000,
+      "values": {
+        "probability": "0.5639"
+      }
+    },
+    {
+      "open_time_ms": 1768316400000,
+      "values": {
+        "probability": "0.5921"
+      }
+    },
+    {
+      "open_time_ms": 1768320000000,
+      "values": {
+        "probability": "0.5598"
+      }
+    },
+    {
+      "open_time_ms": 1768323600000,
+      "values": {
+        "probability": "0.6061"
+      }
+    },
+    {
+      "open_time_ms": 1768327200000,
+      "values": {
+        "probability": "0.5825"
+      }
+    },
+    {
+      "open_time_ms": 1768330800000,
+      "values": {
+        "probability": "0.5999"
+      }
+    },
+    {
+      "open_time_ms": 1768334400000,
+      "values": {
+        "probability": "0.5773"
+      }
+    },
+    {
+      "open_time_ms": 1768338000000,
+      "values": {
+        "probability": "0.5883"
+      }
+    },
+    {
+      "open_time_ms": 1768341600000,
+      "values": {
+        "probability": "0.574"
+      }
+    },
+    {
+      "open_time_ms": 1768345200000,
+      "values": {
+        "probability": "0.562"
+      }
+    },
+    {
+      "open_time_ms": 1768348800000,
+      "values": {
+        "probability": "0.5282"
+      }
+    },
+    {
+      "open_time_ms": 1768352400000,
+      "values": {
+        "probability": "0.5065"
+      }
+    },
+    {
+      "open_time_ms": 1768356000000,
+      "values": {
+        "probability": "0.5121"
+      }
+    },
+    {
+      "open_time_ms": 1768359600000,
+      "values": {
+        "probability": "0.4806"
+      }
+    },
+    {
+      "open_time_ms": 1768363200000,
+      "values": {
+        "probability": "0.508"
+      }
+    },
+    {
+      "open_time_ms": 1768366800000,
+      "values": {
+        "probability": "0.5107"
+      }
+    },
+    {
+      "open_time_ms": 1768370400000,
+      "values": {
+        "probability": "0.501"
+      }
+    },
+    {
+      "open_time_ms": 1768374000000,
+      "values": {
+        "probability": "0.4532"
+      }
+    },
+    {
+      "open_time_ms": 1768377600000,
+      "values": {
+        "probability": "0.4804"
+      }
+    },
+    {
+      "open_time_ms": 1768381200000,
+      "values": {
+        "probability": "0.4229"
+      }
+    },
+    {
+      "open_time_ms": 1768384800000,
+      "values": {
+        "probability": "0.4462"
+      }
+    },
+    {
+      "open_time_ms": 1768388400000,
+      "values": {
+        "probability": "0.4666"
+      }
+    },
+    {
+      "open_time_ms": 1768392000000,
+      "values": {
+        "probability": "0.4684"
+      }
+    },
+    {
+      "open_time_ms": 1768395600000,
+      "values": {
+        "probability": "0.4872"
+      }
+    },
+    {
+      "open_time_ms": 1768399200000,
+      "values": {
+        "probability": "0.4968"
+      }
+    },
+    {
+      "open_time_ms": 1768402800000,
+      "values": {
+        "probability": "0.492"
+      }
+    },
+    {
+      "open_time_ms": 1768406400000,
+      "values": {
+        "probability": "0.4655"
+      }
+    },
+    {
+      "open_time_ms": 1768410000000,
+      "values": {
+        "probability": "0.4766"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "event-1",
+      "seq": 1,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768248000000,
+      "occurred_at_ms": 1768251599999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "MACHINE_LEARNING_BUY"
+    },
+    {
+      "id": "event-2",
+      "seq": 2,
+      "kind": "fill",
+      "side": "BUY",
+      "open_time_ms": 1768251600000,
+      "occurred_at_ms": 1768251600000,
+      "asset": null,
+      "signal_id": "event-1",
+      "price": "95230.41",
+      "quantity": "0.01049",
+      "fee": "0.9989670009",
+      "gross": "998.9670009",
+      "reason": null
+    },
+    {
+      "id": "event-3",
+      "seq": 3,
+      "kind": "signal",
+      "side": "SELL",
+      "open_time_ms": 1768359600000,
+      "occurred_at_ms": 1768363199999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "MACHINE_LEARNING_SELL"
+    },
+    {
+      "id": "event-4",
+      "seq": 4,
+      "kind": "fill",
+      "side": "SELL",
+      "open_time_ms": 1768363200000,
+      "occurred_at_ms": 1768363200000,
+      "asset": null,
+      "signal_id": "event-3",
+      "price": "99477.58",
+      "quantity": "0.01049",
+      "fee": "1.0435198142",
+      "gross": "1043.5198142",
+      "reason": null
+    }
+  ],
+  "equity": [
+    {
+      "open_time_ms": 1768176000000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768179600000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768183200000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768186800000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768190400000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768194000000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768197600000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768201200000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768204800000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768208400000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768212000000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768215600000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768219200000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768222800000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768226400000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768230000000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768233600000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768237200000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768240800000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768244400000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768248000000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768251600000,
+      "equity": "1002.4300041991"
+    },
+    {
+      "open_time_ms": 1768255200000,
+      "equity": "1003.0431446991"
+    },
+    {
+      "open_time_ms": 1768258800000,
+      "equity": "1006.4255402991"
+    },
+    {
+      "open_time_ms": 1768262400000,
+      "equity": "1005.6046977991"
+    },
+    {
+      "open_time_ms": 1768266000000,
+      "equity": "1009.5071875991"
+    },
+    {
+      "open_time_ms": 1768269600000,
+      "equity": "1011.3863661991"
+    },
+    {
+      "open_time_ms": 1768273200000,
+      "equity": "1012.4130224991"
+    },
+    {
+      "open_time_ms": 1768276800000,
+      "equity": "1014.7191440991"
+    },
+    {
+      "open_time_ms": 1768280400000,
+      "equity": "1013.7040267991"
+    },
+    {
+      "open_time_ms": 1768284000000,
+      "equity": "1016.7573510991"
+    },
+    {
+      "open_time_ms": 1768287600000,
+      "equity": "1019.9487237991"
+    },
+    {
+      "open_time_ms": 1768291200000,
+      "equity": "1022.2834830991"
+    },
+    {
+      "open_time_ms": 1768294800000,
+      "equity": "1023.9286297991"
+    },
+    {
+      "open_time_ms": 1768298400000,
+      "equity": "1028.0087152991"
+    },
+    {
+      "open_time_ms": 1768302000000,
+      "equity": "1024.9904275991"
+    },
+    {
+      "open_time_ms": 1768305600000,
+      "equity": "1028.0670396991"
+    },
+    {
+      "open_time_ms": 1768309200000,
+      "equity": "1028.8178089991"
+    },
+    {
+      "open_time_ms": 1768312800000,
+      "equity": "1033.3576711991"
+    },
+    {
+      "open_time_ms": 1768316400000,
+      "equity": "1034.1510298991"
+    },
+    {
+      "open_time_ms": 1768320000000,
+      "equity": "1035.8675085991"
+    },
+    {
+      "open_time_ms": 1768323600000,
+      "equity": "1036.5454772991"
+    },
+    {
+      "open_time_ms": 1768327200000,
+      "equity": "1039.0947570991"
+    },
+    {
+      "open_time_ms": 1768330800000,
+      "equity": "1041.3470649991"
+    },
+    {
+      "open_time_ms": 1768334400000,
+      "equity": "1043.2868757991"
+    },
+    {
+      "open_time_ms": 1768338000000,
+      "equity": "1043.5283555991"
+    },
+    {
+      "open_time_ms": 1768341600000,
+      "equity": "1042.9680846991"
+    },
+    {
+      "open_time_ms": 1768345200000,
+      "equity": "1042.0212572991"
+    },
+    {
+      "open_time_ms": 1768348800000,
+      "equity": "1042.0229356991"
+    },
+    {
+      "open_time_ms": 1768352400000,
+      "equity": "1044.5479835991"
+    },
+    {
+      "open_time_ms": 1768356000000,
+      "equity": "1041.5017924991"
+    },
+    {
+      "open_time_ms": 1768359600000,
+      "equity": "1043.7984730991"
+    },
+    {
+      "open_time_ms": 1768363200000,
+      "equity": "1042.5103264849"
+    },
+    {
+      "open_time_ms": 1768366800000,
+      "equity": "1042.5103264849"
+    },
+    {
+      "open_time_ms": 1768370400000,
+      "equity": "1042.5103264849"
+    },
+    {
+      "open_time_ms": 1768374000000,
+      "equity": "1042.5103264849"
+    },
+    {
+      "open_time_ms": 1768377600000,
+      "equity": "1042.5103264849"
+    },
+    {
+      "open_time_ms": 1768381200000,
+      "equity": "1042.5103264849"
+    },
+    {
+      "open_time_ms": 1768384800000,
+      "equity": "1042.5103264849"
+    },
+    {
+      "open_time_ms": 1768388400000,
+      "equity": "1042.5103264849"
+    },
+    {
+      "open_time_ms": 1768392000000,
+      "equity": "1042.5103264849"
+    },
+    {
+      "open_time_ms": 1768395600000,
+      "equity": "1042.5103264849"
+    },
+    {
+      "open_time_ms": 1768399200000,
+      "equity": "1042.5103264849"
+    },
+    {
+      "open_time_ms": 1768402800000,
+      "equity": "1042.5103264849"
+    },
+    {
+      "open_time_ms": 1768406400000,
+      "equity": "1042.5103264849"
+    },
+    {
+      "open_time_ms": 1768410000000,
+      "equity": "1042.5103264849"
+    }
+  ]
+}

@@ -130,7 +130,7 @@ Com os candles e o auxiliar do exemplo 12, capital **1000 USDT**, taxa **0.001**
 | Taxas | 2.0424868151 USDT |
 | Retorno | 4.25103264849% |
 
-O gráfico didático do tutorial ilustra **+4.42%** com outros preços de referência. O motor executa os sinais na abertura seguinte e aplica passo de quantidade e taxas. Por isso, o resultado reproduzível do processamento é **4.25103264849%**. O replay não altera as regras de execução para forçar o valor ilustrativo.
+O exemplo 12 do tutorial foi atualizado em 17/12/2026 conforme o processamento `c006fb8f6a9744f68869716b59a3a729`, incluindo os mesmos candles, probabilidades, preços e retorno de **4.25103264849%**. O sinal de compra é do candle de 12/01/2026 às 20h UTC (probabilidade 0.6020), executado às 21h; o de venda é de 14/01 às 03h (0.4806), executado às 04h. O replay preserva o auxiliar original e o modelo explicitamente não treinado; esse retorno não demonstra calibração ou qualidade preditiva.
 
 ## Regenerar e verificar
 

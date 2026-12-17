@@ -1,6 +1,6 @@
 # Tutorial de Estratégias de Trading de Criptomoedas — BTC/USDT
 
-> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 08** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os **exemplos 09 a 11** foram atualizados em **17/12/2026** com o mesmo critério. Os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
+> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 08** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os **exemplos 09 a 12** foram atualizados em **17/12/2026** com o mesmo critério. Os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
 
 ## Objetivo e como ler este documento
 
@@ -17,7 +17,7 @@ Este guia documenta **12 estratégias individuais** e **6 combinações**, com g
 - **Par:** BTC/USDT (Bitcoin precificado em Tether); **timeframe:** 1h; **fuso:** UTC.
 - **Taxas hipotéticas:** compra 0,10% e venda 0,10%; não inclui spread real, slippage, impostos nem impacto de mercado.
 - **Retorno líquido ilustrativo:** `((preco_venda * (1 - 0.001)) / (preco_medio_compra * (1 + 0.001)) - 1) * 100`.
-- **Ordens:** nos exemplos 01 a 11, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05, 06 e 09, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid); no exemplo 08, as duas pernas executam atomicamente nas quotes da mesma abertura, após revalidação da margem; no exemplo 10, flags auxiliares da abertura seguinte confirmam as ordens passivas aos preços cotados no candle anterior; no exemplo 11, cada entrada ou saída do par executa as duas pernas nas aberturas seguintes de BTC e ETH. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
+- **Ordens:** nos exemplos 01 a 12, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05, 06, 09 e 12, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid); no exemplo 08, as duas pernas executam atomicamente nas quotes da mesma abertura, após revalidação da margem; no exemplo 10, flags auxiliares da abertura seguinte confirmam as ordens passivas aos preços cotados no candle anterior; no exemplo 11, cada entrada ou saída do par executa as duas pernas nas aberturas seguintes de BTC e ETH. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
 - **Limite de escopo:** arbitragem depende de dois livros de ofertas, pairs trading de um segundo ativo, ranking de vários ativos e market making de dados de livro; seus gráficos BTC/USDT não demonstram sozinhos a execução completa.
 
 ## Como preencher os dados no candlelab-web
@@ -1162,46 +1162,81 @@ O lucro realizado do resumo é o lucro do primeiro par **1,631882057183**, menos
 ## 12 — Machine Learning
 
 **Categoria:** Individual  
-**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** simulação
+**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** backtest sobre candles e probabilidades sintéticos, com modelo declarado não treinado
 
-**Finalidade:** Usar previsões probabilísticas para filtrar sinais de compra de BTC/USDT.
+**Referência:** [processamento no candlelab-web](http://localhost:5173/#/sessions/e440a5dd93ef443aa4bfe40ad66c1406?run=c006fb8f6a9744f68869716b59a3a729), concluído em **17/12/2026**, conferido pela API local na mesma data. Sessão `e440a5dd93ef443aa4bfe40ad66c1406`; processamento `c006fb8f6a9744f68869716b59a3a729`.
 
-**Quando utilizar:** Modelos validados fora da amostra.
+**Finalidade:** Consumir probabilidades externas e gerar sinais de compra e venda de BTC/USDT por limiares definidos.
 
-**Indicadores:** Probabilidade calibrada e filtros.
+**Quando utilizar:** Em uma aplicação com modelo real, treino, calibração e validação fora da amostra precisam ser avaliados externamente. Este exemplo demonstra o consumo do snapshot e as regras de execução; não comprova desempenho de um modelo treinado.
+
+**Candles:** 66 candles de 1 hora, de **12/01/2026 00:00** a **14/01/2026 17:00 UTC** (horários de abertura). O dataset `machine-learning-binance-klines.json` tem os mesmos timestamps e valores OHLCV do arquivo deste tutorial. São dados sintéticos importados no formato Binance.
+
+**Fonte auxiliar registrada:** `Demonstração — Mockoon Machine Learning 12`. O array de `parameters.auxiliary_json` é idêntico a [`data/machine-learning-data-01.json`](data/machine-learning-data-01.json): 66 observações com `probability`, `trained_until_ms` e `model_id`, uma por abertura. O modelo é identificado como **`modelo-sintetico-momentum-5-v1-nao-treinado`**. As probabilidades variam de **0,4029 a 0,6411** e são dados didáticos, sem comprovação de calibração.
+
+**Indicador exportado:** **`probability`**, a probabilidade externa do snapshot, entre 0 e 1. A série aparece desde o primeiro candle, sem aquecimento de indicador técnico no motor. Os campos de proveniência permanecem no auxiliar: neste replay, `trained_until_ms=1768175999999`, correspondente a **11/01/2026 23:59:59.999 UTC**, anterior a todas as observações. Essa verificação de timestamp é estrutural; não comprova treino efetivo, calibração ou ausência de vazamento temporal.
 
 ### Parâmetros de entrada no candlelab-web
 
-**Estratégia no catálogo:** `MACHINE_LEARNING@1`. Exige `auxiliary_json` com os campos descritos em [Dados auxiliares por processamento](#dados-auxiliares-por-processamento).
+**Estratégia utilizada:** `MACHINE_LEARNING@1`. Exige arquivo auxiliar; os parâmetros escalares usados coincidem com os padrões do catálogo.
 
-**Fonte no formulário:** **Fonte de Machine Learning → Fonte de BTCUSDT → Carregar fonte → Consultar fonte → Demonstração — Mockoon Machine Learning 12**. O símbolo do seletor acompanha o dataset. A consulta HTTP/WebSocket preserva as 66 observações de [`data/machine-learning-data-01.json`](data/machine-learning-data-01.json), salva a fonte na biblioteca e seleciona o snapshot sem iniciar o processamento. Também é possível usar **Enviar JSON**. Configure `CANDLELAB_MACHINE_LEARNING_MOCK_REST_URL` e `CANDLELAB_MACHINE_LEARNING_MOCK_WS_URL` conforme o [guia com comandos e curl](../docs/machine_learning_mockoon.md). A opção **Provedor oficial de previsões** apresenta os requisitos e fica desativada até a integração de um provedor; candles da Binance não substituem previsões. O modelo do replay é explicitamente sintético e não treinado.
-
-| Parâmetro | Padrão | Limites / formato | Significado |
+| Parâmetro | Valor utilizado | Limites / formato | Significado |
 |---|---|---|---|
-| `auxiliary_json` | `"[]"` | String JSON; até 8 MiB | Array de observações serializado; preencher conforme a seção de dados auxiliares. |
-| `stop_pct` | `"3"` | 0.01 a 100 | Perda percentual em relação à entrada, observada no fechamento. |
-| `buy_probability` | `"0.6"` | 0 a 1 | Compra quando a probabilidade externa fica acima deste limiar. |
-| `sell_probability` | `"0.5"` | 0 a 1 | Vende quando a probabilidade externa fica abaixo deste limiar. |
+| `auxiliary_json` | Conteúdo serializado de `machine-learning-data-01.json` | String JSON; até 8 MiB | As 66 probabilidades com identificação do modelo e timestamp de treino declarado. |
+| `stop_pct` | `"3"` | 0.01 a 100 | Perda percentual em relação à entrada BTC, observada no fechamento. |
+| `buy_probability` | `"0.6"` | 0 a 1 | Compra quando a probabilidade externa é estritamente maior que 0,6 (60%). |
+| `sell_probability` | `"0.5"` | 0 a 1 | Vende quando a probabilidade externa é estritamente menor que 0,5 (50%). |
 
-**Particularidades do processamento:** Não há entradas de treino ou arquitetura no formulário: modelo, treino e calibração são externos. Os limiares são comparações estritas.
+**Fonte no formulário:** **Fonte de Machine Learning → Fonte de BTCUSDT → Carregar fonte → Consultar fonte → Demonstração — Mockoon Machine Learning 12**, ou **Enviar JSON** com [`data/machine-learning-data-01.json`](data/machine-learning-data-01.json). A consulta HTTP/WebSocket preserva o snapshot, salva a fonte na biblioteca e a seleciona sem iniciar o processamento. Configure `CANDLELAB_MACHINE_LEARNING_MOCK_REST_URL` e `CANDLELAB_MACHINE_LEARNING_MOCK_WS_URL` conforme o [guia com comandos e resultados](../docs/machine_learning_mockoon.md). O símbolo do seletor acompanha o dataset. A opção **Provedor oficial de previsões** apresenta os requisitos e permanece desativada até existir um provedor integrado; candles de mercado não substituem previsões.
 
-### Regras didáticas de operação
+Na API, `parameters.auxiliary_json` é uma **string contendo o array serializado**, preservada integralmente na exportação deste processamento. Treino, arquitetura e calibração não são parâmetros desta estratégia; o motor consome as observações externas e não treina o modelo.
 
-- **Compra:** Comprar quando probabilidade prevista ultrapassar limiar calibrado e passar nos filtros.
-- **Venda:** Sair quando previsão cair abaixo do limiar ou disparar stop.
-- **Gestão de risco:** delimitar perda máxima por operação, stop técnico e tamanho de posição antes da entrada.
+**Sessão:** caixa inicial de **1.000 USDT** e taxa por preenchimento de **0,10%** (`fee_rate="0.001"`). **Políticas registradas:** `AUXILIARY_OPEN_SNAPSHOT@1` e `TUTORIAL_NEXT_OPEN_LIMITS_COLLATERAL@1`; passo de quantidade de **0,000001 BTC** e slippage **zero**.
 
-### Gráfico de candles com compra e venda
+### Regras e operação registrada
 
-![Gráfico didático BTC/USDT de Machine Learning; candles verdes/vermelhos e marcações COMPRA e VENDA, com operação hipotética lucrativa.](images/machine-learning.png)
+- **Compra:** sem posição, probabilidade estritamente maior que 0,6 gera sinal no fechamento. A compra executa na abertura do candle BTC seguinte. A regra compara o valor ao limiar; não exige cruzamento entre duas probabilidades nem filtro adicional de volume ou tendência.
+- **Venda:** com posição, probabilidade estritamente menor que 0,5 gera saída na abertura seguinte. Os valores iguais a 0,6 ou 0,5 não satisfazem os respectivos limiares estritos. Na faixa intermediária, a regra probabilística mantém o estado da posição, sujeita ao stop.
+- **Stop:** fechamento com perda de 3% em relação à entrada também gera saída na abertura seguinte. Nesta compra, o limiar seria **92.373,4977 USDT**. A saída registrada foi `MACHINE_LEARNING_SELL`, por probabilidade abaixo de 0,5; o stop não foi acionado.
+- **Momento de execução:** o sinal usa a probabilidade do candle da decisão e agenda a ordem. A probabilidade do candle seguinte não é revalidada antes do preenchimento. O preço executado é a abertura BTC, não um preço previsto pelo modelo ou uma quote auxiliar.
 
-**Exemplo hipotético:** 1 entrada(s); compra média **95,162.78 USDT**; venda **99,572.35 USDT**; retorno líquido **+4.42%**, considerando exclusivamente taxas hipotéticas de 0,10% em cada lado. *Valores sintéticos, selecionados retrospectivamente.*
+Os horários dos sinais identificam a **abertura do candle avaliado**, em UTC; a decisão só existe no fechamento. A probabilidade é uma fração: **0,6020 = 60,20%**.
 
-**Resultado do processamento com o auxiliar original:** com capital 1000 USDT, taxa 0.001, passo 0.000001 e parâmetros padrão, o motor compra a **95230.41**, vende a **99477.58**, negocia **0.01049 BTC** e termina com **1042.5103264849 USDT**, posição zerada e retorno **4.25103264849%**. Esse é o resultado reproduzido pelo Mockoon. O motor executa na abertura seguinte, com arredondamento de quantidade e taxas; o **+4.42%** acima pertence à ilustração hipotética.
+| Etapa | Candle / abertura UTC | Registro |
+|---|---|---|
+| Sinal de compra | 12/01/2026 20:00 | `MACHINE_LEARNING_BUY`, probabilidade **0,6020**, acima de 0,6. No candle anterior era **0,5744**; fechamento do sinal **95.312,75 USDT**. |
+| Compra executada | 12/01 21:00 | **0,010490 BTC** a **95.230,41 USDT**; bruto **998,9670009 USDT** e taxa **0,9989670009 USDT**. |
+| Sinal de venda | 14/01 03:00 | `MACHINE_LEARNING_SELL`, probabilidade **0,4806**, abaixo de 0,5. No candle anterior era **0,5121**; fechamento do sinal **99.500,90 USDT**. |
+| Venda executada | 14/01 04:00 | **0,010490 BTC** a **99.477,58 USDT**; bruto **1.043,5198142 USDT** e taxa **1,0435198142 USDT**. A probabilidade dessa observação é **0,5080**, mas a ordem já foi decidida no fechamento anterior. |
 
-**Riscos e limitações:** Overfitting, vazamento temporal e mudança de regime; probabilidades no exemplo são didáticas. O campo `trained_until_ms` anterior à observação é uma validação estrutural; não comprova treino ou calibração reais.
+A exportação contém **2 sinais e 2 preenchimentos**, formando **uma operação encerrada**. A posição final é zero.
 
-**Dados para leitura por IA:** [`data/machine-learning.json`](data/machine-learning.json) · [Candles no formato Binance](data/machine-learning-binance-klines.json) · [Sinais e metadados](data/machine-learning-metadados.json) — contém candles OHLCV, timestamps UTC, entradas, saída, preços e retorno.
+### Gráfico de candles, probabilidades e execuções
+
+![Backtest sintético BTC/USDT de 66 candles de 1h com probabilidade externa não calibrada, limiares de compra 0,6 e venda 0,5, compra em 12/01/2026 às 21h e venda em 14/01 às 04h UTC, volume e patrimônio.](images/machine-learning.png)
+
+Os triângulos **COMPRA** e **VENDA** marcam os preenchimentos nos preços de abertura; as linhas verticais pontilhadas identificam os candles dos sinais. Probabilidades, candles, volume e patrimônio vêm das séries da API; os limiares horizontais são os parâmetros da regra. O gráfico não apresenta previsões de preço nem comprovação de treino ou calibração.
+
+### Resultado do processamento
+
+| Métrica | Resultado |
+|---|---:|
+| Compras / vendas / operações encerradas | 1 / 1 / 1 |
+| Caixa e patrimônio iniciais | 1.000 USDT |
+| Caixa e patrimônio finais | 1.042,5103264849 USDT |
+| Quantidade comprada e vendida | 0,010490 BTC |
+| Taxas totais | 2,0424868151 USDT |
+| Lucro realizado líquido | +42,5103264849 USDT |
+| Retorno líquido sobre o patrimônio inicial | **+4,25103264849%** |
+| Posição final / lucro não realizado | 0 BTC / 0 USDT |
+| Operações vencedoras | 100% (apenas 1 operação) |
+| Drawdown máximo do patrimônio | 0,29360526% |
+
+A compra desembolsa **999,9659679009 USDT** incluindo taxa, deixando caixa residual de **0,0340320991 USDT**. A venda credita **1.042,4762943858 USDT** após taxa. O retorno é `(1042,5103264849 / 1000 - 1) * 100`; o resumo considera a quantidade arredondada e o caixa não investido. A fórmula ilustrativa de preços das convenções gerais não reproduz exatamente esse retorno patrimonial.
+
+**Riscos e limitações:** Candles e probabilidades continuam sintéticos, com modelo explicitamente não treinado. Uma operação vencedora não demonstra qualidade preditiva, calibração ou generalização. A validação de `trained_until_ms` não comprova ausência de vazamento de informação. Em uma aplicação com modelo real, sobreajuste e mudança de regime podem comprometer o resultado. O motor usa slippage zero e não incorpora spread real, impostos ou impacto de mercado.
+
+**Dados para leitura por IA:** [OHLCV e execuções](data/machine-learning.json) · [Candles no formato Binance](data/machine-learning-binance-klines.json) · [Auxiliar exato](data/machine-learning-data-01.json) · [Sinais e metadados](data/machine-learning-metadados.json) · [Exportação do processamento](data/machine-learning-processamento.json). A exportação preserva sessão, dataset, parâmetros, snapshot auxiliar serializado com proveniência, políticas, resumo, candles, probabilidades, eventos e patrimônio da API. Para gerar novamente o PNG offline, executar `python3 tutorial_estrategias_cripto_candles/gerar_grafico_machine_learning.py` com Matplotlib instalado.
 
 ---
 

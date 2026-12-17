@@ -3,29 +3,34 @@
   "intervalo": "1h",
   "timezone": "UTC",
   "natureza": "sintetico",
-  "origem": "Dados sinteticos exatos usados nas imagens do tutorial; NAO extraidos do JSON de mercado enviado pelo usuario",
+  "origem": "Candles e probabilidades sintéticos do auxiliar machine-learning-data-01.json, conferidos integralmente contra a API local; modelo declarado não treinado, sem comprovação de calibração. Eventos, série e resultados do processamento identificado.",
   "modelo_formato": "Binance /api/v3/klines (array 12 posicoes)",
   "convencao": "Todos os campos sao sinteticos; estrutura de 12 posicoes inspirada na Binance, sem representar resposta real da API. Volume no indice 5 preservado.",
   "arquivo_candles": "machine-learning-binance-klines.json",
   "grafico": "../images/machine-learning.png",
   "estrategia": "Machine Learning",
-  "indicadores": "Probabilidade calibrada e filtros",
+  "indicadores": "Probabilidade externa (probability) do replay sintético, sem treino ou calibração no motor; limites estritos de compra >0.6 e venda <0.5.",
   "sinais": [
     {
       "tipo": "COMPRA",
-      "time_utc": "2026-01-12T19:00:00Z",
-      "preco_usdt": 95162.78
+      "time_utc": "2026-01-12T21:00:00Z",
+      "preco_usdt": "95230.41",
+      "quantidade_btc": "0.01049",
+      "taxa_usdt": "0.9989670009",
+      "signal_id": "event-1"
     },
     {
       "tipo": "VENDA",
-      "time_utc": "2026-01-14T01:00:00Z",
-      "preco_usdt": 99572.35
+      "time_utc": "2026-01-14T04:00:00Z",
+      "preco_usdt": "99477.58",
+      "quantidade_btc": "0.01049",
+      "taxa_usdt": "1.0435198142",
+      "signal_id": "event-3"
     }
   ],
-  "retorno_liquido_hipotetico_percentual": 4.4247,
   "taxa_compra": 0.001,
   "taxa_venda": 0.001,
-  "aviso": "DADOS SINTÉTICOS. Entradas e saídas selecionadas para produzir exemplo lucrativo. Não constitui backtest nem execução real.",
+  "aviso": "DADOS SINTÉTICOS. Backtest com probabilidades do modelo declarado não treinado modelo-sintetico-momentum-5-v1-nao-treinado. Não comprova treino, calibração ou desempenho de machine learning, nem representa mercado real ou recomendação de investimento.",
   "simulacao_campos_auxiliares": {
     "versao": 1,
     "indices": [
@@ -43,5 +48,32 @@
     "arredondamento": "Volumes com 8 casas decimais e ROUND_HALF_UP; numero de negocios inteiro",
     "script": "../simular_campos_klines.py",
     "limitacoes": "Hipoteses didaticas sem calibracao empirica; nao reconstruem negocios, fluxo agressor ou liquidez reais. Mesmo preco medio assumido para compras e vendas taker."
-  }
+  },
+  "parametros": {
+    "stop_pct": "3",
+    "buy_probability": "0.6",
+    "sell_probability": "0.5"
+  },
+  "arquivo_auxiliar": "machine-learning-data-01.json",
+  "resultado_processamento": {
+    "initial_cash": "1000",
+    "final_cash": "1042.5103264849",
+    "final_position_qty": "0",
+    "final_position_value": "0",
+    "initial_equity": "1000",
+    "final_equity": "1042.5103264849",
+    "total_fees": "2.0424868151",
+    "realized_pnl": "42.5103264849",
+    "unrealized_pnl": "0",
+    "return_pct": "4.25103264849",
+    "buy_fills": 1,
+    "sell_fills": 1,
+    "closed_trades": 1,
+    "win_rate_pct": "100",
+    "max_drawdown_pct": "0.293605263757109943966037696246337877644082366360731644401969068092356640900243855137684375495122726940509246920240052874"
+  },
+  "arquivo_processamento": "machine-learning-processamento.json",
+  "session_id": "e440a5dd93ef443aa4bfe40ad66c1406",
+  "run_id": "c006fb8f6a9744f68869716b59a3a729",
+  "strategy_id": "MACHINE_LEARNING@1"
 }

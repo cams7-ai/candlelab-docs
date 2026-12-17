@@ -1,28 +1,33 @@
 {
-  "aviso": "DADOS SINTÉTICOS. Entradas e saídas selecionadas para produzir exemplo lucrativo. Não constitui backtest nem execução real.",
+  "aviso": "DADOS SINTÉTICOS. Backtest com probabilidades do modelo declarado não treinado modelo-sintetico-momentum-5-v1-nao-treinado. Não comprova treino, calibração ou desempenho de machine learning, nem representa mercado real ou recomendação de investimento.",
   "par": "BTC/USDT",
   "intervalo": "1h",
   "moeda_cotacao": "USDT",
   "estrategia": "Machine Learning",
-  "indicadores_explicativos": "Probabilidade calibrada e filtros",
+  "indicadores_explicativos": "Probabilidade externa (probability) do replay sintético, sem treino ou calibração no motor; limites estritos de compra >0.6 e venda <0.5.",
   "sinais": [
     {
       "tipo": "COMPRA",
-      "time_utc": "2026-01-12T19:00:00Z",
-      "preco_usdt": 95162.78
+      "time_utc": "2026-01-12T21:00:00Z",
+      "preco_usdt": "95230.41",
+      "quantidade_btc": "0.01049",
+      "taxa_usdt": "0.9989670009",
+      "signal_id": "event-1"
     },
     {
       "tipo": "VENDA",
-      "time_utc": "2026-01-14T01:00:00Z",
-      "preco_usdt": 99572.35
+      "time_utc": "2026-01-14T04:00:00Z",
+      "preco_usdt": "99477.58",
+      "quantidade_btc": "0.01049",
+      "taxa_usdt": "1.0435198142",
+      "signal_id": "event-3"
     }
   ],
-  "preco_medio_compra_usdt": 95162.78,
-  "preco_venda_usdt": 99572.35,
+  "preco_medio_compra_usdt": "95230.41",
+  "preco_venda_usdt": "99477.58",
   "taxa_compra": 0.001,
   "taxa_venda": 0.001,
-  "retorno_liquido_hipotetico_percentual": 4.4247,
-  "observacoes": "Sem spread/slippage/impostos; DCA assume aportes iguais em USDT; arbitragem requer dois mercados; pares e ranking requerem séries adicionais.",
+  "observacoes": "Uma operação encerrada, quantidade 0.01049 BTC. Sinais pelo snapshot auxiliar no fechamento; execução na abertura BTC seguinte, sem revalidar a probabilidade desse novo candle. Taxa 0,10% por preenchimento, stop_pct 3 e slippage zero. Candles e auxiliar originais preservados.",
   "ohlcv": [
     {
       "time_utc": "2026-01-12T00:00:00Z",
@@ -552,5 +557,29 @@
       "close": 98608.08,
       "volume_simulado": 90.21
     }
-  ]
+  ],
+  "parametros": {
+    "stop_pct": "3",
+    "buy_probability": "0.6",
+    "sell_probability": "0.5"
+  },
+  "arquivo_auxiliar": "machine-learning-data-01.json",
+  "resultado_processamento": {
+    "initial_cash": "1000",
+    "final_cash": "1042.5103264849",
+    "final_position_qty": "0",
+    "final_position_value": "0",
+    "initial_equity": "1000",
+    "final_equity": "1042.5103264849",
+    "total_fees": "2.0424868151",
+    "realized_pnl": "42.5103264849",
+    "unrealized_pnl": "0",
+    "return_pct": "4.25103264849",
+    "buy_fills": 1,
+    "sell_fills": 1,
+    "closed_trades": 1,
+    "win_rate_pct": "100",
+    "max_drawdown_pct": "0.293605263757109943966037696246337877644082366360731644401969068092356640900243855137684375495122726940509246920240052874"
+  },
+  "arquivo_processamento": "machine-learning-processamento.json"
 }
