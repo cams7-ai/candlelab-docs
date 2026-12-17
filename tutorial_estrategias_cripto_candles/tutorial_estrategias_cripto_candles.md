@@ -48,7 +48,7 @@ As entradas abaixo correspondem ao catálogo implementado na versão **0.2.0**, 
 
 ### Dados auxiliares por processamento
 
-As seis opções abaixo exigem observações auxiliares em `auxiliary_json`. Scalping e Arbitragem usam **Carregar fonte**, com consulta ao provedor, importação JSON ou seleção na biblioteca. Market Making usa **Carregar fonte** para consultar o mock do exemplo 10 via HTTP/WebSocket, importar JSON ou selecionar fontes salvas com confirmações de preenchimentos passivos. Pairs Trading também usa **Carregar fonte**, com candles oficiais de ETHUSDT, replay Mockoon ou importação JSON. As demais usam **Importar dados auxiliares JSON** ou o preenchimento do campo **Dados auxiliares JSON**. As outras estratégias usam apenas os candles e seus parâmetros. O padrão `[]` é apenas o valor inicial do campo: não atende às estratégias que exigem observações.
+As seis opções abaixo exigem observações auxiliares em `auxiliary_json`. Scalping e Arbitragem usam **Carregar fonte**, com consulta ao provedor, importação JSON ou seleção na biblioteca. Market Making usa **Carregar fonte** para consultar o mock do exemplo 10 via HTTP/WebSocket, importar JSON ou selecionar fontes salvas com confirmações de preenchimentos passivos. Pairs Trading também usa **Carregar fonte**, com candles oficiais de ETHUSDT, replay Mockoon ou importação JSON. Machine Learning usa **Carregar fonte**, com replay Mockoon HTTP/WebSocket, importação JSON ou biblioteca; a opção oficial apresenta os requisitos e permanece desativada até existir um provedor integrado. As demais usam **Importar dados auxiliares JSON** ou o preenchimento do campo **Dados auxiliares JSON**. As outras estratégias usam apenas os candles e seus parâmetros. O padrão `[]` é apenas o valor inicial do campo: não atende às estratégias que exigem observações.
 
 | Estratégia | Campos obrigatórios além de `open_time_ms` | Conteúdo e unidades |
 |---|---|---|
@@ -1174,6 +1174,8 @@ O lucro realizado do resumo é o lucro do primeiro par **1,631882057183**, menos
 
 **Estratégia no catálogo:** `MACHINE_LEARNING@1`. Exige `auxiliary_json` com os campos descritos em [Dados auxiliares por processamento](#dados-auxiliares-por-processamento).
 
+**Fonte no formulário:** **Fonte de Machine Learning → Fonte de BTCUSDT → Carregar fonte → Consultar fonte → Demonstração — Mockoon Machine Learning 12**. O símbolo do seletor acompanha o dataset. A consulta HTTP/WebSocket preserva as 66 observações de [`data/machine-learning-data-01.json`](data/machine-learning-data-01.json), salva a fonte na biblioteca e seleciona o snapshot sem iniciar o processamento. Também é possível usar **Enviar JSON**. Configure `CANDLELAB_MACHINE_LEARNING_MOCK_REST_URL` e `CANDLELAB_MACHINE_LEARNING_MOCK_WS_URL` conforme o [guia com comandos e curl](../docs/machine_learning_mockoon.md). A opção **Provedor oficial de previsões** apresenta os requisitos e fica desativada até a integração de um provedor; candles da Binance não substituem previsões. O modelo do replay é explicitamente sintético e não treinado.
+
 | Parâmetro | Padrão | Limites / formato | Significado |
 |---|---|---|---|
 | `auxiliary_json` | `"[]"` | String JSON; até 8 MiB | Array de observações serializado; preencher conforme a seção de dados auxiliares. |
@@ -1195,7 +1197,9 @@ O lucro realizado do resumo é o lucro do primeiro par **1,631882057183**, menos
 
 **Exemplo hipotético:** 1 entrada(s); compra média **95,162.78 USDT**; venda **99,572.35 USDT**; retorno líquido **+4.42%**, considerando exclusivamente taxas hipotéticas de 0,10% em cada lado. *Valores sintéticos, selecionados retrospectivamente.*
 
-**Riscos e limitações:** Overfitting, vazamento temporal e mudança de regime; probabilidades no exemplo são didáticas.
+**Resultado do processamento com o auxiliar original:** com capital 1000 USDT, taxa 0.001, passo 0.000001 e parâmetros padrão, o motor compra a **95230.41**, vende a **99477.58**, negocia **0.01049 BTC** e termina com **1042.5103264849 USDT**, posição zerada e retorno **4.25103264849%**. Esse é o resultado reproduzido pelo Mockoon. O motor executa na abertura seguinte, com arredondamento de quantidade e taxas; o **+4.42%** acima pertence à ilustração hipotética.
+
+**Riscos e limitações:** Overfitting, vazamento temporal e mudança de regime; probabilidades no exemplo são didáticas. O campo `trained_until_ms` anterior à observação é uma validação estrutural; não comprova treino ou calibração reais.
 
 **Dados para leitura por IA:** [`data/machine-learning.json`](data/machine-learning.json) · [Candles no formato Binance](data/machine-learning-binance-klines.json) · [Sinais e metadados](data/machine-learning-metadados.json) — contém candles OHLCV, timestamps UTC, entradas, saída, preços e retorno.
 
