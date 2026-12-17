@@ -1,0 +1,594 @@
+{
+  "uuid": "c4ea99e8-f501-5c54-a4af-817839fb09a6",
+  "lastMigration": 33,
+  "name": "CandleLab — Market Making 10 (SINTÉTICO)",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3005,
+  "hostname": "127.0.0.1",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "07496bf1-9a47-5445-8a5f-92d3cf064533",
+      "type": "http",
+      "documentation": "Demonstração sintética do tutorial 10; não consulta a Binance.",
+      "method": "get",
+      "endpoint": "v1/mock-info",
+      "responses": [
+        {
+          "uuid": "de078ef4-6a98-547f-90d9-f853d96805c4",
+          "body": "{\"synthetic\": true, \"symbol\": \"BTCUSDT\", \"authentication\": \"not-emulated\", \"replay\": {\"protocol\": \"MARKET_MAKING_ACCOUNT_REPLAY@1\", \"fixture\": \"MARKET_MAKING_10\", \"sha256\": \"ef7e5d89ad6abad7711a997d15919020c70610793bb303e046f4cacf55546e0d\", \"open_times_ms\": [1768176000000, 1768179600000, 1768183200000, 1768186800000, 1768190400000, 1768194000000, 1768197600000, 1768201200000, 1768204800000, 1768208400000, 1768212000000, 1768215600000, 1768219200000, 1768222800000, 1768226400000, 1768230000000, 1768233600000, 1768237200000, 1768240800000, 1768244400000, 1768248000000, 1768251600000, 1768255200000, 1768258800000, 1768262400000, 1768266000000, 1768269600000, 1768273200000, 1768276800000, 1768280400000, 1768284000000, 1768287600000, 1768291200000, 1768294800000, 1768298400000, 1768302000000, 1768305600000, 1768309200000, 1768312800000, 1768316400000, 1768320000000, 1768323600000, 1768327200000, 1768330800000, 1768334400000, 1768338000000, 1768341600000, 1768345200000, 1768348800000, 1768352400000, 1768356000000, 1768359600000, 1768363200000, 1768366800000, 1768370400000, 1768374000000, 1768377600000, 1768381200000, 1768384800000, 1768388400000, 1768392000000, 1768395600000, 1768399200000, 1768402800000, 1768406400000, 1768410000000]}, \"parameters\": {\"initial_cash\": \"1000\", \"fee_rate\": \"0.001\", \"quantity_step\": \"0.000001\", \"stop_pct\": \"3\"}, \"result\": {\"final_cash\": \"1033.35734910524\", \"final_position_qty\": \"0\"}, \"order_ids\": [100001, 100002]}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "manifest",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "adac0417-0cca-53b1-a1de-a2c6d87f2576",
+      "type": "http",
+      "documentation": "Demonstração sintética do tutorial 10; não consulta a Binance.",
+      "method": "get",
+      "endpoint": "api/v3/myTrades",
+      "responses": [
+        {
+          "uuid": "f0713b93-5d24-55c1-aedd-db10fcd1a095",
+          "body": "{\"code\": -1121, \"msg\": \"Mock supports BTCUSDT only.\"}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "invalid-symbol",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "symbol",
+              "value": "BTCUSDT",
+              "operator": "equals",
+              "invert": true
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "20771541-c9e1-5cf7-85e2-55f35ac4e523",
+          "body": "{\"code\": -1100, \"msg\": \"Invalid limit\"}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "invalid-limit",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "limit",
+              "value": "",
+              "operator": "null",
+              "invert": true
+            },
+            {
+              "target": "query",
+              "modifier": "limit",
+              "value": "^(?:[1-9][0-9]{0,2}|1000)$",
+              "operator": "regex",
+              "invert": true
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "2fc2bc68-480c-5982-86be-fe516af84ba1",
+          "body": "{\"code\": -1100, \"msg\": \"Invalid fromId\"}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "invalid-fromId",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "fromId",
+              "value": "",
+              "operator": "null",
+              "invert": true
+            },
+            {
+              "target": "query",
+              "modifier": "fromId",
+              "value": "^[0-9]{1,16}$",
+              "operator": "regex",
+              "invert": true
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "318b8909-c9d8-5ac1-a4ad-984250af7829",
+          "body": "{\"code\": -1100, \"msg\": \"Invalid orderId\"}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "invalid-orderId",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "orderId",
+              "value": "",
+              "operator": "null",
+              "invert": true
+            },
+            {
+              "target": "query",
+              "modifier": "orderId",
+              "value": "^[0-9]{1,16}$",
+              "operator": "regex",
+              "invert": true
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "1efaec4c-6eba-512b-b5f6-b90d32fb15f2",
+          "body": "{\"code\": -1100, \"msg\": \"Invalid startTime\"}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "invalid-startTime",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "startTime",
+              "value": "",
+              "operator": "null",
+              "invert": true
+            },
+            {
+              "target": "query",
+              "modifier": "startTime",
+              "value": "^[0-9]{1,16}$",
+              "operator": "regex",
+              "invert": true
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "4271da81-3613-5a40-947e-64df8f946115",
+          "body": "{\"code\": -1100, \"msg\": \"Invalid endTime\"}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "invalid-endTime",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "endTime",
+              "value": "",
+              "operator": "null",
+              "invert": true
+            },
+            {
+              "target": "query",
+              "modifier": "endTime",
+              "value": "^[0-9]{1,16}$",
+              "operator": "regex",
+              "invert": true
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "ddc46a61-da5d-5cd8-b197-d220a36f5a10",
+          "body": "{{setGlobalVar 'mm10Filtered' (array)}}\n{{#each (dataRaw 'mm10-trades')}}\n{{#if (gte id (queryParam 'fromId' '0'))}}{{#if (gte time (queryParam 'startTime' '0'))}}{{#if (lte time (queryParam 'endTime' '8640000000000000'))}}\n{{#if (gte orderId (queryParam 'orderId' '0'))}}{{#if (lte orderId (queryParam 'orderId' '9999999999999999'))}}\n{{setGlobalVar 'mm10Filtered' (concat (getGlobalVar 'mm10Filtered') (array this))}}\n{{/if}}{{/if}}{{/if}}{{/if}}{{/if}}{{/each}}\n{{{stringify (slice (getGlobalVar 'mm10Filtered') 0 (parseInt (queryParam 'limit' '500')))}}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "maker-trades",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "5f408844-a9a0-5132-bc1f-4003ad4af438",
+      "type": "http",
+      "documentation": "Demonstração sintética do tutorial 10; não consulta a Binance.",
+      "method": "get",
+      "endpoint": "api/v3/ticker/bookTicker",
+      "responses": [
+        {
+          "uuid": "38d2be7f-5013-559e-b943-50cbe8495fb7",
+          "body": "{\"code\": -1121, \"msg\": \"Mock supports BTCUSDT only.\"}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "ticker-invalid-symbol",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "symbol",
+              "value": "BTCUSDT",
+              "operator": "equals",
+              "invert": true
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "d07bb3ed-236c-502c-818c-5bfc526115e5",
+          "body": "{{#if (dataRaw 'mm10-quotes' (queryParam 'openTime' '1768176000000'))}}{{{data 'mm10-quotes' (queryParam 'openTime' '1768176000000')}}}{{else}}{\"code\":\"INVALID_OPENING\"}{{/if}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "book-ticker",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "38952c6c-aa57-58d8-8371-a5cab7ba6981",
+      "type": "http",
+      "documentation": "Demonstração sintética do tutorial 10; não consulta a Binance.",
+      "method": "get",
+      "endpoint": "v1/market-making/observations",
+      "responses": [
+        {
+          "uuid": "927f704c-c2c2-51fa-ae0a-3e53e2dc7503",
+          "body": "{{{data 'mm10-observations'}}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "auxiliary-json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "4e3f9938-9324-5609-b273-ba59cb41328a",
+      "type": "ws",
+      "documentation": "Demonstração sintética do tutorial 10; não consulta a Binance.",
+      "method": "get",
+      "endpoint": "ws/market-making-10",
+      "responses": [
+        {
+          "uuid": "2062edb6-f97a-5536-9eed-50a7c7ebdb29",
+          "body": "{\"subscriptionId\": 0, \"event\": {\"e\": \"executionReport\", \"E\": 1768262400000, \"s\": \"BTCUSDT\", \"c\": \"mock-mm10-buy\", \"S\": \"BUY\", \"o\": \"LIMIT_MAKER\", \"f\": \"GTC\", \"q\": \"0.010652\", \"p\": \"93785.09\", \"P\": \"0\", \"F\": \"0\", \"g\": -1, \"C\": \"\", \"x\": \"TRADE\", \"X\": \"FILLED\", \"r\": \"NONE\", \"i\": 100001, \"l\": \"0.010652\", \"z\": \"0.010652\", \"L\": \"93785.09\", \"n\": \"0.99899877868\", \"N\": \"USDT\", \"T\": 1768262400000, \"t\": 900001, \"I\": 700001, \"w\": false, \"m\": true, \"M\": true, \"O\": 1768262399999, \"Z\": \"998.99877868\", \"Y\": \"998.99877868\", \"Q\": \"0\", \"W\": 1768262399999, \"V\": \"NONE\"}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "execution-0",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "01365604-a8e8-516e-bfaf-4cb6a591da00",
+          "body": "{\"subscriptionId\": 0, \"event\": {\"e\": \"executionReport\", \"E\": 1768323600000, \"s\": \"BTCUSDT\", \"c\": \"mock-mm10-sell\", \"S\": \"SELL\", \"o\": \"LIMIT_MAKER\", \"f\": \"GTC\", \"q\": \"0.010652\", \"p\": \"97107.54\", \"P\": \"0\", \"F\": \"0\", \"g\": -1, \"C\": \"\", \"x\": \"TRADE\", \"X\": \"FILLED\", \"r\": \"NONE\", \"i\": 100002, \"l\": \"0.010652\", \"z\": \"0.010652\", \"L\": \"97107.54\", \"n\": \"1.03438951608\", \"N\": \"USDT\", \"T\": 1768323600000, \"t\": 900002, \"I\": 700002, \"w\": false, \"m\": true, \"M\": true, \"O\": 1768323599999, \"Z\": \"1034.38951608\", \"Y\": \"1034.38951608\", \"Q\": \"0\", \"W\": 1768323599999, \"V\": \"NONE\"}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "execution-1",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-CandleLab-Synthetic",
+              "value": "true"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": "SEQUENTIAL",
+      "streamingMode": "UNICAST",
+      "streamingInterval": 1000
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "07496bf1-9a47-5445-8a5f-92d3cf064533"
+    },
+    {
+      "type": "route",
+      "uuid": "adac0417-0cca-53b1-a1de-a2c6d87f2576"
+    },
+    {
+      "type": "route",
+      "uuid": "5f408844-a9a0-5132-bc1f-4003ad4af438"
+    },
+    {
+      "type": "route",
+      "uuid": "38952c6c-aa57-58d8-8371-a5cab7ba6981"
+    },
+    {
+      "type": "route",
+      "uuid": "4e3f9938-9324-5609-b273-ba59cb41328a"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "X-CandleLab-Synthetic",
+      "value": "true"
+    }
+  ],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "data": [
+    {
+      "uuid": "7d557540-330d-5775-a598-0aa6cd3dc675",
+      "id": "mm10-trades",
+      "name": "mm10-trades",
+      "documentation": "Dados sintéticos derivados do exemplo 10.",
+      "value": "[{\"symbol\": \"BTCUSDT\", \"id\": 900001, \"orderId\": 100001, \"orderListId\": -1, \"price\": \"93785.09\", \"qty\": \"0.010652\", \"quoteQty\": \"998.99877868\", \"commission\": \"0.99899877868\", \"commissionAsset\": \"USDT\", \"time\": 1768262400000, \"isBuyer\": true, \"isMaker\": true, \"isBestMatch\": true}, {\"symbol\": \"BTCUSDT\", \"id\": 900002, \"orderId\": 100002, \"orderListId\": -1, \"price\": \"97107.54\", \"qty\": \"0.010652\", \"quoteQty\": \"1034.38951608\", \"commission\": \"1.03438951608\", \"commissionAsset\": \"USDT\", \"time\": 1768323600000, \"isBuyer\": false, \"isMaker\": true, \"isBestMatch\": true}]"
+    },
+    {
+      "uuid": "cadc629c-0041-555b-992d-c21a9f141e7b",
+      "id": "mm10-observations",
+      "name": "mm10-observations",
+      "documentation": "Dados sintéticos derivados do exemplo 10.",
+      "value": "[{\"open_time_ms\": 1768176000000, \"bid\": \"95330.99\", \"ask\": \"95335.99\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768179600000, \"bid\": \"95394.59\", \"ask\": \"95399.59\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768183200000, \"bid\": \"95819.53\", \"ask\": \"95824.53\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768186800000, \"bid\": \"96276.28\", \"ask\": \"96281.28\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768190400000, \"bid\": \"96384.15\", \"ask\": \"96389.15\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768194000000, \"bid\": \"96793.88\", \"ask\": \"96798.88\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768197600000, \"bid\": \"96894.34\", \"ask\": \"96899.34\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768201200000, \"bid\": \"96777.76\", \"ask\": \"96782.76\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768204800000, \"bid\": \"97025.50\", \"ask\": \"97030.50\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768208400000, \"bid\": \"96633.98\", \"ask\": \"96638.98\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768212000000, \"bid\": \"96406.93\", \"ask\": \"96411.93\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768215600000, \"bid\": \"96576.26\", \"ask\": \"96581.26\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768219200000, \"bid\": \"96095.13\", \"ask\": \"96100.13\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768222800000, \"bid\": \"96320.88\", \"ask\": \"96325.88\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768226400000, \"bid\": \"96231.86\", \"ask\": \"96236.86\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768230000000, \"bid\": \"95999.05\", \"ask\": \"96004.05\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768233600000, \"bid\": \"96004.48\", \"ask\": \"96009.48\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768237200000, \"bid\": \"95962.55\", \"ask\": \"95967.55\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768240800000, \"bid\": \"95210.02\", \"ask\": \"95215.02\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768244400000, \"bid\": \"94892.80\", \"ask\": \"94897.80\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768248000000, \"bid\": \"94885.61\", \"ask\": \"94890.61\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768251600000, \"bid\": \"94316.27\", \"ask\": \"94321.27\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768255200000, \"bid\": \"94270.54\", \"ask\": \"94275.54\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768258800000, \"bid\": \"93785.09\", \"ask\": \"93790.09\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768262400000, \"bid\": \"93930.69\", \"ask\": \"93935.69\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": true, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768266000000, \"bid\": \"93679.41\", \"ask\": \"93684.41\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768269600000, \"bid\": \"93879.53\", \"ask\": \"93884.53\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768273200000, \"bid\": \"93952.41\", \"ask\": \"93957.41\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768276800000, \"bid\": \"94043.59\", \"ask\": \"94048.59\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768280400000, \"bid\": \"94349.31\", \"ask\": \"94354.31\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768284000000, \"bid\": \"94467.77\", \"ask\": \"94472.77\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768287600000, \"bid\": \"95224.14\", \"ask\": \"95229.14\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768291200000, \"bid\": \"95746.83\", \"ask\": \"95751.83\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768294800000, \"bid\": \"95781.85\", \"ask\": \"95786.85\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768298400000, \"bid\": \"96135.75\", \"ask\": \"96140.75\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768302000000, \"bid\": \"95860.03\", \"ask\": \"95865.03\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768305600000, \"bid\": \"96332.93\", \"ask\": \"96337.93\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768309200000, \"bid\": \"96063.85\", \"ask\": \"96068.85\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768312800000, \"bid\": \"96683.19\", \"ask\": \"96688.19\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768316400000, \"bid\": \"96386.76\", \"ask\": \"96391.76\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768320000000, \"bid\": \"97102.54\", \"ask\": \"97107.54\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768323600000, \"bid\": \"96884.64\", \"ask\": \"96889.64\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": true}, {\"open_time_ms\": 1768327200000, \"bid\": \"97260.75\", \"ask\": \"97265.75\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768330800000, \"bid\": \"96828.53\", \"ask\": \"96833.53\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768334400000, \"bid\": \"96796.00\", \"ask\": \"96801.00\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768338000000, \"bid\": \"96547.25\", \"ask\": \"96552.25\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768341600000, \"bid\": \"96443.26\", \"ask\": \"96448.26\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768345200000, \"bid\": \"96234.14\", \"ask\": \"96239.14\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768348800000, \"bid\": \"96004.75\", \"ask\": \"96009.75\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768352400000, \"bid\": \"95803.30\", \"ask\": \"95808.30\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768356000000, \"bid\": \"95154.85\", \"ask\": \"95159.85\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768359600000, \"bid\": \"94652.61\", \"ask\": \"94657.61\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768363200000, \"bid\": \"94140.71\", \"ask\": \"94145.71\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768366800000, \"bid\": \"94202.35\", \"ask\": \"94207.35\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768370400000, \"bid\": \"93923.32\", \"ask\": \"93928.32\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768374000000, \"bid\": \"94147.09\", \"ask\": \"94152.09\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768377600000, \"bid\": \"93990.95\", \"ask\": \"93995.95\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768381200000, \"bid\": \"94278.02\", \"ask\": \"94283.02\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768384800000, \"bid\": \"94117.62\", \"ask\": \"94122.62\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768388400000, \"bid\": \"94544.82\", \"ask\": \"94549.82\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768392000000, \"bid\": \"94408.56\", \"ask\": \"94413.56\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768395600000, \"bid\": \"94696.74\", \"ask\": \"94701.74\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768399200000, \"bid\": \"95095.05\", \"ask\": \"95100.05\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768402800000, \"bid\": \"94831.46\", \"ask\": \"94836.46\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768406400000, \"bid\": \"95125.08\", \"ask\": \"95130.08\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}, {\"open_time_ms\": 1768410000000, \"bid\": \"94902.69\", \"ask\": \"94907.69\", \"capacity_base\": \"0.02\", \"maker_buy_filled\": false, \"maker_sell_filled\": false}]"
+    },
+    {
+      "uuid": "81280217-50b0-57d8-bf01-8c16e307bcf9",
+      "id": "mm10-quotes",
+      "name": "mm10-quotes",
+      "documentation": "Dados sintéticos derivados do exemplo 10.",
+      "value": "{\"1768176000000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"95330.99\", \"askPrice\": \"95335.99\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768179600000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"95394.59\", \"askPrice\": \"95399.59\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768183200000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"95819.53\", \"askPrice\": \"95824.53\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768186800000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96276.28\", \"askPrice\": \"96281.28\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768190400000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96384.15\", \"askPrice\": \"96389.15\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768194000000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96793.88\", \"askPrice\": \"96798.88\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768197600000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96894.34\", \"askPrice\": \"96899.34\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768201200000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96777.76\", \"askPrice\": \"96782.76\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768204800000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"97025.50\", \"askPrice\": \"97030.50\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768208400000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96633.98\", \"askPrice\": \"96638.98\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768212000000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96406.93\", \"askPrice\": \"96411.93\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768215600000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96576.26\", \"askPrice\": \"96581.26\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768219200000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96095.13\", \"askPrice\": \"96100.13\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768222800000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96320.88\", \"askPrice\": \"96325.88\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768226400000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96231.86\", \"askPrice\": \"96236.86\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768230000000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"95999.05\", \"askPrice\": \"96004.05\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768233600000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96004.48\", \"askPrice\": \"96009.48\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768237200000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"95962.55\", \"askPrice\": \"95967.55\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768240800000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"95210.02\", \"askPrice\": \"95215.02\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768244400000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"94892.80\", \"askPrice\": \"94897.80\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768248000000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"94885.61\", \"askPrice\": \"94890.61\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768251600000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"94316.27\", \"askPrice\": \"94321.27\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768255200000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"94270.54\", \"askPrice\": \"94275.54\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768258800000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"93785.09\", \"askPrice\": \"93790.09\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768262400000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"93930.69\", \"askPrice\": \"93935.69\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768266000000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"93679.41\", \"askPrice\": \"93684.41\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768269600000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"93879.53\", \"askPrice\": \"93884.53\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768273200000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"93952.41\", \"askPrice\": \"93957.41\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768276800000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"94043.59\", \"askPrice\": \"94048.59\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768280400000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"94349.31\", \"askPrice\": \"94354.31\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768284000000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"94467.77\", \"askPrice\": \"94472.77\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768287600000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"95224.14\", \"askPrice\": \"95229.14\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768291200000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"95746.83\", \"askPrice\": \"95751.83\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768294800000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"95781.85\", \"askPrice\": \"95786.85\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768298400000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96135.75\", \"askPrice\": \"96140.75\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768302000000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"95860.03\", \"askPrice\": \"95865.03\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768305600000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96332.93\", \"askPrice\": \"96337.93\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768309200000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96063.85\", \"askPrice\": \"96068.85\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768312800000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96683.19\", \"askPrice\": \"96688.19\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768316400000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96386.76\", \"askPrice\": \"96391.76\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768320000000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"97102.54\", \"askPrice\": \"97107.54\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768323600000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96884.64\", \"askPrice\": \"96889.64\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768327200000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"97260.75\", \"askPrice\": \"97265.75\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768330800000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96828.53\", \"askPrice\": \"96833.53\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768334400000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96796.00\", \"askPrice\": \"96801.00\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768338000000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96547.25\", \"askPrice\": \"96552.25\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768341600000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96443.26\", \"askPrice\": \"96448.26\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768345200000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96234.14\", \"askPrice\": \"96239.14\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768348800000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"96004.75\", \"askPrice\": \"96009.75\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768352400000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"95803.30\", \"askPrice\": \"95808.30\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768356000000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"95154.85\", \"askPrice\": \"95159.85\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768359600000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"94652.61\", \"askPrice\": \"94657.61\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768363200000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"94140.71\", \"askPrice\": \"94145.71\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768366800000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"94202.35\", \"askPrice\": \"94207.35\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768370400000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"93923.32\", \"askPrice\": \"93928.32\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768374000000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"94147.09\", \"askPrice\": \"94152.09\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768377600000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"93990.95\", \"askPrice\": \"93995.95\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768381200000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"94278.02\", \"askPrice\": \"94283.02\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768384800000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"94117.62\", \"askPrice\": \"94122.62\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768388400000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"94544.82\", \"askPrice\": \"94549.82\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768392000000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"94408.56\", \"askPrice\": \"94413.56\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768395600000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"94696.74\", \"askPrice\": \"94701.74\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768399200000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"95095.05\", \"askPrice\": \"95100.05\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768402800000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"94831.46\", \"askPrice\": \"94836.46\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768406400000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"95125.08\", \"askPrice\": \"95130.08\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}, \"1768410000000\": {\"symbol\": \"BTCUSDT\", \"bidPrice\": \"94902.69\", \"askPrice\": \"94907.69\", \"bidQty\": \"0.02\", \"askQty\": \"0.02\"}}"
+    }
+  ],
+  "callbacks": []
+}

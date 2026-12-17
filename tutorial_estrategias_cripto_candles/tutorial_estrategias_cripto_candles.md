@@ -48,7 +48,7 @@ As entradas abaixo correspondem ao catálogo implementado na versão **0.2.0**, 
 
 ### Dados auxiliares por processamento
 
-As seis opções abaixo exigem observações auxiliares em `auxiliary_json`. Scalping e Arbitragem usam **Carregar fonte**, com consulta ao provedor, importação JSON ou seleção na biblioteca; as demais usam **Importar dados auxiliares JSON** ou o preenchimento do campo **Dados auxiliares JSON**. As outras estratégias usam apenas os candles e seus parâmetros. O padrão `[]` é apenas o valor inicial do campo: não atende às estratégias que exigem observações.
+As seis opções abaixo exigem observações auxiliares em `auxiliary_json`. Scalping e Arbitragem usam **Carregar fonte**, com consulta ao provedor, importação JSON ou seleção na biblioteca. Market Making usa **Carregar fonte** para consultar o mock do exemplo 10 via HTTP/WebSocket, importar JSON ou selecionar fontes salvas com confirmações de preenchimentos passivos. As demais usam **Importar dados auxiliares JSON** ou o preenchimento do campo **Dados auxiliares JSON**. As outras estratégias usam apenas os candles e seus parâmetros. O padrão `[]` é apenas o valor inicial do campo: não atende às estratégias que exigem observações.
 
 | Estratégia | Campos obrigatórios além de `open_time_ms` | Conteúdo e unidades |
 |---|---|---|
@@ -927,12 +927,18 @@ O retorno sobre o valor efetivamente aplicado, incluindo a taxa de compra, é ap
 
 **Estratégia no catálogo:** `MARKET_MAKING@1`. Exige `auxiliary_json` com os campos descritos em [Dados auxiliares por processamento](#dados-auxiliares-por-processamento).
 
+**Fonte no formulário:** em Novo processamento → MARKET_MAKING@1 → Dados do processamento, use **Fonte de Market Making → Fonte de BTCUSDT → Carregar fonte → Consultar fonte → Demonstração — Mockoon Market Making 10** para consultar HTTP e WebSocket. Configure `CANDLELAB_MARKET_MAKING_MOCK_REST_URL` e `CANDLELAB_MARKET_MAKING_MOCK_WS_URL` conforme o [guia do Mockoon](../docs/market_making_mockoon.md). A aba **Enviar JSON** continua disponível: importe [`data/market-making-data-02.json`](data/market-making-data-02.json) com o dataset [`data/market-making-binance-klines.json`](data/market-making-binance-klines.json) e declare a origem sintética do arquivo. As fontes ficam salvas na biblioteca para reutilização com o mesmo ativo, moeda e timestamps. O snapshot selecionado continua sendo enviado em `parameters.auxiliary_json`. O rótulo do seletor acompanha o símbolo do dataset.
+
+O arquivo exige `open_time_ms`, `bid`, `ask`, `capacity_base`, `maker_buy_filled` e `maker_sell_filled`, com uma observação por abertura, sem lacunas. As confirmações são booleanos JSON (`true`/`false`), referentes às ordens cotadas no fechamento anterior. Ambos os valores podem ser `false`; isso indica ausência de preenchimentos passivos confirmados. A consulta ao mock confirma as execuções sintéticas pelo histórico HTTP e pelos eventos WebSocket; quotes públicos, sozinhos, não comprovam execução de uma ordem passiva. O arquivo `market-making-data-01.json` mantém todas as confirmações como `false`, enquanto o `02` inclui confirmações sintéticas; esses arquivos não garantem a reprodução dos preços hipotéticos da ilustração.
+
 | Parâmetro | Padrão | Limites / formato | Significado |
 |---|---|---|---|
 | `auxiliary_json` | `"[]"` | String JSON; até 8 MiB | Array de observações serializado; preencher conforme a seção de dados auxiliares. |
 | `stop_pct` | `"3"` | 0.01 a 100 | Perda percentual em relação à entrada, observada no fechamento. |
 
 **Particularidades do processamento:** Não há campo editável para spread-alvo: o simulador cota nos bid/ask auxiliares e usa flags externas para confirmar fills.
+
+**Mock HTTP/WebSocket:** o [exemplo Market Making 10 no Mockoon](../docs/market_making_mockoon.md) fornece `GET /api/v3/myTrades`, quotes por abertura e eventos `executionReport` sintéticos a partir de `market-making-data-02.json`. O cenário reproduz uma compra a 93.785,09 e venda a 97.107,54 USDT. O formulário consulta essas APIs, valida as execuções entre os transportes e salva o snapshot na biblioteca antes do processamento. A rota de exportação do mock também permite obter o JSON auxiliar para importação manual.
 
 ### Regras didáticas de operação
 
