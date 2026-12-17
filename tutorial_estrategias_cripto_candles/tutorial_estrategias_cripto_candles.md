@@ -1,6 +1,6 @@
 # Tutorial de Estratégias de Trading de Criptomoedas — BTC/USDT
 
-> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 08** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
+> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 08** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; o **exemplo 09** foi atualizado em **17/12/2026** com o mesmo critério. Os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
 
 ## Objetivo e como ler este documento
 
@@ -17,7 +17,7 @@ Este guia documenta **12 estratégias individuais** e **6 combinações**, com g
 - **Par:** BTC/USDT (Bitcoin precificado em Tether); **timeframe:** 1h; **fuso:** UTC.
 - **Taxas hipotéticas:** compra 0,10% e venda 0,10%; não inclui spread real, slippage, impostos nem impacto de mercado.
 - **Retorno líquido ilustrativo:** `((preco_venda * (1 - 0.001)) / (preco_medio_compra * (1 + 0.001)) - 1) * 100`.
-- **Ordens:** nos exemplos 01 a 08, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05 e 06, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid); no exemplo 08, as duas pernas executam atomicamente nas quotes da mesma abertura, após revalidação da margem. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
+- **Ordens:** nos exemplos 01 a 09, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05, 06 e 09, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid); no exemplo 08, as duas pernas executam atomicamente nas quotes da mesma abertura, após revalidação da margem. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
 - **Limite de escopo:** arbitragem depende de dois livros de ofertas, pairs trading de um segundo ativo, ranking de vários ativos e market making de dados de livro; seus gráficos BTC/USDT não demonstram sozinhos a execução completa.
 
 ## Como preencher os dados no candlelab-web
@@ -875,40 +875,93 @@ O retorno sobre o valor efetivamente aplicado, incluindo a taxa de compra, é ap
 ## 09 — DCA — compras periódicas
 
 **Categoria:** Individual  
-**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** simulação
+**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** backtest sobre candles sintéticos, com posição final aberta
 
-**Finalidade:** Comprar parcelas em datas predefinidas, sem prever fundos.
+**Referência:** [processamento no candlelab-web](http://localhost:5173/#/sessions/e4c7f50b923c4cf7834b4effd8bb7c97?run=5209fcdd9f59419cbb002e306cd34145), concluído em **16/12/2026**, conferido pela API local em **17/12/2026**. Sessão `e4c7f50b923c4cf7834b4effd8bb7c97`; processamento `5209fcdd9f59419cbb002e306cd34145`.
 
-**Quando utilizar:** Acumulação com horizonte maior.
+**Finalidade:** Comprar parcelas em momentos predefinidos, sem tentar prever fundos.
 
-**Indicadores:** Preço médio ponderado.
+**Quando utilizar:** Acumulação periódica, considerando que a posição pode continuar exposta à queda após a última compra. Este exemplo reparte o caixa inicial; não simula novos aportes externos.
+
+**Candles:** 66 candles de 1 hora, de **12/01/2026 00:00** a **14/01/2026 17:00 UTC** (horários de abertura). O dataset `dca-binance-klines.json` tem os mesmos timestamps e valores OHLCV do arquivo deste tutorial. São dados sintéticos importados no formato Binance.
+
+**Indicadores e métricas:** a API retorna **`series_metadata={}`** e **`values={}` nos 66 pontos de indicadores**. A estratégia não depende de indicador técnico nem de aquecimento: decide pela contagem dos candles. O **preço médio ponderado** mostrado no gráfico é **derivado das compras**: `soma(valor_bruto_comprado) / soma(quantidade_btc)`, sem taxas. O custo médio com taxas é calculado separadamente. Essas médias não são séries exportadas pelo motor.
 
 ### Parâmetros de entrada no candlelab-web
 
-**Estratégia no catálogo:** `DCA@1`. Não exige arquivo auxiliar; utiliza o OHLCV da sessão.
+**Estratégia utilizada:** `DCA@1`. Não exige arquivo auxiliar. Os valores abaixo são os efetivamente usados e coincidem com os padrões do catálogo.
 
-| Parâmetro | Padrão | Limites / formato | Significado |
+| Parâmetro | Valor utilizado | Limites / formato | Significado |
 |---|---|---|---|
-| `every_candles` | `24` | 1 a 10000 | Intervalo entre decisões de compra agendadas, em candles. |
-| `start_index` | `1` | 1 a 10000 | Contagem do fechamento inicial: 1 decide no primeiro fechamento e tenta comprar na segunda abertura. |
+| `every_candles` | `24` | 1 a 10000 | Intervalo entre decisões agendadas, em candles; em 1h corresponde a 24 horas. |
+| `start_index` | `1` | 1 a 10000 | Contagem inicial a partir de 1: decide no primeiro fechamento e tenta comprar na segunda abertura. |
 
-**Particularidades do processamento:** São três parcelas fixas de caixa inicial/3, incluindo a taxa; quantidade de parcelas não é editável. `every_candles=24` equivale a compras diárias somente em 1h. Não força venda.
+**Sessão:** caixa inicial de **1.000 USDT** e taxa por preenchimento de **0,10%** (`fee_rate="0.001"`). **Execução registrada:** `TUTORIAL_NEXT_OPEN_LIMITS_COLLATERAL@1`, passo de quantidade de **0,000001 BTC** e slippage **zero**.
 
-### Regras didáticas de operação
+```json
+{
+  "strategy_id": "DCA@1",
+  "parameters": {
+    "every_candles": 24,
+    "start_index": 1
+  }
+}
+```
 
-- **Compra:** Três compras em momentos predefinidos, com montantes iguais em USDT.
-- **Venda:** Venda opcional ao atingir objetivo de portfólio; DCA não exige venda.
-- **Gestão de risco:** delimitar perda máxima por operação, stop técnico e tamanho de posição antes da entrada.
+### Agendamento, orçamento e compras registradas
 
-### Gráfico de candles com compra e venda
+- **Agendamento:** gera sinal de compra enquanto houver menos de três compras executadas, a contagem for maior ou igual a `start_index` e `(contagem - start_index) % every_candles == 0`. Neste processamento, os sinais ocorrem nas contagens **1, 25 e 49**, nos fechamentos dos candles de abertura às 00h. As compras executam nas aberturas seguintes, às **01h UTC**.
+- **Orçamento:** cada ordem dispõe de `min(caixa_disponivel, caixa_inicial / 3)`. A parcela de aproximadamente **333,333333 USDT** inclui a taxa de compra; o passo de quantidade deixa pequenos saldos não aplicados. Os orçamentos são iguais, mas os desembolsos efetivos e as quantidades de BTC diferem.
+- **Limite de parcelas:** são **três compras executadas**, limite fixo desta estratégia; não há campo editável de quantidade de parcelas. As compras seguintes somam BTC à posição existente. O caixa vem integralmente dos 1.000 USDT iniciais.
+- **Saída:** a estratégia não gera venda, não possui `stop_pct` e não força liquidação no fim do dataset. Não houve sinal de venda nem preenchimento de venda; as três compras permanecem na posição final.
 
-![Gráfico didático BTC/USDT de DCA — compras periódicas; candles verdes/vermelhos e marcações COMPRA e VENDA, com operação hipotética lucrativa.](images/dca.png)
+Os horários dos sinais identificam a **abertura do candle avaliado**; a decisão só existe no fechamento. As compras abaixo executam na abertura seguinte, em UTC.
 
-**Exemplo hipotético:** 3 entrada(s); compra média **95,014.66 USDT**; venda **97,997.79 USDT**; retorno líquido **+2.93%**, considerando exclusivamente taxas hipotéticas de 0,10% em cada lado. *Valores sintéticos, selecionados retrospectivamente.*
+| Compra | Candle do sinal | Execução | Preço (USDT/BTC) | Quantidade (BTC) | Bruto (USDT) | Taxa (USDT) | Desembolso com taxa (USDT) |
+|---|---|---|---:|---:|---:|---:|---:|
+| 1 | 12/01/2026 00:00 | 12/01/2026 01:00 | **96.447,01** | **0,003452** | 332,93507852 | 0,33293507852 | 333,26801359852 |
+| 2 | 13/01/2026 00:00 | 13/01/2026 01:00 | **94.323,03** | **0,003530** | 332,9602959 | 0,3329602959 | 333,2932561959 |
+| 3 | 14/01/2026 00:00 | 14/01/2026 01:00 | **95.574,91** | **0,003484** | 332,98298644 | 0,33298298644 | 333,31596942644 |
 
-**Riscos e limitações:** DCA não elimina riscos de queda; escolha retrospectiva da saída favorece o exemplo.
+| Após a compra | BTC acumulado | Caixa residual (USDT) | Preço médio sem taxas (USDT/BTC) | Custo médio com taxas (USDT/BTC) |
+|---|---:|---:|---:|---:|
+| 1 | 0,003452 | 666,73198640148 | 96.447,01 | 96.543,45701 |
+| 2 | 0,006982 | 333,43873020558 | 95.373,15589 | 95.468,52905 |
+| 3 | 0,010466 | 0,12276077914 | **95.440,31730** | **95.535,75762** |
 
-**Dados para leitura por IA:** [`data/dca.json`](data/dca.json) · [Candles no formato Binance](data/dca-binance-klines.json) · [Sinais e metadados](data/dca-metadados.json) — contém candles OHLCV, timestamps UTC, entradas, saída, preços e retorno.
+As médias da tabela estão arredondadas. O preço médio não é a média aritmética dos três preços: pondera cada execução pela quantidade efetivamente comprada. A segunda compra reduz a média e a terceira a aumenta em relação à segunda; comprar periodicamente não garante redução contínua do custo médio.
+
+### Gráfico de candles, compras e posição acumulada
+
+![Backtest sintético BTC/USDT de 66 candles de 1h com três compras diárias às 01h UTC, preço médio ponderado derivado, quantidade acumulada, volume e patrimônio; posição final aberta, sem venda.](images/dca.png)
+
+Os triângulos **COMPRA 1–3** marcam os preços efetivos de abertura; as linhas verticais pontilhadas identificam os candles dos sinais. A curva de preço médio sem taxas e o painel de BTC acumulado são derivados dos preenchimentos, com mudança a partir de cada compra. Candles, volume e patrimônio vêm da API. O último fechamento é identificado como **POSIÇÃO ABERTA**, sem marcador de venda.
+
+### Resultado do processamento
+
+| Métrica | Resultado |
+|---|---:|
+| Compras / vendas / operações encerradas | 3 / 0 / 0 |
+| Caixa e patrimônio iniciais | 1.000 USDT |
+| Total bruto comprado | 998,87836086 USDT |
+| Taxas totais (somente compras) | 0,99887836086 USDT |
+| Total desembolsado, com taxas | 999,87723922086 USDT |
+| Caixa final | 0,12276077914 USDT |
+| Posição final | 0,010466 BTC |
+| Último fechamento, candle de 14/01/2026 17:00 UTC | 98.511,36 USDT/BTC |
+| Valor da posição no último fechamento | 1.031,01989376 USDT |
+| Patrimônio final: caixa + posição | 1.031,14265453914 USDT |
+| Lucro realizado | 0 USDT |
+| Lucro não realizado registrado | +31,14265453914 USDT |
+| Retorno patrimonial, após taxas de compra | **+3,114265453914%** |
+| Taxa de acerto | Não aplicável (`win_rate_pct=null`; nenhuma operação encerrada) |
+| Drawdown máximo do patrimônio | 1,18706180% |
+
+O patrimônio final é `0,12276077914 + 0,010466 * 98511,36 = 1031,14265453914 USDT`. O retorno é `(patrimonio_final / 1000 - 1) * 100`. O lucro não realizado registrado equivale ao valor final da posição menos o custo das compras com taxas. Esse resultado considera o caixa residual e as taxas de compra, mas **não desconta uma venda futura**, pois não houve saída. A fórmula ilustrativa de compra/venda das convenções gerais não se aplica à posição aberta.
+
+**Riscos e limitações:** Os candles continuam sintéticos. A posição final permanece exposta e o ganho avaliado no último fechamento pode desaparecer antes de uma venda efetiva. DCA não elimina o risco de queda e esta implementação não inclui stop nem novos aportes. Três compras em um período curto não comprovam desempenho de acumulação de longo prazo. A simulação usa slippage zero e não incorpora spread real, impostos ou impacto de mercado.
+
+**Dados para leitura por IA:** [OHLCV e compras](data/dca.json) · [Candles no formato Binance](data/dca-binance-klines.json) · [Sinais e metadados](data/dca-metadados.json) · [Exportação do processamento](data/dca-processamento.json). A exportação preserva sessão, dataset, parâmetros, políticas, resumo, candles, pontos de indicadores vazios, eventos e patrimônio da API, sem depender da disponibilidade do link local. As médias derivadas e suas fórmulas estão nos JSONs de apoio. Para gerar novamente o PNG a partir da exportação, executar `python3 tutorial_estrategias_cripto_candles/gerar_grafico_dca.py` com Matplotlib instalado.
 
 ---
 

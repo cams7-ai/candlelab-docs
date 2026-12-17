@@ -1,38 +1,40 @@
 {
-  "aviso": "DADOS SINTÉTICOS. Entradas e saídas selecionadas para produzir exemplo lucrativo. Não constitui backtest nem execução real.",
+  "aviso": "DADOS SINTÉTICOS. Backtest do processamento identificado; três compras, posição final aberta, sem venda nem lucro realizado. Não representa mercado real nem recomendação de investimento.",
   "par": "BTC/USDT",
   "intervalo": "1h",
   "moeda_cotacao": "USDT",
   "estrategia": "DCA — compras periódicas",
-  "indicadores_explicativos": "Preço médio ponderado",
+  "indicadores_explicativos": "Sem séries de indicadores exportadas pelo motor. Preço médio ponderado derivado das três compras, sem taxas; custo médio com taxas calculado separadamente.",
   "sinais": [
     {
       "tipo": "COMPRA",
-      "time_utc": "2026-01-12T12:00:00Z",
-      "preco_usdt": 95948.56
+      "time_utc": "2026-01-12T01:00:00Z",
+      "preco_usdt": "96447.01",
+      "quantidade_btc": "0.003452",
+      "taxa_usdt": "0.33293507852",
+      "signal_id": "event-1"
     },
     {
       "tipo": "COMPRA",
-      "time_utc": "2026-01-13T04:00:00Z",
-      "preco_usdt": 94235.5
+      "time_utc": "2026-01-13T01:00:00Z",
+      "preco_usdt": "94323.03",
+      "quantidade_btc": "0.00353",
+      "taxa_usdt": "0.3329602959",
+      "signal_id": "event-3"
     },
     {
       "tipo": "COMPRA",
-      "time_utc": "2026-01-13T15:00:00Z",
-      "preco_usdt": 94875.67
-    },
-    {
-      "tipo": "VENDA",
-      "time_utc": "2026-01-14T14:00:00Z",
-      "preco_usdt": 97997.79
+      "time_utc": "2026-01-14T01:00:00Z",
+      "preco_usdt": "95574.91",
+      "quantidade_btc": "0.003484",
+      "taxa_usdt": "0.33298298644",
+      "signal_id": "event-5"
     }
   ],
-  "preco_medio_compra_usdt": 95014.66,
-  "preco_venda_usdt": 97997.79,
+  "preco_medio_compra_usdt": "95440.317299828014523218039365564685648767437416396",
   "taxa_compra": 0.001,
   "taxa_venda": 0.001,
-  "retorno_liquido_hipotetico_percentual": 2.9336,
-  "observacoes": "Sem spread/slippage/impostos; DCA assume aportes iguais em USDT; arbitragem requer dois mercados; pares e ranking requerem séries adicionais.",
+  "observacoes": "DCA@1: três parcelas de caixa inicial/3, incluindo taxa e arredondamento da quantidade. Sinais nos fechamentos de contagem 1, 25 e 49; compras na abertura seguinte, a cada 24 candles de 1h. Sem arquivo auxiliar, stop ou venda automática. Retorno patrimonial com posição aberta e taxas de compra; sem taxa de venda futura. Candles originais preservados.",
   "ohlcv": [
     {
       "time_utc": "2026-01-12T00:00:00Z",
@@ -562,5 +564,38 @@
       "close": 98511.36,
       "volume_simulado": 71.51
     }
-  ]
+  ],
+  "parametros": {
+    "every_candles": 24,
+    "start_index": 1
+  },
+  "resultado_processamento": {
+    "initial_cash": "1000",
+    "final_cash": "0.12276077914",
+    "final_position_qty": "0.010466",
+    "final_position_value": "1031.01989376",
+    "initial_equity": "1000",
+    "final_equity": "1031.14265453914",
+    "total_fees": "0.99887836086",
+    "realized_pnl": "0",
+    "unrealized_pnl": "31.14265453914",
+    "return_pct": "3.114265453914",
+    "buy_fills": 3,
+    "sell_fills": 0,
+    "closed_trades": 0,
+    "win_rate_pct": null,
+    "max_drawdown_pct": "1.18706180059197905822039396448354517553322215592426538605392777053669512490829683755067866755061415960669933172721429757"
+  },
+  "metricas_derivadas": {
+    "preco_medio_sem_taxas_usdt": "95440.317299828014523218039365564685648767437416396",
+    "custo_medio_com_taxas_usdt": "95535.757617127842537741257404930250334416204853812",
+    "total_bruto_compras_usdt": "998.87836086",
+    "total_desembolsado_com_taxas_usdt": "999.87723922086",
+    "formulas": {
+      "preco_medio_sem_taxas": "soma(gross) / soma(quantity)",
+      "custo_medio_com_taxas": "(soma(gross) + soma(fee)) / soma(quantity)"
+    },
+    "observacao": "Métricas derivadas dos preenchimentos; não são séries de indicadores exportadas pelo motor. Médias calculadas com Decimal, precisão 50."
+  },
+  "arquivo_processamento": "dca-processamento.json"
 }
