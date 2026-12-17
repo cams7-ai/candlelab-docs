@@ -3,29 +3,72 @@
   "intervalo": "1h",
   "timezone": "UTC",
   "natureza": "sintetico",
-  "origem": "Dados sinteticos exatos usados nas imagens do tutorial; NAO extraidos do JSON de mercado enviado pelo usuario",
+  "origem": "Candles BTC sintéticos e auxiliar ETH pairs-trading-data-01.json de demonstração, conferidos integralmente contra a API local; indicadores, eventos das duas pernas e resultados do processamento identificado.",
   "modelo_formato": "Binance /api/v3/klines (array 12 posicoes)",
   "convencao": "Todos os campos sao sinteticos; estrutura de 12 posicoes inspirada na Binance, sem representar resposta real da API. Volume no indice 5 preservado.",
   "arquivo_candles": "pairs-trading-binance-klines.json",
   "grafico": "../images/pairs-trading.png",
   "estrategia": "Pairs Trading",
-  "indicadores": "Z-score da razão BTC/USDT vs ETH/USDT",
+  "indicadores": "Z-score populacional de 20 razões entre fechamentos BTC/ETH, fechamento ETH (chave eth_price na série), quantidade BTC comprada e magnitude ETH vendida (séries exportadas do processamento)",
   "sinais": [
     {
       "tipo": "COMPRA",
-      "time_utc": "2026-01-12T22:00:00Z",
-      "preco_usdt": 94600.69
+      "asset": "BTC",
+      "time_utc": "2026-01-12T20:00:00Z",
+      "preco_usdt": "95129.56",
+      "quantidade_base": "0.00525",
+      "taxa_usdt": "0.49943019",
+      "signal_id": "event-1"
     },
     {
       "tipo": "VENDA",
-      "time_utc": "2026-01-14T08:00:00Z",
-      "preco_usdt": 97551.6
+      "asset": "ETH",
+      "time_utc": "2026-01-12T20:00:00Z",
+      "preco_usdt": "3034.38",
+      "quantidade_base": "0.16459",
+      "taxa_usdt": "0.4994286042",
+      "signal_id": "event-1"
+    },
+    {
+      "tipo": "VENDA",
+      "asset": "BTC",
+      "time_utc": "2026-01-13T07:00:00Z",
+      "preco_usdt": "95083.77",
+      "quantidade_base": "0.00525",
+      "taxa_usdt": "0.4991897925",
+      "signal_id": "event-4"
+    },
+    {
+      "tipo": "COMPRA",
+      "asset": "ETH",
+      "time_utc": "2026-01-13T07:00:00Z",
+      "preco_usdt": "3010.56",
+      "quantidade_base": "0.16459",
+      "taxa_usdt": "0.4955080704",
+      "signal_id": "event-4"
+    },
+    {
+      "tipo": "COMPRA",
+      "asset": "BTC",
+      "time_utc": "2026-01-14T15:00:00Z",
+      "preco_usdt": "97007.83",
+      "quantidade_base": "0.005157",
+      "taxa_usdt": "0.50026937931",
+      "signal_id": "event-7"
+    },
+    {
+      "tipo": "VENDA",
+      "asset": "ETH",
+      "time_utc": "2026-01-14T15:00:00Z",
+      "preco_usdt": "3069.65",
+      "quantidade_base": "0.162972",
+      "taxa_usdt": "0.5002669998",
+      "signal_id": "event-7"
     }
   ],
-  "retorno_liquido_hipotetico_percentual": 2.9133,
   "taxa_compra": 0.001,
   "taxa_venda": 0.001,
-  "aviso": "DADOS SINTÉTICOS. Entradas e saídas selecionadas para produzir exemplo lucrativo. Não constitui backtest nem execução real.",
+  "aviso": "DADOS SINTÉTICOS. Backtest BTC comprado/ETH vendido; um par encerrado e outro aberto. Não representa mercado real nem recomendação de investimento.",
   "simulacao_campos_auxiliares": {
     "versao": 1,
     "indices": [
@@ -43,5 +86,43 @@
     "arredondamento": "Volumes com 8 casas decimais e ROUND_HALF_UP; numero de negocios inteiro",
     "script": "../simular_campos_klines.py",
     "limitacoes": "Hipoteses didaticas sem calibracao empirica; nao reconstruem negocios, fluxo agressor ou liquidez reais. Mesmo preco medio assumido para compras e vendas taker."
-  }
+  },
+  "parametros": {
+    "stop_pct": "3",
+    "period": 20,
+    "entry_z": "2",
+    "stop_z": "4",
+    "borrow_rate_per_candle": "0.00001"
+  },
+  "arquivo_auxiliar": "pairs-trading-data-01.json",
+  "resultado_processamento": {
+    "initial_cash": "1000",
+    "final_cash": "1000.613948624217",
+    "final_position_qty": "0.005157",
+    "final_position_value": "-0.0950319",
+    "initial_equity": "1000",
+    "final_equity": "1000.518916724217",
+    "total_fees": "3.063808165783",
+    "realized_pnl": "1.616864513327",
+    "unrealized_pnl": "-1.09794778911",
+    "return_pct": "0.0518916724217",
+    "buy_fills": 3,
+    "sell_fills": 3,
+    "closed_trades": 1,
+    "win_rate_pct": "100",
+    "max_drawdown_pct": "0.3122163432533"
+  },
+  "custos_derivados": {
+    "taxas_preenchimentos_usdt": "2.99409303621",
+    "emprestimo_eth_total_usdt": "0.069715129573",
+    "emprestimo_primeiro_par_usdt": "0.054697585717",
+    "emprestimo_par_aberto_usdt": "0.015017543856",
+    "lucro_primeiro_par_apos_taxas_e_emprestimo_usdt": "1.631882057183",
+    "formula_emprestimo_por_candle": "eth_short_position * eth_close * borrow_rate_per_candle; desde o candle de entrada até o último candle com short aberto, excluindo o candle de fechamento das pernas",
+    "observacao": "Valores derivados dos eventos e da série de posições; o resumo total é preservado em resultado_processamento."
+  },
+  "arquivo_processamento": "pairs-trading-processamento.json",
+  "session_id": "d1d8fb766efc48caa59ead523127b57b",
+  "run_id": "db0d25d5fddf460db72ce510f4c2a2f5",
+  "strategy_id": "PAIRS_TRADING@1"
 }

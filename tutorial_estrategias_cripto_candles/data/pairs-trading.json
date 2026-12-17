@@ -1,28 +1,69 @@
 {
-  "aviso": "DADOS SINTÉTICOS. Entradas e saídas selecionadas para produzir exemplo lucrativo. Não constitui backtest nem execução real.",
+  "aviso": "DADOS SINTÉTICOS. Backtest BTC comprado/ETH vendido; um par encerrado e outro aberto. Não representa mercado real nem recomendação de investimento.",
   "par": "BTC/USDT",
   "intervalo": "1h",
   "moeda_cotacao": "USDT",
   "estrategia": "Pairs Trading",
-  "indicadores_explicativos": "Z-score da razão BTC/USDT vs ETH/USDT",
+  "indicadores_explicativos": "Z-score populacional de 20 razões entre fechamentos BTC/ETH, fechamento ETH (chave eth_price na série), quantidade BTC comprada e magnitude ETH vendida (séries exportadas do processamento)",
   "sinais": [
     {
       "tipo": "COMPRA",
-      "time_utc": "2026-01-12T22:00:00Z",
-      "preco_usdt": 94600.69
+      "asset": "BTC",
+      "time_utc": "2026-01-12T20:00:00Z",
+      "preco_usdt": "95129.56",
+      "quantidade_base": "0.00525",
+      "taxa_usdt": "0.49943019",
+      "signal_id": "event-1"
     },
     {
       "tipo": "VENDA",
-      "time_utc": "2026-01-14T08:00:00Z",
-      "preco_usdt": 97551.6
+      "asset": "ETH",
+      "time_utc": "2026-01-12T20:00:00Z",
+      "preco_usdt": "3034.38",
+      "quantidade_base": "0.16459",
+      "taxa_usdt": "0.4994286042",
+      "signal_id": "event-1"
+    },
+    {
+      "tipo": "VENDA",
+      "asset": "BTC",
+      "time_utc": "2026-01-13T07:00:00Z",
+      "preco_usdt": "95083.77",
+      "quantidade_base": "0.00525",
+      "taxa_usdt": "0.4991897925",
+      "signal_id": "event-4"
+    },
+    {
+      "tipo": "COMPRA",
+      "asset": "ETH",
+      "time_utc": "2026-01-13T07:00:00Z",
+      "preco_usdt": "3010.56",
+      "quantidade_base": "0.16459",
+      "taxa_usdt": "0.4955080704",
+      "signal_id": "event-4"
+    },
+    {
+      "tipo": "COMPRA",
+      "asset": "BTC",
+      "time_utc": "2026-01-14T15:00:00Z",
+      "preco_usdt": "97007.83",
+      "quantidade_base": "0.005157",
+      "taxa_usdt": "0.50026937931",
+      "signal_id": "event-7"
+    },
+    {
+      "tipo": "VENDA",
+      "asset": "ETH",
+      "time_utc": "2026-01-14T15:00:00Z",
+      "preco_usdt": "3069.65",
+      "quantidade_base": "0.162972",
+      "taxa_usdt": "0.5002669998",
+      "signal_id": "event-7"
     }
   ],
-  "preco_medio_compra_usdt": 94600.69,
-  "preco_venda_usdt": 97551.6,
   "taxa_compra": 0.001,
   "taxa_venda": 0.001,
-  "retorno_liquido_hipotetico_percentual": 2.9133,
-  "observacoes": "Sem spread/slippage/impostos; DCA assume aportes iguais em USDT; arbitragem requer dois mercados; pares e ranking requerem séries adicionais.",
+  "observacoes": "Seis preenchimentos: duas entradas BTC comprado/ETH vendido e um encerramento por venda de BTC/recompra de ETH. O segundo par permanece aberto. Sinais no fechamento, pernas na abertura seguinte. Taxas por preenchimento 0,10%, empréstimo ETH 0,00001 por candle, slippage zero. final_position_value é BTC marcado menos dívida ETH marcada, não o valor isolado de BTC. Candles e auxiliar originais preservados.",
   "ohlcv": [
     {
       "time_utc": "2026-01-12T00:00:00Z",
@@ -552,5 +593,40 @@
       "close": 97097.02,
       "volume_simulado": 52.08
     }
-  ]
+  ],
+  "parametros": {
+    "stop_pct": "3",
+    "period": 20,
+    "entry_z": "2",
+    "stop_z": "4",
+    "borrow_rate_per_candle": "0.00001"
+  },
+  "arquivo_auxiliar": "pairs-trading-data-01.json",
+  "resultado_processamento": {
+    "initial_cash": "1000",
+    "final_cash": "1000.613948624217",
+    "final_position_qty": "0.005157",
+    "final_position_value": "-0.0950319",
+    "initial_equity": "1000",
+    "final_equity": "1000.518916724217",
+    "total_fees": "3.063808165783",
+    "realized_pnl": "1.616864513327",
+    "unrealized_pnl": "-1.09794778911",
+    "return_pct": "0.0518916724217",
+    "buy_fills": 3,
+    "sell_fills": 3,
+    "closed_trades": 1,
+    "win_rate_pct": "100",
+    "max_drawdown_pct": "0.3122163432533"
+  },
+  "custos_derivados": {
+    "taxas_preenchimentos_usdt": "2.99409303621",
+    "emprestimo_eth_total_usdt": "0.069715129573",
+    "emprestimo_primeiro_par_usdt": "0.054697585717",
+    "emprestimo_par_aberto_usdt": "0.015017543856",
+    "lucro_primeiro_par_apos_taxas_e_emprestimo_usdt": "1.631882057183",
+    "formula_emprestimo_por_candle": "eth_short_position * eth_close * borrow_rate_per_candle; desde o candle de entrada até o último candle com short aberto, excluindo o candle de fechamento das pernas",
+    "observacao": "Valores derivados dos eventos e da série de posições; o resumo total é preservado em resultado_processamento."
+  },
+  "arquivo_processamento": "pairs-trading-processamento.json"
 }

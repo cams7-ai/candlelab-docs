@@ -1,6 +1,6 @@
 # Tutorial de Estratégias de Trading de Criptomoedas — BTC/USDT
 
-> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 08** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os **exemplos 09 e 10** foram atualizados em **17/12/2026** com o mesmo critério. Os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
+> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 08** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os **exemplos 09 a 11** foram atualizados em **17/12/2026** com o mesmo critério. Os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
 
 ## Objetivo e como ler este documento
 
@@ -17,7 +17,7 @@ Este guia documenta **12 estratégias individuais** e **6 combinações**, com g
 - **Par:** BTC/USDT (Bitcoin precificado em Tether); **timeframe:** 1h; **fuso:** UTC.
 - **Taxas hipotéticas:** compra 0,10% e venda 0,10%; não inclui spread real, slippage, impostos nem impacto de mercado.
 - **Retorno líquido ilustrativo:** `((preco_venda * (1 - 0.001)) / (preco_medio_compra * (1 + 0.001)) - 1) * 100`.
-- **Ordens:** nos exemplos 01 a 10, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05, 06 e 09, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid); no exemplo 08, as duas pernas executam atomicamente nas quotes da mesma abertura, após revalidação da margem; no exemplo 10, flags auxiliares da abertura seguinte confirmam as ordens passivas aos preços cotados no candle anterior. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
+- **Ordens:** nos exemplos 01 a 11, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05, 06 e 09, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid); no exemplo 08, as duas pernas executam atomicamente nas quotes da mesma abertura, após revalidação da margem; no exemplo 10, flags auxiliares da abertura seguinte confirmam as ordens passivas aos preços cotados no candle anterior; no exemplo 11, cada entrada ou saída do par executa as duas pernas nas aberturas seguintes de BTC e ETH. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
 - **Limite de escopo:** arbitragem depende de dois livros de ofertas, pairs trading de um segundo ativo, ranking de vários ativos e market making de dados de livro; seus gráficos BTC/USDT não demonstram sozinhos a execução completa.
 
 ## Como preencher os dados no candlelab-web
@@ -1055,48 +1055,107 @@ O ganho de **3.322,45 USDT/BTC** entre compra e venda inclui a variação das qu
 ## 11 — Pairs Trading
 
 **Categoria:** Individual  
-**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** simulação
+**Ativos:** BTC/USDT comprado e ETH/USDT vendido · **Intervalo:** 1h · **Natureza:** backtest sintético de duas pernas, com um par final aberto
 
-**Finalidade:** Negociar a convergência entre dois ativos; visualização focaliza BTC/USDT.
+**Referência:** [processamento no candlelab-web](http://localhost:5173/#/sessions/d1d8fb766efc48caa59ead523127b57b?run=db0d25d5fddf460db72ce510f4c2a2f5), concluído em **17/12/2026**, conferido pela API local na mesma data. Sessão `d1d8fb766efc48caa59ead523127b57b`; processamento `db0d25d5fddf460db72ce510f4c2a2f5`.
 
-**Quando utilizar:** Relação relativa estável.
+**Finalidade:** Negociar a convergência da razão BTC/ETH por meio de BTC comprado e ETH vendido, contabilizando ambas as pernas, taxas e empréstimo.
 
-**Indicadores:** Z-score da razão BTC/USDT vs ETH/USDT.
+**Quando utilizar:** Relação relativa cuja estabilidade tenha sido avaliada; o z-score sozinho não comprova uma relação estável nem garante convergência.
+
+**Candles BTC:** 66 candles de 1 hora, de **12/01/2026 00:00** a **14/01/2026 17:00 UTC** (horários de abertura). O dataset `pairs-trading-binance-klines.json` tem os mesmos timestamps e valores OHLCV do arquivo deste tutorial. São dados sintéticos importados no formato Binance.
+
+**Fonte ETH registrada:** `Demonstração — Mockoon Pairs Trading 11`. O array de `parameters.auxiliary_json` é idêntico a [`data/pairs-trading-data-01.json`](data/pairs-trading-data-01.json): 66 observações sincronizadas, com `eth_price` como **abertura ETH** e `eth_close` como **fechamento ETH**. O fechamento só é usado ao encerrar o candle. Esses dados também são sintéticos.
+
+**Indicadores exportados:** `zscore`, **z-score populacional de 20 razões entre fechamentos BTC/ETH**; `eth_price`, que **na série de indicadores representa o fechamento ETH**, apesar do mesmo nome usado para a abertura no auxiliar; `btc_position`, quantidade comprada de BTC; e `eth_short_position`, **magnitude positiva da quantidade vendida de ETH**. A exposição de ETH é vendida, embora a série guarde sua quantidade como número positivo.
+
+A razão é `fechamento_BTC / eth_close`; o z-score é `(razao_atual - media_das_20_razoes) / desvio_padrao_populacional_das_20_razoes`, incluindo o candle atual. O primeiro z-score fica disponível no **20º candle**; antes disso, seu valor é nulo. As demais séries já apresentam os preços ETH e as posições, inicialmente zeradas.
 
 ### Parâmetros de entrada no candlelab-web
 
-**Estratégia no catálogo:** `PAIRS_TRADING@1`. Exige `auxiliary_json` com os campos descritos em [Dados auxiliares por processamento](#dados-auxiliares-por-processamento).
+**Estratégia utilizada:** `PAIRS_TRADING@1`. Exige arquivo auxiliar; os parâmetros escalares usados coincidem com os padrões do catálogo.
 
-**Fonte no formulário:** use **Fonte de Pairs Trading → Fonte de BTCUSDT → Carregar fonte → Consultar fonte**. A opção **Binance oficial · ETHUSDT** consulta candles reais encerrados de ETHUSDT, no intervalo e nos timestamps da sessão BTCUSDT. **Demonstração — Mockoon Pairs Trading 11** reproduz as 66 observações de [`data/pairs-trading-data-01.json`](data/pairs-trading-data-01.json) por HTTP/WebSocket. Configure `CANDLELAB_PAIRS_TRADING_MOCK_REST_URL` e `CANDLELAB_PAIRS_TRADING_MOCK_WS_URL` conforme o [guia de configuração, curl e resultados](../docs/pairs_trading_mockoon.md). As fontes ficam na biblioteca para reutilização; a aba **Enviar JSON** continua disponível e o snapshot segue em `parameters.auxiliary_json`. São exigidos `open_time_ms`, `eth_price` (abertura ETH) e `eth_close` (fechamento ETH), com cobertura exata da sessão. O fechamento só é utilizado pelo motor ao encerrar o candle.
-
-| Parâmetro | Padrão | Limites / formato | Significado |
+| Parâmetro | Valor utilizado | Limites / formato | Significado |
 |---|---|---|---|
-| `auxiliary_json` | `"[]"` | String JSON; até 8 MiB | Array de observações serializado; preencher conforme a seção de dados auxiliares. |
-| `stop_pct` | `"3"` | 0.01 a 100 | Perda percentual em relação à entrada, observada no fechamento. |
-| `period` | `20` | 1 a 10000 | Janela do z-score da razão BTC/ETH, em candles. |
-| `entry_z` | `"2"` | 0.1 a 10 | Magnitude do z-score negativo de entrada; compra BTC relativamente barato. |
-| `stop_z` | `"4"` | 0.2 a 20 | Magnitude limite do desvio negativo para encerrar o par. |
-| `borrow_rate_per_candle` | `"0.00001"` | 0 a 0.1 | Custo de empréstimo de ETH por candle como fração do valor da dívida. |
+| `auxiliary_json` | Conteúdo serializado de `pairs-trading-data-01.json` | String JSON; até 8 MiB | Aberturas e fechamentos ETH para cada candle BTC. |
+| `stop_pct` | `"3"` | 0.01 a 100 | Perda percentual do fechamento BTC em relação à entrada BTC, observada no fechamento. |
+| `period` | `20` | 1 a 10000 | Janela do z-score da razão entre fechamentos BTC/ETH. |
+| `entry_z` | `"2"` | 0.1 a 10 | Entrada quando o z-score é estritamente menor que -2. |
+| `stop_z` | `"4"` | 0.2 a 20 | Saída quando o z-score é estritamente menor que -4. |
+| `borrow_rate_per_candle` | `"0.00001"` | 0 a 0.1 | Custo por candle: quantidade ETH vendida × fechamento ETH × esta fração. |
 
-**Particularidades do processamento:** `period` mede a janela do z-score da razão entre fechamentos BTC/ETH. A normalização de saída é fixa em z-score ≥ 0; a simulação inclui a perna vendida em ETH e seu empréstimo, diferentemente do gráfico didático isolado de BTC.
+**Fonte no formulário:** usar **Fonte de Pairs Trading → Fonte de BTCUSDT → Carregar fonte → Consultar fonte → Demonstração — Mockoon Pairs Trading 11**, ou **Enviar JSON** com [`data/pairs-trading-data-01.json`](data/pairs-trading-data-01.json), declarando a origem sintética. Configure `CANDLELAB_PAIRS_TRADING_MOCK_REST_URL` e `CANDLELAB_PAIRS_TRADING_MOCK_WS_URL` conforme o [guia de configuração e resultados](../docs/pairs_trading_mockoon.md). A fonte fica na biblioteca; o snapshot é enviado em `parameters.auxiliary_json` como **string contendo o array serializado**, preservada na exportação. A opção **Binance oficial · ETHUSDT** consulta candles ETH reais encerrados, que não substituem o snapshot sintético desta execução.
 
-### Regras didáticas de operação
+**Sessão:** caixa inicial de **1.000 USDT** e taxa por preenchimento de **0,10%** (`fee_rate="0.001"`) em BTC e ETH. **Políticas registradas:** `AUXILIARY_OPEN_SNAPSHOT@1` e `TUTORIAL_NEXT_OPEN_LIMITS_COLLATERAL@1`; passo de quantidade simulado de **0,000001** por ativo e slippage **zero**.
 
-- **Compra:** Comprar BTC ao ficar relativamente barato contra ETH segundo z-score validado.
-- **Venda:** Vender BTC quando o z-score normalizar; estratégia integral pode exigir a outra ponta.
-- **Gestão de risco:** delimitar perda máxima por operação, stop técnico e tamanho de posição antes da entrada.
+### Regras e dimensionamento das duas pernas
 
-### Gráfico de candles com compra e venda
+- **Entrada:** após o aquecimento, sem par aberto, `zscore < -2` gera `PAIRS_TRADING_BUY`. Na abertura seguinte, compra BTC pelo `open` do candle BTC e vende ETH pelo `eth_price` do auxiliar dessa abertura.
+- **Dimensionamento:** o orçamento bruto de BTC é `caixa / (2 * (1 + fee_rate))`, reservando a outra metade para o colateral da venda de ETH. A quantidade BTC é arredondada ao passo; a quantidade ETH vendida é `quantidade_BTC * abertura_BTC / abertura_ETH`, também arredondada. As duas pernas entram com valores nocionais próximos, não com quantidades iguais.
+- **Saída relativa:** com par aberto, `zscore >= 0` ou `zscore < -4` gera saída na abertura seguinte, vendendo BTC e recomprando ETH. Nesta execução, o primeiro par encerrou por normalização do z-score para valor positivo.
+- **Stop e margem:** o stop de 3% acompanha o fechamento BTC em relação à entrada BTC e, quando acionado, encerra ambas as pernas na abertura seguinte. Os limiares BTC das duas entradas seriam **92.275,6732** e **94.097,5951 USDT**. O motor também verifica insuficiência de margem pelo patrimônio do par. Não houve `STOP_CLOSE` nem `MARGIN_CLOSE` neste processamento.
+- **Empréstimo:** a cada candle que permanece com ETH vendido após as execuções de abertura, debita `eth_short_position * eth_close * 0,00001` do caixa. Inclui o candle de entrada; exclui o candle em que as pernas fecham na abertura. O custo é registrado em taxas e reduz o lucro realizado mesmo enquanto o novo par continua aberto.
 
-![Gráfico didático BTC/USDT de Pairs Trading; candles verdes/vermelhos e marcações COMPRA e VENDA, com operação hipotética lucrativa.](images/pairs-trading.png)
+### Sinais e preenchimentos registrados
 
-**Exemplo hipotético:** 1 entrada(s); compra média **94,600.69 USDT**; venda **97,551.60 USDT**; retorno líquido **+2.91%**, considerando exclusivamente taxas hipotéticas de 0,10% em cada lado. *Valores sintéticos, selecionados retrospectivamente.*
+Os horários dos sinais identificam a **abertura do candle avaliado**, em UTC; a decisão só existe no fechamento. Os z-scores estão arredondados; a exportação preserva a precisão da API.
 
-**Riscos e limitações:** Relação estatística pode quebrar; gráfico BTC isolado não prova retorno do par.
+| Sinal | Candle (abertura UTC) | Z-score e efeito |
+|---|---|---|
+| Entrada do par 1 | 12/01/2026 19:00 | **-2,86904093**, abaixo de -2; agenda compra BTC e venda ETH. |
+| Encerramento do par 1 | 13/01/2026 06:00 | **+0,11176800**, normalizado acima de zero; agenda venda BTC e recompra ETH. |
+| Entrada do par 2 | 14/01/2026 14:00 | **-2,15895695**, abaixo de -2; agenda nova compra BTC e venda ETH. |
 
-**Dados para leitura por IA:** [`data/pairs-trading.json`](data/pairs-trading.json) · [Candles no formato Binance](data/pairs-trading-binance-klines.json) · [Sinais e metadados](data/pairs-trading-metadados.json) — contém candles OHLCV, timestamps UTC, entradas, saída, preços e retorno.
+| Execução UTC | Par / perna | Operação | Quantidade | Preço (USDT) | Bruto (USDT) | Taxa (USDT) |
+|---|---|---|---:|---:|---:|---:|
+| 12/01 20:00 | 1 · BTC | Compra | 0,005250 BTC | **95.129,56** | 499,43019 | 0,49943019 |
+| 12/01 20:00 | 1 · ETH | Venda a descoberto | 0,164590 ETH | **3.034,38** | 499,4286042 | 0,4994286042 |
+| 13/01 07:00 | 1 · BTC | Venda | 0,005250 BTC | **95.083,77** | 499,1897925 | 0,4991897925 |
+| 13/01 07:00 | 1 · ETH | Recompra / encerramento da venda | 0,164590 ETH | **3.010,56** | 495,5080704 | 0,4955080704 |
+| 14/01 15:00 | 2 · BTC | Compra | 0,005157 BTC | **97.007,83** | 500,26937931 | 0,50026937931 |
+| 14/01 15:00 | 2 · ETH | Venda a descoberto | 0,162972 ETH | **3.069,65** | 500,2669998 | 0,5002669998 |
 
-**Nota específica:** a posição relativa em ETH/USDT não está simulada no JSON; o resultado é o movimento isolado da perna BTC/USDT, não o P&L de uma carteira long/short. O replay do arquivo auxiliar `pairs-trading-data-01.json`, com os parâmetros padrão e capital de 1000 USDT, produz no motor uma operação completa e outra ainda aberta, com patrimônio final de 1000,518916724217 USDT e retorno de 0,0518916724217%. Esse resultado considera as duas pernas e não equivale ao +2,91% ilustrativo de BTC isolado.
+A exportação contém **3 sinais e 6 preenchimentos**: 3 compras e 3 vendas distribuídas entre os ativos. Isso corresponde a **um par encerrado e um par ainda aberto**, não a três operações completas. Os dois preenchimentos de cada entrada ou saída compartilham o mesmo sinal de origem.
+
+O primeiro par perde **1,2390174825 USDT** na perna BTC e ganha **2,9255971254 USDT** na perna ETH, já descontadas as taxas de execução de cada perna. Após **0,054697585717 USDT** de empréstimo ETH em 11 candles, o lucro desse par é **+1,631882057183 USDT**. O resultado positivo vem da combinação das pernas; o preço BTC de saída é inferior ao de entrada.
+
+### Gráfico de candles, ETH, z-score, posições e patrimônio
+
+![Backtest sintético BTC comprado e ETH vendido, com candles BTC de 1h, fechamento ETH, seis preenchimentos identificados por ativo, z-score de 20 razões, posições BTC/ETH, volume e patrimônio; um par encerrado e outro aberto.](images/pairs-trading.png)
+
+O painel BTC usa candles; o painel ETH usa os **fechamentos auxiliares**, pois o snapshot ETH não contém máximas e mínimas para desenhar candles completos. Os marcadores de execução ficam nas aberturas de BTC e ETH registradas nos eventos. O gráfico distingue a venda inicial de ETH da recompra que encerra essa perna. Linhas pontilhadas identificam os três candles dos sinais; z-score, fechamento ETH, quantidades de posição e patrimônio são séries da API. O último ponto é marcado como **PAR 2 ABERTO**, sem venda fictícia de encerramento.
+
+### Resultado do processamento e posição final
+
+| Métrica | Resultado |
+|---|---:|
+| Compras / vendas (preenchimentos de BTC e ETH) | 3 / 3 |
+| Pares encerrados / pares ainda abertos | 1 / 1 |
+| Caixa e patrimônio iniciais | 1.000 USDT |
+| Caixa final contabilizado | 1.000,613948624217 USDT |
+| BTC comprado final (`final_position_qty`) | 0,005157 BTC |
+| ETH vendido final (`eth_short_position`) | 0,162972 ETH |
+| Último fechamento BTC / ETH | 97.097,02 / 3.073,07 USDT |
+| Valor BTC no último fechamento | +500,72933214 USDT |
+| Valor da obrigação ETH no último fechamento | -500,82436404 USDT |
+| Valor líquido das posições (`final_position_value`) | **-0,0950319 USDT** |
+| Patrimônio final: caixa + BTC - obrigação ETH | **1.000,518916724217 USDT** |
+| Taxas dos seis preenchimentos | 2,99409303621 USDT |
+| Empréstimo ETH total (14 candles com posição vendida) | 0,069715129573 USDT |
+| Taxas e custos totais (`total_fees`) | 3,063808165783 USDT |
+| Lucro realizado registrado | +1,616864513327 USDT |
+| Lucro não realizado registrado | -1,09794778911 USDT |
+| Retorno patrimonial total | **+0,0518916724217%** |
+| Taxa de acerto dos pares encerrados | 100% (apenas 1 par; exclui o par aberto) |
+| Drawdown máximo do patrimônio | 0,31221634% |
+
+O caixa final inclui a receita da venda de ETH e não representa capital livre da obrigação de recompra e do colateral. O valor líquido das posições **não é o valor isolado de BTC**. A reconciliação final é `1000,613948624217 + 500,72933214 - 500,82436404 = 1000,518916724217 USDT`; o retorno é `(patrimonio_final / 1000 - 1) * 100`.
+
+O lucro realizado do resumo é o lucro do primeiro par **1,631882057183**, menos **0,015017543856 USDT** de empréstimo do segundo par, ainda aberto em seus três candles finais. O lucro não realizado incorpora os custos de entrada do par aberto e a avaliação das duas pernas. Assim, `1,616864513327 - 1,09794778911 = 0,518916724217 USDT`, o ganho patrimonial total. Não há taxa de encerramento futuro do segundo par cobrada neste resultado.
+
+**Riscos e limitações:** BTC e ETH são sintéticos. O ganho isolado de uma perna não descreve o resultado do par. A relação estatística pode mudar; a venda a descoberto envolve custo de empréstimo, obrigação de recompra e margem. O par final permanece exposto. Uma operação encerrada vencedora não comprova robustez nem ausência de risco. O motor usa slippage zero e não reproduz disponibilidade real de empréstimo, spread, impacto de mercado, impostos ou execução em contas reais.
+
+**Dados para leitura por IA:** [OHLCV BTC e seis preenchimentos](data/pairs-trading.json) · [Candles BTC no formato Binance](data/pairs-trading-binance-klines.json) · [Auxiliar ETH exato](data/pairs-trading-data-01.json) · [Sinais e metadados](data/pairs-trading-metadados.json) · [Exportação do processamento](data/pairs-trading-processamento.json). A exportação preserva sessão, dataset, parâmetros, snapshot auxiliar serializado, políticas, resumo, candles BTC, indicadores, eventos por ativo e patrimônio. Os custos discriminados derivados estão nos JSONs de apoio. Para gerar novamente o PNG offline, executar `python3 tutorial_estrategias_cripto_candles/gerar_grafico_pairs_trading.py` com Matplotlib instalado.
 
 ---
 

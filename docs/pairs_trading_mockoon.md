@@ -145,7 +145,7 @@ O replay reproduz exatamente o resultado do motor com `pairs-trading-data-01.jso
 | Retorno sobre o patrimônio inicial | 0.0518916724217% |
 | Taxas e custos registrados pelo motor | 3.063808165783 USDT |
 
-O **+2,91%** e os preços **94600.69 / 97551.60 USDT** da ilustração do tutorial representam uma operação hipotética isolada em BTC. Eles não representam o retorno desta carteira BTC comprado/ETH vendido, que inclui sinal relativo, colateral, taxas, empréstimo e posição final aberta. A integração preserva os dados e as regras da estratégia; não ajusta o motor para forçar o retorno ilustrativo. A fonte oficial usa ETH real, portanto seus sinais e resultados também podem diferir.
+O exemplo 11 do tutorial foi atualizado em 17/12/2026 conforme o processamento `db0d25d5fddf460db72ce510f4c2a2f5`, incluindo as duas pernas, o par final aberto e os custos. O retorno de **0.0518916724217%** substitui a antiga ilustração de BTC isolado. A posição ETH final é vendida em **0.162972 ETH**; o valor líquido das posições, BTC menos obrigação ETH, é **-0.0950319 USDT**. A fonte oficial usa ETH real, portanto seus sinais e resultados podem diferir.
 
 ## Verificar
 
