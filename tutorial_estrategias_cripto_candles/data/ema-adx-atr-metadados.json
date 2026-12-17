@@ -3,29 +3,66 @@
   "intervalo": "1h",
   "timezone": "UTC",
   "natureza": "sintetico",
-  "origem": "Dados sinteticos exatos usados nas imagens do tutorial; NAO extraidos do JSON de mercado enviado pelo usuario",
+  "origem": "Candles sintéticos originais do tutorial, conferidos integralmente contra a API local; indicadores, seis preenchimentos e resultados do processamento identificado.",
   "modelo_formato": "Binance /api/v3/klines (array 12 posicoes)",
   "convencao": "Todos os campos sao sinteticos; estrutura de 12 posicoes inspirada na Binance, sem representar resposta real da API. Volume no indice 5 preservado.",
   "arquivo_candles": "ema-adx-atr-binance-klines.json",
   "grafico": "../images/ema-adx-atr.png",
   "estrategia": "Trend Following + ADX + ATR",
-  "indicadores": "EMA 8/21, ADX(14), ATR(14)",
+  "indicadores": "EMA(8), EMA(21), ADX(14), ATR(14) e trailing stop de 2 ATR (séries exportadas do processamento). ADX de entrada estritamente acima de 25.",
   "sinais": [
     {
       "tipo": "COMPRA",
-      "time_utc": "2026-01-12T19:00:00Z",
-      "preco_usdt": 95087.61
+      "time_utc": "2026-01-13T04:00:00Z",
+      "preco_usdt": "96572.55",
+      "quantidade_btc": "0.010344",
+      "taxa_usdt": "0.9989464572",
+      "signal_id": "event-1"
     },
     {
       "tipo": "VENDA",
-      "time_utc": "2026-01-13T21:00:00Z",
-      "preco_usdt": 99634.13
+      "time_utc": "2026-01-14T11:00:00Z",
+      "preco_usdt": "98861.49",
+      "quantidade_btc": "0.010344",
+      "taxa_usdt": "1.02262325256",
+      "signal_id": "event-3"
+    },
+    {
+      "tipo": "COMPRA",
+      "time_utc": "2026-01-14T14:00:00Z",
+      "preco_usdt": "99331.4",
+      "quantidade_btc": "0.010275",
+      "taxa_usdt": "1.020630135",
+      "signal_id": "event-5"
+    },
+    {
+      "tipo": "VENDA",
+      "time_utc": "2026-01-14T15:00:00Z",
+      "preco_usdt": "98754.41",
+      "quantidade_btc": "0.010275",
+      "taxa_usdt": "1.01470156275",
+      "signal_id": "event-7"
+    },
+    {
+      "tipo": "COMPRA",
+      "time_utc": "2026-01-14T16:00:00Z",
+      "preco_usdt": "98846.99",
+      "quantidade_btc": "0.010244",
+      "taxa_usdt": "1.01258856556",
+      "signal_id": "event-9"
+    },
+    {
+      "tipo": "VENDA",
+      "time_utc": "2026-01-14T17:00:00Z",
+      "preco_usdt": "98705.26",
+      "quantidade_btc": "0.010244",
+      "taxa_usdt": "1.01113668344",
+      "signal_id": "event-11"
     }
   ],
-  "retorno_liquido_hipotetico_percentual": 4.5721,
   "taxa_compra": 0.001,
   "taxa_venda": 0.001,
-  "aviso": "DADOS SINTÉTICOS. Entradas e saídas selecionadas para produzir exemplo lucrativo. Não constitui backtest nem execução real.",
+  "aviso": "DADOS SINTÉTICOS. Backtest do processamento identificado; três operações encerradas, uma vencedora e duas perdedoras. Não representa mercado real nem recomendação de investimento.",
   "simulacao_campos_auxiliares": {
     "versao": 1,
     "indices": [
@@ -43,5 +80,57 @@
     "arredondamento": "Volumes com 8 casas decimais e ROUND_HALF_UP; numero de negocios inteiro",
     "script": "../simular_campos_klines.py",
     "limitacoes": "Hipoteses didaticas sem calibracao empirica; nao reconstruem negocios, fluxo agressor ou liquidez reais. Mesmo preco medio assumido para compras e vendas taker."
-  }
+  },
+  "parametros": {
+    "stop_pct": "3",
+    "short_window": 8,
+    "long_window": 21,
+    "atr_period": 14,
+    "atr_multiple": "2",
+    "adx_limit": "25"
+  },
+  "resultado_processamento": {
+    "initial_cash": "1000",
+    "final_cash": "1010.21571433349",
+    "final_position_qty": "0",
+    "final_position_value": "0",
+    "initial_equity": "1000",
+    "final_equity": "1010.21571433349",
+    "total_fees": "6.08062665651",
+    "realized_pnl": "10.21571433349",
+    "unrealized_pnl": "0",
+    "return_pct": "1.021571433349",
+    "buy_fills": 3,
+    "sell_fills": 3,
+    "closed_trades": 3,
+    "win_rate_pct": "33.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+    "max_drawdown_pct": "1.98456557324598860149084931225799733148757264938573200961170081031121038508705185907770125973878520821732619061666960561"
+  },
+  "operacoes_derivadas": [
+    {
+      "numero": 1,
+      "compra_event_id": "event-2",
+      "venda_event_id": "event-4",
+      "lucro_liquido_usdt": "21.65522565024",
+      "formula": "gross_venda - fee_venda - gross_compra - fee_compra"
+    },
+    {
+      "numero": 2,
+      "compra_event_id": "event-6",
+      "venda_event_id": "event-8",
+      "lucro_liquido_usdt": "-7.96390394775",
+      "formula": "gross_venda - fee_venda - gross_compra - fee_compra"
+    },
+    {
+      "numero": 3,
+      "compra_event_id": "event-10",
+      "venda_event_id": "event-12",
+      "lucro_liquido_usdt": "-3.47560736900",
+      "formula": "gross_venda - fee_venda - gross_compra - fee_compra"
+    }
+  ],
+  "arquivo_processamento": "ema-adx-atr-processamento.json",
+  "session_id": "bfb48c0e54144c7d823435b0cf428efe",
+  "run_id": "fb9389edfce7483485f5c035fd15e464",
+  "strategy_id": "EMA_ADX_ATR@1"
 }

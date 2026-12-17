@@ -33,7 +33,7 @@ As faixas são escolhas didáticas sem calibração com dados reais. Não permit
 
 Para reproduzir os valores, execute `python3 tutorial_estrategias_cripto_candles/simular_campos_klines.py` a partir da raiz do repositório. O script usa SHA-256 dos campos originais de cada candle, sem aleatoriedade variável entre execuções. Cada arquivo de metadados registra as fórmulas e suas limitações.
 
-O arquivo `data/<estrategia>-metadados.json` contém os sinais COMPRA/VENDA, a descrição da estratégia, resultado hipotético e a associação com a imagem. O arquivo original `data/<estrategia>.json` permanece preservado, exceto pelos sinais e resultados dos exemplos 01 a 12, atualizados conforme descrito abaixo.
+O arquivo `data/<estrategia>-metadados.json` contém os sinais COMPRA/VENDA, a descrição da estratégia, resultado hipotético e a associação com a imagem. O arquivo original `data/<estrategia>.json` permanece preservado, exceto pelos sinais e resultados dos exemplos 01 a 13, atualizados conforme descrito abaixo.
 
 Não compare os resultados sintéticos com os 301 candles reais fornecidos: são períodos, intervalos e bases de preços diferentes. Caso a intenção seja analisar candles reais, será necessário refazer gráficos e exemplos, com regras de sinal verificáveis e sem garantia de trades lucrativos.
 
@@ -41,7 +41,7 @@ Não compare os resultados sintéticos com os 301 candles reais fornecidos: são
 
 Em 16/12/2026, o exemplo Trend Following foi alinhado ao processamento `4facc055a6bc402090803290d3d7e3e4` da sessão `34c8af5723004bf1ba54318e41e3b960`. Os 66 candles OHLCV e o arquivo `data/trend-following-binance-klines.json` foram conferidos contra a API e permanecem inalterados e sintéticos. As EMAs são **5/6**, a compra é em 12/01/2026 às 18h e a venda em 14/01/2026 às 02h UTC. O retorno de **4,291396991118%** é o retorno do backtest sobre 1.000 USDT, com taxas e arredondamento da quantidade.
 
-`data/trend-following-processamento.json` preserva a exportação da sessão, dataset, processamento, candles, indicadores, eventos e patrimônio. Os sinais de `trend-following.json` e `trend-following-metadados.json` são os preenchimentos dessa execução; `resultado_processamento` contém o resumo exato da API. Este exemplo não utiliza mais entradas/saídas escolhidas manualmente nem o campo `retorno_liquido_hipotetico_percentual`. Os exemplos 02 a 12 também foram atualizados conforme descrito abaixo; os demais mantêm seus sinais ilustrativos originais.
+`data/trend-following-processamento.json` preserva a exportação da sessão, dataset, processamento, candles, indicadores, eventos e patrimônio. Os sinais de `trend-following.json` e `trend-following-metadados.json` são os preenchimentos dessa execução; `resultado_processamento` contém o resumo exato da API. Este exemplo não utiliza mais entradas/saídas escolhidas manualmente nem o campo `retorno_liquido_hipotetico_percentual`. Os exemplos 02 a 13 também foram atualizados conforme descrito abaixo; os demais mantêm seus sinais ilustrativos originais.
 
 Para reproduzir o gráfico offline, com Matplotlib instalado: `python3 tutorial_estrategias_cripto_candles/gerar_grafico_trend_following.py`.
 
@@ -150,3 +150,13 @@ O modelo declarado é `modelo-sintetico-momentum-5-v1-nao-treinado`; não há co
 `data/machine-learning-processamento.json` preserva sessão, dataset, processamento, auxiliar serializado com `model_id` e `trained_until_ms`, candles, probabilidade, eventos e patrimônio. Os JSONs de apoio contêm os dois preenchimentos e `resultado_processamento`, que substitui `retorno_liquido_hipotetico_percentual`. A probabilidade é externa; o motor aplica os limiares no fechamento e executa na abertura seguinte, sem treinar o modelo nem revalidar a probabilidade do novo candle antes da ordem.
 
 Para reproduzir o gráfico offline, com Matplotlib instalado: `python3 tutorial_estrategias_cripto_candles/gerar_grafico_machine_learning.py`.
+
+## Exemplo 13 atualizado com processamento do CandleLab
+
+Em 17/12/2026, o exemplo Trend Following + ADX + ATR foi alinhado ao processamento `fb9389edfce7483485f5c035fd15e464` da sessão `bfb48c0e54144c7d823435b0cf428efe`. Os 66 candles de `data/ema-adx-atr-binance-klines.json` foram conferidos contra a API e permanecem inalterados e sintéticos. A estratégia é **EMA_ADX_ATR@1**, sem auxiliar, com **EMA 8/21, ADX e ATR 14, ADX acima de 25, trailing de 2 ATR e stop percentual de 3%**.
+
+O processamento encerra **três operações**, uma vencedora e duas perdedoras, com retorno líquido de **1,021571433349%** sobre 1.000 USDT. As três saídas ocorrem por fechamento abaixo da EMA longa (`EMA_ADX_ATR_SELL`); o trailing ATR e o stop percentual não disparam. Nas duas últimas operações, a saída é decidida no primeiro fechamento após a compra, sem stop ATR anterior disponível.
+
+`data/ema-adx-atr-processamento.json` preserva sessão, dataset, processamento, candles, EMAs, ADX, ATR, trailing stop, eventos e patrimônio. O gráfico mantém o aquecimento e separa os segmentos de trailing entre operações, inclusive os dois pontos isolados finais. Os JSONs de apoio contêm os seis preenchimentos, `resultado_processamento` e `operacoes_derivadas`; os antigos campos de preço único e `retorno_liquido_hipotetico_percentual` foram removidos.
+
+Para reproduzir o gráfico offline, com Matplotlib instalado: `python3 tutorial_estrategias_cripto_candles/gerar_grafico_ema_adx_atr.py`.

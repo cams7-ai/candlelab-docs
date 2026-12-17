@@ -1,6 +1,6 @@
 # Tutorial de Estratégias de Trading de Criptomoedas — BTC/USDT
 
-> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 08** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os **exemplos 09 a 12** foram atualizados em **17/12/2026** com o mesmo critério. Os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
+> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 08** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os **exemplos 09 a 13** foram atualizados em **17/12/2026** com o mesmo critério. Os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
 
 ## Objetivo e como ler este documento
 
@@ -17,7 +17,7 @@ Este guia documenta **12 estratégias individuais** e **6 combinações**, com g
 - **Par:** BTC/USDT (Bitcoin precificado em Tether); **timeframe:** 1h; **fuso:** UTC.
 - **Taxas hipotéticas:** compra 0,10% e venda 0,10%; não inclui spread real, slippage, impostos nem impacto de mercado.
 - **Retorno líquido ilustrativo:** `((preco_venda * (1 - 0.001)) / (preco_medio_compra * (1 + 0.001)) - 1) * 100`.
-- **Ordens:** nos exemplos 01 a 12, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05, 06, 09 e 12, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid); no exemplo 08, as duas pernas executam atomicamente nas quotes da mesma abertura, após revalidação da margem; no exemplo 10, flags auxiliares da abertura seguinte confirmam as ordens passivas aos preços cotados no candle anterior; no exemplo 11, cada entrada ou saída do par executa as duas pernas nas aberturas seguintes de BTC e ETH. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
+- **Ordens:** nos exemplos 01 a 13, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05, 06, 09, 12 e 13, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid); no exemplo 08, as duas pernas executam atomicamente nas quotes da mesma abertura, após revalidação da margem; no exemplo 10, flags auxiliares da abertura seguinte confirmam as ordens passivas aos preços cotados no candle anterior; no exemplo 11, cada entrada ou saída do par executa as duas pernas nas aberturas seguintes de BTC e ETH. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
 - **Limite de escopo:** arbitragem depende de dois livros de ofertas, pairs trading de um segundo ativo, ranking de vários ativos e market making de dados de livro; seus gráficos BTC/USDT não demonstram sozinhos a execução completa.
 
 ## Como preencher os dados no candlelab-web
@@ -1243,44 +1243,107 @@ A compra desembolsa **999,9659679009 USDT** incluindo taxa, deixando caixa resid
 ## 13 — Trend Following + ADX + ATR
 
 **Categoria:** Combinação  
-**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** simulação
+**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** backtest sobre candles sintéticos
 
-**Finalidade:** Confirmar direção, força e stop ajustado à volatilidade.
+**Referência:** [processamento no candlelab-web](http://localhost:5173/#/sessions/bfb48c0e54144c7d823435b0cf428efe?run=fb9389edfce7483485f5c035fd15e464), concluído em **17/12/2026**, conferido pela API local na mesma data. Sessão `bfb48c0e54144c7d823435b0cf428efe`; processamento `fb9389edfce7483485f5c035fd15e464`.
 
-**Quando utilizar:** Alta direcional.
+**Finalidade:** Combinar direção por EMAs, força por ADX e saída ajustada à volatilidade por ATR.
 
-**Indicadores:** EMA 8/21, ADX(14), ATR(14).
+**Quando utilizar:** Tendência de alta com confirmação de força; o filtro não impede entradas tardias nem perdas em oscilações de curto prazo.
+
+**Candles:** 66 candles de 1 hora, de **12/01/2026 00:00** a **14/01/2026 17:00 UTC** (horários de abertura). O dataset `ema-adx-atr-binance-klines.json` tem os mesmos timestamps e valores OHLCV do arquivo deste tutorial. São dados sintéticos importados no formato Binance.
+
+**Indicadores exportados:** **EMA(8)** (`ema_short`), **EMA(21)** (`ema_long`), **ADX(14)** (`adx`), **ATR(14)** (`atr`) e **trailing stop de 2 ATR** (`atr_stop`). EMAs e stop estão em USDT/BTC, ATR em USDT e ADX é um índice. O gráfico usa as séries da API, preservando o aquecimento: EMA curta a partir do 8º candle, longa no 21º, ATR no 15º e ADX no 28º. O filtro de ADX é o último a ficar pronto; a primeira decisão de compra ocorre nesse 28º candle. O `atr_stop` aparece somente com posição aberta, a partir do candle da execução da compra.
 
 ### Parâmetros de entrada no candlelab-web
 
-**Estratégia no catálogo:** `EMA_ADX_ATR@1`. Não exige arquivo auxiliar; utiliza o OHLCV da sessão.
+**Estratégia utilizada:** `EMA_ADX_ATR@1`. É uma única opção do catálogo e um único processamento; não exige arquivo auxiliar. Os parâmetros usados coincidem com os padrões do catálogo.
 
-| Parâmetro | Padrão | Limites / formato | Significado |
+| Parâmetro | Valor utilizado | Limites / formato | Significado |
 |---|---|---|---|
 | `stop_pct` | `"3"` | 0.01 a 100 | Perda percentual em relação à entrada, observada no fechamento. |
-| `short_window` | `8` | 1 a 10000 | Período da EMA curta, em candles; deve ser menor que `long_window`. |
+| `short_window` | `8` | 1 a 10000 | Período da EMA curta; deve ser menor que `long_window`. |
 | `long_window` | `21` | 1 a 10000 | Período da EMA longa, em candles. |
-| `atr_period` | `14` | 1 a 10000 | Período do ATR, em candles. |
+| `atr_period` | `14` | 1 a 10000 | Período usado pelo ATR e pelo ADX nesta combinação. |
 | `atr_multiple` | `"2"` | 0.1 a 20 | Multiplicador do ATR para o trailing stop. |
-| `adx_limit` | `"25"` | 0 a 100 | ADX deve ser maior que este valor para permitir entrada. |
+| `adx_limit` | `"25"` | 0 a 100 | ADX deve ser estritamente maior que 25 para permitir entrada. |
 
-**Particularidades do processamento:** O ADX deve superar `adx_limit`; seu período usa `atr_period` no motor atual, sem campo `adx_period` separado. A entrada exige EMA curta acima da longa e candle de alta, sem exigir novo cruzamento.
+Não há campo `adx_period` separado nesta combinação. O valor 25 é o parâmetro usado, sem evidência de que tenha sido escolhido por treino ou otimização.
 
-### Regras didáticas de operação
+**Sessão:** caixa inicial de **1.000 USDT** e taxa por preenchimento de **0,10%** (`fee_rate="0.001"`). **Execução registrada:** `TUTORIAL_NEXT_OPEN_LIMITS_COLLATERAL@1`, passo de quantidade de **0,000001 BTC** e slippage **zero**.
 
-- **Compra:** EMA(8)>EMA(21), ADX acima do limiar definido em treino e candle de confirmação.
-- **Venda:** Trailing stop de múltiplos do ATR, calculado sem dados futuros.
-- **Gestão de risco:** delimitar perda máxima por operação, stop técnico e tamanho de posição antes da entrada.
+```json
+{
+  "strategy_id": "EMA_ADX_ATR@1",
+  "parameters": {
+    "stop_pct": "3",
+    "short_window": 8,
+    "long_window": 21,
+    "atr_period": 14,
+    "atr_multiple": "2",
+    "adx_limit": "25"
+  }
+}
+```
 
-### Gráfico de candles com compra e venda
+### Regras e operações registradas
 
-![Gráfico didático BTC/USDT de Trend Following + ADX + ATR; candles verdes/vermelhos e marcações COMPRA e VENDA, com operação hipotética lucrativa.](images/ema-adx-atr.png)
+- **Compra:** após o aquecimento, EMA(8) acima da EMA(21), fechamento acima da EMA(8), fechamento acima da abertura do próprio candle e ADX(14) acima de 25. O sinal é decidido no fechamento e executa na abertura seguinte. Não exige um novo cruzamento das EMAs: basta a relação de alta e as demais condições.
+- **Venda pela EMA:** com posição, fechamento abaixo da EMA(21) gera saída na abertura seguinte. A queda do ADX abaixo de 25 não é uma condição de venda desta regra; esse limiar filtra as entradas.
+- **Trailing ATR:** com posição, compara o fechamento com o stop disponível antes desse fechamento; se `fechamento <= stop_anterior`, gera `ATR_STOP_CLOSE` para a abertura seguinte. Depois atualiza `stop = max(stop_anterior, fechamento - 2 * ATR)`. O primeiro valor é `fechamento - 2 * ATR`; o stop não diminui dentro da mesma operação e reinicia na entrada seguinte.
+- **Stop percentual:** fechamento com perda de 3% sobre a entrada também gera saída na abertura seguinte (`STOP_CLOSE`). Os limiares das três entradas seriam **93.675,3735**, **96.351,4580** e **95.881,5803 USDT**, respectivamente. Não houve acionamento desse stop nem do trailing ATR.
 
-**Exemplo hipotético:** 1 entrada(s); compra média **95,087.61 USDT**; venda **99,634.13 USDT**; retorno líquido **+4.57%**, considerando exclusivamente taxas hipotéticas de 0,10% em cada lado. *Valores sintéticos, selecionados retrospectivamente.*
+**As três saídas registram `EMA_ADX_ATR_SELL` por fechamento abaixo da EMA longa**, com ADX ainda acima de 25 e sem acionamento do trailing ATR ou do stop percentual. O processamento fez **três operações encerradas: uma vencedora e duas perdedoras**.
 
-**Riscos e limitações:** Limiar fixo e atraso podem falhar na transição de regimes.
+Os horários abaixo identificam a **abertura dos candles dos sinais**, em UTC; a decisão só existe no fechamento. Os indicadores estão arredondados; a exportação preserva a precisão da API.
 
-**Dados para leitura por IA:** [`data/ema-adx-atr.json`](data/ema-adx-atr.json) · [Candles no formato Binance](data/ema-adx-atr-binance-klines.json) · [Sinais e metadados](data/ema-adx-atr-metadados.json) — contém candles OHLCV, timestamps UTC, entradas, saída, preços e retorno.
+| Sinal de compra | Abertura / fechamento (USDT) | EMA(8) / EMA(21) (USDT) | ADX | ATR (USDT) |
+|---|---|---|---:|---:|
+| 13/01/2026 03:00 | 96.391,78 / **96.625,70** | 95.926,99500 / 95.374,38872 | **32,21369** | 573,58344 |
+| 14/01/2026 13:00 | 98.914,36 / **99.221,51** | 99.060,17895 / 98.867,93700 | **50,77264** | 580,92778 |
+| 14/01/2026 15:00 | 98.754,41 / **99.013,95** | 99.005,44825 / 98.875,84091 | **46,11453** | 596,34487 |
+
+| Sinal de venda | Fechamento (USDT) | EMA(21) (USDT) | Trailing ATR anterior (USDT) | Motivo |
+|---|---:|---:|---:|---|
+| 14/01/2026 10:00 | **98.795,69** | 98.817,94243 | 98.516,14784 | Fechamento abaixo da EMA longa, acima do trailing anterior. |
+| 14/01/2026 14:00 | **98.802,96** | 98.862,03000 | Ainda não havia stop anterior | A compra executou na abertura deste candle; o primeiro stop é calculado no fechamento, mas a EMA longa já gera saída. |
+| 14/01/2026 16:00 | **98.787,45** | 98.867,80537 | Ainda não havia stop anterior | Mesmo caso: compra na abertura, saída pela EMA longa decidida no primeiro fechamento da posição. |
+
+Nas operações 2 e 3, o primeiro `atr_stop` é **97.622,91412** e **97.630,19809 USDT**, respectivamente, calculado no candle que também gera a venda pela EMA. A série da API contém esses pontos isolados; o gráfico não os conecta entre operações.
+
+| Operação | Compra executada | Venda executada | Quantidade BTC | Taxa compra / venda (USDT) | Lucro líquido (USDT) |
+|---|---|---|---:|---:|---:|
+| 1 | 13/01 04:00 · **96.572,55 USDT** | 14/01 11:00 · **98.861,49 USDT** | 0,010344 | 0,9989464572 / 1,02262325256 | **+21,65522565024** |
+| 2 | 14/01 14:00 · **99.331,40 USDT** | 14/01 15:00 · **98.754,41 USDT** | 0,010275 | 1,020630135 / 1,01470156275 | **-7,96390394775** |
+| 3 | 14/01 16:00 · **98.846,99 USDT** | 14/01 17:00 · **98.705,26 USDT** | 0,010244 | 1,01258856556 / 1,01113668344 | **-3,47560736900** |
+
+A terceira compra é decidida no fechamento do candle das 15h, depois de a segunda venda já ter executado em sua abertura. As novas entradas reutilizam o caixa da operação anterior, sem aportes externos. A exportação contém **6 sinais e 6 preenchimentos**, com posição final zerada.
+
+### Gráfico de candles, indicadores e execuções
+
+![Backtest sintético BTC/USDT de 66 candles de 1h com EMA 8/21, ADX 14 e limite 25, ATR 14, trailing de 2 ATR, volume, patrimônio e três operações encerradas, uma vencedora e duas perdedoras.](images/ema-adx-atr.png)
+
+Os triângulos **C1–C3 (COMPRA)** e **V1–V3 (VENDA)** marcam os preenchimentos nos preços de abertura; as linhas verticais pontilhadas identificam os candles dos sinais. EMAs, ADX, ATR, trailing stop, volume e patrimônio vêm da API. O trailing é interrompido nos períodos sem posição; os pontos isolados das duas últimas entradas são mostrados como pontos, sem criar continuidade entre operações. O limite ADX 25 é uma referência do parâmetro.
+
+### Resultado do processamento
+
+| Métrica | Resultado |
+|---|---:|
+| Compras / vendas / operações encerradas | 3 / 3 / 3 |
+| Caixa e patrimônio iniciais | 1.000 USDT |
+| Caixa e patrimônio finais | 1.010,21571433349 USDT |
+| Lucro realizado líquido | +10,21571433349 USDT |
+| Retorno líquido sobre o patrimônio inicial | **+1,021571433349%** |
+| Taxas totais | 6,08062665651 USDT |
+| Posição final / lucro não realizado | 0 BTC / 0 USDT |
+| Operações vencedoras | 33,33333333% (1 de 3) |
+| Drawdown máximo do patrimônio | 1,98456557% |
+
+Os caixas residuais após as compras são **0,0545963428**, **0,00446051524** e **0,09016757693 USDT**, respectivamente, devido ao passo de quantidade. O lucro total é `21,65522565024 - 7,96390394775 - 3,47560736900 = 10,21571433349 USDT`. O retorno é `(1010,21571433349 / 1000 - 1) * 100`, incluindo taxas e caixa não investido. A fórmula ilustrativa de uma única compra/venda das convenções gerais não substitui o resultado das três operações.
+
+**Riscos e limitações:** Os candles continuam sintéticos. O filtro de ADX não impediu duas entradas perdedoras, e a ausência de exigência de novo cruzamento permite reentradas rápidas. O atraso das médias e do ADX pode aumentar perdas em transições de regime. Stops avaliados no fechamento podem executar na abertura seguinte a preços diferentes dos limiares. O processamento usa slippage zero e não incorpora spread real, impostos ou impacto de mercado; esta pequena amostra não comprova robustez dos parâmetros.
+
+**Dados para leitura por IA:** [OHLCV e seis preenchimentos](data/ema-adx-atr.json) · [Candles no formato Binance](data/ema-adx-atr-binance-klines.json) · [Sinais e metadados](data/ema-adx-atr-metadados.json) · [Exportação do processamento](data/ema-adx-atr-processamento.json). A exportação preserva sessão, dataset, parâmetros, políticas, resumo, candles, cinco séries de indicadores, eventos e patrimônio da API. Os JSONs de apoio incluem também o lucro derivado de cada operação. Para gerar novamente o PNG offline, executar `python3 tutorial_estrategias_cripto_candles/gerar_grafico_ema_adx_atr.py` com Matplotlib instalado.
 
 ---
 
