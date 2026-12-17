@@ -1,6 +1,6 @@
 # Tutorial de Estratégias de Trading de Criptomoedas — BTC/USDT
 
-> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 08** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; o **exemplo 09** foi atualizado em **17/12/2026** com o mesmo critério. Os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
+> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 08** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os **exemplos 09 e 10** foram atualizados em **17/12/2026** com o mesmo critério. Os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
 
 ## Objetivo e como ler este documento
 
@@ -17,7 +17,7 @@ Este guia documenta **12 estratégias individuais** e **6 combinações**, com g
 - **Par:** BTC/USDT (Bitcoin precificado em Tether); **timeframe:** 1h; **fuso:** UTC.
 - **Taxas hipotéticas:** compra 0,10% e venda 0,10%; não inclui spread real, slippage, impostos nem impacto de mercado.
 - **Retorno líquido ilustrativo:** `((preco_venda * (1 - 0.001)) / (preco_medio_compra * (1 + 0.001)) - 1) * 100`.
-- **Ordens:** nos exemplos 01 a 09, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05, 06 e 09, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid); no exemplo 08, as duas pernas executam atomicamente nas quotes da mesma abertura, após revalidação da margem. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
+- **Ordens:** nos exemplos 01 a 10, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05, 06 e 09, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid); no exemplo 08, as duas pernas executam atomicamente nas quotes da mesma abertura, após revalidação da margem; no exemplo 10, flags auxiliares da abertura seguinte confirmam as ordens passivas aos preços cotados no candle anterior. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
 - **Limite de escopo:** arbitragem depende de dois livros de ofertas, pairs trading de um segundo ativo, ranking de vários ativos e market making de dados de livro; seus gráficos BTC/USDT não demonstram sozinhos a execução completa.
 
 ## Como preencher os dados no candlelab-web
@@ -968,46 +968,87 @@ O patrimônio final é `0,12276077914 + 0,010466 * 98511,36 = 1031,14265453914 U
 ## 10 — Market Making
 
 **Categoria:** Individual  
-**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** simulação
+**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** backtest sobre candles, quotes e confirmações maker sintéticos
 
-**Finalidade:** Ofertar compra e venda limitadas tentando capturar spread.
+**Referência:** [processamento no candlelab-web](http://localhost:5173/#/sessions/a4d8bf2df5134f0b86751276b301c013?run=cee28b6590384c65b66651750f2db394), concluído em **17/12/2026**, conferido pela API local na mesma data. Sessão `a4d8bf2df5134f0b86751276b301c013`; processamento `cee28b6590384c65b66651750f2db394`.
 
-**Quando utilizar:** Livro líquido e spread suficiente.
+**Finalidade:** Cotar compra passiva no bid e, após adquirir inventário, venda passiva no ask.
 
-**Indicadores:** Bid/Ask e spread.
+**Quando utilizar:** A lógica pressupõe quotes sincronizadas e uma fonte capaz de confirmar o preenchimento da ordem passiva. Neste exemplo, essas confirmações são sintéticas; candles e quotes públicos isolados não comprovam execução maker.
+
+**Candles:** 66 candles de 1 hora, de **12/01/2026 00:00** a **14/01/2026 17:00 UTC** (horários de abertura). O dataset `market-making-binance-klines.json` tem os mesmos timestamps e valores OHLCV do arquivo deste tutorial. São dados sintéticos importados no formato Binance.
+
+**Fonte auxiliar registrada:** `Demonstração — Mockoon Market Making 10`. O array de `parameters.auxiliary_json` é idêntico a [`data/market-making-data-02.json`](data/market-making-data-02.json): 66 observações com `bid`, `ask`, `capacity_base`, `maker_buy_filled` e `maker_sell_filled`, uma por abertura. A capacidade é **0,02 BTC** e **ask - bid = 5 USDT** em toda a série. Apenas duas flags são verdadeiras: compra em **13/01 às 00h** e venda em **13/01 às 17h**; todas as demais são falsas. São dados de demonstração, sem comprovação de execução em mercado real.
+
+**Indicadores exportados:** **`bid` e `ask`**, em USDT/BTC, copiados das observações auxiliares. Há valores desde o primeiro candle e não há aquecimento de indicador técnico. O **spread de 5 USDT** desenhado no gráfico é derivado de `ask - bid`; as confirmações maker vêm do auxiliar e não são séries de indicadores exportadas pelo motor.
 
 ### Parâmetros de entrada no candlelab-web
 
-**Estratégia no catálogo:** `MARKET_MAKING@1`. Exige `auxiliary_json` com os campos descritos em [Dados auxiliares por processamento](#dados-auxiliares-por-processamento).
+**Estratégia utilizada:** `MARKET_MAKING@1`. Exige arquivo auxiliar; OHLCV isolado não basta. O valor de `stop_pct` coincide com o padrão do catálogo.
 
-**Fonte no formulário:** em Novo processamento → MARKET_MAKING@1 → Dados do processamento, use **Fonte de Market Making → Fonte de BTCUSDT → Carregar fonte → Consultar fonte → Demonstração — Mockoon Market Making 10** para consultar HTTP e WebSocket. Configure `CANDLELAB_MARKET_MAKING_MOCK_REST_URL` e `CANDLELAB_MARKET_MAKING_MOCK_WS_URL` conforme o [guia do Mockoon](../docs/market_making_mockoon.md). A aba **Enviar JSON** continua disponível: importe [`data/market-making-data-02.json`](data/market-making-data-02.json) com o dataset [`data/market-making-binance-klines.json`](data/market-making-binance-klines.json) e declare a origem sintética do arquivo. As fontes ficam salvas na biblioteca para reutilização com o mesmo ativo, moeda e timestamps. O snapshot selecionado continua sendo enviado em `parameters.auxiliary_json`. O rótulo do seletor acompanha o símbolo do dataset.
-
-O arquivo exige `open_time_ms`, `bid`, `ask`, `capacity_base`, `maker_buy_filled` e `maker_sell_filled`, com uma observação por abertura, sem lacunas. As confirmações são booleanos JSON (`true`/`false`), referentes às ordens cotadas no fechamento anterior. Ambos os valores podem ser `false`; isso indica ausência de preenchimentos passivos confirmados. A consulta ao mock confirma as execuções sintéticas pelo histórico HTTP e pelos eventos WebSocket; quotes públicos, sozinhos, não comprovam execução de uma ordem passiva. O arquivo `market-making-data-01.json` mantém todas as confirmações como `false`, enquanto o `02` inclui confirmações sintéticas; esses arquivos não garantem a reprodução dos preços hipotéticos da ilustração.
-
-| Parâmetro | Padrão | Limites / formato | Significado |
+| Parâmetro | Valor utilizado | Limites / formato | Significado |
 |---|---|---|---|
-| `auxiliary_json` | `"[]"` | String JSON; até 8 MiB | Array de observações serializado; preencher conforme a seção de dados auxiliares. |
+| `auxiliary_json` | Conteúdo serializado de `market-making-data-02.json` | String JSON; até 8 MiB | Snapshot das 66 quotes, capacidades e confirmações passivas. |
 | `stop_pct` | `"3"` | 0.01 a 100 | Perda percentual em relação à entrada, observada no fechamento. |
 
-**Particularidades do processamento:** Não há campo editável para spread-alvo: o simulador cota nos bid/ask auxiliares e usa flags externas para confirmar fills.
+**Fonte no formulário:** em Novo processamento → `MARKET_MAKING@1` → **Fonte de Market Making → Fonte de BTCUSDT → Carregar fonte → Consultar fonte → Demonstração — Mockoon Market Making 10**. Configure `CANDLELAB_MARKET_MAKING_MOCK_REST_URL` e `CANDLELAB_MARKET_MAKING_MOCK_WS_URL` conforme o [guia do Mockoon](../docs/market_making_mockoon.md). A alternativa **Enviar JSON** importa [`data/market-making-data-02.json`](data/market-making-data-02.json), declarando sua origem sintética. O arquivo `01` mantém todas as flags falsas e não reproduz esta operação.
 
-**Mock HTTP/WebSocket:** o [exemplo Market Making 10 no Mockoon](../docs/market_making_mockoon.md) fornece `GET /api/v3/myTrades`, quotes por abertura e eventos `executionReport` sintéticos a partir de `market-making-data-02.json`. O cenário reproduz uma compra a 93.785,09 e venda a 97.107,54 USDT. O formulário consulta essas APIs, valida as execuções entre os transportes e salva o snapshot na biblioteca antes do processamento. A rota de exportação do mock também permite obter o JSON auxiliar para importação manual.
+O replay disponibiliza `GET /api/v3/myTrades`, quotes por abertura e eventos `executionReport` sintéticos. O formulário valida as execuções entre os transportes e salva o snapshot na biblioteca. A reprodução deste processamento requer o snapshot exato usado; ele é enviado em `parameters.auxiliary_json` como **string contendo o array serializado**, preservada na exportação.
 
-### Regras didáticas de operação
+**Sessão:** caixa inicial de **1.000 USDT** e taxa por preenchimento de **0,10%** (`fee_rate="0.001"`). **Políticas registradas:** `AUXILIARY_OPEN_SNAPSHOT@1` e `TUTORIAL_NEXT_OPEN_LIMITS_COLLATERAL@1`; passo de quantidade de **0,000001 BTC** e slippage **zero**. A taxa é cobrada também nas execuções maker desta simulação; não há desconto ou rebate maker configurado.
 
-- **Compra:** Ordem passiva de compra no bid, sujeita a fila e execução.
-- **Venda:** Ordem passiva de venda no ask após aquisição do inventário.
-- **Gestão de risco:** delimitar perda máxima por operação, stop técnico e tamanho de posição antes da entrada.
+### Regras e operação registrada
 
-### Gráfico de candles com compra e venda
+- **Cotação de compra:** sem posição, gera no fechamento uma ordem passiva no `bid` da observação daquele candle. A observação da abertura seguinte precisa ter `maker_buy_filled=true` para confirmar o preenchimento, pelo **bid anterior** que originou a ordem.
+- **Cotação de venda:** com posição, gera no fechamento uma ordem passiva no `ask` daquele candle. A abertura seguinte precisa ter `maker_sell_filled=true`; a execução usa o **ask anterior**, não o ask atualizado do candle de confirmação.
+- **Capacidade e inventário:** mantém um único lote e emite uma ordem por candle, alternando compra e venda conforme a posição. A quantidade comprável usa caixa, taxa e passo, limitada à capacidade da observação de execução. Neste caso, **0,010652 BTC** fica abaixo da capacidade de **0,02 BTC**; o limite não reduz a compra. Capacidade insuficiente para vender o lote inteiro impediria a execução.
+- **Ausência de confirmação:** flag falsa gera `PASSIVE_ORDER_NOT_FILLED`; um toque de preço no OHLC não substitui a confirmação. A estratégia pode emitir outra cotação no fechamento seguinte. O último sinal sem candle futuro gera `NO_FUTURE_OPEN`.
+- **Stop:** um fechamento com perda de 3% em relação à entrada troca a saída passiva por venda no **bid da abertura seguinte**, sujeita à capacidade. Nesta entrada, o limiar seria **90.971,5373 USDT**; não foi acionado. O stop não garante preenchimento no limiar.
 
-![Gráfico didático BTC/USDT de Market Making; candles verdes/vermelhos e marcações COMPRA e VENDA, com operação hipotética lucrativa.](images/market-making.png)
+Os horários dos sinais identificam a **abertura do candle avaliado**, em UTC; a ordem só é gerada no fechamento. As flags pertencem à observação da abertura seguinte e confirmam a ordem anterior.
 
-**Exemplo hipotético:** 1 entrada(s); compra média **93,785.09 USDT**; venda **97,107.54 USDT**; retorno líquido **+3.34%**, considerando exclusivamente taxas hipotéticas de 0,10% em cada lado. *Valores sintéticos, selecionados retrospectivamente.*
+| Etapa | Candle / abertura UTC | Registro |
+|---|---|---|
+| Tentativas iniciais de compra | Sinais de 12/01 00h a 22h; avaliação nas aberturas de 01h a 23h | **23** confirmações de compra falsas: `PASSIVE_ORDER_NOT_FILLED`. |
+| Sinal de compra executado | Candle de 12/01 23:00 | `MARKET_MAKING_BUY`, ordem no bid de **93.785,09 USDT**. |
+| Compra executada | 13/01 00:00 | `maker_buy_filled=true`; compra **0,010652 BTC** a **93.785,09 USDT**; bruto **998,99877868 USDT** e taxa **0,99899877868 USDT**. O bid atualizado da confirmação é **93.930,69 USDT**, distinto do preço da ordem. |
+| Tentativas de venda | Sinais de 13/01 00h a 15h; avaliação nas aberturas de 01h a 16h | **16** confirmações de venda falsas: `PASSIVE_ORDER_NOT_FILLED`; a posição continua aberta. |
+| Sinal de venda executado | Candle de 13/01 16:00 | `MARKET_MAKING_SELL`, ordem no ask de **97.107,54 USDT**. |
+| Venda executada | 13/01 17:00 | `maker_sell_filled=true`; vende **0,010652 BTC** a **97.107,54 USDT**; bruto **1.034,38951608 USDT** e taxa **1,03438951608 USDT**. O ask atualizado da confirmação é **96.889,64 USDT**. |
+| Tentativas posteriores de compra | Sinais de 13/01 17h a 14/01 16h; avaliação até 14/01 17h | **24** confirmações de compra falsas; nenhuma nova posição é aberta. |
+| Último sinal | Candle de 14/01 17:00 | `NO_FUTURE_OPEN`: não há abertura seguinte para confirmar a ordem. |
 
-**Riscos e limitações:** Seleção adversa e risco de inventário; candles não representam microestrutura.
+A exportação contém **66 sinais** (49 de compra e 17 de venda), **2 preenchimentos**, **63 registros `PASSIVE_ORDER_NOT_FILLED`** (47 compras e 16 vendas) e **1 `NO_FUTURE_OPEN`**. Sinais e flags falsas não são operações concluídas. A compra e a venda pertencem a uma única operação encerrada, com exposição de inventário entre as execuções.
 
-**Dados para leitura por IA:** [`data/market-making.json`](data/market-making.json) · [Candles no formato Binance](data/market-making-binance-klines.json) · [Sinais e metadados](data/market-making-metadados.json) — contém candles OHLCV, timestamps UTC, entradas, saída, preços e retorno.
+### Gráfico de candles, quotes, confirmações e execuções
+
+![Backtest sintético BTC/USDT de 66 candles de 1h com bid e ask auxiliares, spread derivado, duas confirmações maker, compra em 13/01/2026 às 00h e venda às 17h UTC, volume e patrimônio.](images/market-making.png)
+
+Os triângulos **COMPRA** e **VENDA** marcam os preenchimentos nos **preços cotados no candle anterior**. As linhas verticais pontilhadas identificam apenas os dois sinais que originaram os preenchimentos; os demais estão na exportação. Bid, ask, volume e patrimônio vêm da API; o spread é derivado das quotes. O painel de confirmações mostra as duas flags verdadeiras do auxiliar, nas respectivas aberturas de execução.
+
+### Resultado do processamento
+
+| Métrica | Resultado |
+|---|---:|
+| Compras / vendas / operações encerradas | 1 / 1 / 1 |
+| Caixa e patrimônio iniciais | 1.000 USDT |
+| Caixa e patrimônio finais | 1.033,35734910524 USDT |
+| Quantidade comprada e vendida | 0,010652 BTC |
+| Lucro bruto da operação | +35,39073740 USDT |
+| Taxas totais | 2,03338829476 USDT |
+| Lucro realizado líquido | +33,35734910524 USDT |
+| Retorno líquido sobre o patrimônio inicial | **+3,335734910524%** |
+| Posição final / lucro não realizado | 0 BTC / 0 USDT |
+| Operações vencedoras | 100% (apenas 1 operação) |
+| Drawdown máximo do patrimônio | 0,22080758% |
+
+A compra desembolsa **999,99777745868 USDT** incluindo taxa, deixando caixa residual de **0,00222254132 USDT**. A venda credita **1.033,35512656392 USDT** após taxa. O retorno é `(1033,35734910524 / 1000 - 1) * 100`. A quantidade arredondada e o caixa residual fazem parte do resultado; a fórmula ilustrativa de preços das convenções gerais não reproduz exatamente esse resumo.
+
+O ganho de **3.322,45 USDT/BTC** entre compra e venda inclui a variação das quotes durante a posição. O spread de cada observação é apenas **5 USDT**; o resultado não demonstra captura desse spread isoladamente. O patrimônio durante a posição é avaliado pelo fechamento OHLCV, e não por uma liquidação imediata no bid.
+
+**Riscos e limitações:** Candles, quotes e confirmações maker continuam sintéticos. Uma operação vencedora não comprova desempenho futuro. Flags externas confirmam o cenário do replay; não há simulação de fila real ou preenchimentos parciais. A exposição entre compra e venda traz risco de inventário e seleção adversa. O processamento usa slippage zero e não incorpora impostos ou impacto de mercado; dados públicos de bid/ask não comprovam execução de ordens da conta.
+
+**Dados para leitura por IA:** [OHLCV e execuções](data/market-making.json) · [Candles no formato Binance](data/market-making-binance-klines.json) · [Auxiliar exato](data/market-making-data-02.json) · [Sinais e metadados](data/market-making-metadados.json) · [Exportação do processamento](data/market-making-processamento.json). A exportação preserva sessão, dataset, parâmetros, snapshot auxiliar serializado, políticas, resumo, candles, indicadores, todos os eventos e patrimônio da API. Para gerar novamente o PNG offline, executar `python3 tutorial_estrategias_cripto_candles/gerar_grafico_market_making.py` com Matplotlib instalado.
 
 ---
 
