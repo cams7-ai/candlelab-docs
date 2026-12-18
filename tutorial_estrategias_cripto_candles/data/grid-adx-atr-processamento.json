@@ -1,0 +1,2784 @@
+{
+  "consultado_em_utc": "2026-12-18",
+  "origem": "API local do CandleLab; exportação somente de leitura do processamento existente. Candles sintéticos originais preservados.",
+  "url_processamento": "http://localhost:5173/#/sessions/59139dd9add0489e93fd2cbcea1413cc?run=f5f1ae1f668a448a883c7f3a298f04aa",
+  "session": {
+    "name": "v3 - 17 - Grid + ADX + ATR",
+    "dataset_id": "437d7da982efd7301ad6c79a58b53bac66933e6f6e6cb7e27b3d92e783eb9cad",
+    "initial_cash": "1000",
+    "fee_rate": "0.001",
+    "id": "59139dd9add0489e93fd2cbcea1413cc"
+  },
+  "dataset": {
+    "id": "437d7da982efd7301ad6c79a58b53bac66933e6f6e6cb7e27b3d92e783eb9cad",
+    "name": "grid-adx-atr-binance-klines.json",
+    "source": "BINANCE_SPOT",
+    "symbol": "BTCUSDT",
+    "interval": "1h",
+    "base_asset": "BTC",
+    "quote_asset": "USDT",
+    "display_symbol": "BTC/USDT",
+    "candle_count": 66,
+    "first_open_time_ms": 1768176000000,
+    "last_open_time_ms": 1768410000000,
+    "content_hash": "744e10b28d42c2e15019ba1fd613e90a6b905a4bd26b6a7be7a06c92e3ace57b",
+    "imported_at": "2026-12-18T17:16:43.872299+00:00"
+  },
+  "run": {
+    "kind": "backtest",
+    "series_metadata": {
+      "grid_center": {
+        "label": "grid_center",
+        "unit": "price",
+        "pane": "price",
+        "style": "line",
+        "bounds": null,
+        "threshold_parameters": []
+      },
+      "grid_lower": {
+        "label": "grid_lower",
+        "unit": "price",
+        "pane": "price",
+        "style": "line",
+        "bounds": null,
+        "threshold_parameters": []
+      },
+      "grid_upper": {
+        "label": "grid_upper",
+        "unit": "price",
+        "pane": "price",
+        "style": "line",
+        "bounds": null,
+        "threshold_parameters": []
+      },
+      "adx": {
+        "label": "adx",
+        "unit": "index",
+        "pane": "adx",
+        "style": "line",
+        "bounds": null,
+        "threshold_parameters": []
+      },
+      "atr": {
+        "label": "atr",
+        "unit": "price",
+        "pane": "atr",
+        "style": "line",
+        "bounds": null,
+        "threshold_parameters": []
+      }
+    },
+    "combination_snapshot": null,
+    "auxiliary_filename": null,
+    "id": "f5f1ae1f668a448a883c7f3a298f04aa",
+    "session_id": "59139dd9add0489e93fd2cbcea1413cc",
+    "strategy_id": "GRID_ADX_ATR@1",
+    "parameters": {
+      "stop_pct": "3",
+      "lookback": 24,
+      "levels": 1,
+      "atr_period": 5,
+      "adx_limit": "100",
+      "atr_multiple": "2.5"
+    },
+    "status": "completed",
+    "created_at": "2026-12-18T17:30:36.584556+00:00",
+    "started_at": "2026-12-18T17:30:36.590014+00:00",
+    "first_started_at": "2026-12-18T17:30:36.590014+00:00",
+    "completed_at": "2026-12-18T17:30:36.648748+00:00",
+    "cancelled_at": null,
+    "worker_id": "qbex:70083",
+    "attempts": 1,
+    "processed_candles": 66,
+    "metrics": {
+      "prepare_seconds": 0.0009940829995684908,
+      "read_seconds": 0.003002988000844198,
+      "compute_seconds": 0.013756186999671627,
+      "write_seconds": 0.0366090699999404,
+      "cache_seconds": 0.0,
+      "total_seconds": 0.058710704000077385,
+      "cpu_seconds": 0.029988111999999845,
+      "queue_wait_seconds": 0.005458,
+      "worker_peak_rss_mb": 51.328125,
+      "candles_read": 66,
+      "intrabars_read": 0,
+      "analysis_cache_hit": false
+    },
+    "summary": {
+      "initial_cash": "1000",
+      "final_cash": "1030.602184396036572615384334073856",
+      "final_position_qty": "0",
+      "final_position_value": "0",
+      "initial_equity": "1000",
+      "final_equity": "1030.602184396036572615384334073856",
+      "total_fees": "4.030429868300159306177872134144",
+      "realized_pnl": "30.602184396036572615384334073856",
+      "unrealized_pnl": "0",
+      "return_pct": "3.0602184396036572615384334073856",
+      "buy_fills": 2,
+      "sell_fills": 2,
+      "closed_trades": 2,
+      "win_rate_pct": "100",
+      "max_drawdown_pct": "0.412437089490182882566551262595688121452130556224644145902767416886007025791689526108230196324097368261901621199036153074"
+    },
+    "error": null,
+    "policy": {
+      "engine_version": "CANDLELAB_ENGINE@2",
+      "strategy_data_policy": "OHLCV@1",
+      "execution_policy": "TUTORIAL_NEXT_OPEN_LIMITS_COLLATERAL@1",
+      "numeric_policy": "DECIMAL50_HALF_EVEN_MONEY120_V1",
+      "quantity_step": "0.000001",
+      "instrument_version": "SIMULATED_STEP_V1",
+      "slippage": "0"
+    },
+    "dataset_snapshot": {
+      "id": "437d7da982efd7301ad6c79a58b53bac66933e6f6e6cb7e27b3d92e783eb9cad",
+      "content_hash": "744e10b28d42c2e15019ba1fd613e90a6b905a4bd26b6a7be7a06c92e3ace57b",
+      "symbol": "BTCUSDT",
+      "interval": "1h"
+    },
+    "diagnostics": []
+  },
+  "candles": [
+    {
+      "open_time_ms": 1768176000000,
+      "close_time_ms": 1768179599999,
+      "open": "95530.68",
+      "high": "95692.69",
+      "low": "95450.68",
+      "close": "95600.68",
+      "base_volume": "51.29"
+    },
+    {
+      "open_time_ms": 1768179600000,
+      "close_time_ms": 1768183199999,
+      "open": "95747.63",
+      "high": "96072.84",
+      "low": "95483.96",
+      "close": "95844.89",
+      "base_volume": "95.67"
+    },
+    {
+      "open_time_ms": 1768183200000,
+      "close_time_ms": 1768186799999,
+      "open": "95889.42",
+      "high": "96423.96",
+      "low": "95658.78",
+      "close": "96155.18",
+      "base_volume": "98.61"
+    },
+    {
+      "open_time_ms": 1768186800000,
+      "close_time_ms": 1768190399999,
+      "open": "96156.01",
+      "high": "96810.01",
+      "low": "96058.87",
+      "close": "96723.35",
+      "base_volume": "72.9"
+    },
+    {
+      "open_time_ms": 1768190400000,
+      "close_time_ms": 1768193999999,
+      "open": "96870.68",
+      "high": "97170.63",
+      "low": "96772.06",
+      "close": "96946.56",
+      "base_volume": "68.18"
+    },
+    {
+      "open_time_ms": 1768194000000,
+      "close_time_ms": 1768197599999,
+      "open": "97097.81",
+      "high": "97314.26",
+      "low": "96662.1",
+      "close": "96881.89",
+      "base_volume": "75.71"
+    },
+    {
+      "open_time_ms": 1768197600000,
+      "close_time_ms": 1768201199999,
+      "open": "96989.85",
+      "high": "97107.01",
+      "low": "96421.94",
+      "close": "96699.24",
+      "base_volume": "40.69"
+    },
+    {
+      "open_time_ms": 1768201200000,
+      "close_time_ms": 1768204799999,
+      "open": "96727.11",
+      "high": "97222.97",
+      "low": "96647.11",
+      "close": "97060.58",
+      "base_volume": "69.02"
+    },
+    {
+      "open_time_ms": 1768204800000,
+      "close_time_ms": 1768208399999,
+      "open": "97079.36",
+      "high": "97242.14",
+      "low": "96501.77",
+      "close": "96646.44",
+      "base_volume": "56.16"
+    },
+    {
+      "open_time_ms": 1768208400000,
+      "close_time_ms": 1768211999999,
+      "open": "96608.67",
+      "high": "97017.62",
+      "low": "96482.26",
+      "close": "96796.16",
+      "base_volume": "83.55"
+    },
+    {
+      "open_time_ms": 1768212000000,
+      "close_time_ms": 1768215599999,
+      "open": "96747.24",
+      "high": "96827.24",
+      "low": "96365.58",
+      "close": "96462.86",
+      "base_volume": "49.82"
+    },
+    {
+      "open_time_ms": 1768215600000,
+      "close_time_ms": 1768219199999,
+      "open": "96391.51",
+      "high": "96910",
+      "low": "96303.21",
+      "close": "96738.27",
+      "base_volume": "62.77"
+    },
+    {
+      "open_time_ms": 1768219200000,
+      "close_time_ms": 1768222799999,
+      "open": "96534.65",
+      "high": "96773.85",
+      "low": "96106.89",
+      "close": "96280.13",
+      "base_volume": "79.09"
+    },
+    {
+      "open_time_ms": 1768222800000,
+      "close_time_ms": 1768226399999,
+      "open": "96118.96",
+      "high": "96358.26",
+      "low": "95937.67",
+      "close": "96180.25",
+      "base_volume": "60.34"
+    },
+    {
+      "open_time_ms": 1768226400000,
+      "close_time_ms": 1768229999999,
+      "open": "96258.62",
+      "high": "96461.14",
+      "low": "96106.33",
+      "close": "96224.64",
+      "base_volume": "78.88"
+    },
+    {
+      "open_time_ms": 1768230000000,
+      "close_time_ms": 1768233599999,
+      "open": "96403.54",
+      "high": "96494.68",
+      "low": "95687.02",
+      "close": "95789.91",
+      "base_volume": "122.23"
+    },
+    {
+      "open_time_ms": 1768233600000,
+      "close_time_ms": 1768237199999,
+      "open": "95806.18",
+      "high": "96002.16",
+      "low": "95573.57",
+      "close": "95738.41",
+      "base_volume": "68.01"
+    },
+    {
+      "open_time_ms": 1768237200000,
+      "close_time_ms": 1768240799999,
+      "open": "95541.48",
+      "high": "95667.78",
+      "low": "95336.12",
+      "close": "95484.64",
+      "base_volume": "144.81"
+    },
+    {
+      "open_time_ms": 1768240800000,
+      "close_time_ms": 1768244399999,
+      "open": "95508.11",
+      "high": "95599.81",
+      "low": "95088.33",
+      "close": "95323.56",
+      "base_volume": "71.04"
+    },
+    {
+      "open_time_ms": 1768244400000,
+      "close_time_ms": 1768247999999,
+      "open": "95234.54",
+      "high": "95412.23",
+      "low": "94502.92",
+      "close": "94735.26",
+      "base_volume": "58.81"
+    },
+    {
+      "open_time_ms": 1768248000000,
+      "close_time_ms": 1768251599999,
+      "open": "94697.8",
+      "high": "94890.19",
+      "low": "94432.6",
+      "close": "94792.85",
+      "base_volume": "113.45"
+    },
+    {
+      "open_time_ms": 1768251600000,
+      "close_time_ms": 1768255199999,
+      "open": "94910.13",
+      "high": "95081.11",
+      "low": "94082.02",
+      "close": "94238.61",
+      "base_volume": "55.96"
+    },
+    {
+      "open_time_ms": 1768255200000,
+      "close_time_ms": 1768258799999,
+      "open": "94234",
+      "high": "94606.13",
+      "low": "94041.74",
+      "close": "94370.16",
+      "base_volume": "43"
+    },
+    {
+      "open_time_ms": 1768258800000,
+      "close_time_ms": 1768262399999,
+      "open": "94437.5",
+      "high": "94583.11",
+      "low": "93485.51",
+      "close": "93753.56",
+      "base_volume": "65.99"
+    },
+    {
+      "open_time_ms": 1768262400000,
+      "close_time_ms": 1768265999999,
+      "open": "93732.77",
+      "high": "93960.92",
+      "low": "93629.96",
+      "close": "93880.92",
+      "base_volume": "52.34"
+    },
+    {
+      "open_time_ms": 1768266000000,
+      "close_time_ms": 1768269599999,
+      "open": "93980.13",
+      "high": "94076.77",
+      "low": "93643.37",
+      "close": "93909.48",
+      "base_volume": "50.91"
+    },
+    {
+      "open_time_ms": 1768269600000,
+      "close_time_ms": 1768273199999,
+      "open": "93811.33",
+      "high": "94240.08",
+      "low": "93539.79",
+      "close": "94081.29",
+      "base_volume": "60.19"
+    },
+    {
+      "open_time_ms": 1768273200000,
+      "close_time_ms": 1768276799999,
+      "open": "93963.83",
+      "high": "94525.78",
+      "low": "93733.7",
+      "close": "94257.25",
+      "base_volume": "68.25"
+    },
+    {
+      "open_time_ms": 1768276800000,
+      "close_time_ms": 1768280399999,
+      "open": "94247.42",
+      "high": "94703.61",
+      "low": "94103.13",
+      "close": "94541.86",
+      "base_volume": "87.36"
+    },
+    {
+      "open_time_ms": 1768280400000,
+      "close_time_ms": 1768283999999,
+      "open": "94620.68",
+      "high": "95061.28",
+      "low": "94476.59",
+      "close": "94943.14",
+      "base_volume": "66.78"
+    },
+    {
+      "open_time_ms": 1768284000000,
+      "close_time_ms": 1768287599999,
+      "open": "94845.71",
+      "high": "95666.64",
+      "low": "94739.48",
+      "close": "95391.4",
+      "base_volume": "86.32"
+    },
+    {
+      "open_time_ms": 1768287600000,
+      "close_time_ms": 1768291199999,
+      "open": "95404.63",
+      "high": "95515.7",
+      "low": "95220.85",
+      "close": "95300.85",
+      "base_volume": "64.81"
+    },
+    {
+      "open_time_ms": 1768291200000,
+      "close_time_ms": 1768294799999,
+      "open": "95247.22",
+      "high": "95793.09",
+      "low": "94999.05",
+      "close": "95675.77",
+      "base_volume": "97.28"
+    },
+    {
+      "open_time_ms": 1768294800000,
+      "close_time_ms": 1768298399999,
+      "open": "95668.86",
+      "high": "96320.37",
+      "low": "95467.01",
+      "close": "96187.58",
+      "base_volume": "65.61"
+    },
+    {
+      "open_time_ms": 1768298400000,
+      "close_time_ms": 1768301999999,
+      "open": "96138.31",
+      "high": "96227.9",
+      "low": "95881.52",
+      "close": "96064.41",
+      "base_volume": "66.22"
+    },
+    {
+      "open_time_ms": 1768302000000,
+      "close_time_ms": 1768305599999,
+      "open": "96027.36",
+      "high": "96373.78",
+      "low": "95841.73",
+      "close": "96249.29",
+      "base_volume": "67.08"
+    },
+    {
+      "open_time_ms": 1768305600000,
+      "close_time_ms": 1768309199999,
+      "open": "96352.6",
+      "high": "96559.29",
+      "low": "96077.2",
+      "close": "96346.21",
+      "base_volume": "103.38"
+    },
+    {
+      "open_time_ms": 1768309200000,
+      "close_time_ms": 1768312799999,
+      "open": "96376.32",
+      "high": "96719.06",
+      "low": "96116.15",
+      "close": "96568.61",
+      "base_volume": "77.43"
+    },
+    {
+      "open_time_ms": 1768312800000,
+      "close_time_ms": 1768316399999,
+      "open": "96605.25",
+      "high": "96937.54",
+      "low": "96369.64",
+      "close": "96694.21",
+      "base_volume": "77.66"
+    },
+    {
+      "open_time_ms": 1768316400000,
+      "close_time_ms": 1768319999999,
+      "open": "96765.93",
+      "high": "96978.46",
+      "low": "96449.55",
+      "close": "96598.23",
+      "base_volume": "84.02"
+    },
+    {
+      "open_time_ms": 1768320000000,
+      "close_time_ms": 1768323599999,
+      "open": "96553.29",
+      "high": "96862.52",
+      "low": "96288.2",
+      "close": "96603.63",
+      "base_volume": "55.97"
+    },
+    {
+      "open_time_ms": 1768323600000,
+      "close_time_ms": 1768327199999,
+      "open": "96616.57",
+      "high": "96936.27",
+      "low": "96384.93",
+      "close": "96803.97",
+      "base_volume": "64.97"
+    },
+    {
+      "open_time_ms": 1768327200000,
+      "close_time_ms": 1768330799999,
+      "open": "96682.63",
+      "high": "97181.41",
+      "low": "96439.51",
+      "close": "96961.26",
+      "base_volume": "64.04"
+    },
+    {
+      "open_time_ms": 1768330800000,
+      "close_time_ms": 1768334399999,
+      "open": "97002.42",
+      "high": "97165.25",
+      "low": "96683.48",
+      "close": "96828.31",
+      "base_volume": "56.86"
+    },
+    {
+      "open_time_ms": 1768334400000,
+      "close_time_ms": 1768337999999,
+      "open": "96787.12",
+      "high": "96922.71",
+      "low": "96530.37",
+      "close": "96633.06",
+      "base_volume": "49.03"
+    },
+    {
+      "open_time_ms": 1768338000000,
+      "close_time_ms": 1768341599999,
+      "open": "96522.03",
+      "high": "96727.25",
+      "low": "96182.99",
+      "close": "96400.6",
+      "base_volume": "64.05"
+    },
+    {
+      "open_time_ms": 1768341600000,
+      "close_time_ms": 1768345199999,
+      "open": "96441.68",
+      "high": "96544.02",
+      "low": "96107.97",
+      "close": "96230.51",
+      "base_volume": "67.94"
+    },
+    {
+      "open_time_ms": 1768345200000,
+      "close_time_ms": 1768348799999,
+      "open": "96102.24",
+      "high": "96365.86",
+      "low": "95740.25",
+      "close": "95925.88",
+      "base_volume": "84.99"
+    },
+    {
+      "open_time_ms": 1768348800000,
+      "close_time_ms": 1768352399999,
+      "open": "95964.81",
+      "high": "96236.91",
+      "low": "95451.09",
+      "close": "95613.14",
+      "base_volume": "118.73"
+    },
+    {
+      "open_time_ms": 1768352400000,
+      "close_time_ms": 1768355999999,
+      "open": "95684.56",
+      "high": "95773.85",
+      "low": "95218.51",
+      "close": "95329.93",
+      "base_volume": "54.91"
+    },
+    {
+      "open_time_ms": 1768356000000,
+      "close_time_ms": 1768359599999,
+      "open": "95266.64",
+      "high": "95470",
+      "low": "94567.35",
+      "close": "94786.9",
+      "base_volume": "63.01"
+    },
+    {
+      "open_time_ms": 1768359600000,
+      "close_time_ms": 1768363199999,
+      "open": "94847.62",
+      "high": "95072.12",
+      "low": "94109.28",
+      "close": "94366.99",
+      "base_volume": "83.58"
+    },
+    {
+      "open_time_ms": 1768363200000,
+      "close_time_ms": 1768366799999,
+      "open": "94300.8",
+      "high": "94401.39",
+      "low": "93988.94",
+      "close": "94134.69",
+      "base_volume": "49.1"
+    },
+    {
+      "open_time_ms": 1768366800000,
+      "close_time_ms": 1768370399999,
+      "open": "94149.67",
+      "high": "94262.45",
+      "low": "93817.51",
+      "close": "94068.7",
+      "base_volume": "73.22"
+    },
+    {
+      "open_time_ms": 1768370400000,
+      "close_time_ms": 1768373999999,
+      "open": "94074.54",
+      "high": "94530.97",
+      "low": "93842.69",
+      "close": "94256",
+      "base_volume": "41.1"
+    },
+    {
+      "open_time_ms": 1768374000000,
+      "close_time_ms": 1768377599999,
+      "open": "94222.63",
+      "high": "94457.32",
+      "low": "93775.58",
+      "close": "93958.8",
+      "base_volume": "109.56"
+    },
+    {
+      "open_time_ms": 1768377600000,
+      "close_time_ms": 1768381199999,
+      "open": "93760.01",
+      "high": "94064.43",
+      "low": "93611.65",
+      "close": "93973.14",
+      "base_volume": "66.23"
+    },
+    {
+      "open_time_ms": 1768381200000,
+      "close_time_ms": 1768384799999,
+      "open": "93913.72",
+      "high": "94279.98",
+      "low": "93827.02",
+      "close": "94199.98",
+      "base_volume": "62.98"
+    },
+    {
+      "open_time_ms": 1768384800000,
+      "close_time_ms": 1768388399999,
+      "open": "94116.25",
+      "high": "94559.36",
+      "low": "93941.09",
+      "close": "94281.55",
+      "base_volume": "55.64"
+    },
+    {
+      "open_time_ms": 1768388400000,
+      "close_time_ms": 1768391999999,
+      "open": "94338.84",
+      "high": "94827.74",
+      "low": "94148.02",
+      "close": "94738.15",
+      "base_volume": "40.96"
+    },
+    {
+      "open_time_ms": 1768392000000,
+      "close_time_ms": 1768395599999,
+      "open": "94751.92",
+      "high": "95025.61",
+      "low": "94179.99",
+      "close": "94341.46",
+      "base_volume": "43.31"
+    },
+    {
+      "open_time_ms": 1768395600000,
+      "close_time_ms": 1768399199999,
+      "open": "94436.14",
+      "high": "95049.49",
+      "low": "94333.31",
+      "close": "94823.85",
+      "base_volume": "46.41"
+    },
+    {
+      "open_time_ms": 1768399200000,
+      "close_time_ms": 1768402799999,
+      "open": "94788.1",
+      "high": "95272.27",
+      "low": "94668.57",
+      "close": "95170.22",
+      "base_volume": "66.81"
+    },
+    {
+      "open_time_ms": 1768402800000,
+      "close_time_ms": 1768406399999,
+      "open": "95254.11",
+      "high": "95482.9",
+      "low": "94923.1",
+      "close": "95131.1",
+      "base_volume": "67.57"
+    },
+    {
+      "open_time_ms": 1768406400000,
+      "close_time_ms": 1768409999999,
+      "open": "95112.29",
+      "high": "95224.1",
+      "low": "94620.51",
+      "close": "94843.3",
+      "base_volume": "81.92"
+    },
+    {
+      "open_time_ms": 1768410000000,
+      "close_time_ms": 1768413599999,
+      "open": "95032.53",
+      "high": "95485.12",
+      "low": "94930.7",
+      "close": "95286.64",
+      "base_volume": "92.05"
+    }
+  ],
+  "indicators": [
+    {
+      "open_time_ms": 1768176000000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768179600000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768183200000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768186800000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768190400000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768194000000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768197600000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768201200000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768204800000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768208400000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768212000000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768215600000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768219200000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768222800000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768226400000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768230000000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768233600000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768237200000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768240800000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768244400000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768248000000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768251600000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768255200000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768258800000,
+      "values": {}
+    },
+    {
+      "open_time_ms": 1768262400000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "78.114670518130811372797368299318182727961174581798",
+        "atr": "650.1640637224711488536576"
+      }
+    },
+    {
+      "open_time_ms": 1768266000000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "76.710463932242783521693520591593548046049639402444",
+        "atr": "606.81125097797691908292608"
+      }
+    },
+    {
+      "open_time_ms": 1768269600000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "69.934736197348282380769849692872590153907655049756",
+        "atr": "625.507000782381535266340864"
+      }
+    },
+    {
+      "open_time_ms": 1768273200000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "56.93362007152721640954678441570238298671987485283",
+        "atr": "658.8216006259052282130726912"
+      }
+    },
+    {
+      "open_time_ms": 1768276800000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "48.152437986461368576631874050608673735037838763374",
+        "atr": "647.15328050072418257045815296"
+      }
+    },
+    {
+      "open_time_ms": 1768280400000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "46.360128021515121436671258100407601417222008089366",
+        "atr": "634.660624400579346056366522368"
+      }
+    },
+    {
+      "open_time_ms": 1768284000000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "49.656180197282932360719305411003389666790494997816",
+        "atr": "693.1604995204634768450932178944"
+      }
+    },
+    {
+      "open_time_ms": 1768287600000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "52.293021937897181099957743259480020266445284524576",
+        "atr": "613.49839961637078147607457431552"
+      }
+    },
+    {
+      "open_time_ms": 1768291200000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "56.021198188536425677774907623266610190803544660142",
+        "atr": "649.606719693096625180859659452416"
+      }
+    },
+    {
+      "open_time_ms": 1768294800000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "60.986220026229542782722400968482604608479221090134",
+        "atr": "690.3573757544773001446877275619328"
+      }
+    },
+    {
+      "open_time_ms": 1768298400000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "64.958237496384036466680395644655400142619762234128",
+        "atr": "621.56190060358184011575018204954624"
+      }
+    },
+    {
+      "open_time_ms": 1768302000000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "68.628033250913852573286163471634469946274423319026",
+        "atr": "603.659520482865472092600145639636992"
+      }
+    },
+    {
+      "open_time_ms": 1768305600000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "72.13007402815989051584014704582947674011435126419",
+        "atr": "579.3456163862923776740801165117095936"
+      }
+    },
+    {
+      "open_time_ms": 1768309200000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "75.359732805243248765248284780853598869242177906476",
+        "atr": "584.05849310903390213926409320936767488"
+      }
+    },
+    {
+      "open_time_ms": 1768312800000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "78.432958836156482507478451003161650317024028677224",
+        "atr": "580.826794487227121711411274567494139904"
+      }
+    },
+    {
+      "open_time_ms": 1768316400000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "80.977985418794424071604287968357515440799005167656",
+        "atr": "570.4434355897816973691290196539953119232"
+      }
+    },
+    {
+      "open_time_ms": 1768320000000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "75.872286386657140108570362811296018943060105962812",
+        "atr": "571.21874847182535789530321572319624953856"
+      }
+    },
+    {
+      "open_time_ms": 1768323600000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "72.646987033490236919672918843565032197553813250772",
+        "atr": "567.242998777460286316242572578556999630848"
+      }
+    },
+    {
+      "open_time_ms": 1768327200000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "72.369804025646432948885528247226123994713224472154",
+        "atr": "602.1743990219682290529940580628455997046784"
+      }
+    },
+    {
+      "open_time_ms": 1768330800000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "72.14805761937138977225561577015499743244075344926",
+        "atr": "578.09351921757458324239524645027647976374272"
+      }
+    },
+    {
+      "open_time_ms": 1768334400000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "64.495298805337390523475957094942803120497907898484",
+        "atr": "540.942815374059666593916197160221183810994176"
+      }
+    },
+    {
+      "open_time_ms": 1768338000000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "55.056586658741632819794669107347837638700787258786",
+        "atr": "541.6062522992477332751329577281769470487953408"
+      }
+    },
+    {
+      "open_time_ms": 1768341600000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "49.052914325575010606969543618867667520835846647844",
+        "atr": "520.49500183939818662010636618254155763903627264"
+      }
+    },
+    {
+      "open_time_ms": 1768345200000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "49.712416184615125380511230268153889705143942674964",
+        "atr": "541.518001471518549296085092946033246111229018112"
+      }
+    },
+    {
+      "open_time_ms": 1768348800000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "52.753024158179951484524449457464339748441233571516",
+        "atr": "590.3784011772148394368680743568265968889832144896"
+      }
+    },
+    {
+      "open_time_ms": 1768352400000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "56.65599870648401496045110620440695155912295239381",
+        "atr": "583.37072094177187154949445948546127751118657159168"
+      }
+    },
+    {
+      "open_time_ms": 1768356000000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "62.125064478153978833080440621020782555286116057904",
+        "atr": "647.22657675341749723959556758836902200894925727334"
+      }
+    },
+    {
+      "open_time_ms": 1768359600000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "67.367961362109342554161547956592461363894361683012",
+        "atr": "710.34926140273399779167645407069521760715940581868"
+      }
+    },
+    {
+      "open_time_ms": 1768363200000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "71.752963165908320041683472095347140116994802429836",
+        "atr": "650.76940912218719823334116325655617408572752465494"
+      }
+    },
+    {
+      "open_time_ms": 1768366800000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "75.533123820378049337450192303246257107852769003988",
+        "atr": "609.60352729774975858667293060524493926858201972396"
+      }
+    },
+    {
+      "open_time_ms": 1768370400000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "70.959384813472201899237526294304312576949864286064",
+        "atr": "625.33882183819980686933834448419595141486561577916"
+      }
+    },
+    {
+      "open_time_ms": 1768374000000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "67.855182765646393818811859435375158159191037088512",
+        "atr": "636.61905747055984549547067558735676113189249262332"
+      }
+    },
+    {
+      "open_time_ms": 1768377600000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "66.72449557351984778998701283629898956218284060971",
+        "atr": "599.85124597644787639637654046988540890551399409866"
+      }
+    },
+    {
+      "open_time_ms": 1768381200000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "59.343080843425531610006199364884638894161332737654",
+        "atr": "570.47299678115830111710123237590832712441119527892"
+      }
+    },
+    {
+      "open_time_ms": 1768384800000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "47.856758015153274502587153186079698011521638383002",
+        "atr": "580.03239742492664089368098590072666169952895622314"
+      }
+    },
+    {
+      "open_time_ms": 1768388400000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "43.118861564194048209047616037482040949091273341374",
+        "atr": "599.96991793994131271494478872058132935962316497852"
+      }
+    },
+    {
+      "open_time_ms": 1768392000000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "41.95147927034487458538742180702057300822481479025",
+        "atr": "649.09993435195305017195583097646506348769853198282"
+      }
+    },
+    {
+      "open_time_ms": 1768395600000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "41.336508703054175186889009325051960066949258808316",
+        "atr": "662.51594748156244013756466478117205079015882558626"
+      }
+    },
+    {
+      "open_time_ms": 1768399200000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "43.640261041389901310437458885976874539084827227474",
+        "atr": "650.752757985249952110051731824937640632127060469"
+      }
+    },
+    {
+      "open_time_ms": 1768402800000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "47.489470684865324099482992128256276990698364170004",
+        "atr": "632.5622063881999616880413854599501125057016483752"
+      }
+    },
+    {
+      "open_time_ms": 1768406400000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "41.562718211099228106749322119065869552769601317496",
+        "atr": "626.76776511055996935043310836796009000456131870016"
+      }
+    },
+    {
+      "open_time_ms": 1768410000000,
+      "values": {
+        "grid_center": "95399.885",
+        "grid_lower": "93485.51",
+        "grid_upper": "97314.26",
+        "adx": "40.59402971114877497050002169875822971992890863665",
+        "atr": "629.77821208844797548034648669436807200364905496012"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "event-1",
+      "seq": 1,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768262400000,
+      "occurred_at_ms": 1768265999999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-2",
+      "seq": 2,
+      "kind": "fill",
+      "side": "BUY",
+      "open_time_ms": 1768266000000,
+      "occurred_at_ms": 1768269599999,
+      "asset": null,
+      "signal_id": "event-1",
+      "price": "93774.474840693822127865856",
+      "quantity": "0.010653",
+      "fee": "0.998979480477911287128154963968",
+      "gross": "998.979480477911287128154963968",
+      "reason": null
+    },
+    {
+      "id": "event-3",
+      "seq": 3,
+      "kind": "signal",
+      "side": "SELL",
+      "open_time_ms": 1768266000000,
+      "occurred_at_ms": 1768269599999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_SELL"
+    },
+    {
+      "id": "event-4",
+      "seq": 4,
+      "kind": "skipped",
+      "side": "SELL",
+      "open_time_ms": 1768266000000,
+      "occurred_at_ms": 1768269600000,
+      "asset": null,
+      "signal_id": "event-3",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-5",
+      "seq": 5,
+      "kind": "signal",
+      "side": "SELL",
+      "open_time_ms": 1768269600000,
+      "occurred_at_ms": 1768273199999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_SELL"
+    },
+    {
+      "id": "event-6",
+      "seq": 6,
+      "kind": "skipped",
+      "side": "SELL",
+      "open_time_ms": 1768269600000,
+      "occurred_at_ms": 1768273200000,
+      "asset": null,
+      "signal_id": "event-5",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-7",
+      "seq": 7,
+      "kind": "signal",
+      "side": "SELL",
+      "open_time_ms": 1768273200000,
+      "occurred_at_ms": 1768276799999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_SELL"
+    },
+    {
+      "id": "event-8",
+      "seq": 8,
+      "kind": "skipped",
+      "side": "SELL",
+      "open_time_ms": 1768273200000,
+      "occurred_at_ms": 1768276800000,
+      "asset": null,
+      "signal_id": "event-7",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-9",
+      "seq": 9,
+      "kind": "signal",
+      "side": "SELL",
+      "open_time_ms": 1768276800000,
+      "occurred_at_ms": 1768280399999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_SELL"
+    },
+    {
+      "id": "event-10",
+      "seq": 10,
+      "kind": "skipped",
+      "side": "SELL",
+      "open_time_ms": 1768276800000,
+      "occurred_at_ms": 1768280400000,
+      "asset": null,
+      "signal_id": "event-9",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-11",
+      "seq": 11,
+      "kind": "signal",
+      "side": "SELL",
+      "open_time_ms": 1768280400000,
+      "occurred_at_ms": 1768283999999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_SELL"
+    },
+    {
+      "id": "event-12",
+      "seq": 12,
+      "kind": "fill",
+      "side": "SELL",
+      "open_time_ms": 1768284000000,
+      "occurred_at_ms": 1768287599999,
+      "asset": null,
+      "signal_id": "event-11",
+      "price": "95399.885",
+      "quantity": "0.010653",
+      "fee": "1.016294974905",
+      "gross": "1016.294974905",
+      "reason": null
+    },
+    {
+      "id": "event-13",
+      "seq": 13,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768284000000,
+      "occurred_at_ms": 1768287599999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-14",
+      "seq": 14,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768284000000,
+      "occurred_at_ms": 1768287600000,
+      "asset": null,
+      "signal_id": "event-13",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-15",
+      "seq": 15,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768287600000,
+      "occurred_at_ms": 1768291199999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-16",
+      "seq": 16,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768287600000,
+      "occurred_at_ms": 1768291200000,
+      "asset": null,
+      "signal_id": "event-15",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-17",
+      "seq": 17,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768291200000,
+      "occurred_at_ms": 1768294799999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-18",
+      "seq": 18,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768291200000,
+      "occurred_at_ms": 1768294800000,
+      "asset": null,
+      "signal_id": "event-17",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-19",
+      "seq": 19,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768294800000,
+      "occurred_at_ms": 1768298399999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-20",
+      "seq": 20,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768294800000,
+      "occurred_at_ms": 1768298400000,
+      "asset": null,
+      "signal_id": "event-19",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-21",
+      "seq": 21,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768298400000,
+      "occurred_at_ms": 1768301999999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-22",
+      "seq": 22,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768298400000,
+      "occurred_at_ms": 1768302000000,
+      "asset": null,
+      "signal_id": "event-21",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-23",
+      "seq": 23,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768302000000,
+      "occurred_at_ms": 1768305599999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-24",
+      "seq": 24,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768302000000,
+      "occurred_at_ms": 1768305600000,
+      "asset": null,
+      "signal_id": "event-23",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-25",
+      "seq": 25,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768305600000,
+      "occurred_at_ms": 1768309199999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-26",
+      "seq": 26,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768305600000,
+      "occurred_at_ms": 1768309200000,
+      "asset": null,
+      "signal_id": "event-25",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-27",
+      "seq": 27,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768309200000,
+      "occurred_at_ms": 1768312799999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-28",
+      "seq": 28,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768309200000,
+      "occurred_at_ms": 1768312800000,
+      "asset": null,
+      "signal_id": "event-27",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-29",
+      "seq": 29,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768312800000,
+      "occurred_at_ms": 1768316399999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-30",
+      "seq": 30,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768312800000,
+      "occurred_at_ms": 1768316400000,
+      "asset": null,
+      "signal_id": "event-29",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-31",
+      "seq": 31,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768316400000,
+      "occurred_at_ms": 1768319999999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-32",
+      "seq": 32,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768316400000,
+      "occurred_at_ms": 1768320000000,
+      "asset": null,
+      "signal_id": "event-31",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-33",
+      "seq": 33,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768320000000,
+      "occurred_at_ms": 1768323599999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-34",
+      "seq": 34,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768320000000,
+      "occurred_at_ms": 1768323600000,
+      "asset": null,
+      "signal_id": "event-33",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-35",
+      "seq": 35,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768323600000,
+      "occurred_at_ms": 1768327199999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-36",
+      "seq": 36,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768323600000,
+      "occurred_at_ms": 1768327200000,
+      "asset": null,
+      "signal_id": "event-35",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-37",
+      "seq": 37,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768327200000,
+      "occurred_at_ms": 1768330799999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-38",
+      "seq": 38,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768327200000,
+      "occurred_at_ms": 1768330800000,
+      "asset": null,
+      "signal_id": "event-37",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-39",
+      "seq": 39,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768330800000,
+      "occurred_at_ms": 1768334399999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-40",
+      "seq": 40,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768330800000,
+      "occurred_at_ms": 1768334400000,
+      "asset": null,
+      "signal_id": "event-39",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-41",
+      "seq": 41,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768334400000,
+      "occurred_at_ms": 1768337999999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-42",
+      "seq": 42,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768334400000,
+      "occurred_at_ms": 1768338000000,
+      "asset": null,
+      "signal_id": "event-41",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-43",
+      "seq": 43,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768338000000,
+      "occurred_at_ms": 1768341599999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-44",
+      "seq": 44,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768338000000,
+      "occurred_at_ms": 1768341600000,
+      "asset": null,
+      "signal_id": "event-43",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-45",
+      "seq": 45,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768341600000,
+      "occurred_at_ms": 1768345199999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-46",
+      "seq": 46,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768341600000,
+      "occurred_at_ms": 1768345200000,
+      "asset": null,
+      "signal_id": "event-45",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-47",
+      "seq": 47,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768345200000,
+      "occurred_at_ms": 1768348799999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-48",
+      "seq": 48,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768345200000,
+      "occurred_at_ms": 1768348800000,
+      "asset": null,
+      "signal_id": "event-47",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-49",
+      "seq": 49,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768348800000,
+      "occurred_at_ms": 1768352399999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-50",
+      "seq": 50,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768348800000,
+      "occurred_at_ms": 1768352400000,
+      "asset": null,
+      "signal_id": "event-49",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-51",
+      "seq": 51,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768352400000,
+      "occurred_at_ms": 1768355999999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-52",
+      "seq": 52,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768352400000,
+      "occurred_at_ms": 1768356000000,
+      "asset": null,
+      "signal_id": "event-51",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-53",
+      "seq": 53,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768356000000,
+      "occurred_at_ms": 1768359599999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-54",
+      "seq": 54,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768356000000,
+      "occurred_at_ms": 1768359600000,
+      "asset": null,
+      "signal_id": "event-53",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-55",
+      "seq": 55,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768359600000,
+      "occurred_at_ms": 1768363199999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-56",
+      "seq": 56,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768359600000,
+      "occurred_at_ms": 1768363200000,
+      "asset": null,
+      "signal_id": "event-55",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-57",
+      "seq": 57,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768363200000,
+      "occurred_at_ms": 1768366799999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-58",
+      "seq": 58,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768363200000,
+      "occurred_at_ms": 1768366800000,
+      "asset": null,
+      "signal_id": "event-57",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-59",
+      "seq": 59,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768366800000,
+      "occurred_at_ms": 1768370399999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-60",
+      "seq": 60,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768366800000,
+      "occurred_at_ms": 1768370400000,
+      "asset": null,
+      "signal_id": "event-59",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-61",
+      "seq": 61,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768370400000,
+      "occurred_at_ms": 1768373999999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-62",
+      "seq": 62,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768370400000,
+      "occurred_at_ms": 1768374000000,
+      "asset": null,
+      "signal_id": "event-61",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-63",
+      "seq": 63,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768374000000,
+      "occurred_at_ms": 1768377599999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-64",
+      "seq": 64,
+      "kind": "fill",
+      "side": "BUY",
+      "open_time_ms": 1768377600000,
+      "occurred_at_ms": 1768377600000,
+      "asset": null,
+      "signal_id": "event-63",
+      "price": "93760.01",
+      "quantity": "0.010654",
+      "fee": "0.99891914654",
+      "gross": "998.91914654",
+      "reason": null
+    },
+    {
+      "id": "event-65",
+      "seq": 65,
+      "kind": "signal",
+      "side": "SELL",
+      "open_time_ms": 1768377600000,
+      "occurred_at_ms": 1768381199999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_SELL"
+    },
+    {
+      "id": "event-66",
+      "seq": 66,
+      "kind": "skipped",
+      "side": "SELL",
+      "open_time_ms": 1768377600000,
+      "occurred_at_ms": 1768381200000,
+      "asset": null,
+      "signal_id": "event-65",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-67",
+      "seq": 67,
+      "kind": "signal",
+      "side": "SELL",
+      "open_time_ms": 1768381200000,
+      "occurred_at_ms": 1768384799999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_SELL"
+    },
+    {
+      "id": "event-68",
+      "seq": 68,
+      "kind": "skipped",
+      "side": "SELL",
+      "open_time_ms": 1768381200000,
+      "occurred_at_ms": 1768384800000,
+      "asset": null,
+      "signal_id": "event-67",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-69",
+      "seq": 69,
+      "kind": "signal",
+      "side": "SELL",
+      "open_time_ms": 1768384800000,
+      "occurred_at_ms": 1768388399999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_SELL"
+    },
+    {
+      "id": "event-70",
+      "seq": 70,
+      "kind": "skipped",
+      "side": "SELL",
+      "open_time_ms": 1768384800000,
+      "occurred_at_ms": 1768388400000,
+      "asset": null,
+      "signal_id": "event-69",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-71",
+      "seq": 71,
+      "kind": "signal",
+      "side": "SELL",
+      "open_time_ms": 1768388400000,
+      "occurred_at_ms": 1768391999999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_SELL"
+    },
+    {
+      "id": "event-72",
+      "seq": 72,
+      "kind": "skipped",
+      "side": "SELL",
+      "open_time_ms": 1768388400000,
+      "occurred_at_ms": 1768392000000,
+      "asset": null,
+      "signal_id": "event-71",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-73",
+      "seq": 73,
+      "kind": "signal",
+      "side": "SELL",
+      "open_time_ms": 1768392000000,
+      "occurred_at_ms": 1768395599999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_SELL"
+    },
+    {
+      "id": "event-74",
+      "seq": 74,
+      "kind": "skipped",
+      "side": "SELL",
+      "open_time_ms": 1768392000000,
+      "occurred_at_ms": 1768395600000,
+      "asset": null,
+      "signal_id": "event-73",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-75",
+      "seq": 75,
+      "kind": "signal",
+      "side": "SELL",
+      "open_time_ms": 1768395600000,
+      "occurred_at_ms": 1768399199999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_SELL"
+    },
+    {
+      "id": "event-76",
+      "seq": 76,
+      "kind": "skipped",
+      "side": "SELL",
+      "open_time_ms": 1768395600000,
+      "occurred_at_ms": 1768399200000,
+      "asset": null,
+      "signal_id": "event-75",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-77",
+      "seq": 77,
+      "kind": "signal",
+      "side": "SELL",
+      "open_time_ms": 1768399200000,
+      "occurred_at_ms": 1768402799999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_SELL"
+    },
+    {
+      "id": "event-78",
+      "seq": 78,
+      "kind": "fill",
+      "side": "SELL",
+      "open_time_ms": 1768402800000,
+      "occurred_at_ms": 1768406399999,
+      "asset": null,
+      "signal_id": "event-77",
+      "price": "95385.420159306177872134144",
+      "quantity": "0.010654",
+      "fee": "1.016236266377248019049717170176",
+      "gross": "1016.236266377248019049717170176",
+      "reason": null
+    },
+    {
+      "id": "event-79",
+      "seq": 79,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768402800000,
+      "occurred_at_ms": 1768406399999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-80",
+      "seq": 80,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768402800000,
+      "occurred_at_ms": 1768406400000,
+      "asset": null,
+      "signal_id": "event-79",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-81",
+      "seq": 81,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768406400000,
+      "occurred_at_ms": 1768409999999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-82",
+      "seq": 82,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768406400000,
+      "occurred_at_ms": 1768410000000,
+      "asset": null,
+      "signal_id": "event-81",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "LIMIT_NOT_TOUCHED"
+    },
+    {
+      "id": "event-83",
+      "seq": 83,
+      "kind": "signal",
+      "side": "BUY",
+      "open_time_ms": 1768410000000,
+      "occurred_at_ms": 1768413599999,
+      "asset": null,
+      "signal_id": null,
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "GRID_ADX_ATR_BUY"
+    },
+    {
+      "id": "event-84",
+      "seq": 84,
+      "kind": "skipped",
+      "side": "BUY",
+      "open_time_ms": 1768410000000,
+      "occurred_at_ms": 1768413599999,
+      "asset": null,
+      "signal_id": "event-83",
+      "price": null,
+      "quantity": null,
+      "fee": null,
+      "gross": null,
+      "reason": "NO_FUTURE_OPEN"
+    }
+  ],
+  "equity": [
+    {
+      "open_time_ms": 1768176000000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768179600000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768183200000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768186800000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768190400000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768194000000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768197600000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768201200000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768204800000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768208400000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768212000000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768215600000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768219200000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768222800000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768226400000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768230000000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768233600000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768237200000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768240800000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768244400000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768248000000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768251600000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768255200000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768258800000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768262400000,
+      "equity": "1000"
+    },
+    {
+      "open_time_ms": 1768266000000,
+      "equity": "1000.439230481610801584716881068032"
+    },
+    {
+      "open_time_ms": 1768269600000,
+      "equity": "1002.269522411610801584716881068032"
+    },
+    {
+      "open_time_ms": 1768273200000,
+      "equity": "1004.144024291610801584716881068032"
+    },
+    {
+      "open_time_ms": 1768276800000,
+      "equity": "1007.175974621610801584716881068032"
+    },
+    {
+      "open_time_ms": 1768280400000,
+      "equity": "1011.450810461610801584716881068032"
+    },
+    {
+      "open_time_ms": 1768284000000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768287600000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768291200000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768294800000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768298400000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768302000000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768305600000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768309200000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768312800000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768316400000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768320000000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768323600000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768327200000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768330800000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768334400000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768338000000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768341600000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768345200000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768348800000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768352400000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768356000000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768359600000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768363200000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768366800000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768370400000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768374000000,
+      "equity": "1015.300219971705801584716881068032"
+    },
+    {
+      "open_time_ms": 1768377600000,
+      "equity": "1016.571987845165801584716881068032"
+    },
+    {
+      "open_time_ms": 1768381200000,
+      "equity": "1018.988741205165801584716881068032"
+    },
+    {
+      "open_time_ms": 1768384800000,
+      "equity": "1019.857787985165801584716881068032"
+    },
+    {
+      "open_time_ms": 1768388400000,
+      "equity": "1024.722404385165801584716881068032"
+    },
+    {
+      "open_time_ms": 1768392000000,
+      "equity": "1020.496069125165801584716881068032"
+    },
+    {
+      "open_time_ms": 1768395600000,
+      "equity": "1025.635452185165801584716881068032"
+    },
+    {
+      "open_time_ms": 1768399200000,
+      "equity": "1029.325678165165801584716881068032"
+    },
+    {
+      "open_time_ms": 1768402800000,
+      "equity": "1030.602184396036572615384334073856"
+    },
+    {
+      "open_time_ms": 1768406400000,
+      "equity": "1030.602184396036572615384334073856"
+    },
+    {
+      "open_time_ms": 1768410000000,
+      "equity": "1030.602184396036572615384334073856"
+    }
+  ]
+}

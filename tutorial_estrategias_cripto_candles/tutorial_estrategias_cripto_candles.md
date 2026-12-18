@@ -1,6 +1,6 @@
 # Tutorial de Estratégias de Trading de Criptomoedas — BTC/USDT
 
-> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 08** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os **exemplos 09 a 13** foram atualizados em **17/12/2026** com o mesmo critério; os **exemplos 14 a 16** foram atualizados em **18/12/2026**. Os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
+> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 08** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os **exemplos 09 a 13** foram atualizados em **17/12/2026** com o mesmo critério; os **exemplos 14 a 17** foram atualizados em **18/12/2026**. Os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
 
 ## Objetivo e como ler este documento
 
@@ -17,7 +17,7 @@ Este guia documenta **12 estratégias individuais** e **6 combinações**, com g
 - **Par:** BTC/USDT (Bitcoin precificado em Tether); **timeframe:** 1h; **fuso:** UTC.
 - **Taxas hipotéticas:** compra 0,10% e venda 0,10%; não inclui spread real, slippage, impostos nem impacto de mercado.
 - **Retorno líquido ilustrativo:** `((preco_venda * (1 - 0.001)) / (preco_medio_compra * (1 + 0.001)) - 1) * 100`.
-- **Ordens:** nos exemplos 01 a 16, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05, 06, 09 e 12 a 16, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid); no exemplo 08, as duas pernas executam atomicamente nas quotes da mesma abertura, após revalidação da margem; no exemplo 10, flags auxiliares da abertura seguinte confirmam as ordens passivas aos preços cotados no candle anterior; no exemplo 11, cada entrada ou saída do par executa as duas pernas nas aberturas seguintes de BTC e ETH. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
+- **Ordens:** nos exemplos 01 a 17, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05, 06, 09 e 12 a 16, a execução ocorre na abertura seguinte; nos exemplos 04 e 17, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid); no exemplo 08, as duas pernas executam atomicamente nas quotes da mesma abertura, após revalidação da margem; no exemplo 10, flags auxiliares da abertura seguinte confirmam as ordens passivas aos preços cotados no candle anterior; no exemplo 11, cada entrada ou saída do par executa as duas pernas nas aberturas seguintes de BTC e ETH. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
 - **Limite de escopo:** arbitragem depende de dois livros de ofertas, pairs trading de um segundo ativo, ranking de vários ativos e market making de dados de livro; seus gráficos BTC/USDT não demonstram sozinhos a execução completa.
 
 ## Como preencher os dados no candlelab-web
@@ -1636,44 +1636,100 @@ O retorno é `(1000 / 1000 - 1) * 100 = 0%`. Não há preços efetivos de compra
 ## 17 — Grid + ADX + ATR
 
 **Categoria:** Combinação  
-**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** simulação
+**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** backtest sobre candles sintéticos
 
-**Finalidade:** Ativar grade somente se o regime for lateral e dimensionar espaçamento pela volatilidade.
+**Referência:** [processamento no candlelab-web](http://localhost:5173/#/sessions/59139dd9add0489e93fd2cbcea1413cc?run=f5f1ae1f668a448a883c7f3a298f04aa), concluído em **18/12/2026**, conferido pela API local na mesma data. Sessão `59139dd9add0489e93fd2cbcea1413cc`; processamento `f5f1ae1f668a448a883c7f3a298f04aa`.
 
-**Quando utilizar:** Lateralização com volatilidade moderada.
+**Finalidade:** Comprar abaixo do centro de uma faixa congelada e vender um espaçamento acima da entrada, com espaçamento definido pelo ATR e desligamento por rompimento ou ADX no limite.
 
-**Indicadores:** Níveis grid, ADX(14), ATR(14).
+**Quando utilizar:** A proposta é operar oscilações dentro de uma faixa. Neste processamento, porém, `adx_limit="100"` permite operar com ADX elevado; não demonstra uma seleção restrita a mercado lateral.
+
+**Candles:** 66 candles de 1 hora, de **12/01/2026 00:00** a **14/01/2026 17:00 UTC** (horários de abertura). Os timestamps e valores OHLCV foram conferidos contra o dataset `grid-adx-atr-binance-klines.json` e permanecem idênticos aos originais do tutorial. São dados sintéticos importados no formato Binance.
+
+**Indicadores exportados:** `grid_lower`, `grid_center`, `grid_upper`, **ADX(5)** (`adx`) e **ATR(5)** (`atr`). Os três níveis e o ATR estão em USDT; ADX é um índice de força, sem direção. ATR e movimentos direcionais usam suavização de Wilder. Embora o ATR interno fique disponível no 6º candle e o ADX no 10º, esta combinação só publica as cinco séries após formar a grade, no **25º candle**, em **13/01/2026 00:00 UTC**. O gráfico preserva os 24 registros anteriores vazios.
 
 ### Parâmetros de entrada no candlelab-web
 
-**Estratégia no catálogo:** `GRID_ADX_ATR@1`. Não exige arquivo auxiliar; utiliza o OHLCV da sessão.
+**Estratégia utilizada:** `GRID_ADX_ATR@1`, sem arquivo auxiliar. Os valores abaixo são os desta execução, não os padrões do catálogo.
 
-| Parâmetro | Padrão | Limites / formato | Significado |
+| Parâmetro | Valor utilizado | Limites / formato | Significado |
 |---|---|---|---|
-| `stop_pct` | `"3"` | 0.01 a 100 | Perda percentual em relação à entrada, observada no fechamento. |
-| `lookback` | `20` | 1 a 10000 | Janela anterior usada para extremos de preço; exclui o candle da decisão. |
-| `levels` | `5` | 1 a 10000 | Divisor da faixa para espaçamento e do caixa inicial para orçamento por lote; não cria ordens simultâneas. |
-| `atr_period` | `14` | 1 a 10000 | Período do ATR, em candles. |
-| `adx_limit` | `"20"` | 0 a 100 | ADX deve ser menor que este valor para permitir entrada. |
-| `atr_multiple` | `"1"` | 0.1 a 20 | Multiplicador do ATR para o espaçamento congelado da grade. |
+| `stop_pct` | `"3"` | 0.01 a 100 | Perda percentual sobre a entrada, observada no fechamento. |
+| `lookback` | `24` | 1 a 10000 | Janela anterior de máximas/mínimas; exclui o candle da decisão. |
+| `levels` | `1` | 1 a 10000 | Divisor do caixa inicial para orçamento por lote; não cria ordens simultâneas. |
+| `atr_period` | `5` | 1 a 10000 | Período de ATR e ADX, em candles. |
+| `adx_limit` | `"100"` | 0 a 100 | ADX deve ficar estritamente abaixo deste valor; atingir o limite desliga a grade. |
+| `atr_multiple` | `"2.5"` | 0.1 a 20 | Multiplicador do ATR no instante da formação da grade. |
 
-**Particularidades do processamento:** ADX deve ficar abaixo de `adx_limit`; seu período usa `atr_period`. O espaçamento é congelado em ATR × `atr_multiple`, em vez de faixa/níveis. `levels` continua definindo o orçamento por lote. Rompimento ou ADX forte desliga a grade definitivamente.
+```json
+{
+  "strategy_id": "GRID_ADX_ATR@1",
+  "parameters": {
+    "stop_pct": "3",
+    "lookback": 24,
+    "levels": 1,
+    "atr_period": 5,
+    "adx_limit": "100",
+    "atr_multiple": "2.5"
+  }
+}
+```
 
-### Regras didáticas de operação
+**Sessão:** caixa inicial de **1.000 USDT** e taxa de **0,10%** por preenchimento (`fee_rate="0.001"`). **Execução registrada:** `TUTORIAL_NEXT_OPEN_LIMITS_COLLATERAL@1`, passo de quantidade de **0,000001 BTC** e slippage **zero**.
 
-- **Compra:** ADX abaixo do limite validado e compra em nível inferior da grade.
-- **Venda:** Venda no nível superior; desligar o grid se ocorrer rompimento.
-- **Gestão de risco:** delimitar perda máxima por operação, stop técnico e tamanho de posição antes da entrada.
+### Formação da grade e regras de execução
 
-### Gráfico de candles com compra e venda
+No fechamento do candle de 13/01 às 00h, os extremos dos **24 candles anteriores** congelam a faixa em **93.485,51–97.314,26 USDT**, com centro em **95.399,885 USDT**. O ATR(5) desse candle é **650,1640637224711488536576 USDT**; o espaçamento congelado é `ATR × 2.5 = 1625.410159306177872134144 USDT`. Os valores correntes de ATR continuam variando, mas não recalculam esse espaçamento nem a faixa.
 
-![Gráfico didático BTC/USDT de Grid + ADX + ATR; candles verdes/vermelhos e marcações COMPRA e VENDA, com operação hipotética lucrativa.](images/grid-adx-atr.png)
+- **Compra:** sem posição e com grade ativa, emite uma ordem limitada em `centro − espaçamento`, isto é, **93.774,474840693822127865856 USDT**, desde que o limite não fique abaixo do piso da faixa. Não exige que o fechamento toque o limite para emitir o sinal.
+- **Orçamento:** `caixa inicial / levels = 1.000 USDT` por lote, incluindo a taxa e limitado pelo caixa disponível. A quantidade é arredondada para baixo em passos de 0,000001 BTC. O lucro da primeira operação não aumenta esse teto na segunda.
+- **Venda:** com posição e grade ativa, emite uma limitada em `preço efetivo de entrada + espaçamento`. A segunda compra executa abaixo do limite, por isso seu alvo também fica menor que o da primeira operação.
+- **Preenchimento:** a ordem é avaliada pelo OHLC do candle seguinte. Compra se a mínima alcançar o limite, ao menor entre abertura e limite; venda se a máxima alcançar o alvo, ao maior entre abertura e alvo. Sem toque, a ordem é descartada; a estratégia pode emitir outro sinal no fechamento seguinte. Não há várias ordens simultâneas.
+- **Desligamento:** fechamento fora da faixa congelada ou ADX maior ou igual a 100 desliga a grade definitivamente; com posição, gera saída a mercado na abertura seguinte. O stop de 3% no fechamento também gera saída na abertura seguinte. Nenhuma dessas saídas ocorreu aqui.
 
-**Exemplo hipotético:** 1 entrada(s); compra média **93,880.92 USDT**; venda **96,961.26 USDT**; retorno líquido **+3.07%**, considerando exclusivamente taxas hipotéticas de 0,10% em cada lado. *Valores sintéticos, selecionados retrospectivamente.*
+O ADX publicado variou de **40,59403 a 80,97799**, sempre abaixo de 100. Os fechamentos após a formação ficaram dentro da faixa congelada. Portanto, a grade permaneceu ativa; ATR não é um trailing stop nesta combinação.
 
-**Riscos e limitações:** ADX atrasado pode manter grade ativada durante início de tendência.
+### Sinais, preenchimentos e descartes
 
-**Dados para leitura por IA:** [`data/grid-adx-atr.json`](data/grid-adx-atr.json) · [Candles no formato Binance](data/grid-adx-atr-binance-klines.json) · [Sinais e metadados](data/grid-adx-atr-metadados.json) — contém candles OHLCV, timestamps UTC, entradas, saída, preços e retorno.
+| Evento | Candle do sinal (UTC) | Candle do preenchimento (UTC) | Preço efetivo (USDT) | Quantidade (BTC) | Taxa (USDT) |
+|---|---|---|---:|---:|---:|
+| Compra 1 | 13/01/2026 00h | 13/01 01h | 93.774,474840693822 | 0,010653 | 0,998979480478 |
+| Venda 1 | 13/01 05h | 13/01 06h | 95.399,885000000000 | 0,010653 | 1,016294974905 |
+| Compra 2 | 14/01 07h | 14/01 08h | 93.760,010000000000 | 0,010654 | 0,998919146540 |
+| Venda 2 | 14/01 14h | 14/01 15h | 95.385,420159306178 | 0,010654 | 1,016236266377 |
+
+Os horários da tabela identificam a **abertura dos candles**; os sinais são decisões no fechamento. A compra 2 executou na abertura das 08h, abaixo do limite. A compra 1 e as duas vendas tocaram seus limites dentro do candle: a API registra esses preenchimentos no fechamento, às **01:59:59.999**, **06:59:59.999** e **15:59:59.999 UTC**, respectivamente. O OHLC não informa o instante intrabar exato. A tabela arredonda preços e taxas; os JSONs preservam a precisão da API.
+
+Foram registrados **42 sinais** (30 de compra e 12 de venda), **4 preenchimentos** e **38 descartes**: **37 `LIMIT_NOT_TOUCHED`** e **1 `NO_FUTURE_OPEN`**. O último descarte é o sinal de compra do candle de 14/01 às 17h, sem candle futuro para avaliar a ordem; não é uma posição aberta. Os 84 eventos completos estão na exportação.
+
+### Gráfico de candles, grade e indicadores
+
+![Backtest sintético BTC/USDT com 66 candles de 1h, faixa e centro congelados, limite de compra e alvos derivados, ADX 5 com limite 100, ATR 5, volume, patrimônio e quatro preenchimentos de dois ciclos completos.](images/grid-adx-atr.png)
+
+O gráfico usa as séries da API e marca somente os quatro preenchimentos como COMPRA/VENDA. As linhas tracejadas de compra e alvos são derivadas das regras e do ATR congelado; não são séries adicionais exportadas. ADX e ATR aparecem apenas a partir da formação da grade, conforme os registros do processamento.
+
+### Resultado do processamento
+
+| Métrica | Resultado |
+|---|---:|
+| Status / candles processados | Concluído / 66 |
+| Sinais / preenchimentos / descartes | 42 / 4 / 38 |
+| Compras / vendas / operações encerradas | 2 / 2 / 2 |
+| Caixa e patrimônio iniciais | 1.000 USDT |
+| Caixa e patrimônio finais | **1.030,602184396037 USDT** |
+| Lucro realizado | **30,602184396037 USDT** |
+| Lucro não realizado | 0 USDT |
+| Retorno patrimonial líquido | **+3,060218439604%** |
+| Taxas totais | 4,030429868300 USDT |
+| Posição final / valor da posição | 0 BTC / 0 USDT |
+| Taxa de acerto | 100% (2 de 2 operações) |
+| Drawdown máximo do patrimônio | 0,412437089490% |
+
+Os lucros líquidos dos dois ciclos foram **15,300219971706 USDT** e **15,301964424331 USDT**. O retorno é `(1030.602184396036572615384334073856 / 1000 - 1) × 100`; já desconta as quatro taxas e considera o arredondamento das quantidades. Não é o retorno entre os preços ilustrativos de compra/venda do exemplo original.
+
+**Riscos e limitações:** Os candles continuam sintéticos e duas operações não demonstram robustez. O limite ADX 100 admite força de tendência elevada e não comprova lateralização. A faixa e o espaçamento congelados podem deixar de representar o regime atual. O stop é observado no fechamento, sem garantir perda máxima de 3% na execução seguinte. O motor usa slippage zero e não incorpora spread real, impostos ou impacto de mercado; os toques inferidos pelo OHLC não representam garantia de execução real.
+
+**Dados para leitura por IA:** [OHLCV e quatro preenchimentos](data/grid-adx-atr.json) · [Candles no formato Binance](data/grid-adx-atr-binance-klines.json) · [Metadados](data/grid-adx-atr-metadados.json) · [Exportação do processamento](data/grid-adx-atr-processamento.json). A exportação preserva sessão, dataset, parâmetros, políticas, resumo, candles, cinco séries de indicadores, 84 eventos e patrimônio da API. Para gerar novamente o PNG offline, executar `python3 tutorial_estrategias_cripto_candles/gerar_grafico_grid_adx_atr.py` com Matplotlib instalado.
 
 ---
 

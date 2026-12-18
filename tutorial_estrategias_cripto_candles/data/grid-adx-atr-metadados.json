@@ -3,29 +3,54 @@
   "intervalo": "1h",
   "timezone": "UTC",
   "natureza": "sintetico",
-  "origem": "Dados sinteticos exatos usados nas imagens do tutorial; NAO extraidos do JSON de mercado enviado pelo usuario",
+  "origem": "Candles sintéticos originais conferidos contra a API local; indicadores e quatro preenchimentos exportados do processamento.",
   "modelo_formato": "Binance /api/v3/klines (array 12 posicoes)",
   "convencao": "Todos os campos sao sinteticos; estrutura de 12 posicoes inspirada na Binance, sem representar resposta real da API. Volume no indice 5 preservado.",
   "arquivo_candles": "grid-adx-atr-binance-klines.json",
   "grafico": "../images/grid-adx-atr.png",
   "estrategia": "Grid + ADX + ATR",
-  "indicadores": "Níveis grid, ADX(14), ATR(14)",
+  "indicadores": "Faixa congelada dos 24 candles anteriores; centro, limite inferior e superior; ADX(5) e ATR(5) exportados; espaçamento congelado em 2,5 ATR e limite ADX 100",
   "sinais": [
     {
       "tipo": "COMPRA",
-      "time_utc": "2026-01-13T00:00:00Z",
-      "preco_usdt": 93880.92
+      "time_utc": "2026-01-13T01:59:59.999Z",
+      "candle_open_time_utc": "2026-01-13T01:00:00.000Z",
+      "preco_usdt": "93774.474840693822127865856",
+      "quantidade_btc": "0.010653",
+      "taxa_usdt": "0.998979480477911287128154963968",
+      "signal_id": "event-1"
     },
     {
       "tipo": "VENDA",
-      "time_utc": "2026-01-13T18:00:00Z",
-      "preco_usdt": 96961.26
+      "time_utc": "2026-01-13T06:59:59.999Z",
+      "candle_open_time_utc": "2026-01-13T06:00:00.000Z",
+      "preco_usdt": "95399.885",
+      "quantidade_btc": "0.010653",
+      "taxa_usdt": "1.016294974905",
+      "signal_id": "event-11"
+    },
+    {
+      "tipo": "COMPRA",
+      "time_utc": "2026-01-14T08:00:00.000Z",
+      "candle_open_time_utc": "2026-01-14T08:00:00.000Z",
+      "preco_usdt": "93760.01",
+      "quantidade_btc": "0.010654",
+      "taxa_usdt": "0.99891914654",
+      "signal_id": "event-63"
+    },
+    {
+      "tipo": "VENDA",
+      "time_utc": "2026-01-14T15:59:59.999Z",
+      "candle_open_time_utc": "2026-01-14T15:00:00.000Z",
+      "preco_usdt": "95385.420159306177872134144",
+      "quantidade_btc": "0.010654",
+      "taxa_usdt": "1.016236266377248019049717170176",
+      "signal_id": "event-77"
     }
   ],
-  "retorno_liquido_hipotetico_percentual": 3.0748,
   "taxa_compra": 0.001,
   "taxa_venda": 0.001,
-  "aviso": "DADOS SINTÉTICOS. Entradas e saídas selecionadas para produzir exemplo lucrativo. Não constitui backtest nem execução real.",
+  "aviso": "DADOS SINTÉTICOS. Backtest do processamento identificado; não representa mercado real nem recomendação de investimento.",
   "simulacao_campos_auxiliares": {
     "versao": 1,
     "indices": [
@@ -43,5 +68,34 @@
     "arredondamento": "Volumes com 8 casas decimais e ROUND_HALF_UP; numero de negocios inteiro",
     "script": "../simular_campos_klines.py",
     "limitacoes": "Hipoteses didaticas sem calibracao empirica; nao reconstruem negocios, fluxo agressor ou liquidez reais. Mesmo preco medio assumido para compras e vendas taker."
-  }
+  },
+  "parametros": {
+    "stop_pct": "3",
+    "lookback": 24,
+    "levels": 1,
+    "atr_period": 5,
+    "adx_limit": "100",
+    "atr_multiple": "2.5"
+  },
+  "resultado_processamento": {
+    "initial_cash": "1000",
+    "final_cash": "1030.602184396036572615384334073856",
+    "final_position_qty": "0",
+    "final_position_value": "0",
+    "initial_equity": "1000",
+    "final_equity": "1030.602184396036572615384334073856",
+    "total_fees": "4.030429868300159306177872134144",
+    "realized_pnl": "30.602184396036572615384334073856",
+    "unrealized_pnl": "0",
+    "return_pct": "3.0602184396036572615384334073856",
+    "buy_fills": 2,
+    "sell_fills": 2,
+    "closed_trades": 2,
+    "win_rate_pct": "100",
+    "max_drawdown_pct": "0.412437089490182882566551262595688121452130556224644145902767416886007025791689526108230196324097368261901621199036153074"
+  },
+  "arquivo_processamento": "grid-adx-atr-processamento.json",
+  "session_id": "59139dd9add0489e93fd2cbcea1413cc",
+  "run_id": "f5f1ae1f668a448a883c7f3a298f04aa",
+  "strategy_id": "GRID_ADX_ATR@1"
 }
