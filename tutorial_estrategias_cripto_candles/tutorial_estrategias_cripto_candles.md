@@ -1,6 +1,6 @@
 # Tutorial de Estratégias de Trading de Criptomoedas — BTC/USDT
 
-> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 08** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os **exemplos 09 a 13** foram atualizados em **17/12/2026** com o mesmo critério; o **exemplo 14** foi atualizado em **18/12/2026**. Os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
+> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 08** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os **exemplos 09 a 13** foram atualizados em **17/12/2026** com o mesmo critério; os **exemplos 14 e 15** foram atualizados em **18/12/2026**. Os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
 
 ## Objetivo e como ler este documento
 
@@ -17,7 +17,7 @@ Este guia documenta **12 estratégias individuais** e **6 combinações**, com g
 - **Par:** BTC/USDT (Bitcoin precificado em Tether); **timeframe:** 1h; **fuso:** UTC.
 - **Taxas hipotéticas:** compra 0,10% e venda 0,10%; não inclui spread real, slippage, impostos nem impacto de mercado.
 - **Retorno líquido ilustrativo:** `((preco_venda * (1 - 0.001)) / (preco_medio_compra * (1 + 0.001)) - 1) * 100`.
-- **Ordens:** nos exemplos 01 a 14, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05, 06, 09 e 12 a 14, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid); no exemplo 08, as duas pernas executam atomicamente nas quotes da mesma abertura, após revalidação da margem; no exemplo 10, flags auxiliares da abertura seguinte confirmam as ordens passivas aos preços cotados no candle anterior; no exemplo 11, cada entrada ou saída do par executa as duas pernas nas aberturas seguintes de BTC e ETH. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
+- **Ordens:** nos exemplos 01 a 15, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05, 06, 09 e 12 a 15, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid); no exemplo 08, as duas pernas executam atomicamente nas quotes da mesma abertura, após revalidação da margem; no exemplo 10, flags auxiliares da abertura seguinte confirmam as ordens passivas aos preços cotados no candle anterior; no exemplo 11, cada entrada ou saída do par executa as duas pernas nas aberturas seguintes de BTC e ETH. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
 - **Limite de escopo:** arbitragem depende de dois livros de ofertas, pairs trading de um segundo ativo, ranking de vários ativos e market making de dados de livro; seus gráficos BTC/USDT não demonstram sozinhos a execução completa.
 
 ## Como preencher os dados no candlelab-web
@@ -1441,45 +1441,99 @@ A compra desembolsa **999,94722202375 USDT** incluindo taxa, deixando caixa resi
 ## 15 — Breakout + Volume + ATR
 
 **Categoria:** Combinação  
-**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** simulação
+**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** backtest sobre candles sintéticos, com posição final aberta
 
-**Finalidade:** Filtrar rompimentos sem confirmação de volume.
+**Referência:** [processamento no candlelab-web](http://localhost:5173/#/sessions/266cb667a1954cafb629701b3eff30a5?run=a2046d95364840b48b3b06a0a52cb865), concluído em **18/12/2026**, conferido pela API local na mesma data. Sessão `266cb667a1954cafb629701b3eff30a5`; processamento `a2046d95364840b48b3b06a0a52cb865`.
 
-**Quando utilizar:** Expansão com participação.
+**Finalidade:** Filtrar rompimentos de resistência por volume e volatilidade, acompanhando a posição com trailing ATR.
 
-**Indicadores:** Resistência, volume relativo, ATR(14).
+**Quando utilizar:** Expansão de preço com participação de volume; esses filtros não garantem continuidade do rompimento.
+
+**Candles:** 66 candles de 1 hora, de **12/01/2026 00:00** a **14/01/2026 17:00 UTC** (horários de abertura). O dataset `breakout-volume-atr-binance-klines.json` tem os mesmos timestamps e valores OHLCV do arquivo deste tutorial. São dados sintéticos importados no formato Binance.
+
+**Indicadores exportados:** **resistência dos 20 candles anteriores** (`resistance`, maior máxima), **ATR(14)** (`atr`), **média dos 20 volumes anteriores** (`volume_mean`) e **trailing stop de 2 ATR** (`atr_stop`). Resistência e média de volume excluem o candle da decisão; o ATR inclui os dados desse candle. Resistência e stop estão em USDT/BTC, ATR em USDT e média de volume em BTC. A razão volume/média é derivada dessas séries, não é um indicador adicional exportado.
+
+O gráfico preserva o aquecimento da API: ATR a partir do 15º candle; resistência e média de volume a partir do 21º. O primeiro `atr_stop` só aparece com a posição aberta, no candle da compra (37º candle). O sinal de entrada ocorre no 36º candle.
 
 ### Parâmetros de entrada no candlelab-web
 
-**Estratégia no catálogo:** `BREAKOUT_VOLUME_ATR@1`. Não exige arquivo auxiliar; utiliza o OHLCV da sessão.
+**Estratégia utilizada:** `BREAKOUT_VOLUME_ATR@1`. É uma única combinação do catálogo e um único processamento; não exige arquivo auxiliar. Os valores usados coincidem com os padrões do catálogo.
 
-| Parâmetro | Padrão | Limites / formato | Significado |
+| Parâmetro | Valor utilizado | Limites / formato | Significado |
 |---|---|---|---|
 | `stop_pct` | `"3"` | 0.01 a 100 | Perda percentual em relação à entrada, observada no fechamento. |
-| `lookback` | `20` | 1 a 10000 | Janela anterior usada para extremos de preço; exclui o candle da decisão. |
+| `lookback` | `20` | 1 a 10000 | Janela anterior usada para a maior máxima; exclui o candle da decisão. |
 | `atr_period` | `14` | 1 a 10000 | Período do ATR, em candles. |
 | `atr_multiple` | `"2"` | 0.1 a 20 | Multiplicador do ATR para o trailing stop. |
-| `min_atr_pct` | `"0.1"` | 0 a 100 | ATR mínimo como percentual do fechamento: `ATR / fechamento × 100`. |
+| `min_atr_pct` | `"0.1"` | 0 a 100 | Mínimo de `ATR / fechamento * 100`, em percentual. |
 | `volume_period` | `20` | 1 a 10000 | Janela da média de volume anterior; exclui o candle da decisão. |
-| `volume_multiple` | `"1"` | 0.1 a 100 | Volume atual deve superar a média anterior multiplicada por este valor. |
+| `volume_multiple` | `"1"` | 0.1 a 100 | Volume do candle deve superar estritamente a média anterior multiplicada por este valor. |
 
-**Particularidades do processamento:** A resistência e a média de volume excluem o candle da decisão.
+**Sessão:** caixa inicial de **1.000 USDT** e taxa por preenchimento de **0,10%** (`fee_rate="0.001"`). **Execução registrada:** `TUTORIAL_NEXT_OPEN_LIMITS_COLLATERAL@1`, passo de quantidade de **0,000001 BTC** e slippage **zero**.
 
-### Regras didáticas de operação
+```json
+{
+  "strategy_id": "BREAKOUT_VOLUME_ATR@1",
+  "parameters": {
+    "stop_pct": "3",
+    "lookback": 20,
+    "atr_period": 14,
+    "atr_multiple": "2",
+    "min_atr_pct": "0.1",
+    "volume_period": 20,
+    "volume_multiple": "1"
+  }
+}
+```
 
-- **Compra:** Fechamento acima da resistência com volume acima da média da janela anterior.
-- **Venda:** Stop móvel em ATR ou perda do patamar rompido.
-- **Gestão de risco:** delimitar perda máxima por operação, stop técnico e tamanho de posição antes da entrada.
+### Regras e posição registrada
 
-### Gráfico de candles com compra e venda
+- **Compra:** após o aquecimento, exige fechamento estritamente acima da resistência anterior, `ATR / fechamento * 100 >= 0,1%` e volume do candle estritamente maior que a média dos 20 volumes anteriores multiplicada por 1. O sinal é decidido no fechamento e a compra executa na abertura seguinte.
+- **Perda do rompimento:** guarda o nível da resistência do sinal de entrada. Um fechamento posterior abaixo desse nível gera saída na abertura seguinte. A resistência móvel continua sendo calculada, mas não substitui o nível guardado para a posição.
+- **Trailing ATR:** com posição, compara o fechamento com o stop disponível antes desse fechamento. Se `fechamento <= stop_anterior`, gera `ATR_STOP_CLOSE` para a abertura seguinte. Depois atualiza `stop = max(stop_anterior, fechamento - 2 * ATR)`; o primeiro valor é `fechamento - 2 * ATR`. O stop não diminui durante a posição.
+- **Stop percentual:** fechamento com perda de 3% em relação à entrada também gera saída na abertura seguinte (`STOP_CLOSE`). Nesta compra, o limiar seria **93.269,5934 USDT**. Esses stops são condições de decisão no fechamento, sem garantia de execução no preço do limiar.
 
-![Gráfico didático BTC/USDT de Breakout + Volume + ATR; candles verdes/vermelhos e marcações COMPRA e VENDA, com operação hipotética lucrativa.](images/breakout-volume-atr.png)
+**Não houve sinal de venda nem preenchimento de venda.** O processamento manteve a posição aberta até o último candle, sem liquidação automática no fim do dataset. Queda do volume abaixo da média não é, por si só, condição de saída desta combinação.
 
-**Exemplo hipotético:** 1 entrada(s); compra média **95,817.66 USDT**; venda **101,407.11 USDT**; retorno líquido **+5.62%**, considerando exclusivamente taxas hipotéticas de 0,10% em cada lado. *Valores sintéticos, selecionados retrospectivamente.*
+| Etapa | Candle (abertura UTC) | Confirmação / execução |
+|---|---|---|
+| Candle anterior ao sinal | 13/01/2026 10:00 | Fechamento **95.817,66 USDT**, ainda abaixo da resistência **95.920,91 USDT**; não confirma o rompimento. |
+| Sinal de compra | 13/01 11:00 | `BREAKOUT_VOLUME_ATR_BUY`: fechamento **96.106,11 USDT** acima da resistência **95.920,91 USDT**; ATR **596,82283 USDT**, equivalente a **0,62100405%** do fechamento; volume **179,69 BTC** acima da média anterior **81,3455 BTC**, ou **2,20897284 vezes** a média. |
+| Compra executada | 13/01 12:00 | **0,010389 BTC** a **96.154,22 USDT**; bruto **998,94619158 USDT** e taxa **0,99894619158 USDT**. |
+| Primeiro trailing stop | 13/01 12:00 | No fechamento: preço **96.478,45 USDT**, ATR **604,50192 USDT**, gerando `atr_stop` de **95.269,44617 USDT**. |
+| Último candle / posição aberta | 14/01 17:00 | Fechamento **102.014,02 USDT**; resistência móvel **102.115,53 USDT**; ATR **605,22216 USDT**; trailing stop atualizado **100.803,57567 USDT**; volume **89,69 BTC** e média anterior **69,733 BTC**. Nenhuma venda registrada. |
 
-**Riscos e limitações:** Volume pode aumentar em rompimentos falsos.
+Os horários dos sinais e indicadores identificam a **abertura do candle avaliado**; a decisão só existe no fechamento. Indicadores na tabela estão arredondados; a exportação preserva a precisão da API. A razão de volume e o ATR percentual são calculados a partir dos dados do sinal. O último fechamento abaixo da resistência móvel não exige saída: o nível rompido guardado da entrada é **95.920,91 USDT**.
 
-**Dados para leitura por IA:** [`data/breakout-volume-atr.json`](data/breakout-volume-atr.json) · [Candles no formato Binance](data/breakout-volume-atr-binance-klines.json) · [Sinais e metadados](data/breakout-volume-atr-metadados.json) — contém candles OHLCV, timestamps UTC, entradas, saída, preços e retorno.
+### Gráfico de candles, volume, ATR e posição aberta
+
+![Backtest sintético BTC/USDT de 66 candles de 1h com resistência dos 20 candles anteriores, ATR 14, trailing de 2 ATR, volume e média dos 20 volumes anteriores, compra em 13/01/2026 às 12h UTC e posição final aberta.](images/breakout-volume-atr.png)
+
+O triângulo **COMPRA** marca o preenchimento na abertura das 12h; a linha vertical pontilhada identifica o candle do sinal. Resistência, ATR, trailing stop, média de volume e patrimônio são séries da API; o volume é o OHLCV da sessão. O nível horizontal do rompimento é uma referência derivada da resistência do sinal de entrada. O último fechamento é marcado como **POSIÇÃO ABERTA**, sem marcador de venda.
+
+### Resultado do processamento
+
+| Métrica | Resultado |
+|---|---:|
+| Compras / vendas / operações encerradas | 1 / 0 / 0 |
+| Caixa e patrimônio iniciais | 1.000 USDT |
+| Caixa final | 0,05486222842 USDT |
+| Posição final | 0,010389 BTC |
+| Último fechamento | 102.014,02 USDT/BTC |
+| Valor da posição no último fechamento | 1.059,82365378 USDT |
+| Patrimônio final: caixa + posição | 1.059,87851600842 USDT |
+| Taxas totais (somente compra) | 0,99894619158 USDT |
+| Lucro realizado | 0 USDT |
+| Lucro não realizado registrado | +59,87851600842 USDT |
+| Retorno patrimonial, após taxa de compra | **+5,987851600842%** |
+| Taxa de acerto | Não aplicável (`win_rate_pct=null`; nenhuma operação encerrada) |
+| Drawdown máximo do patrimônio | 0,13429325% |
+
+A compra desembolsa **999,94513777158 USDT** incluindo taxa, deixando caixa residual de **0,05486222842 USDT**. O patrimônio final é `0,05486222842 + 0,010389 * 102014,02 = 1059,87851600842 USDT`. O retorno é `(patrimonio_final / 1000 - 1) * 100`, com taxa de compra, quantidade arredondada e caixa não investido. O ganho registrado é não realizado e **não desconta uma venda futura**, pois não houve saída. A fórmula ilustrativa de compra/venda das convenções gerais não se aplica à posição aberta.
+
+**Riscos e limitações:** Os candles e volumes continuam sintéticos. O filtro de volume não comprova liquidez executável nem impede rompimentos falsos. O ganho no último fechamento pode mudar antes de uma saída efetiva; não há operação vencedora encerrada. O trailing e o stop percentual são avaliados no fechamento e podem executar a preços diferentes na abertura seguinte. O motor usa slippage zero e não incorpora spread real, impostos ou impacto de mercado; esta amostra não comprova robustez dos parâmetros.
+
+**Dados para leitura por IA:** [OHLCV e compra](data/breakout-volume-atr.json) · [Candles no formato Binance](data/breakout-volume-atr-binance-klines.json) · [Sinais e metadados](data/breakout-volume-atr-metadados.json) · [Exportação do processamento](data/breakout-volume-atr-processamento.json). A exportação preserva sessão, dataset, parâmetros, políticas, resumo, candles, quatro séries de indicadores, eventos e patrimônio da API. Para gerar novamente o PNG offline, executar `python3 tutorial_estrategias_cripto_candles/gerar_grafico_breakout_volume_atr.py` com Matplotlib instalado.
 
 ---
 

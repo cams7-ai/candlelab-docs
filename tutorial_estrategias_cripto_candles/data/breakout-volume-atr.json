@@ -1,28 +1,24 @@
 {
-  "aviso": "DADOS SINTÉTICOS. Entradas e saídas selecionadas para produzir exemplo lucrativo. Não constitui backtest nem execução real.",
+  "aviso": "DADOS SINTÉTICOS. Backtest do processamento identificado; uma compra e posição final aberta, sem venda nem lucro realizado. Não representa mercado real nem recomendação de investimento.",
   "par": "BTC/USDT",
   "intervalo": "1h",
   "moeda_cotacao": "USDT",
   "estrategia": "Breakout + Volume + ATR",
-  "indicadores_explicativos": "Resistência, volume relativo, ATR(14)",
+  "indicadores_explicativos": "Resistência e média de volume dos 20 candles anteriores, ATR(14) e trailing stop de 2 ATR (séries exportadas do processamento)",
   "sinais": [
     {
       "tipo": "COMPRA",
-      "time_utc": "2026-01-13T10:00:00Z",
-      "preco_usdt": 95817.66
-    },
-    {
-      "tipo": "VENDA",
-      "time_utc": "2026-01-14T12:00:00Z",
-      "preco_usdt": 101407.11
+      "time_utc": "2026-01-13T12:00:00Z",
+      "preco_usdt": "96154.22",
+      "quantidade_btc": "0.010389",
+      "taxa_usdt": "0.99894619158",
+      "signal_id": "event-1"
     }
   ],
-  "preco_medio_compra_usdt": 95817.66,
-  "preco_venda_usdt": 101407.11,
+  "preco_medio_compra_usdt": "96154.22",
   "taxa_compra": 0.001,
   "taxa_venda": 0.001,
-  "retorno_liquido_hipotetico_percentual": 5.622,
-  "observacoes": "Sem spread/slippage/impostos; DCA assume aportes iguais em USDT; arbitragem requer dois mercados; pares e ranking requerem séries adicionais.",
+  "observacoes": "BREAKOUT_VOLUME_ATR@1, sem auxiliar. Rompimento no fechamento com ATR/fechamento >=0.1% e volume acima da média anterior. Compra na abertura seguinte. Posição final 0.010389 BTC, avaliada pelo último fechamento de 102014.02 USDT; sem venda e sem taxa de venda futura. Taxa de compra 0,10%, passo 0.000001 BTC e slippage zero. Candles preservados.",
   "ohlcv": [
     {
       "time_utc": "2026-01-12T00:00:00Z",
@@ -552,5 +548,32 @@
       "close": 102014.02,
       "volume_simulado": 89.69
     }
-  ]
+  ],
+  "parametros": {
+    "stop_pct": "3",
+    "lookback": 20,
+    "atr_period": 14,
+    "atr_multiple": "2",
+    "min_atr_pct": "0.1",
+    "volume_period": 20,
+    "volume_multiple": "1"
+  },
+  "resultado_processamento": {
+    "initial_cash": "1000",
+    "final_cash": "0.05486222842",
+    "final_position_qty": "0.010389",
+    "final_position_value": "1059.82365378",
+    "initial_equity": "1000",
+    "final_equity": "1059.87851600842",
+    "total_fees": "0.99894619158",
+    "realized_pnl": "0",
+    "unrealized_pnl": "59.87851600842",
+    "return_pct": "5.987851600842",
+    "buy_fills": 1,
+    "sell_fills": 0,
+    "closed_trades": 0,
+    "win_rate_pct": null,
+    "max_drawdown_pct": "0.134293254429772654849709319613364732343263934288052780252628099738442306507229549677947837812891368893391861743280313857"
+  },
+  "arquivo_processamento": "breakout-volume-atr-processamento.json"
 }
