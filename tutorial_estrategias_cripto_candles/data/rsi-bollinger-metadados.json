@@ -3,29 +3,34 @@
   "intervalo": "1h",
   "timezone": "UTC",
   "natureza": "sintetico",
-  "origem": "Dados sinteticos exatos usados nas imagens do tutorial; NAO extraidos do JSON de mercado enviado pelo usuario",
+  "origem": "Candles sintéticos originais do tutorial, conferidos integralmente contra a API local; RSI, bandas, SMA, eventos e resultados do processamento identificado.",
   "modelo_formato": "Binance /api/v3/klines (array 12 posicoes)",
   "convencao": "Todos os campos sao sinteticos; estrutura de 12 posicoes inspirada na Binance, sem representar resposta real da API. Volume no indice 5 preservado.",
   "arquivo_candles": "rsi-bollinger-binance-klines.json",
   "grafico": "../images/rsi-bollinger.png",
   "estrategia": "RSI + Bollinger Bands",
-  "indicadores": "RSI(14), Bollinger(20,2)",
+  "indicadores": "RSI(14) com recuperação acima de 43 e Bollinger(30,1), SMA(30) (séries exportadas do processamento)",
   "sinais": [
     {
       "tipo": "COMPRA",
-      "time_utc": "2026-01-12T22:00:00Z",
-      "preco_usdt": 94637.4
+      "time_utc": "2026-01-13T08:00:00Z",
+      "preco_usdt": "94911.95",
+      "quantidade_btc": "0.010525",
+      "taxa_usdt": "0.99894827375",
+      "signal_id": "event-1"
     },
     {
       "tipo": "VENDA",
-      "time_utc": "2026-01-14T04:00:00Z",
-      "preco_usdt": 97399.2
+      "time_utc": "2026-01-13T18:00:00Z",
+      "preco_usdt": "95564.7",
+      "quantidade_btc": "0.010525",
+      "taxa_usdt": "1.0058184675",
+      "signal_id": "event-3"
     }
   ],
-  "retorno_liquido_hipotetico_percentual": 2.7127,
   "taxa_compra": 0.001,
   "taxa_venda": 0.001,
-  "aviso": "DADOS SINTÉTICOS. Entradas e saídas selecionadas para produzir exemplo lucrativo. Não constitui backtest nem execução real.",
+  "aviso": "DADOS SINTÉTICOS. Backtest do processamento identificado; não representa mercado real nem recomendação de investimento.",
   "simulacao_campos_auxiliares": {
     "versao": 1,
     "indices": [
@@ -43,5 +48,33 @@
     "arredondamento": "Volumes com 8 casas decimais e ROUND_HALF_UP; numero de negocios inteiro",
     "script": "../simular_campos_klines.py",
     "limitacoes": "Hipoteses didaticas sem calibracao empirica; nao reconstruem negocios, fluxo agressor ou liquidez reais. Mesmo preco medio assumido para compras e vendas taker."
-  }
+  },
+  "parametros": {
+    "stop_pct": "3",
+    "period": 30,
+    "deviations": "1",
+    "rsi_period": 14,
+    "recovery": "43"
+  },
+  "resultado_processamento": {
+    "initial_cash": "1000",
+    "final_cash": "1004.86542700875",
+    "final_position_qty": "0",
+    "final_position_value": "0",
+    "initial_equity": "1000",
+    "final_equity": "1004.86542700875",
+    "total_fees": "2.00476674125",
+    "realized_pnl": "4.86542700875",
+    "unrealized_pnl": "0",
+    "return_pct": "0.486542700875",
+    "buy_fills": 1,
+    "sell_fills": 1,
+    "closed_trades": 1,
+    "win_rate_pct": "100",
+    "max_drawdown_pct": "0.315786491595051861052031555482270899874984829665715021597147157388877763236524580343440014011480951192331673389708306428"
+  },
+  "arquivo_processamento": "rsi-bollinger-processamento.json",
+  "session_id": "fd41d3422c294aaa95fb5cbf7bd77643",
+  "run_id": "94160f17f1534967ae3efbafbd36d313",
+  "strategy_id": "RSI_BOLLINGER@2"
 }

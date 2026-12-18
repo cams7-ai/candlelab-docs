@@ -1,6 +1,6 @@
 # Tutorial de Estratégias de Trading de Criptomoedas — BTC/USDT
 
-> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 08** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os **exemplos 09 a 13** foram atualizados em **17/12/2026** com o mesmo critério. Os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
+> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 08** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os **exemplos 09 a 13** foram atualizados em **17/12/2026** com o mesmo critério; o **exemplo 14** foi atualizado em **18/12/2026**. Os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
 
 ## Objetivo e como ler este documento
 
@@ -17,7 +17,7 @@ Este guia documenta **12 estratégias individuais** e **6 combinações**, com g
 - **Par:** BTC/USDT (Bitcoin precificado em Tether); **timeframe:** 1h; **fuso:** UTC.
 - **Taxas hipotéticas:** compra 0,10% e venda 0,10%; não inclui spread real, slippage, impostos nem impacto de mercado.
 - **Retorno líquido ilustrativo:** `((preco_venda * (1 - 0.001)) / (preco_medio_compra * (1 + 0.001)) - 1) * 100`.
-- **Ordens:** nos exemplos 01 a 13, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05, 06, 09, 12 e 13, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid); no exemplo 08, as duas pernas executam atomicamente nas quotes da mesma abertura, após revalidação da margem; no exemplo 10, flags auxiliares da abertura seguinte confirmam as ordens passivas aos preços cotados no candle anterior; no exemplo 11, cada entrada ou saída do par executa as duas pernas nas aberturas seguintes de BTC e ETH. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
+- **Ordens:** nos exemplos 01 a 14, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05, 06, 09 e 12 a 14, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid); no exemplo 08, as duas pernas executam atomicamente nas quotes da mesma abertura, após revalidação da margem; no exemplo 10, flags auxiliares da abertura seguinte confirmam as ordens passivas aos preços cotados no candle anterior; no exemplo 11, cada entrada ou saída do par executa as duas pernas nas aberturas seguintes de BTC e ETH. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
 - **Limite de escopo:** arbitragem depende de dois livros de ofertas, pairs trading de um segundo ativo, ranking de vários ativos e market making de dados de livro; seus gráficos BTC/USDT não demonstram sozinhos a execução completa.
 
 ## Como preencher os dados no candlelab-web
@@ -1350,43 +1350,91 @@ Os caixas residuais após as compras são **0,0545963428**, **0,00446051524** e 
 ## 14 — RSI + Bollinger Bands
 
 **Categoria:** Combinação  
-**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** simulação
+**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** backtest sobre candles sintéticos
 
-**Finalidade:** Exigir confirmação de sobrevenda e retorno à banda.
+**Referência:** [processamento no candlelab-web](http://localhost:5173/#/sessions/fd41d3422c294aaa95fb5cbf7bd77643?run=94160f17f1534967ae3efbafbd36d313), concluído em **18/12/2026**, conferido pela API local na mesma data. Sessão `fd41d3422c294aaa95fb5cbf7bd77643`; processamento `94160f17f1534967ae3efbafbd36d313`.
 
-**Quando utilizar:** Lateralização e exaustão de queda.
+**Finalidade:** Exigir recuperação simultânea do RSI e do preço após um fechamento abaixo da banda inferior.
 
-**Indicadores:** RSI(14), Bollinger(20,2).
+**Quando utilizar:** Reversões após queda, considerando que o retorno para dentro das bandas e a recuperação do RSI não garantem continuidade da alta.
+
+**Candles:** 66 candles de 1 hora, de **12/01/2026 00:00** a **14/01/2026 17:00 UTC** (horários de abertura). O dataset `rsi-bollinger-binance-klines.json` tem os mesmos timestamps e valores OHLCV do arquivo deste tutorial. São dados sintéticos importados no formato Binance.
+
+**Indicadores exportados:** **RSI(14)** (`rsi`), **SMA(30)** (`sma`) e bandas de **Bollinger(30, 1)** (`bollinger_lower` e `bollinger_upper`). As bandas são `SMA(30) ± 1 * desvio_padrao_populacional(30)` dos fechamentos; a média e o desvio incluem o candle atual. RSI é um índice de 0 a 100; média e bandas estão em USDT/BTC. O gráfico usa as séries da API, preservando o aquecimento: RSI a partir do 15º candle e média/bandas a partir do 30º. A regra também exige a banda inferior anterior, podendo avaliar a recuperação a partir do 31º candle. O sinal efetivo ocorre no 32º.
 
 ### Parâmetros de entrada no candlelab-web
 
-**Estratégia no catálogo:** `RSI_BOLLINGER@1`. Não exige arquivo auxiliar; utiliza o OHLCV da sessão.
+**Estratégia utilizada:** **`RSI_BOLLINGER@2`**. É uma única combinação do catálogo e um único processamento; não exige arquivo auxiliar. Esta versão exige fechamento de recuperação também menor ou igual à banda superior. Os valores usados para `period`, `deviations` e `recovery` são **30**, **`"1"`** e **`"43"`**; os padrões do catálogo são 20, `"2"` e `"30"`, respectivamente.
 
-| Parâmetro | Padrão | Limites / formato | Significado |
+| Parâmetro | Valor utilizado | Limites / formato | Significado |
 |---|---|---|---|
 | `stop_pct` | `"3"` | 0.01 a 100 | Perda percentual em relação à entrada, observada no fechamento. |
-| `period` | `20` | 1 a 10000 | Janela da média e das bandas de Bollinger, em candles. |
-| `deviations` | `"2"` | 0.1 a 10 | Quantidade de desvios padrão populacionais das bandas. |
+| `period` | `30` | 1 a 10000 | Janela da média e das bandas de Bollinger, em candles. |
+| `deviations` | `"1"` | 0.1 a 10 | Quantidade de desvios padrão populacionais das bandas. |
 | `rsi_period` | `14` | 1 a 10000 | Período do RSI, em candles. |
-| `recovery` | `"30"` | 1 a 99 | Nível que o RSI deve cruzar para cima no candle de retorno à banda. |
+| `recovery` | `"43"` | 1 a 99 | RSI anterior ≤ 43 e RSI atual > 43 no mesmo candle de retorno às bandas. |
 
-**Particularidades do processamento:** O cruzamento de recuperação do RSI e o retorno à banda inferior devem ocorrer no mesmo candle. A saída é na média das bandas.
+**Sessão:** caixa inicial de **1.000 USDT** e taxa por preenchimento de **0,10%** (`fee_rate="0.001"`). **Execução registrada:** `TUTORIAL_NEXT_OPEN_LIMITS_COLLATERAL@1`, passo de quantidade de **0,000001 BTC** e slippage **zero**.
 
-### Regras didáticas de operação
+```json
+{
+  "strategy_id": "RSI_BOLLINGER@2",
+  "parameters": {
+    "stop_pct": "3",
+    "period": 30,
+    "deviations": "1",
+    "rsi_period": 14,
+    "recovery": "43"
+  }
+}
+```
 
-- **Compra:** RSI cruza acima do nível de recuperação e preço volta ao interior da banda inferior.
-- **Venda:** Alvo na linha média/superior; stop abaixo do fundo recente.
-- **Gestão de risco:** delimitar perda máxima por operação, stop técnico e tamanho de posição antes da entrada.
+### Regras e operação registrada
 
-### Gráfico de candles com compra e venda
+- **Compra:** o fechamento anterior está estritamente abaixo da banda inferior anterior; o fechamento atual volta para dentro das bandas, inclusive seus limites. No mesmo candle, o RSI cruza acima de 43: valor anterior menor ou igual a 43 e atual estritamente maior que 43. As duas recuperações devem coincidir; uma recuperação isolada não satisfaz a combinação.
+- **Execução de compra:** o sinal é decidido no fechamento e a compra executa na abertura seguinte. A regra não revalida a posição dessa nova abertura em relação às bandas antes do preenchimento.
+- **Venda:** fechamento maior ou igual à **SMA(30)** gera saída na abertura seguinte. Não exige toque na banda superior nem um cruzamento de saída do RSI.
+- **Stop:** fechamento com perda de 3% sobre a entrada também gera saída na abertura seguinte. Nesta entrada, o limiar seria **92.064,5915 USDT**. O processamento saiu por `RSI_BOLLINGER_SELL`, ao atingir a média, sem disparar o stop percentual; não usa stop abaixo do fundo recente.
 
-![Gráfico didático BTC/USDT de RSI + Bollinger Bands; candles verdes/vermelhos e marcações COMPRA e VENDA, com operação hipotética lucrativa.](images/rsi-bollinger.png)
+Todos os eventos abaixo ocorreram em **13/01/2026, UTC**. Os horários dos sinais identificam a **abertura do candle avaliado**; a decisão só existe no fechamento. Os indicadores estão arredondados; a exportação preserva a precisão da API.
 
-**Exemplo hipotético:** 1 entrada(s); compra média **94,637.40 USDT**; venda **97,399.20 USDT**; retorno líquido **+2.71%**, considerando exclusivamente taxas hipotéticas de 0,10% em cada lado. *Valores sintéticos, selecionados retrospectivamente.*
+| Etapa | Candle / abertura UTC | Confirmação / execução |
+|---|---|---|
+| Condições anteriores | 06:00 | Fechamento **94.917,31 USDT**, abaixo da banda inferior anterior de **95.036,81643 USDT**; RSI **42,31078325**, abaixo de 43. |
+| Sinal de compra | 07:00 | `RSI_BOLLINGER_BUY`: fechamento **94.989,69 USDT**, dentro das bandas **94.981,67862–96.706,80605 USDT**; RSI sobe para **43,64746730**, acima de 43. SMA **95.844,24233 USDT**. |
+| Compra executada | 08:00 | **0,010525 BTC** a **94.911,95 USDT**; bruto **998,94827375 USDT** e taxa **0,99894827375 USDT**. |
+| Último fechamento antes da saída | 16:00 | Fechamento **95.352,77 USDT**, ainda abaixo da SMA **95.357,59333 USDT**. |
+| Sinal de venda | 17:00 | `RSI_BOLLINGER_SELL`: fechamento **95.612,25 USDT**, acima da SMA **95.307,868 USDT**, mas ainda abaixo da banda superior **95.918,52365 USDT**; RSI **57,97573531**. |
+| Venda executada | 18:00 | **0,010525 BTC** a **95.564,70 USDT**; bruto **1.005,8184675 USDT** e taxa **1,0058184675 USDT**. A posição termina zerada. |
 
-**Riscos e limitações:** Sobrevenda não garante reversão.
+A abertura da compra fica abaixo da banda inferior calculada no candle das 08h; isso não cancela a ordem, decidida no fechamento das 07h. A saída também não ocorre exatamente na média: usa a abertura posterior à confirmação. A exportação contém **2 sinais e 2 preenchimentos**, formando **uma operação encerrada**.
 
-**Dados para leitura por IA:** [`data/rsi-bollinger.json`](data/rsi-bollinger.json) · [Candles no formato Binance](data/rsi-bollinger-binance-klines.json) · [Sinais e metadados](data/rsi-bollinger-metadados.json) — contém candles OHLCV, timestamps UTC, entradas, saída, preços e retorno.
+### Gráfico de candles, bandas, RSI e execuções
+
+![Backtest sintético BTC/USDT de 66 candles de 1h com Bollinger 30 e 1 desvio, SMA 30, RSI 14 e recuperação 43; compra em 13/01/2026 às 08h e venda às 18h UTC, volume e patrimônio.](images/rsi-bollinger.png)
+
+Os triângulos **COMPRA** e **VENDA** marcam os preenchimentos nos preços de abertura; as linhas verticais pontilhadas identificam os candles dos sinais. SMA, bandas, RSI, volume e patrimônio vêm da API. O nível horizontal 43 é o parâmetro de recuperação do RSI, não o padrão 30 da ilustração anterior.
+
+### Resultado do processamento
+
+| Métrica | Resultado |
+|---|---:|
+| Compras / vendas / operações encerradas | 1 / 1 / 1 |
+| Caixa e patrimônio iniciais | 1.000 USDT |
+| Caixa e patrimônio finais | 1.004,86542700875 USDT |
+| Quantidade comprada e vendida | 0,010525 BTC |
+| Taxas totais | 2,00476674125 USDT |
+| Lucro realizado líquido | +4,86542700875 USDT |
+| Retorno líquido sobre o patrimônio inicial | **+0,486542700875%** |
+| Posição final / lucro não realizado | 0 BTC / 0 USDT |
+| Operações vencedoras | 100% (apenas 1 operação) |
+| Drawdown máximo do patrimônio | 0,31578649% |
+
+A compra desembolsa **999,94722202375 USDT** incluindo taxa, deixando caixa residual de **0,05277797625 USDT**. A venda credita **1.004,8126490325 USDT** após taxa. O retorno é `(1004,86542700875 / 1000 - 1) * 100`, considerando a quantidade arredondada e o caixa não investido. A fórmula ilustrativa de preços das convenções gerais não reproduz exatamente esse resumo.
+
+**Riscos e limitações:** Os candles continuam sintéticos. A recuperação em RSI 43 não é evidência de que houve sobrevenda no nível convencional 30, e nenhum desses limiares garante reversão. A coincidência das condições pode reduzir entradas sem impedir novas quedas. Uma operação vencedora não comprova robustez dos parâmetros. Stops avaliados no fechamento podem executar a preços diferentes na abertura seguinte. O processamento usa slippage zero e não incorpora spread real, impostos ou impacto de mercado.
+
+**Dados para leitura por IA:** [OHLCV e execuções](data/rsi-bollinger.json) · [Candles no formato Binance](data/rsi-bollinger-binance-klines.json) · [Sinais e metadados](data/rsi-bollinger-metadados.json) · [Exportação do processamento](data/rsi-bollinger-processamento.json). A exportação preserva sessão, dataset, parâmetros, políticas, resumo, candles, quatro séries de indicadores, eventos e patrimônio da API. Para gerar novamente o PNG offline, executar `python3 tutorial_estrategias_cripto_candles/gerar_grafico_rsi_bollinger.py` com Matplotlib instalado.
 
 ---
 
