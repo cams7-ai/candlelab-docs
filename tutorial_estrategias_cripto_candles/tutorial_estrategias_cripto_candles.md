@@ -1,6 +1,6 @@
 # Tutorial de Estratégias de Trading de Criptomoedas — BTC/USDT
 
-> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 08** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os **exemplos 09 a 13** foram atualizados em **17/12/2026** com o mesmo critério; os **exemplos 14 e 15** foram atualizados em **18/12/2026**. Os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
+> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 08** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os **exemplos 09 a 13** foram atualizados em **17/12/2026** com o mesmo critério; os **exemplos 14 a 16** foram atualizados em **18/12/2026**. Os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
 
 ## Objetivo e como ler este documento
 
@@ -17,7 +17,7 @@ Este guia documenta **12 estratégias individuais** e **6 combinações**, com g
 - **Par:** BTC/USDT (Bitcoin precificado em Tether); **timeframe:** 1h; **fuso:** UTC.
 - **Taxas hipotéticas:** compra 0,10% e venda 0,10%; não inclui spread real, slippage, impostos nem impacto de mercado.
 - **Retorno líquido ilustrativo:** `((preco_venda * (1 - 0.001)) / (preco_medio_compra * (1 + 0.001)) - 1) * 100`.
-- **Ordens:** nos exemplos 01 a 15, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05, 06, 09 e 12 a 15, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid); no exemplo 08, as duas pernas executam atomicamente nas quotes da mesma abertura, após revalidação da margem; no exemplo 10, flags auxiliares da abertura seguinte confirmam as ordens passivas aos preços cotados no candle anterior; no exemplo 11, cada entrada ou saída do par executa as duas pernas nas aberturas seguintes de BTC e ETH. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
+- **Ordens:** nos exemplos 01 a 16, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05, 06, 09 e 12 a 16, a execução ocorre na abertura seguinte; no exemplo 04, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid); no exemplo 08, as duas pernas executam atomicamente nas quotes da mesma abertura, após revalidação da margem; no exemplo 10, flags auxiliares da abertura seguinte confirmam as ordens passivas aos preços cotados no candle anterior; no exemplo 11, cada entrada ou saída do par executa as duas pernas nas aberturas seguintes de BTC e ETH. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
 - **Limite de escopo:** arbitragem depende de dois livros de ofertas, pairs trading de um segundo ativo, ranking de vários ativos e market making de dados de livro; seus gráficos BTC/USDT não demonstram sozinhos a execução completa.
 
 ## Como preencher os dados no candlelab-web
@@ -1540,43 +1540,96 @@ A compra desembolsa **999,94513777158 USDT** incluindo taxa, deixando caixa resi
 ## 16 — MACD + EMA + RSI
 
 **Categoria:** Combinação  
-**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** simulação
+**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** backtest sobre candles sintéticos, sem sinais ou operações
 
-**Finalidade:** Exigir direção de EMA, cruzamento MACD e RSI não excessivo.
+**Referência:** [processamento no candlelab-web](http://localhost:5173/#/sessions/190ad54c3b8d4860b3871d5ce92bf5ee?run=5ec75f16352844c2b79c2bb830da0886), concluído em **18/12/2026**, conferido pela API local na mesma data. Sessão `190ad54c3b8d4860b3871d5ce92bf5ee`; processamento `5ec75f16352844c2b79c2bb830da0886`.
 
-**Quando utilizar:** Tendência com retomada de força.
+**Finalidade:** Combinar cruzamento altista do MACD, preço acima da EMA e RSI dentro da faixa de entrada.
 
-**Indicadores:** MACD(12,26,9), EMA(21), RSI(14).
+**Quando utilizar:** Retomada de força com as três condições simultâneas. A regra pode permanecer sem posição mesmo durante uma alta, quando não surge um novo cruzamento válido.
+
+**Candles:** 66 candles de 1 hora, de **12/01/2026 00:00** a **14/01/2026 17:00 UTC** (horários de abertura). O dataset `macd-ema-rsi-binance-klines.json` tem os mesmos timestamps e valores OHLCV do arquivo deste tutorial. São dados sintéticos importados no formato Binance.
+
+**Indicadores exportados:** **MACD(12,26,9)**, com linha `macd` e linha de sinal `macd_signal`; **EMA(21)** (`ema`); e **RSI(14)** (`rsi`). O MACD é a diferença entre EMA(12) e EMA(26); sua linha de sinal é a EMA(9) dos valores disponíveis do MACD. Todas essas séries usam fechamentos. MACD, sinal e EMA estão em USDT; RSI é um índice de 0 a 100.
+
+O gráfico preserva o aquecimento da API: RSI a partir do 15º candle, EMA(21) no 21º, MACD no 26º e linha de sinal no 34º. A regra também exige os valores anteriores do MACD e do sinal, ficando apta a avaliar o cruzamento a partir do **35º candle**, em **13/01/2026 10:00 UTC**. Ter o MACD acima da linha de sinal no primeiro ponto em que ela aparece não equivale a um cruzamento confirmado.
 
 ### Parâmetros de entrada no candlelab-web
 
-**Estratégia no catálogo:** `MACD_EMA_RSI@1`. Não exige arquivo auxiliar; utiliza o OHLCV da sessão.
+**Estratégia utilizada:** `MACD_EMA_RSI@1`. É uma única combinação do catálogo e um único processamento; não exige arquivo auxiliar. Os valores usados coincidem com os padrões do catálogo.
 
-| Parâmetro | Padrão | Limites / formato | Significado |
+| Parâmetro | Valor utilizado | Limites / formato | Significado |
 |---|---|---|---|
 | `stop_pct` | `"3"` | 0.01 a 100 | Perda percentual em relação à entrada, observada no fechamento. |
-| `ema_period` | `21` | 1 a 10000 | Período da EMA, em candles. |
+| `ema_period` | `21` | 1 a 10000 | Período da EMA de confirmação do preço, em candles. |
 | `rsi_period` | `14` | 1 a 10000 | Período do RSI, em candles. |
-| `rsi_min` | `"40"` | 0 a 100 | Limite inferior do RSI para entrada; deve ser menor que `rsi_max`. |
-| `rsi_max` | `"70"` | 0 a 100 | Limite superior do RSI para entrada. |
+| `rsi_min` | `"40"` | 0 a 100 | Limite inferior inclusivo do RSI para entrada; deve ser menor que `rsi_max`. |
+| `rsi_max` | `"70"` | 0 a 100 | Limite superior inclusivo do RSI para entrada. |
 
-**Particularidades do processamento:** MACD(12,26,9) é fixo; seus três períodos não são campos editáveis. EMA e RSI usam os períodos da tabela.
+**MACD(12,26,9) é fixo nesta combinação:** seus três períodos não são campos editáveis. Alterar `ema_period` muda a EMA de confirmação, não os períodos internos do MACD.
 
-### Regras didáticas de operação
+**Sessão:** caixa inicial de **1.000 USDT** e taxa configurada por preenchimento de **0,10%** (`fee_rate="0.001"`). **Execução registrada:** `TUTORIAL_NEXT_OPEN_LIMITS_COLLATERAL@1`, passo de quantidade de **0,000001 BTC** e slippage **zero**. Não houve cobrança de taxa, pois não ocorreu preenchimento.
 
-- **Compra:** Fechamento acima EMA(21), MACD cruza sinal e RSI dentro da faixa definida.
-- **Venda:** Vender na perda de força do MACD ou ativação de stop.
-- **Gestão de risco:** delimitar perda máxima por operação, stop técnico e tamanho de posição antes da entrada.
+```json
+{
+  "strategy_id": "MACD_EMA_RSI@1",
+  "parameters": {
+    "stop_pct": "3",
+    "ema_period": 21,
+    "rsi_period": 14,
+    "rsi_min": "40",
+    "rsi_max": "70"
+  }
+}
+```
 
-### Gráfico de candles com compra e venda
+### Regras e ausência de operações
 
-![Gráfico didático BTC/USDT de MACD + EMA + RSI; candles verdes/vermelhos e marcações COMPRA e VENDA, com operação hipotética lucrativa.](images/macd-ema-rsi.png)
+- **Compra:** após o aquecimento completo e sem posição, o MACD deve estar estritamente acima da linha de sinal, tendo estado menor ou igual a ela no candle anterior. No mesmo candle, o fechamento deve superar a EMA(21) e o RSI deve estar entre **40 e 70, inclusive**. A regra não exige inclinação positiva da EMA; compara o preço com ela.
+- **Execução:** uma decisão no fechamento geraria compra na abertura seguinte. Neste processamento, nenhuma decisão de compra foi gerada, portanto nenhuma ordem chegou a essa etapa.
+- **Venda:** se houvesse posição, MACD abaixo da linha de sinal **ou** menor que no candle anterior geraria saída na abertura seguinte. Não precisa de novo cruzamento baixista. A faixa de RSI filtra entradas; sair dessa faixa não é uma condição autônoma de venda.
+- **Stop:** com posição, fechamento com perda de 3% sobre o preço de entrada também geraria saída na abertura seguinte. Como não houve compra, não existe preço de entrada nem limiar de stop aplicado a esta execução.
 
-**Exemplo hipotético:** 1 entrada(s); compra média **95,071.69 USDT**; venda **99,672.20 USDT**; retorno líquido **+4.63%**, considerando exclusivamente taxas hipotéticas de 0,10% em cada lado. *Valores sintéticos, selecionados retrospectivamente.*
+**O processamento foi concluído normalmente, com `events=[]`. Não houve sinais, compras, vendas nem ordens descartadas.** A ausência de operações decorre das condições da combinação; não é uma venda pendente nem uma posição aberta.
 
-**Riscos e limitações:** Indicadores derivados do mesmo preço não são confirmações independentes.
+Após o aquecimento, o MACD já estava acima da linha de sinal e não cruzou de baixo para cima durante o restante dos dados. O primeiro cruzamento observável entre as linhas foi **baixista**, em 14/01 às 01h. Sem posição, isso não gerou venda.
 
-**Dados para leitura por IA:** [`data/macd-ema-rsi.json`](data/macd-ema-rsi.json) · [Candles no formato Binance](data/macd-ema-rsi-binance-klines.json) · [Sinais e metadados](data/macd-ema-rsi-metadados.json) — contém candles OHLCV, timestamps UTC, entradas, saída, preços e retorno.
+| Candle (abertura UTC) | MACD / sinal (USDT) | Fechamento / EMA(21) (USDT) | RSI | Interpretação |
+|---|---|---|---:|---|
+| 13/01/2026 09:00 | 719,26763 / 611,79696 | 97.603,63 / 96.165,37506 | 75,06123 | Primeiro valor da linha de sinal; seu valor anterior ainda é nulo. O RSI também está acima de 70. |
+| 13/01 10:00 | 743,12935 / 638,06344 | 97.601,64 / 96.295,94460 | 75,01308 | Primeiro candle apto à regra completa. MACD já estava acima do sinal no candle anterior: não há cruzamento altista; RSI continua acima da faixa. |
+| 14/01 01:00 | 950,63500 / 955,84840 | 99.598,81 / 98.516,59046 | 81,29240 | MACD passa para baixo do sinal. Não é entrada; não existe posição para encerrar. |
+| 14/01 17:00 | 154,62392 / 328,12918 | 98.511,54 / 98.814,98920 | 46,21203 | RSI está na faixa, mas MACD permanece abaixo do sinal e o fechamento está abaixo da EMA. Sem entrada. |
+
+Os horários identificam a **abertura dos candles avaliados**; os indicadores e as decisões usam seu fechamento. Os valores da tabela estão arredondados; a exportação preserva a precisão da API. Um preço em alta ou um RSI dentro da faixa, isoladamente, não satisfaz a combinação.
+
+### Gráfico de candles e indicadores, sem compra ou venda
+
+![Backtest sintético BTC/USDT de 66 candles de 1h com EMA 21, MACD 12/26/9 e linha de sinal, RSI 14 com faixa 40–70, volume e patrimônio constante em 1.000 USDT; nenhum sinal ou preenchimento.](images/macd-ema-rsi.png)
+
+O gráfico usa candles, EMA, MACD, linha de sinal, RSI, volume e patrimônio exportados pela API. A faixa RSI 40–70 é uma referência dos parâmetros. Não há marcadores COMPRA/VENDA, pois não existem eventos correspondentes. O patrimônio permanece em **1.000 USDT** durante os 66 candles, com todo o capital em caixa.
+
+### Resultado do processamento
+
+| Métrica | Resultado |
+|---|---:|
+| Status / candles processados | Concluído / 66 |
+| Sinais / ordens descartadas | 0 / 0 |
+| Compras / vendas / operações encerradas | 0 / 0 / 0 |
+| Caixa e patrimônio iniciais | 1.000 USDT |
+| Caixa e patrimônio finais | **1.000 USDT** |
+| Taxas totais | 0 USDT |
+| Lucro realizado / não realizado | 0 / 0 USDT |
+| Retorno patrimonial | **0%** |
+| Posição final / valor da posição | 0 BTC / 0 USDT |
+| Taxa de acerto | Não aplicável (`win_rate_pct=null`; nenhuma operação encerrada) |
+| Drawdown máximo do patrimônio | 0% |
+
+O retorno é `(1000 / 1000 - 1) * 100 = 0%`. Não há preços efetivos de compra ou venda, quantidade negociada ou lucro hipotético a atribuir ao processamento. O drawdown zero descreve o patrimônio sem exposição durante esta execução; não demonstra ausência de risco da estratégia quando ela negocia.
+
+**Riscos e limitações:** Os candles continuam sintéticos. A falta de entradas pode ocorrer por aquecimento e pela exigência de cruzamento, mesmo durante uma alta. MACD, EMA e RSI derivam do mesmo preço e não são confirmações independentes. Este resultado sem operações não permite avaliar rentabilidade de trades ou robustez dos parâmetros. O motor está configurado com slippage zero e não incorpora spread real, impostos ou impacto de mercado.
+
+**Dados para leitura por IA:** [OHLCV e lista vazia de execuções](data/macd-ema-rsi.json) · [Candles no formato Binance](data/macd-ema-rsi-binance-klines.json) · [Metadados e ausência de sinais](data/macd-ema-rsi-metadados.json) · [Exportação do processamento](data/macd-ema-rsi-processamento.json). A exportação preserva sessão, dataset, parâmetros, políticas, resumo, candles, quatro séries de indicadores, eventos vazios e patrimônio da API. Para gerar novamente o PNG offline, executar `python3 tutorial_estrategias_cripto_candles/gerar_grafico_macd_ema_rsi.py` com Matplotlib instalado.
 
 ---
 
