@@ -8,6 +8,7 @@ Atualização dos fluxos de fontes: **10/12/2026**.
 - [Fontes auxiliares de indicadores](docs/fontes_auxiliares_indicadores.md): seleção de candles, correlação, amplitude, perfil diário, intrabarras e biblioteca de observações externas.
 - [OPEN_INTEREST@1](docs/open_interest_v0.4.0.md): aba Buscar na Binance Futures, datas UTC, intervalo e importação histórica; demonstração legada fora do formulário.
 - [ANALYST_PRICE_TARGET@1](docs/analyst_price_target_v0.4.0.md): importação de consenso e exemplo fictício no Mockoon.
+- [Fonte de Momentum + Ranking de moedas](docs/momentum_ranking_mockoon.md): exemplo 18 em `@2`, consulta oficial BTC/ETH e replay Mockoon HTTP/WebSocket.
 - [Fonte de Machine Learning](docs/machine_learning_mockoon.md): exemplo 12 por HTTP/WebSocket, variáveis, curl e requisitos da opção oficial.
 - [Validação dos fluxos de fontes e mocks](docs/validacao_fontes_mockoon_v0.4.0.md): escopo das verificações e evidências preservadas.
 

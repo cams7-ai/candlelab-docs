@@ -48,7 +48,7 @@ As entradas abaixo correspondem ao catálogo implementado na versão **0.2.0**, 
 
 ### Dados auxiliares por processamento
 
-As seis opções abaixo exigem observações auxiliares em `auxiliary_json`. Scalping e Arbitragem usam **Carregar fonte**, com consulta ao provedor, importação JSON ou seleção na biblioteca. Market Making usa **Carregar fonte** para consultar o mock do exemplo 10 via HTTP/WebSocket, importar JSON ou selecionar fontes salvas com confirmações de preenchimentos passivos. Pairs Trading também usa **Carregar fonte**, com candles oficiais de ETHUSDT, replay Mockoon ou importação JSON. Machine Learning usa **Carregar fonte**, com replay Mockoon HTTP/WebSocket, importação JSON ou biblioteca; a opção oficial apresenta os requisitos e permanece desativada até existir um provedor integrado. As demais usam **Importar dados auxiliares JSON** ou o preenchimento do campo **Dados auxiliares JSON**. As outras estratégias usam apenas os candles e seus parâmetros. O padrão `[]` é apenas o valor inicial do campo: não atende às estratégias que exigem observações.
+As seis opções abaixo exigem observações auxiliares em `auxiliary_json`. Scalping e Arbitragem usam **Carregar fonte**, com consulta ao provedor, importação JSON ou seleção na biblioteca. Market Making usa **Carregar fonte** para consultar o mock do exemplo 10 via HTTP/WebSocket, importar JSON ou selecionar fontes salvas com confirmações de preenchimentos passivos. Pairs Trading também usa **Carregar fonte**, com candles oficiais de ETHUSDT, replay Mockoon ou importação JSON. Machine Learning usa **Carregar fonte**, com replay Mockoon HTTP/WebSocket, importação JSON ou biblioteca; a opção oficial apresenta os requisitos e permanece desativada até existir um provedor integrado. Momentum + Ranking de moedas `@2` também usa **Carregar fonte**, com universo BTCUSDT/ETHUSDT calculado de candles oficiais, replay Mockoon ou importação JSON. O editor **Dados auxiliares JSON** permanece disponível para contratos históricos e componentes de ranking. As outras estratégias usam apenas os candles e seus parâmetros. O padrão `[]` é apenas o valor inicial do campo: não atende às estratégias que exigem observações.
 
 | Estratégia | Campos obrigatórios além de `open_time_ms` | Conteúdo e unidades |
 |---|---|---|
@@ -1746,7 +1746,9 @@ Os lucros líquidos dos dois ciclos foram **15,300219971706 USDT** e **15,301964
 
 ### Parâmetros de entrada no candlelab-web
 
-**Estratégia no catálogo:** `MOMENTUM_RANKING@1`. Exige `auxiliary_json` com os campos descritos em [Dados auxiliares por processamento](#dados-auxiliares-por-processamento).
+**Estratégia no catálogo:** `MOMENTUM_RANKING@2`. Exige `auxiliary_json` com os campos descritos em [Dados auxiliares por processamento](#dados-auxiliares-por-processamento). A versão histórica `@1` permanece aceita para processamentos antigos.
+
+**Fonte no formulário:** **Fonte de Momentum + Ranking de moedas → Fonte de BTCUSDT → Carregar fonte → Consultar fonte**. Escolha **Binance oficial · BTCUSDT + ETHUSDT** para calcular ROC e liquidez com candles reais anteriores à abertura, ou **Demonstração — Mockoon Momentum Ranking 18** para reproduzir as 66 observações de [`data/momentum-ranking-data-01.json`](data/momentum-ranking-data-01.json) por HTTP/WebSocket. Também é possível importar JSON ou reutilizar fontes da biblioteca. Configure `CANDLELAB_MOMENTUM_RANKING_MOCK_REST_URL` e `CANDLELAB_MOMENTUM_RANKING_MOCK_WS_URL` conforme o [guia com metodologia, comandos e curl](../docs/momentum_ranking_mockoon.md). Carregar a fonte não inicia o processamento. O universo integrado é limitado a BTCUSDT/ETHUSDT; outros universos podem ser importados.
 
 | Parâmetro | Padrão | Limites / formato | Significado |
 |---|---|---|---|
@@ -1759,7 +1761,7 @@ Os lucros líquidos dos dois ciclos foram **15,300219971706 USDT** e **15,301964
 | `min_liquidity` | `"1000000"` | 0 a 1000000000000 | Liquidez mínima em USDT para participar do ranking. |
 | `min_roc` | `"0"` | -100 a 1000000 | ROC do BTC no universo deve superar este percentual. |
 
-**Particularidades do processamento:** O ranking usa o ROC importado no universo; o sinal de momentum usa o ROC calculado dos candles BTC. As janelas devem ser consistentes. Empates no ranking são resolvidos por símbolo.
+**Particularidades do processamento:** O ranking usa o ROC importado no universo; o sinal de momentum usa o ROC calculado dos candles BTC. As janelas devem ser consistentes. Na consulta oficial, o ROC acompanha `roc_period` e a liquidez soma o volume em USDT dos `volume_period` candles anteriores, com aquecimento completo; após alterar as janelas, consulte novamente. Empates no ranking são resolvidos por símbolo. Em `@2`, BTC precisa estar presente no universo que passa pelo filtro de liquidez antes de testar posição e ROC mínimo.
 
 ### Regras didáticas de operação
 
@@ -1772,6 +1774,8 @@ Os lucros líquidos dos dois ciclos foram **15,300219971706 USDT** e **15,301964
 ![Gráfico didático BTC/USDT de Momentum + Ranking de moedas; candles verdes/vermelhos e marcações COMPRA e VENDA, com operação hipotética lucrativa.](images/momentum-ranking.png)
 
 **Exemplo hipotético:** 1 entrada(s); compra média **95,302.66 USDT**; venda **99,514.91 USDT**; retorno líquido **+4.21%**, considerando exclusivamente taxas hipotéticas de 0,10% em cada lado. *Valores sintéticos, selecionados retrospectivamente.*
+
+**Resultado do processamento em `MOMENTUM_RANKING@2`:** com os candles e o auxiliar original, capital 1000 USDT, taxa 0.001, passo 0.000001 e parâmetros padrão, o motor registra **6 compras, 6 vendas e 6 operações encerradas**, taxas de **11.97403375992 USDT**, posição final zerada e patrimônio de **999.36885350008 USDT**. O retorno é **−0.063114649992%**, reproduzido pelo Mockoon. O **+4.21%** acima é a ilustração hipotética de uma operação, não o resultado da execução literal das regras corrigidas `@2`.
 
 **Riscos e limitações:** Um único gráfico BTC não demonstra ranking; é preciso consultar os demais pares.
 
