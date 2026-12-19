@@ -154,7 +154,9 @@ Use capital **1000 USDT**, taxa **0.001**, passo **0.000001** e padrões: `stop_
 | Lucro realizado | -0.63114649992 USDT |
 | Retorno | -0.063114649992% |
 
-O replay produz o mesmo resultado completo que o auxiliar original. O **+4.21%** do gráfico didático representa uma compra/venda hipotética, não a execução literal do motor em `MOMENTUM_RANKING@2`. O processamento usa a regra corrigida `@2`, sinais no fechamento e execução na abertura seguinte, com taxas e passo de quantidade. As regras não são alteradas para forçar o valor ilustrativo. A versão histórica `@1` permanece compatível nos processamentos antigos.
+O replay produz o mesmo resultado completo que o auxiliar original **com esses parâmetros padrão**. O processamento usa a regra corrigida `@2`, sinais no fechamento e execução na abertura seguinte, com taxas e passo de quantidade. A versão histórica `@1` permanece compatível nos processamentos antigos.
+
+O [exemplo 18 do tutorial](../tutorial_estrategias_cripto_candles/tutorial_estrategias_cripto_candles.md#18--momentum--ranking-de-moedas) foi atualizado em 19/12/2026 conforme o processamento `6af67e7093484d3fb6db115cee2234b1`: usa o mesmo auxiliar, mas `ema_period=2`, `volume_period=2` e `min_roc="-1"`. Essa configuração encerra seis operações, com patrimônio final de **1005.98648245076 USDT**, taxas de **12.05268286924 USDT** e retorno de **+0.598648245076%**. O gráfico e os JSONs do tutorial refletem essa execução; a tabela acima continua documentando o cenário padrão de verificação do Mockoon.
 
 ## Regenerar e verificar
 

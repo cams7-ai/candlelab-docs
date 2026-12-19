@@ -33,7 +33,7 @@ As faixas são escolhas didáticas sem calibração com dados reais. Não permit
 
 Para reproduzir os valores, execute `python3 tutorial_estrategias_cripto_candles/simular_campos_klines.py` a partir da raiz do repositório. O script usa SHA-256 dos campos originais de cada candle, sem aleatoriedade variável entre execuções. Cada arquivo de metadados registra as fórmulas e suas limitações.
 
-O arquivo `data/<estrategia>-metadados.json` contém os sinais COMPRA/VENDA, a descrição da estratégia, resultado hipotético e a associação com a imagem. O arquivo original `data/<estrategia>.json` permanece preservado, exceto pelos sinais e resultados dos exemplos 01 a 17, atualizados conforme descrito abaixo.
+O arquivo `data/<estrategia>-metadados.json` contém os sinais COMPRA/VENDA, a descrição da estratégia, o resumo do processamento e a associação com a imagem. O arquivo original `data/<estrategia>.json` permanece preservado, exceto pelos sinais e resultados dos exemplos 01 a 18, atualizados conforme descrito abaixo.
 
 Não compare os resultados sintéticos com os 301 candles reais fornecidos: são períodos, intervalos e bases de preços diferentes. Caso a intenção seja analisar candles reais, será necessário refazer gráficos e exemplos, com regras de sinal verificáveis e sem garantia de trades lucrativos.
 
@@ -41,7 +41,7 @@ Não compare os resultados sintéticos com os 301 candles reais fornecidos: são
 
 Em 16/12/2026, o exemplo Trend Following foi alinhado ao processamento `4facc055a6bc402090803290d3d7e3e4` da sessão `34c8af5723004bf1ba54318e41e3b960`. Os 66 candles OHLCV e o arquivo `data/trend-following-binance-klines.json` foram conferidos contra a API e permanecem inalterados e sintéticos. As EMAs são **5/6**, a compra é em 12/01/2026 às 18h e a venda em 14/01/2026 às 02h UTC. O retorno de **4,291396991118%** é o retorno do backtest sobre 1.000 USDT, com taxas e arredondamento da quantidade.
 
-`data/trend-following-processamento.json` preserva a exportação da sessão, dataset, processamento, candles, indicadores, eventos e patrimônio. Os sinais de `trend-following.json` e `trend-following-metadados.json` são os preenchimentos dessa execução; `resultado_processamento` contém o resumo exato da API. Este exemplo não utiliza mais entradas/saídas escolhidas manualmente nem o campo `retorno_liquido_hipotetico_percentual`. Os exemplos 02 a 17 também foram atualizados conforme descrito abaixo; os demais mantêm seus sinais ilustrativos originais.
+`data/trend-following-processamento.json` preserva a exportação da sessão, dataset, processamento, candles, indicadores, eventos e patrimônio. Os sinais de `trend-following.json` e `trend-following-metadados.json` são os preenchimentos dessa execução; `resultado_processamento` contém o resumo exato da API. Este exemplo não utiliza mais entradas/saídas escolhidas manualmente nem o campo `retorno_liquido_hipotetico_percentual`. Os exemplos 02 a 18 também foram atualizados conforme descrito abaixo.
 
 Para reproduzir o gráfico offline, com Matplotlib instalado: `python3 tutorial_estrategias_cripto_candles/gerar_grafico_trend_following.py`.
 
@@ -200,3 +200,13 @@ A grade se forma em 13/01/2026 às 00h UTC, congelando piso **93.485,51**, centr
 `data/grid-adx-atr-processamento.json` preserva sessão, dataset, processamento, candles, cinco séries, 84 eventos e patrimônio. Os JSONs de apoio contêm os quatro preenchimentos e o resumo exato; preços e retorno hipotéticos foram removidos. O gráfico usa séries exportadas, com limite de compra e alvos derivados do espaçamento congelado; os registros anteriores à formação da grade permanecem vazios. Não houve desligamento da grade nem stop.
 
 Para reproduzir o gráfico offline, com Matplotlib instalado: `python3 tutorial_estrategias_cripto_candles/gerar_grafico_grid_adx_atr.py`.
+
+## Exemplo 18 atualizado com processamento do CandleLab
+
+Em 19/12/2026, o exemplo Momentum + Ranking de moedas foi alinhado ao processamento `6af67e7093484d3fb6db115cee2234b1` da sessão `204cdf069b9744e39bec21f1846bdfa8`. Os 66 candles de `data/momentum-ranking-binance-klines.json` e as 66 observações de `data/momentum-ranking-data-01.json` foram conferidos contra a API e permanecem inalterados e sintéticos. A estratégia é **MOMENTUM_RANKING@2**, com **ROC 5, EMA 2, média dos 2 volumes anteriores, top_n 3, liquidez mínima 1.000.000 USDT, ROC auxiliar maior que −1% e stop de 3%**. A fonte registrada é **Demonstração — Mockoon Momentum Ranking 18**; o replay permanece fixo quando os parâmetros mudam.
+
+O processamento registrou 12 sinais e 12 preenchimentos, formando seis ciclos completos, quatro com lucro líquido e dois com prejuízo, sem descartes. As execuções ocorrem na abertura seguinte aos sinais, de 12/01/2026 às 17h a 13/01/2026 às 19h UTC. O patrimônio final é **1.005,98648245076 USDT**, retorno **+0,598648245076%**, taxas **12,05268286924 USDT** e posição zerada. Não houve stop; as seis saídas acompanharam enfraquecimento do ROC interno. No universo de dois ativos, top_n 3 não restringiu posição; após o aquecimento, a elegibilidade auxiliar permaneceu satisfeita.
+
+`data/momentum-ranking-processamento.json` preserva sessão, dataset, processamento, auxiliar integral, candles, quatro séries, 24 eventos e patrimônio. Os JSONs de apoio contêm os 12 preenchimentos e o resumo exato; preços únicos e retorno hipotético foram removidos. O gráfico mostra momentum interno, ranking, ROC/liquidez auxiliares e os seis ciclos. O cenário padrão do guia Mockoon continua sendo outra configuração, com EMA 10, volume 20 e min_roc 0.
+
+Para reproduzir o gráfico offline, com Matplotlib instalado: `python3 tutorial_estrategias_cripto_candles/gerar_grafico_momentum_ranking.py`.

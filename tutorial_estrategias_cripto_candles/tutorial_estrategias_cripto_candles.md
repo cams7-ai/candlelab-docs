@@ -1,6 +1,6 @@
 # Tutorial de Estratégias de Trading de Criptomoedas — BTC/USDT
 
-> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 08** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os **exemplos 09 a 13** foram atualizados em **17/12/2026** com o mesmo critério; os **exemplos 14 a 17** foram atualizados em **18/12/2026**. Os demais mantêm suas ilustrações originais. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
+> **Material didático — novembro de 2026.** Todos os preços, candles, volumes, pontos de compra/venda e resultados apresentados são **sintéticos**. As operações dos exemplos originais foram selecionadas para demonstrar casos positivos. Os **exemplos 01 a 08** foram atualizados em **16/12/2026** com processamentos reproduzíveis sobre os mesmos candles sintéticos; os **exemplos 09 a 13** foram atualizados em **17/12/2026** com o mesmo critério; os **exemplos 14 a 17** foram atualizados em **18/12/2026**. O **exemplo 18** foi atualizado em **19/12/2026**. Nenhum exemplo representa backtest de mercado real ou recomendação de investimento.
 
 ## Objetivo e como ler este documento
 
@@ -17,7 +17,7 @@ Este guia documenta **12 estratégias individuais** e **6 combinações**, com g
 - **Par:** BTC/USDT (Bitcoin precificado em Tether); **timeframe:** 1h; **fuso:** UTC.
 - **Taxas hipotéticas:** compra 0,10% e venda 0,10%; não inclui spread real, slippage, impostos nem impacto de mercado.
 - **Retorno líquido ilustrativo:** `((preco_venda * (1 - 0.001)) / (preco_medio_compra * (1 + 0.001)) - 1) * 100`.
-- **Ordens:** nos exemplos 01 a 17, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05, 06, 09 e 12 a 16, a execução ocorre na abertura seguinte; nos exemplos 04 e 17, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid); no exemplo 08, as duas pernas executam atomicamente nas quotes da mesma abertura, após revalidação da margem; no exemplo 10, flags auxiliares da abertura seguinte confirmam as ordens passivas aos preços cotados no candle anterior; no exemplo 11, cada entrada ou saída do par executa as duas pernas nas aberturas seguintes de BTC e ETH. Nos demais, os sinais são posições didáticas no gráfico, e não backtests de regras executadas em tempo real. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
+- **Ordens:** nos exemplos 01 a 18, sinais e preenchimentos são os registros dos processamentos indicados. Nos exemplos 01 a 03, 05, 06, 09, 12 a 16 e 18, a execução ocorre na abertura seguinte; nos exemplos 04 e 17, ordens limitadas são avaliadas no candle seguinte conforme o OHLC; no exemplo 07, as execuções usam as quotes auxiliares de abertura seguintes (compra no ask e venda no bid); no exemplo 08, as duas pernas executam atomicamente nas quotes da mesma abertura, após revalidação da margem; no exemplo 10, flags auxiliares da abertura seguinte confirmam as ordens passivas aos preços cotados no candle anterior; no exemplo 11, cada entrada ou saída do par executa as duas pernas nas aberturas seguintes de BTC e ETH. Em produção, os sinais devem ser calculados sem usar candles futuros, respeitando a abertura do próximo candle ou simulação realista de ordens.
 - **Limite de escopo:** arbitragem depende de dois livros de ofertas, pairs trading de um segundo ativo, ranking de vários ativos e market making de dados de livro; seus gráficos BTC/USDT não demonstram sozinhos a execução completa.
 
 ## Como preencher os dados no candlelab-web
@@ -1736,52 +1736,109 @@ Os lucros líquidos dos dois ciclos foram **15,300219971706 USDT** e **15,301964
 ## 18 — Momentum + Ranking de moedas
 
 **Categoria:** Combinação  
-**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** simulação
+**Par:** BTC/USDT · **Intervalo:** 1h · **Natureza:** backtest sobre candles e universo auxiliares sintéticos
 
-**Finalidade:** No universo de moedas, selecionar BTC/USDT apenas quando estiver bem classificado.
+**Referência:** [processamento no candlelab-web](http://localhost:5173/#/sessions/204cdf069b9744e39bec21f1846bdfa8?run=6af67e7093484d3fb6db115cee2234b1), concluído em **19/12/2026**, conferido pela API local na mesma data. Sessão `204cdf069b9744e39bec21f1846bdfa8`; processamento `6af67e7093484d3fb6db115cee2234b1`.
 
-**Quando utilizar:** Rotação entre ativos.
+**Finalidade:** Combinar aceleração do momentum de BTC com sua elegibilidade em um universo filtrado por liquidez e ordenado por ROC.
 
-**Indicadores:** ROC, liquidez e ranking.
+**Quando utilizar:** Seleção relativa entre ativos. Nesta execução, o motor negocia somente BTC/USDT; ETHUSDT participa da comparação, sem compras ou vendas de ETH. Com apenas dois ativos e `top_n=3`, a posição no ranking não exclui nenhum ativo que passe pelo filtro de liquidez.
 
-### Parâmetros de entrada no candlelab-web
+**Candles:** 66 candles de 1 hora, de **12/01/2026 00:00** a **14/01/2026 17:00 UTC** (horários de abertura). Os timestamps e valores OHLCV do dataset `momentum-ranking-binance-klines.json` são idênticos aos originais do tutorial. O auxiliar utilizado também é idêntico a [`data/momentum-ranking-data-01.json`](data/momentum-ranking-data-01.json): 66 observações com ROC e liquidez sintéticos de **BTCUSDT e ETHUSDT**.
 
-**Estratégia no catálogo:** `MOMENTUM_RANKING@2`. Exige `auxiliary_json` com os campos descritos em [Dados auxiliares por processamento](#dados-auxiliares-por-processamento). A versão histórica `@1` permanece aceita para processamentos antigos.
+**Indicadores exportados:** **ROC(5)** (`roc`, percentual), **EMA(2)** (`ema`, USDT), **média dos 2 volumes-base anteriores** (`volume_mean`, BTC) e **posição de BTC no universo elegível** (`rank`). A média de volume exclui o candle atual. EMA aparece no 2º candle, média de volume no 3º e ROC no 6º. Como a regra exige ROC e EMA anteriores, só fica apta a decidir no **7º candle**, em **12/01/2026 06:00 UTC**. O ranking é calculado a partir do auxiliar e pode aparecer antes do aquecimento do momentum.
 
-**Fonte no formulário:** **Fonte de Momentum + Ranking de moedas → Fonte de BTCUSDT → Carregar fonte → Consultar fonte**. Escolha **Binance oficial · BTCUSDT + ETHUSDT** para calcular ROC e liquidez com candles reais anteriores à abertura, ou **Demonstração — Mockoon Momentum Ranking 18** para reproduzir as 66 observações de [`data/momentum-ranking-data-01.json`](data/momentum-ranking-data-01.json) por HTTP/WebSocket. Também é possível importar JSON ou reutilizar fontes da biblioteca. Configure `CANDLELAB_MOMENTUM_RANKING_MOCK_REST_URL` e `CANDLELAB_MOMENTUM_RANKING_MOCK_WS_URL` conforme o [guia com metodologia, comandos e curl](../docs/momentum_ranking_mockoon.md). Carregar a fonte não inicia o processamento. O universo integrado é limitado a BTCUSDT/ETHUSDT; outros universos podem ser importados.
+### Parâmetros e fonte no candlelab-web
 
-| Parâmetro | Padrão | Limites / formato | Significado |
+**Estratégia utilizada:** `MOMENTUM_RANKING@2`. A versão histórica `@1` permanece aceita para processamentos antigos; a execução documentada usa a regra corrigida `@2`, que exige BTC presente no universo aprovado por liquidez.
+
+**Fonte selecionada:** **Demonstração — Mockoon Momentum Ranking 18**, registrada em `auxiliary_filename`. No formulário: **Fonte de Momentum + Ranking de moedas → Fonte de BTCUSDT → Carregar fonte → Consultar fonte**. A demonstração reproduz o auxiliar por HTTP/WebSocket; também é possível importar o JSON ou reutilizar uma fonte da biblioteca. Carregar a fonte não inicia o processamento. Os endereços `CANDLELAB_MOMENTUM_RANKING_MOCK_REST_URL` e `CANDLELAB_MOMENTUM_RANKING_MOCK_WS_URL` são descritos no [guia da fonte](../docs/momentum_ranking_mockoon.md).
+
+A opção **Binance oficial · BTCUSDT + ETHUSDT** calcula snapshots com candles reais encerrados antes de cada abertura e acompanha as janelas de ROC/liquidez solicitadas. Já o **replay Mockoon é fixo ao alterar os parâmetros**: `volume_period=2` muda a média interna do volume-base, sem recalcular a liquidez importada. O ROC auxiliar disponível na abertura e o ROC interno calculado no fechamento são medidas distintas; não devem ser intercambiados. Este processamento utiliza o replay, não a fonte oficial.
+
+| Parâmetro | Valor utilizado | Limites / formato | Significado |
 |---|---|---|---|
-| `auxiliary_json` | `"[]"` | String JSON; até 8 MiB | Array de observações serializado; preencher conforme a seção de dados auxiliares. |
-| `stop_pct` | `"3"` | 0.01 a 100 | Perda percentual em relação à entrada, observada no fechamento. |
-| `roc_period` | `5` | 1 a 10000 | Janela do ROC percentual, em candles. |
-| `ema_period` | `10` | 1 a 10000 | Período da EMA, em candles. |
-| `volume_period` | `20` | 1 a 10000 | Janela da média de volume anterior; exclui o candle da decisão. |
-| `top_n` | `3` | 1 a 10000 | Quantidade de posições elegíveis no ranking de ROC decrescente. |
-| `min_liquidity` | `"1000000"` | 0 a 1000000000000 | Liquidez mínima em USDT para participar do ranking. |
-| `min_roc` | `"0"` | -100 a 1000000 | ROC do BTC no universo deve superar este percentual. |
+| `auxiliary_json` | Conteúdo de `momentum-ranking-data-01.json` | String JSON; até 8 MiB | 66 observações `open_time_ms` e `universe`, com `roc` e `liquidity` por ativo. |
+| `stop_pct` | `"3"` | 0.01 a 100 | Perda percentual sobre a entrada, observada no fechamento. |
+| `roc_period` | `5` | 1 a 10000 | Janela do ROC interno de BTC, em candles. |
+| `ema_period` | `2` | 1 a 10000 | Período da EMA interna. |
+| `volume_period` | `2` | 1 a 10000 | Média dos volumes-base dos candles anteriores. |
+| `top_n` | `3` | 1 a 10000 | Maior posição elegível de BTC no ranking. |
+| `min_liquidity` | `"1000000"` | 0 a 1000000000000 | Liquidez mínima inclusiva em USDT para entrar no ranking. |
+| `min_roc` | `"-1"` | -100 a 1000000 | ROC auxiliar de BTC deve superar estritamente −1%. |
 
-**Particularidades do processamento:** O ranking usa o ROC importado no universo; o sinal de momentum usa o ROC calculado dos candles BTC. As janelas devem ser consistentes. Na consulta oficial, o ROC acompanha `roc_period` e a liquidez soma o volume em USDT dos `volume_period` candles anteriores, com aquecimento completo; após alterar as janelas, consulte novamente. Empates no ranking são resolvidos por símbolo. Em `@2`, BTC precisa estar presente no universo que passa pelo filtro de liquidez antes de testar posição e ROC mínimo.
+Os valores desta execução diferem dos padrões de EMA(10), volume(20) e `min_roc="0"`. Para reproduzir, carregar o auxiliar indicado e usar:
 
-### Regras didáticas de operação
+```json
+{
+  "strategy_id": "MOMENTUM_RANKING@2",
+  "parameters": {
+    "stop_pct": "3",
+    "roc_period": 5,
+    "ema_period": 2,
+    "volume_period": 2,
+    "top_n": 3,
+    "min_liquidity": "1000000",
+    "min_roc": "-1"
+  }
+}
+```
 
-- **Compra:** ROC de BTC supera o limiar e o ranking/volume confirmam sua elegibilidade.
-- **Venda:** Vender quando perder a condição de seleção ou bater stop.
-- **Gestão de risco:** delimitar perda máxima por operação, stop técnico e tamanho de posição antes da entrada.
+O trecho omite a string longa de `auxiliary_json`, que deve conter o array carregado; a exportação do processamento preserva seu conteúdo integral. **Sessão:** caixa inicial **1.000 USDT**, taxa **0,10%** por preenchimento (`fee_rate="0.001"`), passo **0,000001 BTC** e slippage **zero**. Políticas: `AUXILIARY_OPEN_SNAPSHOT@1` e `TUTORIAL_NEXT_OPEN_LIMITS_COLLATERAL@1`.
 
-### Gráfico de candles com compra e venda
+### Regras de entrada e saída
 
-![Gráfico didático BTC/USDT de Momentum + Ranking de moedas; candles verdes/vermelhos e marcações COMPRA e VENDA, com operação hipotética lucrativa.](images/momentum-ranking.png)
+- **Ranking:** mantém ativos com liquidez maior ou igual a 1.000.000 USDT, ordena por ROC auxiliar decrescente e resolve empates por símbolo. BTC deve estar presente, ter posição menor ou igual a 3 e ROC auxiliar maior que −1%. Em `@2`, ausência de BTC no universo filtrado produz `rank=null` e impede a entrada.
+- **Compra:** após o aquecimento e sem posição, ROC interno deve ser **positivo e maior que no candle anterior**, EMA deve subir e volume-base atual deve superar a média dos dois candles anteriores. O ranking precisa permitir a entrada no mesmo candle. `min_roc=-1` filtra o ROC auxiliar; não permite comprar com ROC interno negativo.
+- **Venda:** com posição, ROC interno menor que no candle anterior, fechamento abaixo da EMA ou perda de elegibilidade no universo gera saída. Não exige ROC interno negativo nem cruzamento de zero.
+- **Stop:** fechamento com perda de 3% sobre a entrada também gera saída. Nenhum stop disparou nesta execução.
+- **Execução:** decisões no fechamento e preenchimentos na abertura seguinte, com orçamento limitado pelo caixa disponível, taxa incluída e quantidade arredondada para baixo. Lucros e perdas alteram o capital disponível para a entrada seguinte.
 
-**Exemplo hipotético:** 1 entrada(s); compra média **95,302.66 USDT**; venda **99,514.91 USDT**; retorno líquido **+4.21%**, considerando exclusivamente taxas hipotéticas de 0,10% em cada lado. *Valores sintéticos, selecionados retrospectivamente.*
+BTC ficou sem ranking apenas no primeiro snapshot, quando a liquidez era zero; depois, esteve em 1º lugar em **38** observações e em 2º em **27**. O ROC auxiliar de BTC variou de **−0,61495349% a 1,10363201%**, sempre acima de −1%. Assim, após o aquecimento, a elegibilidade auxiliar não impediu entradas nem motivou saídas neste cenário. As seis vendas ocorreram com enfraquecimento do ROC interno. As condições de momentum e volume continuaram necessárias.
 
-**Resultado do processamento em `MOMENTUM_RANKING@2`:** com os candles e o auxiliar original, capital 1000 USDT, taxa 0.001, passo 0.000001 e parâmetros padrão, o motor registra **6 compras, 6 vendas e 6 operações encerradas**, taxas de **11.97403375992 USDT**, posição final zerada e patrimônio de **999.36885350008 USDT**. O retorno é **−0.063114649992%**, reproduzido pelo Mockoon. O **+4.21%** acima é a ilustração hipotética de uma operação, não o resultado da execução literal das regras corrigidas `@2`.
+### Operações registradas
 
-**Riscos e limitações:** Um único gráfico BTC não demonstra ranking; é preciso consultar os demais pares.
+Todos os preenchimentos abaixo ocorreram na **abertura** indicada, em UTC; cada sinal corresponde ao fechamento do candle de uma hora imediatamente anterior. As seis compras e seis vendas encerraram seis operações, sem descartes nem posição final.
 
-**Dados para leitura por IA:** [`data/momentum-ranking.json`](data/momentum-ranking.json) · [Candles no formato Binance](data/momentum-ranking-binance-klines.json) · [Sinais e metadados](data/momentum-ranking-metadados.json) — contém candles OHLCV, timestamps UTC, entradas, saída, preços e retorno.
+| Ciclo | Compra (UTC) | Preço de compra (USDT) | Venda (UTC) | Preço de venda (USDT) | Quantidade (BTC) | Lucro líquido (USDT) |
+|---|---|---:|---|---:|---:|---:|
+| 1 | 12/01/2026 17h | 94.748,04 | 12/01 22h | 95.563,13 | 0,010543 | +6,58704320469 |
+| 2 | 12/01 23h | 95.709,72 | 13/01 00h | 95.622,48 | 0,010506 | −2,92667953320 |
+| 3 | 13/01 05h | 96.632,27 | 13/01 06h | 96.862,45 | 0,010376 | +0,38064646528 |
+| 4 | 13/01 13h | 98.093,82 | 13/01 14h | 98.253,53 | 0,010225 | −0,37461690375 |
+| 5 | 13/01 16h | 98.465,29 | 13/01 17h | 98.859,15 | 0,010182 | +2,00112507192 |
+| 6 | 13/01 18h | 98.900,14 | 13/01 19h | 99.129,57 | 0,010158 | +0,31896414582 |
 
-**Nota específica:** o ranking entre pares não é calculado com uma única série BTC/USDT; o gráfico demonstra somente a perna BTC.
+O lucro por ciclo é `quantidade × (venda − compra) − taxa_compra − taxa_venda`. No ciclo 4, a valorização do preço foi insuficiente para pagar as duas taxas, resultando em prejuízo líquido. A exportação e os JSONs de apoio preservam as taxas e os horários exatos dos 12 preenchimentos.
+
+### Gráfico de candles, momentum e universo auxiliar
+
+![Backtest sintético BTC/USDT com 66 candles de 1h, EMA 2, ROC 5 interno e ROC auxiliar, ranking de BTC, liquidez auxiliar de BTC e ETH, volume com média anterior de 2 períodos, patrimônio e 12 preenchimentos de seis ciclos.](images/momentum-ranking.png)
+
+O gráfico usa candles, quatro séries de indicadores, eventos e patrimônio da API. ROC auxiliar e liquidez são extraídos do snapshot preservado em `parameters.auxiliary_json`, não recalculados dos candles BTC. C1–C6 e V1–V6 identificam compras e vendas na tabela. As lacunas de aquecimento e o primeiro ranking nulo permanecem visíveis.
+
+### Resultado do processamento
+
+| Métrica | Resultado |
+|---|---:|
+| Status / candles processados | Concluído / 66 |
+| Sinais / preenchimentos / descartes | 12 / 12 / 0 |
+| Compras / vendas / operações encerradas | 6 / 6 / 6 |
+| Caixa e patrimônio iniciais | 1.000 USDT |
+| Caixa e patrimônio finais | **1.005,98648245076 USDT** |
+| Lucro realizado | **5,98648245076 USDT** |
+| Lucro não realizado | 0 USDT |
+| Retorno patrimonial líquido | **+0,598648245076%** |
+| Taxas totais | 12,05268286924 USDT |
+| Posição final / valor da posição | 0 BTC / 0 USDT |
+| Taxa de acerto | 66,66666667% (4 vencedoras e 2 perdedoras) |
+| Drawdown máximo do patrimônio | 0,320848398657% |
+
+O retorno é `(1005.98648245076 / 1000 - 1) × 100`, já com taxas e arredondamento das quantidades. Este é o resultado dos parâmetros e da fonte identificados acima. O [cenário padrão do guia Mockoon](../docs/momentum_ranking_mockoon.md), com EMA(10), média de volume(20) e `min_roc=0`, é outra configuração e tem outro resultado.
+
+**Riscos e limitações:** Os candles e o universo são sintéticos; seis operações não demonstram robustez ou desempenho de mercado. O universo BTC/ETH e `top_n=3` tornam o filtro de posição permissivo. Liquidez importada não comprova profundidade de livro nem capacidade real de execução. A EMA e a média de volume curtas aumentam a sensibilidade às oscilações. O stop no fechamento não garante perda máxima de 3% na abertura seguinte. O motor usa slippage zero e não inclui spread real, impostos ou impacto de mercado.
+
+**Dados para leitura por IA:** [OHLCV e 12 preenchimentos](data/momentum-ranking.json) · [Candles no formato Binance](data/momentum-ranking-binance-klines.json) · [Auxiliar sintético BTC/ETH](data/momentum-ranking-data-01.json) · [Metadados](data/momentum-ranking-metadados.json) · [Exportação do processamento](data/momentum-ranking-processamento.json). A exportação preserva sessão, dataset, parâmetros e auxiliar completo, políticas, resumo, candles, indicadores, 24 eventos e patrimônio. Para gerar novamente o PNG offline, executar `python3 tutorial_estrategias_cripto_candles/gerar_grafico_momentum_ranking.py` com Matplotlib instalado.
 
 ---
 
