@@ -9,6 +9,18 @@ O seletor **Fonte da consulta** oferece:
 
 A fonte exige sessão **BTCUSDT em USDT**. Cada observação tem `open_time_ms` e `universe`, com `roc` e `liquidity` como strings decimais por ativo. ROC pode ser negativo e liquidez pode ser zero. O universo precisa incluir BTCUSDT e pelo menos outro ativo; são exigidas aberturas únicas, crescentes e cobertura exata do dataset. Os limites são 8 MiB e 100000 observações. Importação JSON permite outros universos; as consultas integradas usam o universo fixo **BTCUSDT/ETHUSDT**, sem representar toda a Binance.
 
+## Seleção por ranking nas combinações
+
+O componente **RANKING_CONFIRMATION@2** usa o mesmo seletor **Fonte de Momentum + Ranking de moedas** no cadastro de **Combinações**, nos grupos internos e na edição de parâmetros de **Novo processamento**. As opções são as mesmas: **Binance oficial · BTCUSDT + ETHUSDT**, **Demonstração — Mockoon Momentum Ranking 18**, **Enviar JSON** e biblioteca de fontes.
+
+- Ao abrir o cadastro a partir de uma sessão, os candles dessa sessão definem a referência. No cadastro sem sessão, selecione **Candles de referência do ranking** entre os datasets BTCUSDT/USDT carregados.
+- Em **Configurar consulta oficial**, os campos **Período do ROC da fonte** e **Período da liquidez da fonte** permitem configurar a consulta oficial, com padrões 5 e 20. Após alterá-los, consulte novamente. Essas janelas configuram a aquisição; os parâmetros de seleção do componente continuam sendo `top_n`, `min_liquidity` e `min_roc`.
+- A biblioteca é compartilhada com `MOMENTUM_RANKING@2`; as mesmas rotas `/external-sources/momentum-ranking/binance` e `/mockoon` são utilizadas, sem criar outro ambiente Mockoon ou novas variáveis.
+- A seleção salva o universo em `parameters.auxiliary_json` e o nome da fonte em `auxiliary_filename` do membro `RANKING_CONFIRMATION@2`. A estratégia do membro permanece inalterada. O snapshot é preservado ao salvar e reabrir a combinação, inclusive dentro de grupos.
+- No processamento, a referência vem da sessão. A execução exige uma observação para cada abertura dos candles; uma fonte de outro período não permite iniciar o processamento. Carregar uma fonte nos parâmetros da execução não altera o cadastro original.
+
+O contrato histórico `RANKING_CONFIRMATION@1` mantém o editor JSON. O componente `@2` continua sendo **filtro de compra**: perder elegibilidade não cria uma ordem de venda na combinação. Reutilizar o universo do exemplo 18 não implica reproduzir o resultado da estratégia completa `MOMENTUM_RANKING@2`, pois os sinais dependem dos demais componentes e das regras da combinação.
+
 ## Metodologia oficial
 
 A Binance fornece candles; o CandleLab calcula o ranking auxiliar. Para uma observação na abertura `t`, com `p=roc_period` e `L=liquidity_period`:
