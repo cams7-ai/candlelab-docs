@@ -18,6 +18,21 @@ processamento. As observações possuem `open_time_ms`, `bid`, `ask`, `flow` e
 A API valida ativo, estrutura e cobertura temporal. Falhas preservam a seleção
 anterior.
 
+## Nova configuração personalizada
+
+Em **Estratégias → Scalping → Criar configuração personalizada**, o campo **Dados auxiliares JSON** é substituído por **Fonte de Scalping**. O mesmo seletor também aparece em **Editar parâmetros** da configuração salva.
+
+- Se o cadastro foi aberto a partir de uma sessão, os candles dessa sessão definem ativo, intervalo e período. No cadastro independente, **Fonte de Scalping** aparece imediatamente e **Carregar fonte** abre diretamente o mesmo modal de Novo processamento, com as abas **Consultar fonte** e **Enviar JSON**. Escolha **Candles de referência do Scalping** dentro desse modal para preencher símbolo, intervalo e período. A opção oficial/demonstração e a aba atual são mantidas ao trocar a referência; não existe uma janela intermediária nem botão Continuar.
+- Em **Carregar fonte → Consultar fonte**, escolha **Binance oficial · Spot** ou **Demonstração — APIs Binance Spot**. São reutilizados os controles de iniciar/interromper coleta, atualização de cobertura e carregamento das observações. A fonte oficial exige observações coletadas para todas as aberturas; não reconstrói livros de ofertas históricos. A demonstração usa o Mockoon ao vivo ou o servidor de replay Scalping 07, conforme a configuração existente.
+- A aba **Enviar JSON** permite importar o auxiliar do exemplo 07, declarando sua origem. A biblioteca é compartilhada com Novo processamento e aceita apenas fontes da estratégia, ativo e moeda correspondentes. O arquivo deve cobrir exatamente os candles de referência, sem lacunas nem timestamps extras.
+- Nos detalhes da configuração salva, **Fonte de Scalping** apresenta o nome da fonte e a quantidade de observações, substituindo o rótulo e o bloco bruto **Dados auxiliares JSON**.
+- **Salvar configuração** preserva a fonte em `parameters.auxiliary_json` e seu nome em `auxiliary_filename`. O cadastro permanece `SCALPING@1`; carregar a fonte não salva a configuração automaticamente nem inicia um processamento.
+- Ao editar uma configuração existente, o snapshot salvo é preservado. Selecione os candles de referência para validá-lo ou substituí-lo; com uma referência selecionada, a gravação exige cobertura exata. **Restaurar padrões** limpa a seleção e o nome da fonte. Os processamentos anteriores permanecem com seus snapshots originais.
+
+Ao escolher **Demonstração — APIs Binance Spot** sem sessão, o formulário consulta `GET /api/v1/external-sources/scalping/replay-context`. A API lê `/v1/mock-info` do provedor configurado e valida o manifesto `SCALPING_07`. Símbolo, intervalo e datas são preenchidos pelos metadados reais do replay: BTCUSDT/1h, de 12/01/2026 00:00 a 14/01/2026 17:00 UTC. Uma referência única com os mesmos timestamps, intervalo e quantidade é associada automaticamente. Se houver várias referências compatíveis, os campos permanecem preenchidos e o usuário escolhe os candles; sem referência compatível, é necessário importar os candles para carregar a fonte. Uma seleção manual não é substituída. A consulta de metadados não inicia coleta nem publica observações. O Mockoon ao vivo sem manifesto de replay não fornece esse período histórico.
+
+As rotas e as variáveis `CANDLELAB_SCALPING_SPOT_MOCK_REST_URL` e `CANDLELAB_SCALPING_SPOT_MOCK_WS_URL` são as mesmas do fluxo de Novo processamento. Não é necessário criar outro ambiente Mockoon ou alterar os comandos existentes. Para reproduzir o exemplo 07, use os candles e o auxiliar indicados no tutorial, com `max_hold=6`.
+
 ## Replay REST/WebSocket do tutorial 07
 
 Para reproduzir as 66 observações sintéticas do tutorial 07 em
