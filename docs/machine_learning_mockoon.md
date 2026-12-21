@@ -11,6 +11,19 @@ A estratégia consome `probability` (string decimal entre 0 e 1), `trained_until
 
 O replay preserva integralmente [machine-learning-data-01.json](../tutorial_estrategias_cripto_candles/data/machine-learning-data-01.json), cujo modelo é identificado como `modelo-sintetico-momentum-5-v1-nao-treinado`.
 
+## Nova configuração personalizada
+
+Em **Estratégias → Machine Learning → Criar configuração personalizada**, **Fonte de Machine Learning** substitui o editor **Dados auxiliares JSON**. O mesmo fluxo está disponível em **Editar parâmetros** da configuração salva. **Carregar fonte** abre diretamente **Carregar Machine Learning**, com **Consultar fonte** e **Enviar JSON**, como em Novo processamento.
+
+- **Demonstração — Mockoon Machine Learning 12** é a opção padrão. As consultas HTTP/WebSocket existentes verificam as mesmas previsões antes de salvar o snapshot na biblioteca compartilhada. Carregar a fonte não salva a configuração nem inicia o processamento.
+- **Provedor oficial de previsões** mantém os requisitos informativos e a consulta desativada até existir um provedor integrado. Não foram adicionados URL, credenciais ou API oficial. O contrato exige `probability`, `trained_until_ms` e `model_id`; candles da Binance não substituem essas previsões.
+- Sem sessão, `GET /api/v1/external-sources/machine-learning/replay-context` consulta apenas `/v1/mock-info`, validando `ML_PREDICTIONS_REPLAY@1`, `MACHINE_LEARNING_12`, o modelo sintético, o formato do hash e as 66 aberturas horárias. O modal preenche **BTCUSDT**, **1h**, de **12/01/2026 00:00 a 14/01/2026 17:00 UTC**. A leitura de metadados não busca previsões, abre WebSocket ou publica uma fonte; a aquisição continua verificando o conteúdo e o hash.
+- Uma única referência compatível é selecionada automaticamente. Havendo várias ou nenhuma, o período permanece preenchido e é necessário escolher ou importar os candles compatíveis para carregar a fonte. **Candles de referência do Machine Learning** fica dentro do mesmo modal, sem etapa intermediária. Uma escolha manual é preservada; com sessão de origem, seus candles definem a referência.
+- JSON e biblioteca validam cobertura completa, probabilidade como string decimal entre 0 e 1, identificação de modelo não vazia e `trained_until_ms` inteiro não negativo, estritamente anterior à abertura. Isso não comprova treino ou calibração reais do modelo.
+- **Salvar configuração** preserva `parameters.auxiliary_json` e `auxiliary_filename`. Os detalhes exibem **Fonte de Machine Learning**, nome e quantidade de observações. Editar o cadastro não modifica snapshots de processamentos anteriores.
+
+São reutilizadas `CANDLELAB_MACHINE_LEARNING_MOCK_REST_URL`, `CANDLELAB_MACHINE_LEARNING_MOCK_WS_URL`, a rota de aquisição `/external-sources/machine-learning/mockoon` e o ambiente na porta 3007. Não há novas variáveis nem mudanças no comando de inicialização do Mockoon.
+
 ## Configuração
 
 Na raiz de `candlelab-docs`, usando Mockoon CLI 9 ou superior:
