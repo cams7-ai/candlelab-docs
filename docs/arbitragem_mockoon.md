@@ -7,6 +7,19 @@ Em **Novo processamento → ARBITRAGE@1 → Fonte de BTCUSDT → Carregar fonte 
 
 A aba **Enviar JSON** e a biblioteca de fontes salvas continuam disponíveis. Carregar uma fonte seleciona o snapshot; **Iniciar processamento** é uma ação posterior.
 
+## Nova configuração personalizada
+
+Em **Estratégias → Arbitragem → Criar configuração personalizada**, o campo **Dados auxiliares JSON** é substituído por **Fonte de Arbitragem**. O seletor é o mesmo de Novo processamento: **Carregar fonte** abre diretamente **Carregar Arbitragem**, com **Consultar fonte** e **Enviar JSON**, sem etapa intermediária.
+
+- **Binance + OKX oficiais · Spot** reutiliza o coletor dos dois mercados reais, com início/interrupção de coleta, atualização de cobertura e carregamento das observações já coletadas. Exige cobertura de todas as aberturas; não reconstrói livros históricos.
+- **Demonstração — Mockoon Arbitragem 08** reutiliza o ambiente HTTP/WebSocket do exemplo 08 e sua biblioteca de fontes. Ao selecionar a demonstração sem sessão, `GET /api/v1/external-sources/arbitrage/replay-context` consulta `/v1/mock-info` e valida o manifesto `ARBITRAGE_08`. Símbolo, intervalo e datas são preenchidos pelos metadados do replay: BTCUSDT/1h, de 12/01/2026 00:00 a 14/01/2026 17:00 UTC, com 66 observações.
+- Se houver uma única referência com símbolo, intervalo, quantidade e aberturas compatíveis, ela é selecionada automaticamente. Havendo várias referências, o período continua preenchido e o usuário escolhe os candles. A seleção manual não é substituída. Sem referência compatível, importe os candles antes de carregar a fonte.
+- Quando o cadastro vem de uma sessão, seus candles definem a referência. No cadastro independente, **Candles de referência da Arbitragem** fica dentro do mesmo modal. Os campos de símbolo, intervalo e datas acompanham a referência selecionada.
+- **Enviar JSON** permite importar `arbitragem-data-03.json`, declarando sua origem, ou observações de outro provedor. O arquivo precisa conter `open_time_ms`, `bid`, `ask`, `bid_b`, `ask_b` e `capacity_base`, como strings decimais nos preços/quantidades, com cobertura exata da referência.
+- **Salvar configuração** preserva o snapshot em `parameters.auxiliary_json` e o nome em `auxiliary_filename`. Os detalhes apresentam **Fonte de Arbitragem**, nome e quantidade de observações. Salvar ou editar o cadastro mantém os processamentos anteriores com seus snapshots originais; carregar uma fonte não inicia processamento nem salva a configuração automaticamente.
+
+As consultas oficiais, a aquisição do mock e a biblioteca reutilizam as rotas existentes de Arbitragem. A consulta de metadados não inicia coleta nem publica fontes. São usadas as mesmas variáveis `CANDLELAB_ARBITRAGE_MOCK_REST_URL` e `CANDLELAB_ARBITRAGE_MOCK_WS_URL`; não é necessário criar outro ambiente Mockoon.
+
 ## Reproduzir o exemplo 08
 
 Na raiz de `candlelab-docs`, inicie o Mockoon CLI 9 ou superior:
