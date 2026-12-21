@@ -6,6 +6,20 @@ Os dados derivam de `tutorial_estrategias_cripto_candles/data/market-making-data
 
 Este ambiente não acessa a Binance nem uma conta real. A autenticação, assinatura HMAC e o processo de assinatura do User Data Stream de produção não são emulados. Não envie credenciais reais ao mock. Os formatos de referência são [Account trade list — myTrades](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/account-endpoints) e [User Data Stream — executionReport](https://developers.binance.com/docs/binance-spot-api-docs/user-data-stream). Na Binance real, esses dados pertencem à conta autenticada.
 
+
+## Nova configuração personalizada
+
+Em **Estratégias → Market Making → Criar configuração personalizada**, o editor **Dados auxiliares JSON** é substituído por **Fonte de Market Making**. O mesmo seletor é usado em **Editar parâmetros** da configuração salva. **Carregar fonte** abre diretamente o modal **Carregar Market Making**, com as abas **Consultar fonte** e **Enviar JSON**, como em Novo processamento.
+
+- **Demonstração — Mockoon Market Making 10** é a opção padrão. A consulta reconstrói o snapshot pelos quotes e execuções HTTP/WebSocket do ambiente existente e o salva na biblioteca compartilhada. Carregar a fonte não salva a configuração nem inicia um processamento.
+- **Binance oficial · Spot (conta)** permanece informativa e com consulta desativada, exatamente como em Novo processamento. A conexão autenticada à conta ainda não está implementada. A interface apresenta os requisitos de acesso somente leitura, quotes coletados e fills maker correlacionados; cotações públicas não comprovam execução passiva.
+- Sem sessão, `GET /api/v1/external-sources/market-making/replay-context` consulta `/v1/mock-info` e valida o manifesto `MARKET_MAKING_10`, incluindo protocolo, parâmetros, ordens e timestamps. O modal preenche BTCUSDT/1h, de **12/01/2026 00:00 a 14/01/2026 17:00 UTC**, com **66 observações**, pelos metadados do replay. Essa consulta não acessa execuções de conta nem abre WebSocket.
+- Uma única referência compatível é selecionada automaticamente. Com várias referências ou sem candles compatíveis, o período continua preenchido e o usuário escolhe ou importa os candles. **Candles de referência do Market Making** fica dentro do mesmo modal, sem etapa intermediária; uma seleção manual não é substituída. Quando o cadastro vem de uma sessão, seus candles definem a referência.
+- **Enviar JSON** e a biblioteca usam `open_time_ms`, `bid`, `ask`, `capacity_base`, `maker_buy_filled` e `maker_sell_filled`, com cobertura exata da referência. As flags são booleanos estritos; ambas podem ser `false`. O arquivo auxiliar do exemplo 10 pode ser importado declarando sua origem sintética.
+- **Salvar configuração** preserva o snapshot em `parameters.auxiliary_json` e o nome em `auxiliary_filename`. Nos detalhes, **Fonte de Market Making** mostra o nome e a quantidade de observações. Edições não alteram os snapshots de processamentos anteriores.
+
+Não há novas variáveis ou outro ambiente Mockoon. São reutilizadas `CANDLELAB_MARKET_MAKING_MOCK_REST_URL` e `CANDLELAB_MARKET_MAKING_MOCK_WS_URL`, além da rota de aquisição `/external-sources/market-making/mockoon` e da biblioteca existentes.
+
 ## Iniciar
 
 Na raiz de `candlelab-docs`, com Mockoon CLI 9 ou superior:
