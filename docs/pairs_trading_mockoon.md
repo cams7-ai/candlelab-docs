@@ -9,6 +9,19 @@ Clique em **Consultar e carregar fonte** para salvar o snapshot na biblioteca e 
 
 A estratégia exige sessão **BTCUSDT** e usa **ETHUSDT** como ativo auxiliar. `eth_price` é a abertura de ETH; `eth_close` é seu fechamento. O motor utiliza a abertura para executar a perna ETH e o fechamento somente no fechamento do candle, para a razão BTC/ETH, o patrimônio e o empréstimo. O fechamento não é tratado como informação disponível na abertura.
 
+## Nova configuração personalizada
+
+Em **Estratégias → Pairs Trading → Criar configuração personalizada**, **Fonte de Pairs Trading** substitui o editor **Dados auxiliares JSON**, tanto na criação quanto em **Editar parâmetros**. **Carregar fonte** abre diretamente o mesmo modal **Carregar Pairs Trading** de Novo processamento, com **Consultar fonte** e **Enviar JSON**.
+
+- **Binance oficial · ETHUSDT** é a opção padrão e consulta candles reais encerrados pela API pública HTTP, sem credenciais. Usa o intervalo e todas as aberturas dos candles BTCUSDT de referência. Esses preços reais podem produzir resultados diferentes do exemplo sintético.
+- **Demonstração — Mockoon Pairs Trading 11** usa as consultas HTTP e a verificação WebSocket existentes para preservar o snapshot de `pairs-trading-data-01.json`. O carregamento salva a fonte na biblioteca compartilhada, sem salvar a configuração nem iniciar processamento.
+- Sem sessão, ao escolher a demonstração, `GET /api/v1/external-sources/pairs-trading/replay-context` consulta apenas `/v1/mock-info` e valida o protocolo `PAIRS_TRADING_REPLAY@1`, a fixture `PAIRS_TRADING_11`, o formato do hash e as 66 aberturas horárias. Retorna **BTCUSDT** como referência e **ETHUSDT** como auxiliar, preenchendo **1h**, de **12/01/2026 00:00 a 14/01/2026 17:00 UTC**. A consulta de metadados não busca candles, abre WebSocket ou publica uma fonte; a aquisição continua verificando o hash e a igualdade entre HTTP/WebSocket.
+- Com uma única referência compatível, os candles são selecionados automaticamente. Com várias ou nenhuma, o período permanece preenchido e é necessário escolher ou importar os candles BTCUSDT compatíveis para carregar a fonte. **Candles de referência do Pairs Trading** fica dentro do modal, sem etapa intermediária. Uma escolha manual é preservada; com sessão de origem, seus candles definem a referência.
+- JSON e biblioteca exigem `open_time_ms`, `eth_price` e `eth_close`, com preços positivos como strings decimais e cobertura exata. A abertura ETH é usada na execução; o fechamento fica disponível ao encerrar o candle.
+- **Salvar configuração** preserva o snapshot em `parameters.auxiliary_json` e o nome em `auxiliary_filename`. Os detalhes exibem **Fonte de Pairs Trading**, nome e quantidade de observações. Editar o cadastro não modifica snapshots de processamentos anteriores.
+
+São reutilizadas as variáveis `CANDLELAB_PAIRS_TRADING_MOCK_REST_URL` e `CANDLELAB_PAIRS_TRADING_MOCK_WS_URL`, o ambiente Mockoon na porta 3006 e as rotas de aquisição existentes. Não há novas variáveis nem mudança no comando de inicialização do Mockoon.
+
 ## Configurar o Mockoon
 
 Na raiz de `candlelab-docs`, com Mockoon CLI 9 ou superior:
@@ -52,6 +65,7 @@ python scripts/build-pairs-trading-mockoon.py
 
 | Rota | Uso |
 | --- | --- |
+| `GET /api/v1/external-sources/pairs-trading/replay-context` | Consultar os metadados validados do replay, sem aquisição |
 | `POST /api/v1/external-sources/pairs-trading/binance` | Publicar fonte com candles reais de ETHUSDT |
 | `POST /api/v1/external-sources/pairs-trading/mockoon` | Publicar fonte com replay HTTP/WebSocket do exemplo 11 |
 | `POST /api/v1/external-sources` | Importar fonte com `indicator_id=PAIRS_TRADING@1` |
