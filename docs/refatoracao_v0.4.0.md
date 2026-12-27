@@ -1,5 +1,78 @@
 # Refatoração de manutenção — CandleLab 0.4.0
 
+
+## Interface e intervalos secundários — 26/12/2026
+
+O comportamento atual está descrito no [guia de listas, parâmetros e PDF](interface_listas_parametros_pdf.md).
+As seções datadas abaixo preservam o registro das refatorações anteriores.
+
+| Módulo atual | Responsabilidade |
+| --- | --- |
+| Web: `src/components/RunInputDetails.tsx` | Contexto e parâmetros preservados por linha; filtros exibidos como valor ativo ou estado desativado; explicação do risco diário quando aplicável. |
+| Web: `src/components/StrategyInformation.tsx` | Regras, composição, parâmetros padrão e dados necessários, compartilhados pela expansão da lista e pela página de detalhes. |
+| Web: `src/candleIntervals.ts` | Durações de 1m/3m/5m/15m/30m/1h e seleção de secundários menores que dividam o principal. |
+| Web: `src/components/SecondarySignalSettings.tsx` | Valores preservados e campos desabilitados conforme cada filtro. |
+| Web: `src/components/Acquisition.tsx`, `Strategies.tsx`, `SessionDetail.tsx` e `EventHistory.tsx` | Uma única linha expandida por lista, com estado independente entre listas. |
+| API: `candlelab/domain/candles.py`, `visual_candles.py`, `secondary_signals.py` e `candlelab/config.py` | Durações, catálogo do instrumento e validação de 3m/30m no cadastro e no processamento. |
+
+A interface deixou de usar o painel lateral **Parâmetros efetivos**: a apresentação
+por processamento fica em **Comparar processamentos → Ações → Ver detalhes**.
+O PDF conserva seus parâmetros e sua seção de configuração secundária.
+
+## Candles secundários e snapshots de processamento — 22/12/2026
+
+A manutenção removeu repetições nos fluxos de cadastro, edição, seleção de fontes,
+visualização e exportação. O [guia funcional](candles_auxiliares.md) distingue o vínculo
+visual da sessão do processamento opcional no intervalo secundário. Os
+[resultados de validação](validacao_candles_auxiliares.md#atualização-de-22122026)
+registram o escopo efetivamente testado, incluindo reexecuções e limitações.
+
+| Aplicação | Módulo | Responsabilidade compartilhada |
+| --- | --- | --- |
+| Web | `src/candleIntervals.ts` | Durações e seleção de intervalos secundários compatíveis, usadas por cadastro e edição. A aquisição continua priorizando as durações informadas pela API. |
+| Web | `src/datasetSources.ts` | Caminho da API, paginação, carregamento de fontes e hook `useVisualSources`; catálogo com vínculos em lote e fallback para APIs anteriores. |
+| Web | `src/components/DatasetMetadata.tsx` | Nome, origem e primeiras/últimas aberturas nos detalhes, edição e painel selecionado, preservando a apresentação específica de cada tela. |
+| Web | `src/secondarySignals.ts` | Tipo, padrões e leitura validada da configuração histórica; compartilhada por tela, comparação de processamentos e PDF. |
+| Web | `src/useSecondaryChart.ts` | Estado da visualização secundária, seleção da sessão e fixação da fonte/intervalo do processamento. |
+| Web | `src/chartMarkers.ts` e `src/useChartSeries.ts` | Preparação dos marcadores, cores, séries, volumes e votos, separada do ciclo de vida do gráfico em `Chart.tsx`. |
+| Web | `src/components/SecondarySignalParameters.tsx` | Apresentação dos parâmetros efetivos do modo secundário, extraída de `SessionDetail.tsx`. |
+| API | `candlelab/domain/candle_aggregation.py` | Continuidade de barras e reconstrução OHLC compartilhadas por intrabarras e sinais secundários. |
+| API | `candlelab/domain/secondary_snapshot.py` | Representação tipada `SecondarySnapshot`, serialização da política e validação de identidade, hash, intervalo e contrato. |
+
+`GET /api/v1/datasets?include_links=true` anota os itens da página com
+`secondary_source_ids` e `is_secondary`. A consulta resolve os vínculos em lote,
+considerando apenas pontas publicadas, mesmo quando principal e secundário estão em
+páginas diferentes. A interface deixa de consultar vínculos para todos os conjuntos na
+carga inicial; busca os detalhes quando necessários. Sem os metadados de uma API anterior,
+o fallback mantém o carregamento individual com concorrência limitada. A consulta sem
+`include_links` preserva a resposta anterior, incluindo `next_cursor: null` no fim.
+
+A extração OHLC compartilha os mecanismos, mantendo as políticas de cada modo: a execução
+intrabar exige cobertura exata por minutos; o processamento secundário aceita uma fonte
+mais extensa, recorta o período principal e exige consistência dos preços agregados.
+Não foram unificados motores financeiros com contratos diferentes.
+
+A serialização e a validação do snapshot têm uma implementação central, mas são chamadas
+em mais de um ponto deliberadamente: na criação, antes/depois da inserção e no worker.
+Essas verificações protegem contra mudança ou remoção da fonte entre o agendamento e a
+execução. A refatoração não elimina essas proteções nem reescreve dados antigos.
+
+Configurações históricas inválidas não são aceitas como prova de equivalência na detecção
+de duplicados. O PDF preserva os identificadores disponíveis e informa quando os filtros
+não podem ser interpretados, em vez de interromper a exportação.
+
+Os testes antigos de configuração de Machine Learning foram atualizados para o modal de
+fontes atual, preservando as verificações de cancelamento, JSON inválido e nome/conteúdo
+do arquivo salvo. O teste de paginação de candles agora fornece os metadados do catálogo
+atual; a compatibilidade com a resposta antiga é coberta separadamente.
+
+A manutenção não exige migração do MongoDB. Os novos processamentos optantes registram
+seu contrato e configuração; os processamentos somente principais seguem o caminho
+existente. `Chart.tsx` e `SessionDetail.tsx` ainda têm responsabilidades que podem ser
+separadas incrementalmente, e o build mantém o aviso de bundle acima de 500 kB. Esta etapa
+é uma refatoração dirigida, não uma declaração de ausência de toda duplicação nas aplicações.
+
+
 ## Tabelas de PDF e leitura de séries compartilhadas — 10/12/2026
 
 A revisão de manutenção do frontend removeu a repetição de normalização de células, quebra de texto, medição de linhas e paginação de tabelas entre `runPdf.ts` e `analysisPdf.ts`. O núcleo `candlelab-web/src/pdfTable.ts` mantém esses mecanismos; os relatórios definem seus próprios títulos, fontes, cores e políticas de divisão de linhas. Os cabeçalhos se repetem nas continuações e as tabelas curtas continuam agrupadas na mesma página.

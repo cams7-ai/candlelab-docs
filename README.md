@@ -1,16 +1,32 @@
 # Documentação do CandleLab
 
-Atualização dos fluxos de fontes: **10/12/2026**.
+Versão atual do projeto: **0.5.0**.
+
+A 0.5.0 reúne gestão de candles secundários, gráficos sincronizados e processamento
+opcional no intervalo menor, com filtros e snapshot por processamento. Não exige
+migração obrigatória do banco; documentos históricos e contratos mantêm suas versões.
+
+Atualização de interface, candles secundários e processamento: **26/12/2026**.
+Os demais guias conservam suas próprias datas e evidências de atualização.
 
 ## Uso atual da aplicação
 
-- [Entrega consolidada 0.4.0](docs/entrega_consolidada_v0.4.0.md): cobertura e contratos atuais da aplicação.
+- [Listas, parâmetros e exportação PDF](docs/interface_listas_parametros_pdf.md): detalhes exclusivos por lista, ações de exportação, apresentação condicional dos filtros e intervalos secundários de 3m e 30m.
+- [Candles secundários: cadastro, visualização e processamento](docs/candles_auxiliares.md): reutilização de conjuntos, edição e remoção de vínculos, gráficos com controles compartilhados e processamento opcional no intervalo menor, com filtros e snapshot por execução. [Verificações e limitações](docs/validacao_candles_auxiliares.md).
+- [Refatoração de manutenção](docs/refatoracao_v0.4.0.md): módulos compartilhados, validações OHLC, snapshots e consulta de vínculos em lote.
+
+- [Entrega consolidada 0.4.0](docs/entrega_consolidada_v0.4.0.md): referência histórica da cobertura e dos contratos daquela entrega.
 - [Fontes auxiliares de indicadores](docs/fontes_auxiliares_indicadores.md): seleção de candles, correlação, amplitude, perfil diário, intrabarras e biblioteca de observações externas.
 - [OPEN_INTEREST@1](docs/open_interest_v0.4.0.md): aba Buscar na Binance Futures, datas UTC, intervalo e importação histórica; demonstração legada fora do formulário.
 - [ANALYST_PRICE_TARGET@1](docs/analyst_price_target_v0.4.0.md): importação de consenso e exemplo fictício no Mockoon.
 - [Fonte de Momentum + Ranking de moedas](docs/momentum_ranking_mockoon.md): exemplo 18 em `@2`, consulta oficial BTC/ETH e replay Mockoon HTTP/WebSocket.
 - [Fonte de Machine Learning](docs/machine_learning_mockoon.md): exemplo 12 por HTTP/WebSocket, variáveis, curl e requisitos da opção oficial.
 - [Validação dos fluxos de fontes e mocks](docs/validacao_fontes_mockoon_v0.4.0.md): escopo das verificações e evidências preservadas.
+
+Os processamentos somente com candles principais mantêm o comportamento existente.
+O novo modo secundário exige API e worker atualizados; não requer migração obrigatória
+do banco nem preenchimento retroativo de resultados antigos. A seleção apenas visual
+da sessão continua independente da configuração de cálculo de cada processamento.
 
 ## Demonstração na aplicação
 

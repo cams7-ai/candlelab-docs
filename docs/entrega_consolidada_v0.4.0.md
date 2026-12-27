@@ -1,5 +1,9 @@
 # Entrega consolidada — CandleLab 0.4.0
 
+> **Referência histórica.** A interface local 0.5.0 foi atualizada em 26/12/2026.
+> Consulte [listas, parâmetros e exportação PDF](interface_listas_parametros_pdf.md)
+> para os controles atuais, incluindo a remoção de Exportar PDF do topo do gráfico.
+
 Atualização do catálogo e reuso: **09/12/2026**. Entrega inicial: **26/11/2026**. Escopo: código local de `candlelab-api` e `candlelab-web`, comparado às **127 fichas de indicadores e 23 fichas de estratégias** dos relatórios. Esta entrega substitui as listas de pendências técnicas das etapas anteriores, que ficam como histórico. Não inclui commit ou deploy.
 
 ## Fechamento complementar

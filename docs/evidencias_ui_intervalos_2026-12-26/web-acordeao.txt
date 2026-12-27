@@ -1,0 +1,49 @@
+yarn run v1.22.22
+warning Skipping preferred cache folder "/home/cams7/.cache/yarn" because it is not writable.
+warning Selected the next writable cache folder in the list, will be "/tmp/.yarn-cache-1000".
+$ vitest run src/test/strategies.test.tsx src/test/secondaryProcessing.test.tsx src/test/candlesNavigation.test.tsx src/test/eventHistory.test.tsx --no-file-parallelism
+warning Cannot find a suitable global folder. Tried these: "/usr/local, /home/cams7/.yarn"
+
+ RUN  v3.0.5 /home/cams7/Dev/Cripto_Tests/candlelab/candlelab-web
+
+ ✓ src/test/strategies.test.tsx (27 tests) 17744ms
+   ✓ abre apenas um detalhe por vez com regras, parâmetros e componentes sem navegar 881ms
+   ✓ mostra a composição e os parâmetros salvos na expansão da linha e mantém a exclusão disponível 930ms
+   ✓ lista o catálogo completo e cadastros, com busca sem acentos e filtros 2336ms
+   ✓ abre detalhes pela lista e navega para os componentes da receita 797ms
+   ✓ permite tentar novamente após falha ao carregar o catálogo 487ms
+   ✓ mostra grupos e parâmetros preservados e abre a combinação para editar 1099ms
+   ✓ cancela e bloqueia exclusão na lista quando há processamento vinculado 2387ms
+   ✓ preserva o cadastro quando a exclusão falha e permite repetir pelos detalhes 554ms
+   ✓ preserva busca e tipo ao voltar dos detalhes pelo link Voltar à lista de estratégias 848ms
+   ✓ preserva busca e tipo ao editar uma combinação e voltar dos detalhes à lista 1405ms
+   ✓ preserva filtros após reabrir o detalhe por URL e navegar pelos seus componentes 1563ms
+   ✓ restaura filtros com o voltar do navegador sem criar histórico para cada letra 1027ms
+   ✓ retorna à listagem filtrada após excluir uma combinação pelos detalhes 731ms
+   ✓ volta ao detalhe de origem em vários níveis e mantém o filtro após reabrir a página 1057ms
+ ✓ src/test/secondaryProcessing.test.tsx (14 tests) 7685ms
+   ✓ envia a fonte, o intervalo e os filtros por processamento sem alterar o modo padrão 1093ms
+   ✓ reabre a fonte gravada no processamento em vez da seleção visual atual da sessão 888ms
+   ✓ não exibe o secundário antes de um resultado secundário concluído: completed 520ms
+   ✓ abre o intervalo preservado quando o mesmo processamento passa de running para completed 1351ms
+   ✓ segue o intervalo do resultado selecionado e oculta o secundário ao escolher um resultado principal 873ms
+   ✓ alinha o aquecimento em tempo e envia somente a desativação de filtro escolhida 959ms
+   ✓ compara os parâmetros secundários gravados em cada processamento sem alterar o resumo financeiro 1028ms
+ ✓ src/test/eventHistory.test.tsx (9 tests) 7470ms
+   ✓ bounds rendered rows, navigates all pages and preserves complete event details 3314ms
+   ✓ combines filters and searches hidden details within the chosen UTC period 1213ms
+   ✓ sorts all filtered events before paging and keeps occurrence order controls in sync 1814ms
+   ✓ inicia por candle crescente e permite ordenar e filtrar pela ocorrência 500ms
+ ✓ src/test/candlesNavigation.test.tsx (6 tests) 3268ms
+   ✓ abre a lista de candles e navega para o cadastro e de volta sem formulários na lista 919ms
+   ✓ permite abrir o cadastro pela URL e ver os candles após a importação 495ms
+   ✓ exibe o retorno à lista ao abrir Nova sessão pelo botão da lista de Sessões 409ms
+   ✓ oculta o retorno ao criar sessão após cadastrar candles e mantém a origem na URL 410ms
+   ✓ oculta secundários da listagem e sinaliza o vínculo na linha principal 877ms
+
+ Test Files  4 passed (4)
+      Tests  56 passed (56)
+   Start at  09:57:33
+   Duration  52.94s (transform 4.25s, setup 4.64s, collect 5.48s, tests 36.17s, environment 4.16s, prepare 714ms)
+
+Done in 54.02s.

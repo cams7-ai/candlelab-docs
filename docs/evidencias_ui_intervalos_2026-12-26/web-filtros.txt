@@ -1,0 +1,24 @@
+yarn run v1.22.22
+warning Skipping preferred cache folder "/home/cams7/.cache/yarn" because it is not writable.
+warning Selected the next writable cache folder in the list, will be "/tmp/.yarn-cache-1000".
+$ vitest run src/test/runInputDetails.test.tsx src/test/secondaryProcessing.test.tsx --no-file-parallelism
+warning Cannot find a suitable global folder. Tried these: "/usr/local, /home/cams7/.yarn"
+
+ RUN  v3.0.5 /home/cams7/Dev/Cripto_Tests/candlelab/candlelab-web
+
+ ✓ src/test/secondaryProcessing.test.tsx (14 tests) 8118ms
+   ✓ envia a fonte, o intervalo e os filtros por processamento sem alterar o modo padrão 1194ms
+   ✓ reabre a fonte gravada no processamento em vez da seleção visual atual da sessão 974ms
+   ✓ não exibe o secundário antes de um resultado secundário concluído: completed 698ms
+   ✓ abre o intervalo preservado quando o mesmo processamento passa de running para completed 1355ms
+   ✓ segue o intervalo do resultado selecionado e oculta o secundário ao escolher um resultado principal 804ms
+   ✓ alinha o aquecimento em tempo e envia somente a desativação de filtro escolhida 1092ms
+   ✓ compara os parâmetros secundários gravados em cada processamento sem alterar o resumo financeiro 896ms
+ ✓ src/test/runInputDetails.test.tsx (5 tests) 853ms
+
+ Test Files  2 passed (2)
+      Tests  19 passed (19)
+   Start at  10:51:29
+   Duration  18.17s (transform 3.00s, setup 2.73s, collect 2.93s, tests 8.97s, environment 2.20s, prepare 414ms)
+
+Done in 19.40s.

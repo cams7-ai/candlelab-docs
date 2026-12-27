@@ -1,0 +1,16 @@
+yarn run v1.22.22
+warning Skipping preferred cache folder "/home/cams7/.cache/yarn" because it is not writable.
+warning Selected the next writable cache folder in the list, will be "/tmp/.yarn-cache-1000".
+$ vitest run src/test/runPdf.test.ts -t 'secundário|secundários|filtros|aquecimento'
+warning Cannot find a suitable global folder. Tried these: "/usr/local, /home/cams7/.yarn"
+
+ RUN  v3.0.5 /home/cams7/Dev/Cripto_Tests/candlelab/candlelab-web
+
+ ✓ src/test/runPdf.test.ts (16 tests | 14 skipped) 165ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 14 skipped (16)
+   Start at  12:46:16
+   Duration  4.15s (transform 1.18s, setup 1.39s, collect 782ms, tests 165ms, environment 984ms, prepare 204ms)
+
+Done in 5.15s.

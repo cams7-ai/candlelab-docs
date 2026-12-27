@@ -1,0 +1,32 @@
+yarn run v1.22.22
+warning Skipping preferred cache folder "/home/cams7/.cache/yarn" because it is not writable.
+warning Selected the next writable cache folder in the list, will be "/tmp/.yarn-cache-1000".
+$ vitest run src/test/editCandles.test.tsx src/test/secondaryRefactoring.test.tsx src/test/secondaryRefactoring.test.ts src/test/secondaryAcquisition.test.tsx src/test/secondaryChartSizing.test.tsx --no-file-parallelism
+warning Cannot find a suitable global folder. Tried these: "/usr/local, /home/cams7/.yarn"
+
+ RUN  v3.0.5 /home/cams7/Dev/Cripto_Tests/candlelab/candlelab-web
+
+ ✓ src/test/secondaryAcquisition.test.tsx (8 tests) 3590ms
+   ✓ keeps the main source on auxiliary failure and retries only the auxiliary with effective bounds 945ms
+   ✓ imports independent JSON files in the same flow and preserves the shared asset 316ms
+   ✓ marks the auxiliary as pending again after editing a successful JSON selection 329ms
+   ✓ loads an existing primary and 0 saved secondary sources without allowing updates 464ms
+   ✓ loads an existing primary and 1 saved secondary sources without allowing updates 436ms
+   ✓ loads an existing primary and 2 saved secondary sources without allowing updates 585ms
+ ✓ src/test/editCandles.test.tsx (10 tests) 3913ms
+   ✓ abre a edição pelo ícone da listagem e mantém o principal 999ms
+   ✓ cadastra e vincula uma fonte secundária com a cobertura completa do principal 465ms
+   ✓ seleciona 3m como secundário de 1h e cobre o último candle principal 345ms
+   ✓ confirma a exclusão e preserva os dados após cancelamento ou rejeição do servidor 416ms
+   ✓ oculta intervalos cadastrados, bloqueia o cadastro quando todos estão preenchidos e libera o intervalo excluído 608ms
+   ✓ permite remover apenas o vínculo de uma fonte reutilizada com processamentos e indica a origem 353ms
+ ✓ src/test/secondaryChartSizing.test.tsx (1 test) 540ms
+   ✓ mantém a altura do gráfico real limitada durante redimensionamentos sucessivos 529ms
+ ✓ src/test/secondaryRefactoring.test.ts (5 tests) 140ms
+
+ Test Files  4 passed (4)
+      Tests  24 passed (24)
+   Start at  12:22:48
+   Duration  22.67s (transform 3.35s, setup 4.10s, collect 3.70s, tests 8.18s, environment 4.26s, prepare 774ms)
+
+Done in 23.88s.
