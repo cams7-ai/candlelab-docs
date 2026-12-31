@@ -4,6 +4,84 @@ Consulte o [guia funcional e de contratos](candles_auxiliares.md) e o
 [registro da refatoração](refatoracao_v0.4.0.md#candles-secundários-e-snapshots-de-processamento--22122026).
 As rodadas abaixo têm escopos diferentes e seus totais não devem ser somados.
 
+## Reação rápida opcional — 31/12/2026
+
+Em **Intervalos dos sinais e das execuções**, a opção **Executar na próxima
+abertura secundária (reação rápida)** é desmarcada por padrão. Sem ela, o contrato
+continua @4. Com ela, a configuração recebe @5 e `SECONDARY_NEXT_OPEN@1`.
+
+Entradas e saídas agendadas seguem a abertura secundária seguinte ao fechamento.
+O principal fechado continua fornecendo contexto; o aquecimento alinhado mantém
+a duração do principal. A liquidação final segue a última abertura secundária.
+Snapshots históricos e pedidos padrão mantêm suas representações anteriores.
+
+| Verificação | Resultado |
+| --- | --- |
+| API direcionada | 707 testes aprovados |
+| Web completa | 863 aprovados, 2 ignorados, nenhuma falha |
+| Comparação com executor experimental | 44 casos com igualdade de resumo, preenchimentos e curva detalhada |
+| Qualidade | Build TypeScript/Vite, Ruff, Prettier e diff-check aprovados |
+| Ativação local | API confirmou o parâmetro opcional com padrão falso; worker atualizado com fila vazia |
+
+Consulte as [evidências do modo rápido](evidencias_reacao_rapida_v5_2026-12-31/validacao.md),
+o [resumo das verificações](evidencias_reacao_rapida_v5_2026-12-31/summary.json),
+o [log da API](evidencias_reacao_rapida_v5_2026-12-31/api-tests.txt),
+o [build](evidencias_reacao_rapida_v5_2026-12-31/build.txt) e
+as [comparações de replay](evidencias_reacao_rapida_v5_2026-12-31/replay-results.json).
+Os dados e a suíte web detalhada permanecem em
+`candlelab-web/output/validacao_reacao_rapida_v5_2026-12-31`.
+As contagens desta rodada não devem ser somadas às rodadas históricas abaixo.
+
+## Atualização de 31/12/2026 — custos e limites da validação
+
+O contrato atual é `SECONDARY_SIGNALS@4`; a semântica e a compatibilidade histórica
+estão descritas no [guia funcional](candles_auxiliares.md). Esta rodada acrescenta
+estresse de custos sobre as 110 configurações congeladas das 21 estratégias e
+22 sessões, incluindo 1m, 3m, 5m, 15m e 30m. Não houve reotimização.
+
+| Verificação | Resultado desta rodada |
+| --- | --- |
+| Custos adversos | 330 simulações com liquidação: +5 bps, +10 bps e +10 bps com taxa dobrada |
+| Equivalência financeira | 95 perfis comuns neutros reproduziram exatamente resumos e preenchimentos nativos |
+| Preservação de risco | Bar up/down, Greedy e Technical Ratings usaram seus parâmetros nativos de slippage, preservando orçamento e proteções |
+| Integridade | Saldo, quantidade, taxas, patrimônio, validade de sinais, relógio principal e pausa verificados; todos os cenários liquidados terminaram sem posição |
+| Dados de mercado atuais | Cinco instantâneos públicos do livro BTCUSDT; nenhuma ordem enviada |
+| Interface | 24 testes direcionados aprovados; TypeScript/Vite e Prettier aprovados |
+
+As configurações positivas passaram de 40/110 na referência para 21/110 com
++5 bps, 16/110 com +10 bps e 9/110 com +10 bps e taxa dobrada. Esses resultados
+não aprovam parâmetros para uso real nem estabelecem um ótimo global.
+
+A descrição do contrato comum na interface agora explicita a substituição do
+perfil financeiro nativo também quando os sinais são secundários. A explicação
+de cobertura distingue a fonte secundária das intrabarras de execução.
+Nenhuma nova falha no motor foi identificada nos cenários desta rodada.
+
+Evidências preservadas:
+
+- [Relatório de encerramento](evidencias_secundarios_v4_2026-12-31/encerramento.md)
+- [Contagens verificadas](evidencias_secundarios_v4_2026-12-31/resumo.json)
+- [Hashes das entradas locais](evidencias_secundarios_v4_2026-12-31/sha256.json)
+- [Testes direcionados da interface](evidencias_secundarios_v4_2026-12-31/web-testes.txt)
+- [Build](evidencias_secundarios_v4_2026-12-31/build.txt)
+- [Plano prospectivo congelado](evidencias_secundarios_v4_2026-12-31/plano-prospectivo.json)
+- [Observação atual do livro](evidencias_secundarios_v4_2026-12-31/livro-atual.json)
+
+Os dados, scripts e preenchimentos detalhados permanecem localmente em
+`candlelab-web/output/encerramento_analises_v4_2026-12-31`; as séries de entrada
+estão em `candlelab-web/output/periodo_recente_v4_2026-12-31`. Essas pastas de
+análise são ignoradas pelo Git. As contagens de testes anteriores não foram
+somadas às 24 verificações desta rodada. Não houve alteração da API nesta etapa,
+nem repetição de sua suíte; o build mantém o aviso conhecido de bundle grande.
+
+**Pendências dependentes de dados:** a validação prospectiva foi congelada para
+negociação em janeiro de 2027, com aquecimento desde 22/12/2026. No instante da
+consulta, a fonte ainda estava em 31/12/2026; resultados futuros permanecem
+indisponíveis. Spread, impacto e latência reais exigem dados representativos de
+livro/negócios e preenchimentos do ambiente pretendido. Cinco instantâneos atuais
+não reconstroem a liquidez histórica; tempo HTTP não é latência de execução.
+Não foi criada automação nem enviada ordem.
+
 ## Atualização de 26/12/2026
 
 A documentação de uso foi conferida contra o código local de `candlelab-web` e

@@ -1,0 +1,14 @@
+{
+  "encerramento_analises_v4_2026-12-31/plano.json": "8da25fbdf59e8307971db8f05e45851a04f69c2051ff48dcea150a755b425715",
+  "encerramento_analises_v4_2026-12-31/analisar.py": "4a91ffcc40dd302765d40e0860d168cd9958aee52877886644437ff8b8880d22",
+  "encerramento_analises_v4_2026-12-31/plano_prospectivo.json": "ef656385ab2edfb5e4f8d5dc57f291fcbb8ea7196663fa16b03a8fc113658611",
+  "encerramento_analises_v4_2026-12-31/livro.py": "f3fdb4b0071050385b5898b615ddf001b227948d7d929bab2ab676e96fdaab33",
+  "encerramento_analises_v4_2026-12-31/livro_atual.json": "0b2e8e6feeb2d24633e4c9001b31e32eb9040194fb57f694265f99b637bcf137",
+  "periodo_recente_v4_2026-12-31/plano.json": "91134f455f330d32d3505a5de104facd3c723493f29a6058861e7101864538c1",
+  "periodo_recente_v4_2026-12-31/15m-candles.json": "200575d34131480a7516e6b98f990881b59b11930238f2b204557e274d62b197",
+  "periodo_recente_v4_2026-12-31/30m-candles.json": "2162f1eb1eaa6bb989ce2af1072c9f20cda253e0564f46f55534d8f130e94ac1",
+  "periodo_recente_v4_2026-12-31/1m-candles.json": "3c822ddac3473fa9c2de4a218c3efaae6a573745dd9550ba893979ea2239dc49",
+  "periodo_recente_v4_2026-12-31/3m-candles.json": "ce5e95901f6440cc18f35c127696b26ec04b39b3ddf294c827a19a92d10aeccd",
+  "periodo_recente_v4_2026-12-31/5m-candles.json": "8e457bdf60594e0fb97671d6364c3556c30703e06103f1a7468a4d5d4d6adcc6",
+  "periodo_recente_v4_2026-12-31/1h-candles.json": "ac52da10b012068acf371763b809f283cee0f79648d34e803af3db8f779c3256"
+}

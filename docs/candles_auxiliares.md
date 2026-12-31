@@ -1,6 +1,6 @@
 # Candles secundários: cadastro, visualização e processamento
 
-Atualizado em **26/12/2026**. Este guia descreve o comportamento atual. As
+Atualizado em **31/12/2026**. Este guia descreve o comportamento atual. As
 [evidências de validação](validacao_candles_auxiliares.md) distinguem as verificações
 recentes dos registros históricos. Consulte também o [guia de listas, parâmetros e PDF](interface_listas_parametros_pdf.md).
 
@@ -9,8 +9,9 @@ recentes dos registros históricos. Consulte também o [guia de listas, parâmet
 | Configuração | Efeito |
 | --- | --- |
 | Somente candles principais | Mantém o processamento existente, sem enviar `secondary_signals`. |
-| Fonte secundária selecionada na sessão (`visual_dataset_id`) | Disponibiliza a opção de processamento secundário e sugere sua fonte. Não exibe o gráfico nem muda os resultados por si só. |
-| **Processar sinais nos candles secundários** | Opta explicitamente por avaliar a estratégia no intervalo menor, usar contexto de candles principais fechados e executar ordens na próxima abertura principal. A configuração fica preservada no processamento. |
+| Fonte visual de sessão antiga (`visual_dataset_id`) | Compatibilidade histórica; a fonte de cálculo e o relógio são escolhidos por processamento. |
+| **Processar sinais nos candles secundários** | Opta explicitamente por avaliar a estratégia no intervalo menor, usar contexto de candles principais fechados e, por padrão, executar ordens na próxima abertura principal. A configuração fica preservada no processamento. |
+| **Reação rápida — executar na próxima abertura secundária** | Opção desmarcada por padrão. Ativa `SECONDARY_SIGNALS@5`, com execução na abertura secundária seguinte ao sinal fechado. |
 
 Cadastrar ou selecionar uma fonte visual não ativa automaticamente o processamento
 secundário. A fonte visual pertence à sessão; a fonte de cálculo pertence ao processamento.
@@ -85,11 +86,10 @@ botão não substitui a proteção no servidor.
 
 ## Sessão e apresentação dos gráficos
 
-Em **Nova sessão**, **Fonte do gráfico secundário (opcional)** fica desabilitada quando não
-há fontes. Se houver uma única fonte, ela é selecionada por padrão, permitindo desmarcá-la.
-Com várias fontes, escolha a desejada; o fluxo iniciado após aquisição dupla pode preencher
-essa escolha. Os vínculos disponíveis reaparecem após recarregar a página, mas cada sessão
-preserva sua própria seleção em `visual_dataset_id`.
+A fonte secundária é escolhida em **Novo processamento**, entre as fontes vinculadas
+aos candles principais. O formulário de **Nova sessão** não exige seleção visual.
+O campo histórico `visual_dataset_id` continua aceito para compatibilidade, mas não
+substitui a fonte preservada em cada processamento.
 
 O gráfico secundário aparece somente quando o processamento selecionado está concluído
 (`completed`) e registra fonte e intervalo secundários na política. Ele permanece visível
@@ -157,21 +157,23 @@ Veja o [guia de listas, parâmetros e PDF](interface_listas_parametros_pdf.md).
 
 ## Processamento no intervalo secundário
 
-Em **Novo processamento**, **Processar sinais nos candles secundários** aparece somente
-quando a sessão tem uma fonte de gráfico secundário selecionada (`visual_dataset_id`).
-Fontes vinculadas apenas ao conjunto principal não fazem a opção aparecer. Quando
-ela estiver disponível, habilite-a e escolha uma fonte já vinculada ao principal.
-Sem essa opção, o motor, os parâmetros e as políticas do processamento principal
-continuam no caminho existente. Essa condição de exibição pertence à interface;
-o contrato da API continua aceitando a configuração explícita por processamento.
+Em **Novo processamento → Intervalos dos sinais e das execuções**, habilite
+**Processar sinais nos candles secundários** e escolha uma fonte vinculada ao
+principal. Sem fontes cadastradas, o controle fica desabilitado. A seleção não
+depende de uma fonte visual de sessão antiga. Sem habilitar os sinais secundários,
+o processamento continua usando somente o principal.
 
-O contrato atual `SECONDARY_SIGNALS@3` exige mesmo ativo, intervalo menor compatível, cobertura
+Depois de escolher a fonte, a opção **Reação rápida — executar na próxima abertura
+secundária** permite selecionar o relógio rápido. Ela começa desmarcada e pertence
+somente ao processamento criado.
+
+O contrato padrão `SECONDARY_SIGNALS@4` exige mesmo ativo, intervalo menor compatível, cobertura
 contínua e OHLC secundário agregado igual ao principal. Uma fonte mais extensa é recortada
 à cobertura do principal. Estratégias que exigem fontes externas e componentes apenas de
 filtro são rejeitados nesse modo; não ocorre conversão automática de estratégias multiativos.
 
-O contrato atual `SECONDARY_SIGNALS@3` e o anterior `SECONDARY_SIGNALS@2` usam
-`PRIMARY_NEXT_OPEN@1`:
+Com reação rápida desativada, o contrato padrão `SECONDARY_SIGNALS@4` e os
+históricos `@2`/`@3` usam `PRIMARY_NEXT_OPEN@1`:
 os sinais são avaliados no fechamento de cada candle secundário e as ordens executam
 somente na próxima abertura do principal. Por exemplo, um sinal de 5m confirmado às
 19:14:59.999 UTC agenda a compra para 20:00 UTC quando o principal é de 1h. O preço
@@ -193,7 +195,7 @@ Ordens stop/limit só executam se o gatilho/limite for atendido nessa abertura;
 caso contrário expiram. Não há execução fabricada quando falta uma abertura
 principal posterior (`NO_FUTURE_PRIMARY_OPEN`).
 
-Quando a liquidação final é solicitada, ela ocorre na última abertura principal
+No modo padrão, quando a liquidação final é solicitada, ela ocorre na última abertura principal
 da amostra: a intenção é registrada no fechamento secundário anterior à abertura,
 e não se aceitam novas entradas a partir dessa janela. Sem liquidação, a posição
 final é mantida e marcada a mercado. Essa regra também vale no perfil comum e
@@ -400,3 +402,99 @@ alterado para adotar essa combinação.
 O alinhamento aplica-se ao aquecimento global (`warmup_bars` dos parâmetros da
 estratégia). Se a seleção não expõe esse aquecimento, o controle fica inativo;
 aquecimentos dos componentes e períodos dos indicadores continuam no secundário.
+
+
+## Contrato de sinais secundários @4 — 31/12/2026
+
+Sem reação rápida, novos processamentos usam `SECONDARY_SIGNALS@4`. Os contratos `@1`, `@2` e `@3`
+continuam reproduzíveis; não há migração nem reescrita dos resultados salvos.
+
+- A pausa é o intervalo mínimo entre **compras executadas**, contado no tempo do
+  intervalo secundário. O limite exato é permitido: 12 candles de 5m equivalem a
+  60 minutos entre compras. Cancelamentos, gatilhos não alcançados e rejeições
+  não iniciam nem reiniciam a pausa.
+- Adições de posição são permitidas somente quando a estratégia declara essa
+  capacidade (Greedy e DCA), respeitando caixa, orçamento e limites de risco.
+  Sinais repetidos ainda não duplicam uma intenção já pendente.
+- A identidade do pivô é congelada na ordem aceita. Com posição aberta, o pivô
+  de saída fica elegível até o preenchimento, inclusive após expiração de uma
+  ordem sem gatilho na abertura. Enquanto em caixa, permanece a regra nativa de
+  invalidação do pivô de venda por toque. Saídas de risco atualizam a posição
+  sem consumir o pivô de uma ordem de estratégia diferente.
+- Sinais e saídas de risco continuam aguardando a próxima abertura principal.
+  Stops exigem que essa abertura satisfaça o gatilho; não se usa o extremo futuro
+  do candle principal. A liquidação final usa a última abertura principal.
+- O alinhamento converte somente o aquecimento explícito. Períodos de médias,
+  ATR e outros indicadores continuam contando candles da fonte escolhida.
+- A cobertura e o OHLC agregado continuam obrigatórios. O volume base agregado
+  também é validado, com tolerância absoluta de `0.00000001` por candle principal.
+
+O resumo mantém `max_drawdown_pct` nos fechamentos secundários e inclui, para
+`@4`, `max_drawdown_primary_pct` nos fechamentos principais. A série `equity`
+continua adequada ao gráfico principal. A série completa é preservada em
+`GET /api/v1/runs/{id}/series?kind=equity_secondary`, com a paginação usual.
+O resumo financeiro permite baixar essa curva em CSV, sem arredondar os valores.
+O histórico e o PDF descrevem a liquidação conforme a resolução efetiva do evento.
+
+As novas regras podem mudar trades, exposição e lucro. Repetir comparações
+relevantes em novas execuções, preservando os snapshots antigos; maior lucro em
+uma grade histórica não comprova estabilidade nem rentabilidade futura.
+
+
+## Custos e evidências da validação em 31/12/2026
+
+O contrato comum de execução substitui custos, orçamento e proteções
+correspondentes do perfil financeiro nativo, inclusive no modo secundário.
+Comparações que pretendem isolar custos precisam preservar as demais regras.
+Nesta rodada, 95 controles neutros reproduziram exatamente os resultados nativos;
+Bar up/down, Greedy e Technical Ratings mantiveram seu motor financeiro e
+receberam apenas o acréscimo de slippage no parâmetro nativo.
+
+O estresse de 330 simulações não identificou falhas adicionais no motor.
+A rentabilidade permaneceu sensível a custos e período. Os cenários de 5 e 10 bps
+adicionais são testes fixos de sensibilidade, sem calibragem por liquidez histórica.
+As condições reais de spread, impacto e latência não podem ser inferidas de OHLCV.
+
+Consulte o [registro de validação](validacao_candles_auxiliares.md) e suas evidências.
+A validação prospectiva depende de candles posteriores ao congelamento dos
+parâmetros e permanece explicitamente pendente até esses dados existirem.
+
+
+## Reação rápida opcional — SECONDARY_SIGNALS@5
+
+| Opção | Sinal | Execução | Liquidação final, quando solicitada |
+| --- | --- | --- | --- |
+| Desmarcada (padrão @4) | Fechamento secundário | Próxima abertura principal | Última abertura principal |
+| Marcada (@5) | Fechamento secundário | Próxima abertura secundária | Última abertura secundária |
+
+Por exemplo, um candle de 5m que fecha às 10:14:59,999 pode gerar execução na
+abertura secundária de 10:15:00, em vez de aguardar a próxima abertura de 1h.
+Entradas, saídas e proteções agendadas seguem o relógio selecionado. Stop e alvo
+continuam avaliados em candles secundários fechados; o contrato não executa em
+extremos intrabar. Stop/limit exige condição satisfeita na abertura de execução,
+caso contrário a ordem expira nessa oportunidade. Uma ordem sem abertura futura
+não recebe preenchimento artificial.
+
+O contexto permanece no principal fechado e a conversão de aquecimento continua
+baseada no intervalo principal. Pausa entre compras executadas, adições permitidas,
+pivôs, caixa e controles de risco mantêm as regras @4. A liquidação rápida e o
+bloqueio de novas entradas na última abertura secundária também se aplicam ao
+perfil comum e aos recortes trimestrais.
+
+Na API, `secondary_signals.execute_on_secondary` é um booleano estrito, opcional,
+com padrão `false`. O valor falso é omitido do snapshot para manter a representação
+anterior. Com `true`, o snapshot recebe `SECONDARY_SIGNALS@5`,
+`SECONDARY_NEXT_OPEN@1`, intervalo de execução secundário e
+`LIQUIDATE_FINAL_SECONDARY_OPEN@1`. A API e o worker rejeitam snapshots incoerentes.
+O relógio diferencia pedidos idempotentes e resultados equivalentes na interface.
+Não há migração dos processamentos @1–@4.
+
+Detalhes e PDF identificam o modo rápido e o intervalo efetivo. As guias de
+execução no gráfico secundário e no PDF usam a ocorrência registrada. A curva
+patrimonial detalhada e seu CSV permanecem disponíveis.
+
+Os testes experimentais de comparação entre relógios usaram o mesmo horário
+final principal para isolar o efeito da execução. O contrato @5 implementado usa
+a última abertura secundária quando liquida; por isso os resultados finais
+precisam ser calculados para a configuração efetivamente selecionada. O modo
+rápido pode aumentar operações e custos e não garante maior lucro.

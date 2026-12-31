@@ -1,0 +1,25 @@
+
+ RUN  v3.0.5 /home/cams7/Dev/Cripto_Tests/candlelab/candlelab-web
+
+ ✓ src/test/secondaryV4.test.tsx (5 tests) 333ms
+ ✓ src/test/secondaryProcessing.test.tsx (18 tests) 11787ms
+   ✓ envia a fonte, o intervalo e os filtros por processamento sem alterar o modo padrão 1440ms
+   ✓ habilita o processamento secundário em sessão sem fonte visual quando existem fontes no conjunto 521ms
+   ✓ mantém o processamento secundário desabilitado quando não existem fontes cadastradas 325ms
+   ✓ não exibe gráfico secundário em resultado strategy que não habilitou a opção, mesmo com fontes cadastradas 663ms
+   ✓ não exibe gráfico secundário em resultado combination que não habilitou a opção, mesmo com fontes cadastradas 443ms
+   ✓ não exibe gráfico secundário em resultado analysis que não habilitou a opção, mesmo com fontes cadastradas 440ms
+   ✓ reabre a fonte gravada no processamento em vez da seleção visual atual da sessão 1243ms
+   ✓ não exibe o secundário antes de um resultado secundário concluído: completed 571ms
+   ✓ abre o intervalo preservado quando o mesmo processamento passa de running para completed 1404ms
+   ✓ segue o intervalo do resultado selecionado e oculta o secundário ao escolher um resultado principal 1175ms
+   ✓ alinha o aquecimento em tempo e envia somente a desativação de filtro escolhida 1812ms
+   ✓ compara os parâmetros secundários gravados em cada processamento sem alterar o resumo financeiro 1180ms
+ ✓ src/test/executionSettings.test.tsx (1 test) 479ms
+   ✓ explica a liquidação trimestral conforme o relógio de execução 455ms
+
+ Test Files  3 passed (3)
+      Tests  24 passed (24)
+   Start at  16:22:17
+   Duration  22.92s (transform 4.36s, setup 6.33s, collect 5.53s, tests 12.60s, environment 3.84s, prepare 662ms)
+

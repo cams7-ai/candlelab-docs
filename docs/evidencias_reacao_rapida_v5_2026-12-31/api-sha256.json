@@ -1,0 +1,6 @@
+{
+  "candlelab/domain/secondary_signals.py": "39aba79d0672ab117f1d07f55b5e40f7a39d13d0139eb196172ba4497db1c2d1",
+  "candlelab/domain/primary_execution.py": "7eece92dd9f08c0930d754e9ff2597a85ee1943f3fa7a74984f098afe327a490",
+  "candlelab/domain/secondary_snapshot.py": "fa2c47f355c63345411ebdc025f0bba01b762c0842b633cfa2fb54ed9775b1e1",
+  "candlelab/application/service.py": "3e5b8585404a0c6e94d50e100e19b42e41921abc31ddcfaf32727740d7451ebf"
+}

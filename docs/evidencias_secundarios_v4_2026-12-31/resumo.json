@@ -1,0 +1,27 @@
+{
+  "stress_simulations": 330,
+  "neutral_controls": 95,
+  "neutral_controls_exact": true,
+  "baseline": {
+    "positive": 40,
+    "negative": 69,
+    "zero": 1
+  },
+  "scenarios": {
+    "additional_5bps": {
+      "positive": 21,
+      "negative": 88,
+      "zero": 1
+    },
+    "additional_10bps": {
+      "positive": 16,
+      "negative": 93,
+      "zero": 1
+    },
+    "additional_10bps_double_fee": {
+      "positive": 9,
+      "negative": 100,
+      "zero": 1
+    }
+  }
+}

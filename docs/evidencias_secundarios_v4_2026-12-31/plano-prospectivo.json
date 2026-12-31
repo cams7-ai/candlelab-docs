@@ -1,0 +1,5546 @@
+{
+  "status": "BLOCKED_WAITING_FOR_DATA_NOT_YET_PRODUCED",
+  "frozen_at_utc": "2026-12-31T19:23:07.361243+00:00",
+  "contract": "SECONDARY_SIGNALS@4",
+  "history_start_utc": "2026-12-22T00:00:00Z",
+  "trading_start_utc": "2027-01-01T00:00:00Z",
+  "trading_stop_exclusive_utc": "2027-02-01T00:00:00Z",
+  "warmup_primary_bars": 240,
+  "primary_interval": "1h",
+  "configurations": [
+    {
+      "source": "analise_adx_breakout_2026-12-29",
+      "strategy_id": "TV_ADX_BREAKOUT@1",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": true,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 14,
+        "consolidation_bars": 20,
+        "lookback": 20,
+        "adx_limit": "25"
+      },
+      "session": {
+        "name": "17 \u2014 Rob Booker \u2014 ADX breakout",
+        "dataset_id": "aff97708841c5007e74e6a8cc93bdc5f3d3e47d9e087a1982e519ef0ad3d5d03",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "8d5828bbb464470f91024d5d0457e7f5"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10510.92662819416",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10510.92662819416",
+        "total_fees": "439.28113494584",
+        "realized_pnl": "510.92662819416",
+        "unrealized_pnl": "0",
+        "return_pct": "5.1092662819416",
+        "buy_fills": 21,
+        "sell_fills": 21,
+        "closed_trades": 21,
+        "win_rate_pct": "28.5714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714",
+        "max_drawdown_pct": "3.22201758952823702005298831583868566032116563189847481339129102746586866486612170546590910884552068257918776455422321089"
+      }
+    },
+    {
+      "source": "analise_adx_breakout_2026-12-29",
+      "strategy_id": "TV_ADX_BREAKOUT@1",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "e1d94a79bcadc4f55266c66b14d27eedc1ca122a265f9037b63c29702bef5295",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": true,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 14,
+        "consolidation_bars": 20,
+        "lookback": 20,
+        "adx_limit": "25"
+      },
+      "session": {
+        "name": "17 \u2014 Rob Booker \u2014 ADX breakout",
+        "dataset_id": "aff97708841c5007e74e6a8cc93bdc5f3d3e47d9e087a1982e519ef0ad3d5d03",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "8d5828bbb464470f91024d5d0457e7f5"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10614.15113509746",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10614.15113509746",
+        "total_fees": "295.44161672254",
+        "realized_pnl": "614.15113509746",
+        "unrealized_pnl": "0",
+        "return_pct": "6.1415113509746",
+        "buy_fills": 14,
+        "sell_fills": 14,
+        "closed_trades": 14,
+        "win_rate_pct": "21.4285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714286",
+        "max_drawdown_pct": "4.01797990305479956447865616999437423915017176570310515788779583443060944867120390070445102263429244174251786532501623965"
+      }
+    },
+    {
+      "source": "analise_adx_breakout_2026-12-29",
+      "strategy_id": "TV_ADX_BREAKOUT@1",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "7bc471a56a7ac723bc2b9a28a71554dbb6d1fca5cff309f07601c642b42884a6",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": true,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 14,
+        "consolidation_bars": 20,
+        "lookback": 20,
+        "adx_limit": "25"
+      },
+      "session": {
+        "name": "17 \u2014 Rob Booker \u2014 ADX breakout",
+        "dataset_id": "aff97708841c5007e74e6a8cc93bdc5f3d3e47d9e087a1982e519ef0ad3d5d03",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "8d5828bbb464470f91024d5d0457e7f5"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10839.70695220165",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10839.70695220165",
+        "total_fees": "207.57371884835",
+        "realized_pnl": "839.70695220165",
+        "unrealized_pnl": "0",
+        "return_pct": "8.3970695220165",
+        "buy_fills": 10,
+        "sell_fills": 10,
+        "closed_trades": 10,
+        "win_rate_pct": "30",
+        "max_drawdown_pct": "2.75890905820004272675811366643593020917364067944864494101142966976908834394835079036157660344995317975973139112312481762"
+      }
+    },
+    {
+      "source": "analise_adx_breakout_2026-12-29",
+      "strategy_id": "TV_ADX_BREAKOUT@1",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "b7f0aad8dd80f3d73364da01d30b8508449d70e52411a15181b2eb91de02c428",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": true,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 14,
+        "consolidation_bars": 20,
+        "lookback": 20,
+        "adx_limit": "25"
+      },
+      "session": {
+        "name": "17 \u2014 Rob Booker \u2014 ADX breakout",
+        "dataset_id": "aff97708841c5007e74e6a8cc93bdc5f3d3e47d9e087a1982e519ef0ad3d5d03",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "8d5828bbb464470f91024d5d0457e7f5"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "11119.79451753161",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "11119.79451753161",
+        "total_fees": "63.44323841839",
+        "realized_pnl": "1119.79451753161",
+        "unrealized_pnl": "0",
+        "return_pct": "11.1979451753161",
+        "buy_fills": 3,
+        "sell_fills": 3,
+        "closed_trades": 3,
+        "win_rate_pct": "33.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "max_drawdown_pct": "2.36409983093240644379409128141060401738794886194796010999285686947600483856543942799786055878543351977774269679269682103"
+      }
+    },
+    {
+      "source": "analise_adx_breakout_2026-12-29",
+      "strategy_id": "TV_ADX_BREAKOUT@1",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "64a1302395722ffd676e921d4baac60d57dc91a669cc1d6c1917afcfb3f918f2",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 14,
+        "consolidation_bars": 20,
+        "lookback": 20,
+        "adx_limit": "25"
+      },
+      "session": {
+        "name": "17 \u2014 Rob Booker \u2014 ADX breakout",
+        "dataset_id": "aff97708841c5007e74e6a8cc93bdc5f3d3e47d9e087a1982e519ef0ad3d5d03",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "8d5828bbb464470f91024d5d0457e7f5"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "11138.85113721753",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "11138.85113721753",
+        "total_fees": "43.48340661247",
+        "realized_pnl": "1138.85113721753",
+        "unrealized_pnl": "0",
+        "return_pct": "11.3885113721753",
+        "buy_fills": 2,
+        "sell_fills": 2,
+        "closed_trades": 2,
+        "win_rate_pct": "50",
+        "max_drawdown_pct": "2.36410058169659296948160367376498612877063221905592620063256173118901980448759091314694872384448079732165567729359735511"
+      }
+    },
+    {
+      "source": "analise_channel_breakout_2026-12-27",
+      "strategy_id": "TV_CHANNEL_BREAKOUT@1",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": true,
+        "cooldown_bars": 180
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "tick": "0.01",
+        "lookback": 5
+      },
+      "session": {
+        "name": "04 \u2014 Channel breakout strategy",
+        "dataset_id": "e0deb7e800693ada2b846ec8ca6f5820be9da6b3eb28f7e8a044b16c7b14fe17",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "9c3613b6767d4e7cb6969ef813b3eaa3"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10131.99903288447",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10131.99903288447",
+        "total_fees": "183.82368690553",
+        "realized_pnl": "131.99903288447",
+        "unrealized_pnl": "0",
+        "return_pct": "1.3199903288447",
+        "buy_fills": 9,
+        "sell_fills": 9,
+        "closed_trades": 9,
+        "win_rate_pct": "22.2222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+        "max_drawdown_pct": "2.81808733321841388046150246635732681615716821468184566105214328022777027577618191579554506368364777584177641988021886049"
+      }
+    },
+    {
+      "source": "analise_channel_breakout_2026-12-27",
+      "strategy_id": "TV_CHANNEL_BREAKOUT@1",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "982a7d87a0fe636daf07bcd5244f242406c821cf408190609dce46bcbe30df87",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": true,
+        "cooldown_bars": 20
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "tick": "0.01",
+        "lookback": 5
+      },
+      "session": {
+        "name": "04 \u2014 Channel breakout strategy",
+        "dataset_id": "e0deb7e800693ada2b846ec8ca6f5820be9da6b3eb28f7e8a044b16c7b14fe17",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "9c3613b6767d4e7cb6969ef813b3eaa3"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10367.2689882435",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10367.2689882435",
+        "total_fees": "102.7593698165",
+        "realized_pnl": "367.2689882435",
+        "unrealized_pnl": "0",
+        "return_pct": "3.672689882435",
+        "buy_fills": 5,
+        "sell_fills": 5,
+        "closed_trades": 5,
+        "win_rate_pct": "60",
+        "max_drawdown_pct": "1.85945017053435622267053042808161660655342711171310599762680323754300388322602742385252269049551638431552661517556324549"
+      }
+    },
+    {
+      "source": "analise_channel_breakout_2026-12-27",
+      "strategy_id": "TV_CHANNEL_BREAKOUT@1",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "323254c188eea9e3ae51c56a84a9b7d603cdf0987898858d35c9b188992d2ab2",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 2,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "tick": "0.01",
+        "lookback": 5
+      },
+      "session": {
+        "name": "04 \u2014 Channel breakout strategy",
+        "dataset_id": "e0deb7e800693ada2b846ec8ca6f5820be9da6b3eb28f7e8a044b16c7b14fe17",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "9c3613b6767d4e7cb6969ef813b3eaa3"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10264.55550229285",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10264.55550229285",
+        "total_fees": "102.30019649715",
+        "realized_pnl": "264.55550229285",
+        "unrealized_pnl": "0",
+        "return_pct": "2.6455550229285",
+        "buy_fills": 5,
+        "sell_fills": 5,
+        "closed_trades": 5,
+        "win_rate_pct": "60",
+        "max_drawdown_pct": "2.12940865158203133722224119962424113529252398343332943007506473481157649506366163318068805760300993117002873170804724535"
+      }
+    },
+    {
+      "source": "analise_channel_breakout_2026-12-27",
+      "strategy_id": "TV_CHANNEL_BREAKOUT@1",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "e95248d9b86111a75779eba1a1c2fce4858c56c4307284484aad10f3c780a469",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "tick": "0.01",
+        "lookback": 5
+      },
+      "session": {
+        "name": "04 \u2014 Channel breakout strategy",
+        "dataset_id": "e0deb7e800693ada2b846ec8ca6f5820be9da6b3eb28f7e8a044b16c7b14fe17",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "9c3613b6767d4e7cb6969ef813b3eaa3"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10465.43599003305",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10465.43599003305",
+        "total_fees": "61.43804631695",
+        "realized_pnl": "465.43599003305",
+        "unrealized_pnl": "0",
+        "return_pct": "4.6543599003305",
+        "buy_fills": 3,
+        "sell_fills": 3,
+        "closed_trades": 3,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "3.25592198669905634150875444464501679546271447884972439553118783267642812498301123905422501290796576031721025627727428403"
+      }
+    },
+    {
+      "source": "analise_channel_breakout_2026-12-27",
+      "strategy_id": "TV_CHANNEL_BREAKOUT@1",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "c3d24564ad1d5e7a09b57170fbc44b846622afaa11b5a81b6880a79007f190cd",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": true,
+        "cooldown_bars": 2
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "tick": "0.01",
+        "lookback": 5
+      },
+      "session": {
+        "name": "04 \u2014 Channel breakout strategy",
+        "dataset_id": "e0deb7e800693ada2b846ec8ca6f5820be9da6b3eb28f7e8a044b16c7b14fe17",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "9c3613b6767d4e7cb6969ef813b3eaa3"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10197.7186049341",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10197.7186049341",
+        "total_fees": "20.1979336059",
+        "realized_pnl": "197.7186049341",
+        "unrealized_pnl": "0",
+        "return_pct": "1.977186049341",
+        "buy_fills": 1,
+        "sell_fills": 1,
+        "closed_trades": 1,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "1.01506943925108328163182013561253996948701499461766141192880311101506534904064115876665338990181381370732987640510590963"
+      }
+    },
+    {
+      "source": "analise_channel_breakout_c7c5caa6_2026-12-29",
+      "strategy_id": "TV_CHANNEL_BREAKOUT@1",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.15",
+        "cooldown_filter": true,
+        "cooldown_bars": 180
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "tick": "0",
+        "lookback": 20
+      },
+      "session": {
+        "name": "16 \u2014 Price channel strategy",
+        "dataset_id": "595c98d792eb34de029f7e032532818a27d8b7e7abece0c8e44209e99173efb7",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "c7c5caa60b2a41cfbea5c730fa50b193"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10043.6860663426",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10043.6860663426",
+        "total_fees": "163.2237852974",
+        "realized_pnl": "43.6860663426",
+        "unrealized_pnl": "0",
+        "return_pct": "0.436860663426",
+        "buy_fills": 8,
+        "sell_fills": 8,
+        "closed_trades": 8,
+        "win_rate_pct": "25",
+        "max_drawdown_pct": "4.17411317303207746192994782343178611293112642340432367357226149647845661586774487770240350052879456759173023263676395511"
+      }
+    },
+    {
+      "source": "analise_channel_breakout_c7c5caa6_2026-12-29",
+      "strategy_id": "TV_CHANNEL_BREAKOUT@1",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "9eed71805b38bac6b805965d4d731d3d41f026b185deb7501d5d8e2ae24b3dd5",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 2,
+        "body_filter": true,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": true,
+        "cooldown_bars": 20
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "tick": "0",
+        "lookback": 20
+      },
+      "session": {
+        "name": "16 \u2014 Price channel strategy",
+        "dataset_id": "595c98d792eb34de029f7e032532818a27d8b7e7abece0c8e44209e99173efb7",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "c7c5caa60b2a41cfbea5c730fa50b193"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10537.18358103555",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10537.18358103555",
+        "total_fees": "103.70157469445",
+        "realized_pnl": "537.18358103555",
+        "unrealized_pnl": "0",
+        "return_pct": "5.3718358103555",
+        "buy_fills": 5,
+        "sell_fills": 5,
+        "closed_trades": 5,
+        "win_rate_pct": "60",
+        "max_drawdown_pct": "3.72975092573320035683429078266521113691221545667665833991657359516833994686655636958347860899788181036795175377913649073"
+      }
+    },
+    {
+      "source": "analise_channel_breakout_c7c5caa6_2026-12-29",
+      "strategy_id": "TV_CHANNEL_BREAKOUT@1",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "e244d5a8a3d7d019e207b9709ec47aec97b34fc822f1ad98df6f3398a4ce9988",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": true,
+        "cooldown_bars": 12
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "tick": "0",
+        "lookback": 20
+      },
+      "session": {
+        "name": "16 \u2014 Price channel strategy",
+        "dataset_id": "595c98d792eb34de029f7e032532818a27d8b7e7abece0c8e44209e99173efb7",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "c7c5caa60b2a41cfbea5c730fa50b193"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10577.51858094998",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10577.51858094998",
+        "total_fees": "62.25891833002",
+        "realized_pnl": "577.51858094998",
+        "unrealized_pnl": "0",
+        "return_pct": "5.7751858094998",
+        "buy_fills": 3,
+        "sell_fills": 3,
+        "closed_trades": 3,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "3.30594563975942571289862183468566113770129359567822734415291408092684382720778298304190104069506814639902088976820262386"
+      }
+    },
+    {
+      "source": "analise_channel_breakout_c7c5caa6_2026-12-29",
+      "strategy_id": "TV_CHANNEL_BREAKOUT@1",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "f62b2aed07daffa463636c0d0f07040575ec9ed6f0b3caed6c11cd765e5d940f",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "tick": "0",
+        "lookback": 20
+      },
+      "session": {
+        "name": "16 \u2014 Price channel strategy",
+        "dataset_id": "595c98d792eb34de029f7e032532818a27d8b7e7abece0c8e44209e99173efb7",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "c7c5caa60b2a41cfbea5c730fa50b193"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10204.52008061707",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10204.52008061707",
+        "total_fees": "40.37944367293",
+        "realized_pnl": "204.52008061707",
+        "unrealized_pnl": "0",
+        "return_pct": "2.0452008061707",
+        "buy_fills": 2,
+        "sell_fills": 2,
+        "closed_trades": 2,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "2.10131666344991343744127046890484011698946546531721835136165916757426788282342244278314274372037138449737994948340959748"
+      }
+    },
+    {
+      "source": "analise_channel_breakout_c7c5caa6_2026-12-29",
+      "strategy_id": "TV_CHANNEL_BREAKOUT@1",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "e86c0b674dcd93b450f620534ac0cc108e4f5b2a653a83dc58c39af5c5e6c53e",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": true,
+        "cooldown_bars": 6
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "tick": "0",
+        "lookback": 20
+      },
+      "session": {
+        "name": "16 \u2014 Price channel strategy",
+        "dataset_id": "595c98d792eb34de029f7e032532818a27d8b7e7abece0c8e44209e99173efb7",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "c7c5caa60b2a41cfbea5c730fa50b193"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10000",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10000",
+        "total_fees": "0",
+        "realized_pnl": "0",
+        "unrealized_pnl": "0",
+        "return_pct": "0",
+        "buy_fills": 0,
+        "sell_fills": 0,
+        "closed_trades": 0,
+        "win_rate_pct": null,
+        "max_drawdown_pct": "0"
+      }
+    },
+    {
+      "source": "analise_consecutive_up_down_2026-12-27",
+      "strategy_id": "TV_CONSECUTIVE_UP_DOWN@1",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": true,
+        "cooldown_bars": 60
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "count": 3
+      },
+      "session": {
+        "name": "05 \u2014 Consecutive up/down strategy",
+        "dataset_id": "72d057ff668b3b0eb3af746a2ca1e6d47386333fa0db99a71c79354951a25cbd",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "c4d8912a655947dab50b1fd2d560a26b"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10173.04607305016",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10173.04607305016",
+        "total_fees": "102.25433690984",
+        "realized_pnl": "173.04607305016",
+        "unrealized_pnl": "0",
+        "return_pct": "1.7304607305016",
+        "buy_fills": 5,
+        "sell_fills": 5,
+        "closed_trades": 5,
+        "win_rate_pct": "40",
+        "max_drawdown_pct": "2.32042366981420789558549867612925211453436006130206366098659515162514726848537520449237604650540745389720381599147956589"
+      }
+    },
+    {
+      "source": "analise_consecutive_up_down_2026-12-27",
+      "strategy_id": "TV_CONSECUTIVE_UP_DOWN@1",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "a556715fb69f46e1b92d825aa257b946a8fe8e6505b88de092579b2cd4dfa58e",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": true,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.15",
+        "cooldown_filter": true,
+        "cooldown_bars": 60
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "count": 3
+      },
+      "session": {
+        "name": "05 \u2014 Consecutive up/down strategy",
+        "dataset_id": "72d057ff668b3b0eb3af746a2ca1e6d47386333fa0db99a71c79354951a25cbd",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "c4d8912a655947dab50b1fd2d560a26b"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "9865.59340734468",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "9865.59340734468",
+        "total_fees": "99.81326215532",
+        "realized_pnl": "-134.40659265532",
+        "unrealized_pnl": "0",
+        "return_pct": "-1.3440659265532",
+        "buy_fills": 5,
+        "sell_fills": 5,
+        "closed_trades": 5,
+        "win_rate_pct": "40",
+        "max_drawdown_pct": "2.24212137899044554779695953993159712690537987954021700968828595724837571399177469901025186182893081994684729447556238347"
+      }
+    },
+    {
+      "source": "analise_consecutive_up_down_2026-12-27",
+      "strategy_id": "TV_CONSECUTIVE_UP_DOWN@1",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "91f6b2757c8b744f79eeacde9c04d960f859870b475b69a5f205fac4e2a36b6e",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": true,
+        "cooldown_bars": 12
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "count": 3
+      },
+      "session": {
+        "name": "05 \u2014 Consecutive up/down strategy",
+        "dataset_id": "72d057ff668b3b0eb3af746a2ca1e6d47386333fa0db99a71c79354951a25cbd",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "c4d8912a655947dab50b1fd2d560a26b"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10209.46438618983",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10209.46438618983",
+        "total_fees": "143.92279618017",
+        "realized_pnl": "209.46438618983",
+        "unrealized_pnl": "0",
+        "return_pct": "2.0946438618983",
+        "buy_fills": 7,
+        "sell_fills": 7,
+        "closed_trades": 7,
+        "win_rate_pct": "28.5714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714",
+        "max_drawdown_pct": "1.74437355349902162468755544879507616998893360758296125348596382008814038390548132390289287300879713310157983016517968464"
+      }
+    },
+    {
+      "source": "analise_consecutive_up_down_2026-12-27",
+      "strategy_id": "TV_CONSECUTIVE_UP_DOWN@1",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "e43a39f41f4a1a2c50b3be38db9f427c39ebe480ddc496d1105fb0777bdac874",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": true,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": true,
+        "cooldown_bars": 12
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "count": 3
+      },
+      "session": {
+        "name": "05 \u2014 Consecutive up/down strategy",
+        "dataset_id": "72d057ff668b3b0eb3af746a2ca1e6d47386333fa0db99a71c79354951a25cbd",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "c4d8912a655947dab50b1fd2d560a26b"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "9847.05258377428",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "9847.05258377428",
+        "total_fees": "59.40774782572",
+        "realized_pnl": "-152.94741622572",
+        "unrealized_pnl": "0",
+        "return_pct": "-1.5294741622572",
+        "buy_fills": 3,
+        "sell_fills": 3,
+        "closed_trades": 3,
+        "win_rate_pct": "33.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "max_drawdown_pct": "1.9445787121016"
+      }
+    },
+    {
+      "source": "analise_consecutive_up_down_2026-12-27",
+      "strategy_id": "TV_CONSECUTIVE_UP_DOWN@1",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "52652f5caefe9e6f7bd8b572d0e1dde4c84da9ec84b33f5b42641dd3f1ecb067",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "count": 3
+      },
+      "session": {
+        "name": "05 \u2014 Consecutive up/down strategy",
+        "dataset_id": "72d057ff668b3b0eb3af746a2ca1e6d47386333fa0db99a71c79354951a25cbd",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "c4d8912a655947dab50b1fd2d560a26b"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "0.02621365577",
+        "final_position_qty": "0.165739",
+        "final_position_value": "9986.14932014",
+        "initial_equity": "10000",
+        "final_equity": "9986.17553379577",
+        "total_fees": "50.30618779423",
+        "realized_pnl": "17.29628781712",
+        "unrealized_pnl": "-31.12075402135",
+        "return_pct": "-0.1382446620423",
+        "buy_fills": 3,
+        "sell_fills": 2,
+        "closed_trades": 2,
+        "win_rate_pct": "50",
+        "max_drawdown_pct": "2.64113950277203143754418373375795149100859443365770783504521156576636949678524667476979297126184436368823928054698283574"
+      }
+    },
+    {
+      "source": "analise_greedy_2026-12-27",
+      "strategy_id": "TV_GREEDY@1",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "fb2e75c4bf35f8d7e38360c9405ac066ef910290e2fca4cfa54942e5bab1e06f",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "slippage_bps": "5",
+        "min_notional": "5",
+        "end_policy": "keep_open",
+        "entry_budget_pct": "10",
+        "max_entries": 100,
+        "max_daily_fills": 5,
+        "tick": "1",
+        "stop_ticks": 2000,
+        "target_ticks": 4000
+      },
+      "session": {
+        "name": "06 \u2014 Greedy strategy (com aquecimento)",
+        "dataset_id": "275a7ddcf967b8a32ef77df3ad6547baba73843e44d2ae4fe3a41c9d371129e1",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "2e1a1263170c4ddc8dccf1fbf0bf6a47"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "9032.04882848203507",
+        "final_position_qty": "0.009419",
+        "final_position_value": "989.74842581",
+        "initial_equity": "10000",
+        "final_equity": "10021.79725429203507",
+        "total_fees": "3.03090833948493",
+        "realized_pnl": "32.02415068153872",
+        "unrealized_pnl": "-10.22689638950365",
+        "return_pct": "0.2179725429203507",
+        "buy_fills": 2,
+        "sell_fills": 1,
+        "closed_trades": 1,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "0.254177814862043708439497117907881597124571197373698046719455809571960854546349110492949811903795721887269919518018634508"
+      }
+    },
+    {
+      "source": "analise_greedy_2026-12-27",
+      "strategy_id": "TV_GREEDY@1",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "05328c07ed84b1fe4fa5022cec1263475ee949363af388585c8e926e31cdb290",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "slippage_bps": "5",
+        "min_notional": "5",
+        "end_policy": "keep_open",
+        "entry_budget_pct": "10",
+        "max_entries": 100,
+        "max_daily_fills": 5,
+        "tick": "1",
+        "stop_ticks": 2000,
+        "target_ticks": 4000
+      },
+      "session": {
+        "name": "06 \u2014 Greedy strategy (com aquecimento)",
+        "dataset_id": "275a7ddcf967b8a32ef77df3ad6547baba73843e44d2ae4fe3a41c9d371129e1",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "2e1a1263170c4ddc8dccf1fbf0bf6a47"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "9038.81342284442188",
+        "final_position_qty": "0.00938",
+        "final_position_value": "985.6503062",
+        "initial_equity": "10000",
+        "final_equity": "10024.46372904442188",
+        "total_fees": "3.03748004881812",
+        "realized_pnl": "38.71873284802188",
+        "unrealized_pnl": "-14.2550038036",
+        "return_pct": "0.2446372904442188",
+        "buy_fills": 2,
+        "sell_fills": 1,
+        "closed_trades": 1,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "0.200237079732754033406649656002056488049266979693335787652393787368523766987444346114184060545982537910037697587033611094"
+      }
+    },
+    {
+      "source": "analise_greedy_2026-12-27",
+      "strategy_id": "TV_GREEDY@1",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "b70b4ac949725599a03c8aaa5d2703cbbe27b2d0de3c2337038137f8b1ac0533",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.15",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "slippage_bps": "5",
+        "min_notional": "5",
+        "end_policy": "keep_open",
+        "entry_budget_pct": "10",
+        "max_entries": 100,
+        "max_daily_fills": 5,
+        "tick": "1",
+        "stop_ticks": 2000,
+        "target_ticks": 4000
+      },
+      "session": {
+        "name": "06 \u2014 Greedy strategy (com aquecimento)",
+        "dataset_id": "275a7ddcf967b8a32ef77df3ad6547baba73843e44d2ae4fe3a41c9d371129e1",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "2e1a1263170c4ddc8dccf1fbf0bf6a47"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "8982.42071987842894",
+        "final_position_qty": "0.00969",
+        "final_position_value": "1018.2251031",
+        "initial_equity": "10000",
+        "final_equity": "10000.64582297842894",
+        "total_fees": "2.98124751899106",
+        "realized_pnl": "-17.64387402644556",
+        "unrealized_pnl": "18.2896970048745",
+        "return_pct": "0.0064582297842894",
+        "buy_fills": 2,
+        "sell_fills": 1,
+        "closed_trades": 1,
+        "win_rate_pct": "0",
+        "max_drawdown_pct": "0.1982975563749132"
+      }
+    },
+    {
+      "source": "analise_greedy_2026-12-27",
+      "strategy_id": "TV_GREEDY@1",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "ae4ce3aba440be001ea7ab73c71ed6a3dd1cd6902313543a2bd7047c440c1962",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.15",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "slippage_bps": "5",
+        "min_notional": "5",
+        "end_policy": "keep_open",
+        "entry_budget_pct": "10",
+        "max_entries": 100,
+        "max_daily_fills": 5,
+        "tick": "1",
+        "stop_ticks": 2000,
+        "target_ticks": 4000
+      },
+      "session": {
+        "name": "06 \u2014 Greedy strategy (com aquecimento)",
+        "dataset_id": "275a7ddcf967b8a32ef77df3ad6547baba73843e44d2ae4fe3a41c9d371129e1",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "2e1a1263170c4ddc8dccf1fbf0bf6a47"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "9000.0645939048745",
+        "final_position_qty": "0.00969",
+        "final_position_value": "1018.2251031",
+        "initial_equity": "10000",
+        "final_equity": "10018.2896970048745",
+        "total_fees": "0.9989364696255",
+        "realized_pnl": "0",
+        "unrealized_pnl": "18.2896970048745",
+        "return_pct": "0.182896970048745",
+        "buy_fills": 1,
+        "sell_fills": 0,
+        "closed_trades": 0,
+        "win_rate_pct": null,
+        "max_drawdown_pct": "0.159354264081102475533352819079909461661312073061264924882207046862264557504981407864750355623073685750902592433414403758"
+      }
+    },
+    {
+      "source": "analise_greedy_2026-12-27",
+      "strategy_id": "TV_GREEDY@1",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "93ed1da8bde10a0f45f052c38546f4cc83c17e9921857c8f887e805e74711947",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "slippage_bps": "5",
+        "min_notional": "5",
+        "end_policy": "keep_open",
+        "entry_budget_pct": "10",
+        "max_entries": 100,
+        "max_daily_fills": 5,
+        "tick": "1",
+        "stop_ticks": 2000,
+        "target_ticks": 4000
+      },
+      "session": {
+        "name": "06 \u2014 Greedy strategy (com aquecimento)",
+        "dataset_id": "275a7ddcf967b8a32ef77df3ad6547baba73843e44d2ae4fe3a41c9d371129e1",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "2e1a1263170c4ddc8dccf1fbf0bf6a47"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10000",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10000",
+        "total_fees": "0",
+        "realized_pnl": "0",
+        "unrealized_pnl": "0",
+        "return_pct": "0",
+        "buy_fills": 0,
+        "sell_fills": 0,
+        "closed_trades": 0,
+        "win_rate_pct": null,
+        "max_drawdown_pct": "0"
+      }
+    },
+    {
+      "source": "analise_inside_bar_2026-12-27",
+      "strategy_id": "TV_INSIDE_BAR@1",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 2,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240
+      },
+      "session": {
+        "name": "07 \u2014 Inside bar strategy",
+        "dataset_id": "35387fbf7dff7fcd0293219172513a5f8cf09c6e23eaa728761553ac77a1ae47",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "ede412dbbac04a50bbf317e1849109f7"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10414.68633972278",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10414.68633972278",
+        "total_fees": "206.16336305722",
+        "realized_pnl": "414.68633972278",
+        "unrealized_pnl": "0",
+        "return_pct": "4.1468633972278",
+        "buy_fills": 10,
+        "sell_fills": 10,
+        "closed_trades": 10,
+        "win_rate_pct": "30",
+        "max_drawdown_pct": "1.56816698434679521759882079346959212413366799744691896799015617968468273351300433775143516613921042529402340972141324075"
+      }
+    },
+    {
+      "source": "analise_inside_bar_2026-12-27",
+      "strategy_id": "TV_INSIDE_BAR@1",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "753ebc36bc7d495203e5836af44a42639814b1ba3ac2e5786605b8c5ab86967b",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.15",
+        "cooldown_filter": true,
+        "cooldown_bars": 60
+      },
+      "parameters": {
+        "warmup_bars": 240
+      },
+      "session": {
+        "name": "07 \u2014 Inside bar strategy",
+        "dataset_id": "35387fbf7dff7fcd0293219172513a5f8cf09c6e23eaa728761553ac77a1ae47",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "ede412dbbac04a50bbf317e1849109f7"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10508.9934531803",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10508.9934531803",
+        "total_fees": "202.6025499597",
+        "realized_pnl": "508.9934531803",
+        "unrealized_pnl": "0",
+        "return_pct": "5.089934531803",
+        "buy_fills": 10,
+        "sell_fills": 10,
+        "closed_trades": 10,
+        "win_rate_pct": "70",
+        "max_drawdown_pct": "6.26494520339697134552004426777857670974813707579055717565914353293675764568456528059223462827762900673612438103591549403"
+      }
+    },
+    {
+      "source": "analise_inside_bar_2026-12-27",
+      "strategy_id": "TV_INSIDE_BAR@1",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "ca460ca22cb4d07c833d470d5e4dba84f6113d28bca1182ce8343d8de0efca4d",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": true,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240
+      },
+      "session": {
+        "name": "07 \u2014 Inside bar strategy",
+        "dataset_id": "35387fbf7dff7fcd0293219172513a5f8cf09c6e23eaa728761553ac77a1ae47",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "ede412dbbac04a50bbf317e1849109f7"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10005.49458224484",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10005.49458224484",
+        "total_fees": "20.00548975516",
+        "realized_pnl": "5.49458224484",
+        "unrealized_pnl": "0",
+        "return_pct": "0.0549458224484",
+        "buy_fills": 1,
+        "sell_fills": 1,
+        "closed_trades": 1,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "0.503074850390358693446962053970692077901901648717715441836918510163496719859074821577776831680905540463143411027007366981"
+      }
+    },
+    {
+      "source": "analise_inside_bar_2026-12-27",
+      "strategy_id": "TV_INSIDE_BAR@1",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "f6035d2a7abc64881bc81e971d0a32bb52174054497bb67bedfd017301563037",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240
+      },
+      "session": {
+        "name": "07 \u2014 Inside bar strategy",
+        "dataset_id": "35387fbf7dff7fcd0293219172513a5f8cf09c6e23eaa728761553ac77a1ae47",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "ede412dbbac04a50bbf317e1849109f7"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10300.67353789488",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10300.67353789488",
+        "total_fees": "61.58516268512",
+        "realized_pnl": "300.67353789488",
+        "unrealized_pnl": "0",
+        "return_pct": "3.0067353789488",
+        "buy_fills": 3,
+        "sell_fills": 3,
+        "closed_trades": 3,
+        "win_rate_pct": "66.6666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "max_drawdown_pct": "1.77584146083229261029322910116521095827422018125228698735290757046060828580951548942283879756799842130707365255250727335"
+      }
+    },
+    {
+      "source": "analise_inside_bar_2026-12-27",
+      "strategy_id": "TV_INSIDE_BAR@1",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "7583a489ad37d8cfa85a74b078dfe410621fcbdb5d2651e232581a45110c2c06",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240
+      },
+      "session": {
+        "name": "07 \u2014 Inside bar strategy",
+        "dataset_id": "35387fbf7dff7fcd0293219172513a5f8cf09c6e23eaa728761553ac77a1ae47",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "ede412dbbac04a50bbf317e1849109f7"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10100.91774395257",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10100.91774395257",
+        "total_fees": "40.42545395743",
+        "realized_pnl": "100.91774395257",
+        "unrealized_pnl": "0",
+        "return_pct": "1.0091774395257",
+        "buy_fills": 2,
+        "sell_fills": 2,
+        "closed_trades": 2,
+        "win_rate_pct": "50",
+        "max_drawdown_pct": "1.72610777633673019838788111983238659147184138563666847300794623336114292106173061108002924136467070667440478030722563849"
+      }
+    },
+    {
+      "source": "analise_keltner_2026-12-27",
+      "strategy_id": "TV_KELTNER@1",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": true,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": true,
+        "cooldown_bars": 180
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 20,
+        "atr_period": 10,
+        "multiplier": "0.5"
+      },
+      "session": {
+        "name": "08 \u2014 Keltner channels strategy",
+        "dataset_id": "c7de8b6e3c091206b1cf6f7d29263848c9da4d1cadef90b50ef343c081933bdb",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "33111480144a4f5e9828ca41108bb7f4"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10000",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10000",
+        "total_fees": "0",
+        "realized_pnl": "0",
+        "unrealized_pnl": "0",
+        "return_pct": "0",
+        "buy_fills": 0,
+        "sell_fills": 0,
+        "closed_trades": 0,
+        "win_rate_pct": null,
+        "max_drawdown_pct": "0"
+      }
+    },
+    {
+      "source": "analise_keltner_2026-12-27",
+      "strategy_id": "TV_KELTNER@1",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "f69a8506b6b373fc23460d21bfbda3af200076311d473bd5e38ce8c25105eae7",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": true,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": true,
+        "cooldown_bars": 60
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 20,
+        "atr_period": 10,
+        "multiplier": "0.5"
+      },
+      "session": {
+        "name": "08 \u2014 Keltner channels strategy",
+        "dataset_id": "c7de8b6e3c091206b1cf6f7d29263848c9da4d1cadef90b50ef343c081933bdb",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "33111480144a4f5e9828ca41108bb7f4"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "9920.81402466359",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "9920.81402466359",
+        "total_fees": "119.22415000641",
+        "realized_pnl": "-79.18597533641",
+        "unrealized_pnl": "0",
+        "return_pct": "-0.7918597533641",
+        "buy_fills": 6,
+        "sell_fills": 6,
+        "closed_trades": 6,
+        "win_rate_pct": "33.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "max_drawdown_pct": "1.3012353269424"
+      }
+    },
+    {
+      "source": "analise_keltner_2026-12-27",
+      "strategy_id": "TV_KELTNER@1",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "6ccc23691477e55bcabe807e5b58bc3c8f5faa7e814c01c539e56445e4cea73c",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 20,
+        "atr_period": 10,
+        "multiplier": "0.5"
+      },
+      "session": {
+        "name": "08 \u2014 Keltner channels strategy",
+        "dataset_id": "c7de8b6e3c091206b1cf6f7d29263848c9da4d1cadef90b50ef343c081933bdb",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "33111480144a4f5e9828ca41108bb7f4"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10150.992089214",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10150.992089214",
+        "total_fees": "222.536923806",
+        "realized_pnl": "150.992089214",
+        "unrealized_pnl": "0",
+        "return_pct": "1.50992089214",
+        "buy_fills": 11,
+        "sell_fills": 11,
+        "closed_trades": 11,
+        "win_rate_pct": "36.3636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636363636",
+        "max_drawdown_pct": "2.06988337487342618046347789881286689824777932906432814862609770187343531365055487744320893129399799280011560087838130826"
+      }
+    },
+    {
+      "source": "analise_keltner_2026-12-27",
+      "strategy_id": "TV_KELTNER@1",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "1ff4651c04cc891de59f7b13078039ecffcc10741410535970d7f038cd6e9100",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 20,
+        "atr_period": 10,
+        "multiplier": "0.5"
+      },
+      "session": {
+        "name": "08 \u2014 Keltner channels strategy",
+        "dataset_id": "c7de8b6e3c091206b1cf6f7d29263848c9da4d1cadef90b50ef343c081933bdb",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "33111480144a4f5e9828ca41108bb7f4"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10231.49869392225",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10231.49869392225",
+        "total_fees": "141.19735804775",
+        "realized_pnl": "231.49869392225",
+        "unrealized_pnl": "0",
+        "return_pct": "2.3149869392225",
+        "buy_fills": 7,
+        "sell_fills": 7,
+        "closed_trades": 7,
+        "win_rate_pct": "42.8571428571428571428571428571428571428571428571428571428571428571428571428571428571428571428571428571428571428571428571",
+        "max_drawdown_pct": "2.16465679034735942025518897560866254252832419965201990059054299920437838459059965893403727238733048489031791557165943593"
+      }
+    },
+    {
+      "source": "analise_keltner_2026-12-27",
+      "strategy_id": "TV_KELTNER@1",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "d9257173e93541c597ce980cbba3bf82fe5e1ced5e0ad9b346d7034fd45e8623",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": true,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 20,
+        "atr_period": 10,
+        "multiplier": "0.5"
+      },
+      "session": {
+        "name": "08 \u2014 Keltner channels strategy",
+        "dataset_id": "c7de8b6e3c091206b1cf6f7d29263848c9da4d1cadef90b50ef343c081933bdb",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "33111480144a4f5e9828ca41108bb7f4"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10041.06683124764",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10041.06683124764",
+        "total_fees": "59.74977587236",
+        "realized_pnl": "41.06683124764",
+        "unrealized_pnl": "0",
+        "return_pct": "0.4106683124764",
+        "buy_fills": 3,
+        "sell_fills": 3,
+        "closed_trades": 3,
+        "win_rate_pct": "66.6666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "max_drawdown_pct": "1.01371262774595474571439429454477110077012494804430942618000287309423729657127499957839885626149036098624087518006916455"
+      }
+    },
+    {
+      "source": "analise_ma_confirmation_2026-12-28",
+      "strategy_id": "TV_MA_CONFIRMATION@1",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": true,
+        "cooldown_bars": 180
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 9,
+        "confirmations": 3
+      },
+      "session": {
+        "name": "11 \u2014 Moving average crossover",
+        "dataset_id": "43d81a74dc0e68c103939a1c5598d54e6197fc9a32675001ed7109743462fc8d",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "b19953964b2d4edcb8945cc82f46fd00"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10176.90631916726",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10176.90631916726",
+        "total_fees": "39.99051369274",
+        "realized_pnl": "176.90631916726",
+        "unrealized_pnl": "0",
+        "return_pct": "1.7690631916726",
+        "buy_fills": 2,
+        "sell_fills": 2,
+        "closed_trades": 2,
+        "win_rate_pct": "50",
+        "max_drawdown_pct": "1.67963430526240670343408301729632300967266588425520152423941362228126952605723260001053373086415966226237212705462572326"
+      }
+    },
+    {
+      "source": "analise_ma_confirmation_2026-12-28",
+      "strategy_id": "TV_MA_CONFIRMATION@1",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "78267584db976374ad030024d9d49ef6c8e797232b5c54b77d8c1ca818439976",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 9,
+        "confirmations": 3
+      },
+      "session": {
+        "name": "11 \u2014 Moving average crossover",
+        "dataset_id": "43d81a74dc0e68c103939a1c5598d54e6197fc9a32675001ed7109743462fc8d",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "b19953964b2d4edcb8945cc82f46fd00"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "0.01181065215",
+        "final_position_qty": "0.167338",
+        "final_position_value": "10252.97998504",
+        "initial_equity": "10000",
+        "final_equity": "10252.99179569215",
+        "total_fees": "212.06738223785",
+        "realized_pnl": "237.11561800257",
+        "unrealized_pnl": "15.87617768958",
+        "return_pct": "2.5299179569215",
+        "buy_fills": 11,
+        "sell_fills": 10,
+        "closed_trades": 10,
+        "win_rate_pct": "30",
+        "max_drawdown_pct": "1.96266473356159690361268689462133614591499015010061089802868341589336402915185422649769908618494661199490238414279343591"
+      }
+    },
+    {
+      "source": "analise_ma_confirmation_2026-12-28",
+      "strategy_id": "TV_MA_CONFIRMATION@1",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "a1ffc24b3c50a9d7daa87b2e08de202e45491f36f9522c3cc808b8fc96c68486",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": true,
+        "cooldown_bars": 36
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 9,
+        "confirmations": 3
+      },
+      "session": {
+        "name": "11 \u2014 Moving average crossover",
+        "dataset_id": "43d81a74dc0e68c103939a1c5598d54e6197fc9a32675001ed7109743462fc8d",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "b19953964b2d4edcb8945cc82f46fd00"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10316.87279693506",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10316.87279693506",
+        "total_fees": "223.76249140494",
+        "realized_pnl": "316.87279693506",
+        "unrealized_pnl": "0",
+        "return_pct": "3.1687279693506",
+        "buy_fills": 11,
+        "sell_fills": 11,
+        "closed_trades": 11,
+        "win_rate_pct": "27.2727272727272727272727272727272727272727272727272727272727272727272727272727272727272727272727272727272727272727272727",
+        "max_drawdown_pct": "1.89355046622176203894265468799159631179439966514904870596838979943820542324593344223888518462042805763130495494431978105"
+      }
+    },
+    {
+      "source": "analise_ma_confirmation_2026-12-28",
+      "strategy_id": "TV_MA_CONFIRMATION@1",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "7a1f80650cc101234fa1a27fb93b6e4c20e3dd56510a1ad0f7b82639a814c68e",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.15",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 9,
+        "confirmations": 3
+      },
+      "session": {
+        "name": "11 \u2014 Moving average crossover",
+        "dataset_id": "43d81a74dc0e68c103939a1c5598d54e6197fc9a32675001ed7109743462fc8d",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "b19953964b2d4edcb8945cc82f46fd00"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "0.00652290639",
+        "final_position_qty": "0.162224",
+        "final_position_value": "9939.63968192",
+        "initial_equity": "10000",
+        "final_equity": "9939.64620482639",
+        "total_fees": "164.82667246361",
+        "realized_pnl": "-101.92631346897",
+        "unrealized_pnl": "41.57251829536",
+        "return_pct": "-0.6035379517361",
+        "buy_fills": 9,
+        "sell_fills": 8,
+        "closed_trades": 8,
+        "win_rate_pct": "37.5",
+        "max_drawdown_pct": "5.1540302411349"
+      }
+    },
+    {
+      "source": "analise_ma_confirmation_2026-12-28",
+      "strategy_id": "TV_MA_CONFIRMATION@1",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "ad3a59c317298e1252572a72f4fc44623449e29f10d188bd7e75dd06164b5eac",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 9,
+        "confirmations": 3
+      },
+      "session": {
+        "name": "11 \u2014 Moving average crossover",
+        "dataset_id": "43d81a74dc0e68c103939a1c5598d54e6197fc9a32675001ed7109743462fc8d",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "b19953964b2d4edcb8945cc82f46fd00"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "0.0556018001",
+        "final_position_qty": "0.169955",
+        "final_position_value": "10413.3264014",
+        "initial_equity": "10000",
+        "final_equity": "10413.3820032001",
+        "total_fees": "91.7984910599",
+        "realized_pnl": "369.8282913764",
+        "unrealized_pnl": "43.5537118237",
+        "return_pct": "4.133820032001",
+        "buy_fills": 5,
+        "sell_fills": 4,
+        "closed_trades": 4,
+        "win_rate_pct": "50",
+        "max_drawdown_pct": "1.8033755994552"
+      }
+    },
+    {
+      "source": "analise_macd_2026-12-28",
+      "strategy_id": "TV_MACD@1",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": true,
+        "cooldown_bars": 180
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "session": {
+        "name": "09 \u2014 MACD strategy",
+        "dataset_id": "99362afc82b0174919bb052d0b2ef6cf0b4192fed7906530a21d7137a6823bf0",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "c65af0eb62674fa08d448252a8a9b3d0"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10340.0400666313",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10340.0400666313",
+        "total_fees": "20.3403507687",
+        "realized_pnl": "340.0400666313",
+        "unrealized_pnl": "0",
+        "return_pct": "3.400400666313",
+        "buy_fills": 1,
+        "sell_fills": 1,
+        "closed_trades": 1,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "1.8346068334239298026119011834441652917565640594405956698904406180743158169104594384257802145010929039224692087578871453"
+      }
+    },
+    {
+      "source": "analise_macd_2026-12-28",
+      "strategy_id": "TV_MACD@1",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "78267584db976374ad030024d9d49ef6c8e797232b5c54b77d8c1ca818439976",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": true,
+        "cooldown_bars": 60
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "session": {
+        "name": "09 \u2014 MACD strategy",
+        "dataset_id": "99362afc82b0174919bb052d0b2ef6cf0b4192fed7906530a21d7137a6823bf0",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "c65af0eb62674fa08d448252a8a9b3d0"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10334.82041584646",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10334.82041584646",
+        "total_fees": "101.99034329354",
+        "realized_pnl": "334.82041584646",
+        "unrealized_pnl": "0",
+        "return_pct": "3.3482041584646",
+        "buy_fills": 5,
+        "sell_fills": 5,
+        "closed_trades": 5,
+        "win_rate_pct": "40",
+        "max_drawdown_pct": "1.44479487687316714524343240350252131109306942367287823169671757550584559138169392342586978202358065528952199498698397922"
+      }
+    },
+    {
+      "source": "analise_macd_2026-12-28",
+      "strategy_id": "TV_MACD@1",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "a1ffc24b3c50a9d7daa87b2e08de202e45491f36f9522c3cc808b8fc96c68486",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": true,
+        "cooldown_bars": 36
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "session": {
+        "name": "09 \u2014 MACD strategy",
+        "dataset_id": "99362afc82b0174919bb052d0b2ef6cf0b4192fed7906530a21d7137a6823bf0",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "c65af0eb62674fa08d448252a8a9b3d0"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "0.04751431733",
+        "final_position_qty": "0.179393",
+        "final_position_value": "11005.99914269",
+        "initial_equity": "10000",
+        "final_equity": "11006.04665700733",
+        "total_fees": "135.85598001267",
+        "realized_pnl": "939.03383856331",
+        "unrealized_pnl": "67.01281844402",
+        "return_pct": "10.0604665700733",
+        "buy_fills": 7,
+        "sell_fills": 6,
+        "closed_trades": 6,
+        "win_rate_pct": "66.6666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "max_drawdown_pct": "1.5071285948292205528608464942809568080535851289141765643955022051957072625436579206762268193777462947923088085116125873"
+      }
+    },
+    {
+      "source": "analise_macd_2026-12-28",
+      "strategy_id": "TV_MACD@1",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "7a1f80650cc101234fa1a27fb93b6e4c20e3dd56510a1ad0f7b82639a814c68e",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "session": {
+        "name": "09 \u2014 MACD strategy",
+        "dataset_id": "99362afc82b0174919bb052d0b2ef6cf0b4192fed7906530a21d7137a6823bf0",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "c65af0eb62674fa08d448252a8a9b3d0"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "0.01782242792",
+        "final_position_qty": "0.17134",
+        "final_position_value": "10511.9368822",
+        "initial_equity": "10000",
+        "final_equity": "10511.95470462792",
+        "total_fees": "92.71389643208",
+        "realized_pnl": "481.94880254852",
+        "unrealized_pnl": "30.0059020794",
+        "return_pct": "5.1195470462792",
+        "buy_fills": 5,
+        "sell_fills": 4,
+        "closed_trades": 4,
+        "win_rate_pct": "75",
+        "max_drawdown_pct": "2.11423939608966442745768273067444263352515294367526097306243620898737561034595734523521591260360043281795688710866482776"
+      }
+    },
+    {
+      "source": "analise_macd_2026-12-28",
+      "strategy_id": "TV_MACD@1",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "ad3a59c317298e1252572a72f4fc44623449e29f10d188bd7e75dd06164b5eac",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "session": {
+        "name": "09 \u2014 MACD strategy",
+        "dataset_id": "99362afc82b0174919bb052d0b2ef6cf0b4192fed7906530a21d7137a6823bf0",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "c65af0eb62674fa08d448252a8a9b3d0"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10110.59663100188",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10110.59663100188",
+        "total_fees": "59.17045499812",
+        "realized_pnl": "110.59663100188",
+        "unrealized_pnl": "0",
+        "return_pct": "1.1059663100188",
+        "buy_fills": 3,
+        "sell_fills": 3,
+        "closed_trades": 3,
+        "win_rate_pct": "66.6666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "max_drawdown_pct": "4.9019962669932"
+      }
+    },
+    {
+      "source": "analise_momentum_stop_2026-12-28",
+      "strategy_id": "TV_MOMENTUM_STOP@1",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": true,
+        "cooldown_bars": 180
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "tick": "0.01",
+        "period": 24
+      },
+      "session": {
+        "name": "10 \u2014 Momentum strategy",
+        "dataset_id": "c986bbcaf10f87f41930974b10352c19a14e875a4382b36b273784f6cac40d40",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "05748fad5c08450cad11217f27d3624b"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10146.1825127384",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10146.1825127384",
+        "total_fees": "61.1455585216",
+        "realized_pnl": "146.1825127384",
+        "unrealized_pnl": "0",
+        "return_pct": "1.461825127384",
+        "buy_fills": 3,
+        "sell_fills": 3,
+        "closed_trades": 3,
+        "win_rate_pct": "33.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "max_drawdown_pct": "2.46773815135912643379933517301460452320966782820944049902945549855740375179802808070445463056984718533665725057755380703"
+      }
+    },
+    {
+      "source": "analise_momentum_stop_2026-12-28",
+      "strategy_id": "TV_MOMENTUM_STOP@1",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "4e3adb53c65cf6c155c1b851480b098b2675dc96ea16972ccc6fc0b73114421d",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": true,
+        "cooldown_bars": 60
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "tick": "0.01",
+        "period": 24
+      },
+      "session": {
+        "name": "10 \u2014 Momentum strategy",
+        "dataset_id": "c986bbcaf10f87f41930974b10352c19a14e875a4382b36b273784f6cac40d40",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "05748fad5c08450cad11217f27d3624b"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10058.23991629513",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10058.23991629513",
+        "total_fees": "80.65134001487",
+        "realized_pnl": "58.23991629513",
+        "unrealized_pnl": "0",
+        "return_pct": "0.5823991629513",
+        "buy_fills": 4,
+        "sell_fills": 4,
+        "closed_trades": 4,
+        "win_rate_pct": "50",
+        "max_drawdown_pct": "2.61763705986763916704712984525404907601859055268879703636655045160272954230812805408386918716319169299668563184598409209"
+      }
+    },
+    {
+      "source": "analise_momentum_stop_2026-12-28",
+      "strategy_id": "TV_MOMENTUM_STOP@1",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "137fed0fb9cd95f96ec4a960f15bcb34afa31daaa78d73ba00c6f1d7b97a2b8e",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 2,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": true,
+        "cooldown_bars": 36
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "tick": "0.01",
+        "period": 24
+      },
+      "session": {
+        "name": "10 \u2014 Momentum strategy",
+        "dataset_id": "c986bbcaf10f87f41930974b10352c19a14e875a4382b36b273784f6cac40d40",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "05748fad5c08450cad11217f27d3624b"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10169.58047653268",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10169.58047653268",
+        "total_fees": "40.68870072732",
+        "realized_pnl": "169.58047653268",
+        "unrealized_pnl": "0",
+        "return_pct": "1.6958047653268",
+        "buy_fills": 2,
+        "sell_fills": 2,
+        "closed_trades": 2,
+        "win_rate_pct": "50",
+        "max_drawdown_pct": "1.95066274709172074832132012117101933221526066435323034931955466938056384978549105206502426883929103538921956782482493845"
+      }
+    },
+    {
+      "source": "analise_momentum_stop_2026-12-28",
+      "strategy_id": "TV_MOMENTUM_STOP@1",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "28d49256b5d4eeadc93b01b81fd678b979afafc48aa928d9fe4d801150429a2a",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "tick": "0.01",
+        "period": 24
+      },
+      "session": {
+        "name": "10 \u2014 Momentum strategy",
+        "dataset_id": "c986bbcaf10f87f41930974b10352c19a14e875a4382b36b273784f6cac40d40",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "05748fad5c08450cad11217f27d3624b"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10000",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10000",
+        "total_fees": "0",
+        "realized_pnl": "0",
+        "unrealized_pnl": "0",
+        "return_pct": "0",
+        "buy_fills": 0,
+        "sell_fills": 0,
+        "closed_trades": 0,
+        "win_rate_pct": null,
+        "max_drawdown_pct": "0"
+      }
+    },
+    {
+      "source": "analise_momentum_stop_2026-12-28",
+      "strategy_id": "TV_MOMENTUM_STOP@1",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "ab93f8392e39f4102f0e55f19df8c0c4e4673aa31317b5b124f540dfff0e4562",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "tick": "0.01",
+        "period": 24
+      },
+      "session": {
+        "name": "10 \u2014 Momentum strategy",
+        "dataset_id": "c986bbcaf10f87f41930974b10352c19a14e875a4382b36b273784f6cac40d40",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "05748fad5c08450cad11217f27d3624b"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10052.25568666785",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10052.25568666785",
+        "total_fees": "20.05225558215",
+        "realized_pnl": "52.25568666785",
+        "unrealized_pnl": "0",
+        "return_pct": "0.5225568666785",
+        "buy_fills": 1,
+        "sell_fills": 1,
+        "closed_trades": 1,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "4.6149106141103206352538731508536062676157509424069050385809409503997641734706032437834801538121340625427249426442048384"
+      }
+    },
+    {
+      "source": "analise_outside_bar_2026-12-29",
+      "strategy_id": "TV_OUTSIDE_BAR@1",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": true,
+        "cooldown_bars": 180
+      },
+      "parameters": {
+        "warmup_bars": 240
+      },
+      "session": {
+        "name": "12 \u2014 Outside bar strategy",
+        "dataset_id": "c3c2802100cdbe21722e8cd2fec09294e886f60ee3d4b356e89666afffd53a46",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "711db5b6d48240e1941103a02b96bd2f"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "0.01028864191",
+        "final_position_qty": "0.166593",
+        "final_position_value": "10037.60475018",
+        "initial_equity": "10000",
+        "final_equity": "10037.61503882191",
+        "total_fees": "90.46456450809",
+        "realized_pnl": "85.00345721223",
+        "unrealized_pnl": "-47.38841839032",
+        "return_pct": "0.3761503882191",
+        "buy_fills": 5,
+        "sell_fills": 4,
+        "closed_trades": 4,
+        "win_rate_pct": "50",
+        "max_drawdown_pct": "2.43564685219004281741907933127006119061952156609693317249713514066809628624429695167469618968716492386234836147292685999"
+      }
+    },
+    {
+      "source": "analise_outside_bar_2026-12-29",
+      "strategy_id": "TV_OUTSIDE_BAR@1",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "5aca39dd331e3f29404400d0194e24b05644dc11381f765eb26ff5df2278ec8c",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": true,
+        "cooldown_bars": 60
+      },
+      "parameters": {
+        "warmup_bars": 240
+      },
+      "session": {
+        "name": "12 \u2014 Outside bar strategy",
+        "dataset_id": "c3c2802100cdbe21722e8cd2fec09294e886f60ee3d4b356e89666afffd53a46",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "711db5b6d48240e1941103a02b96bd2f"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "9988.92687368551",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "9988.92687368551",
+        "total_fees": "243.60035280449",
+        "realized_pnl": "-11.07312631449",
+        "unrealized_pnl": "0",
+        "return_pct": "-0.1107312631449",
+        "buy_fills": 12,
+        "sell_fills": 12,
+        "closed_trades": 12,
+        "win_rate_pct": "25",
+        "max_drawdown_pct": "3.51591278711374205111274359037090066797022737856731264419870430585083258374731244408054521116519023086710462201189068792"
+      }
+    },
+    {
+      "source": "analise_outside_bar_2026-12-29",
+      "strategy_id": "TV_OUTSIDE_BAR@1",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "6a8210435b68436b57ad84525476689f8f6322ceb4b6818190a839cd626ccf87",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 2,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": true,
+        "cooldown_bars": 36
+      },
+      "parameters": {
+        "warmup_bars": 240
+      },
+      "session": {
+        "name": "12 \u2014 Outside bar strategy",
+        "dataset_id": "c3c2802100cdbe21722e8cd2fec09294e886f60ee3d4b356e89666afffd53a46",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "711db5b6d48240e1941103a02b96bd2f"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "9979.54968831121",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "9979.54968831121",
+        "total_fees": "99.39559445879",
+        "realized_pnl": "-20.45031168879",
+        "unrealized_pnl": "0",
+        "return_pct": "-0.2045031168879",
+        "buy_fills": 5,
+        "sell_fills": 5,
+        "closed_trades": 5,
+        "win_rate_pct": "40",
+        "max_drawdown_pct": "1.7124123027417"
+      }
+    },
+    {
+      "source": "analise_outside_bar_2026-12-29",
+      "strategy_id": "TV_OUTSIDE_BAR@1",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "8b9943013a6e06baeed8cf2a07ed6405a3025328e57c550c658af5a021205da9",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 2,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240
+      },
+      "session": {
+        "name": "12 \u2014 Outside bar strategy",
+        "dataset_id": "c3c2802100cdbe21722e8cd2fec09294e886f60ee3d4b356e89666afffd53a46",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "711db5b6d48240e1941103a02b96bd2f"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10000",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10000",
+        "total_fees": "0",
+        "realized_pnl": "0",
+        "unrealized_pnl": "0",
+        "return_pct": "0",
+        "buy_fills": 0,
+        "sell_fills": 0,
+        "closed_trades": 0,
+        "win_rate_pct": null,
+        "max_drawdown_pct": "0"
+      }
+    },
+    {
+      "source": "analise_outside_bar_2026-12-29",
+      "strategy_id": "TV_OUTSIDE_BAR@1",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "c246d534f6d7375583745d5ee8f6dbd5cbf9707839ef90737b4d0d3435be85e4",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": true,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240
+      },
+      "session": {
+        "name": "12 \u2014 Outside bar strategy",
+        "dataset_id": "c3c2802100cdbe21722e8cd2fec09294e886f60ee3d4b356e89666afffd53a46",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "711db5b6d48240e1941103a02b96bd2f"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10077.74518907848",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10077.74518907848",
+        "total_fees": "20.07782236152",
+        "realized_pnl": "77.74518907848",
+        "unrealized_pnl": "0",
+        "return_pct": "0.7774518907848",
+        "buy_fills": 1,
+        "sell_fills": 1,
+        "closed_trades": 1,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "4.78757599929056335913224693800314408637549066008214338624012213303669829970533627635241478354460262649350813358943208611"
+      }
+    },
+    {
+      "source": "analise_parabolic_sar_2026-12-29",
+      "strategy_id": "TV_PARABOLIC_SAR@1",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 2,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": true,
+        "cooldown_bars": 12
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "start": "0.02",
+        "increment": "0.02",
+        "maximum": "0.2"
+      },
+      "session": {
+        "name": "13 \u2014 Parabolic SAR strategy",
+        "dataset_id": "6f9c93c49990f77737aa21bbd602453051909df34dbdb843a0222a64c2e375d1",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "8e773035b69448e487f18382bca17d00"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10381.33453311338",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10381.33453311338",
+        "total_fees": "163.79117858662",
+        "realized_pnl": "381.33453311338",
+        "unrealized_pnl": "0",
+        "return_pct": "3.8133453311338",
+        "buy_fills": 8,
+        "sell_fills": 8,
+        "closed_trades": 8,
+        "win_rate_pct": "62.5",
+        "max_drawdown_pct": "6.06489192428835808230141172640780655650566654608640057219900491154487314151670540778831092516082607543399979223287027099"
+      }
+    },
+    {
+      "source": "analise_parabolic_sar_2026-12-29",
+      "strategy_id": "TV_PARABOLIC_SAR@1",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "fe92c4b906185d85025a1c897ef7e5c6db5f2b672ac15a1a2544b7719e13c11c",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": true,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "start": "0.02",
+        "increment": "0.02",
+        "maximum": "0.2"
+      },
+      "session": {
+        "name": "13 \u2014 Parabolic SAR strategy",
+        "dataset_id": "6f9c93c49990f77737aa21bbd602453051909df34dbdb843a0222a64c2e375d1",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "8e773035b69448e487f18382bca17d00"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10121.61689365041",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10121.61689365041",
+        "total_fees": "60.45083213959",
+        "realized_pnl": "121.61689365041",
+        "unrealized_pnl": "0",
+        "return_pct": "1.2161689365041",
+        "buy_fills": 3,
+        "sell_fills": 3,
+        "closed_trades": 3,
+        "win_rate_pct": "33.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "max_drawdown_pct": "3.30103391609356632481380209413762466944402086866050410933534262141696524451717192220687262232855971458401323370490699429"
+      }
+    },
+    {
+      "source": "analise_parabolic_sar_2026-12-29",
+      "strategy_id": "TV_PARABOLIC_SAR@1",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "a5f7c21e7945137c74c9fe51b0732f755650f471f327681012562c8f76fb52c2",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": true,
+        "cooldown_bars": 36
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "start": "0.02",
+        "increment": "0.02",
+        "maximum": "0.2"
+      },
+      "session": {
+        "name": "13 \u2014 Parabolic SAR strategy",
+        "dataset_id": "6f9c93c49990f77737aa21bbd602453051909df34dbdb843a0222a64c2e375d1",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "8e773035b69448e487f18382bca17d00"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10007.87599835746",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10007.87599835746",
+        "total_fees": "181.42209952254",
+        "realized_pnl": "7.87599835746",
+        "unrealized_pnl": "0",
+        "return_pct": "0.0787599835746",
+        "buy_fills": 9,
+        "sell_fills": 9,
+        "closed_trades": 9,
+        "win_rate_pct": "22.2222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+        "max_drawdown_pct": "2.32009454062887501186097867419083228664212663831727311103078377567354060561958388233694334368216431568437527189508064024"
+      }
+    },
+    {
+      "source": "analise_parabolic_sar_2026-12-29",
+      "strategy_id": "TV_PARABOLIC_SAR@1",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "d3db18958e365ee689b4f7836ab42c7e3987d9a830be0e08e46e843a161d0cb8",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "start": "0.02",
+        "increment": "0.02",
+        "maximum": "0.2"
+      },
+      "session": {
+        "name": "13 \u2014 Parabolic SAR strategy",
+        "dataset_id": "6f9c93c49990f77737aa21bbd602453051909df34dbdb843a0222a64c2e375d1",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "8e773035b69448e487f18382bca17d00"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10000",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10000",
+        "total_fees": "0",
+        "realized_pnl": "0",
+        "unrealized_pnl": "0",
+        "return_pct": "0",
+        "buy_fills": 0,
+        "sell_fills": 0,
+        "closed_trades": 0,
+        "win_rate_pct": null,
+        "max_drawdown_pct": "0"
+      }
+    },
+    {
+      "source": "analise_parabolic_sar_2026-12-29",
+      "strategy_id": "TV_PARABOLIC_SAR@1",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "86e092f8213cbdc5b783a8ece3e7bce4b8a6efe3600337859af2cc00502d64b9",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 2,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "start": "0.02",
+        "increment": "0.02",
+        "maximum": "0.2"
+      },
+      "session": {
+        "name": "13 \u2014 Parabolic SAR strategy",
+        "dataset_id": "6f9c93c49990f77737aa21bbd602453051909df34dbdb843a0222a64c2e375d1",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "8e773035b69448e487f18382bca17d00"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10140.86765326272",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10140.86765326272",
+        "total_fees": "20.14091953728",
+        "realized_pnl": "140.86765326272",
+        "unrealized_pnl": "0",
+        "return_pct": "1.4086765326272",
+        "buy_fills": 1,
+        "sell_fills": 1,
+        "closed_trades": 1,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "0.936642795237634337956328198374988650304313592973586889465383261754235342232921739305770776453805806237041323606114930947"
+      }
+    },
+    {
+      "source": "analise_pivot_extension_2026-12-29",
+      "strategy_id": "TV_PIVOT_EXTENSION@1",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": true,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": true,
+        "cooldown_bars": 180
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "left": 4,
+        "right": 7
+      },
+      "session": {
+        "name": "14 \u2014 Pivot extension strategy",
+        "dataset_id": "ae6fbf9191fb535a8e782b68bb5ae633e616051bf99c3085c0694738a2769135",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "e12fbb1e3ce247e590aabc50fd46e47d"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10067.15501643967",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10067.15501643967",
+        "total_fees": "40.15057257033",
+        "realized_pnl": "67.15501643967",
+        "unrealized_pnl": "0",
+        "return_pct": "0.6715501643967",
+        "buy_fills": 2,
+        "sell_fills": 2,
+        "closed_trades": 2,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "1.6796352792830829292265317072138737677819593793819326161922326728070818293020845276986355896337834397483239505481196578"
+      }
+    },
+    {
+      "source": "analise_pivot_extension_2026-12-29",
+      "strategy_id": "TV_PIVOT_EXTENSION@1",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "a556715fb69f46e1b92d825aa257b946a8fe8e6505b88de092579b2cd4dfa58e",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": true,
+        "min_body_ratio": "0.15",
+        "cooldown_filter": true,
+        "cooldown_bars": 20
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "left": 4,
+        "right": 7
+      },
+      "session": {
+        "name": "14 \u2014 Pivot extension strategy",
+        "dataset_id": "ae6fbf9191fb535a8e782b68bb5ae633e616051bf99c3085c0694738a2769135",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "e12fbb1e3ce247e590aabc50fd46e47d"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10015.87398404872",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10015.87398404872",
+        "total_fees": "20.01580723128",
+        "realized_pnl": "15.87398404872",
+        "unrealized_pnl": "0",
+        "return_pct": "0.1587398404872",
+        "buy_fills": 1,
+        "sell_fills": 1,
+        "closed_trades": 1,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "0.612796585688103027304076033310079941773348605415653601281007074607099071671777495050113885471259105431961134952797465579"
+      }
+    },
+    {
+      "source": "analise_pivot_extension_2026-12-29",
+      "strategy_id": "TV_PIVOT_EXTENSION@1",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "91f6b2757c8b744f79eeacde9c04d960f859870b475b69a5f205fac4e2a36b6e",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": true,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 2,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": true,
+        "cooldown_bars": 36
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "left": 4,
+        "right": 7
+      },
+      "session": {
+        "name": "14 \u2014 Pivot extension strategy",
+        "dataset_id": "ae6fbf9191fb535a8e782b68bb5ae633e616051bf99c3085c0694738a2769135",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "e12fbb1e3ce247e590aabc50fd46e47d"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "9880.75035734428",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "9880.75035734428",
+        "total_fees": "59.90481835572",
+        "realized_pnl": "-119.24964265572",
+        "unrealized_pnl": "0",
+        "return_pct": "-1.1924964265572",
+        "buy_fills": 3,
+        "sell_fills": 3,
+        "closed_trades": 3,
+        "win_rate_pct": "33.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "max_drawdown_pct": "2.13324765013854858917953189809053686836275397290839448173783288401465879407749947569217450187779414927198269919616026981"
+      }
+    },
+    {
+      "source": "analise_pivot_extension_2026-12-29",
+      "strategy_id": "TV_PIVOT_EXTENSION@1",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "e43a39f41f4a1a2c50b3be38db9f427c39ebe480ddc496d1105fb0777bdac874",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "left": 4,
+        "right": 7
+      },
+      "session": {
+        "name": "14 \u2014 Pivot extension strategy",
+        "dataset_id": "ae6fbf9191fb535a8e782b68bb5ae633e616051bf99c3085c0694738a2769135",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "e12fbb1e3ce247e590aabc50fd46e47d"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10000",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10000",
+        "total_fees": "0",
+        "realized_pnl": "0",
+        "unrealized_pnl": "0",
+        "return_pct": "0",
+        "buy_fills": 0,
+        "sell_fills": 0,
+        "closed_trades": 0,
+        "win_rate_pct": null,
+        "max_drawdown_pct": "0"
+      }
+    },
+    {
+      "source": "analise_pivot_extension_2026-12-29",
+      "strategy_id": "TV_PIVOT_EXTENSION@1",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "52652f5caefe9e6f7bd8b572d0e1dde4c84da9ec84b33f5b42641dd3f1ecb067",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "left": 4,
+        "right": 7
+      },
+      "session": {
+        "name": "14 \u2014 Pivot extension strategy",
+        "dataset_id": "ae6fbf9191fb535a8e782b68bb5ae633e616051bf99c3085c0694738a2769135",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "e12fbb1e3ce247e590aabc50fd46e47d"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10000",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10000",
+        "total_fees": "0",
+        "realized_pnl": "0",
+        "unrealized_pnl": "0",
+        "return_pct": "0",
+        "buy_fills": 0,
+        "sell_fills": 0,
+        "closed_trades": 0,
+        "win_rate_pct": null,
+        "max_drawdown_pct": "0"
+      }
+    },
+    {
+      "source": "analise_pivot_reversal_2026-12-29",
+      "strategy_id": "TV_PIVOT_REVERSAL@1",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": true,
+        "cooldown_bars": 12
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "tick": "0.01",
+        "left": 4,
+        "right": 2
+      },
+      "session": {
+        "name": "15 \u2014 Pivot reversal strategy",
+        "dataset_id": "8aeef52bfd2505a60649f277abe02be78090cdd9aef42c1eafe6265035ba60d5",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "106415e8a5eb4bf78fe02bd50b793c85"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "0.05407179163",
+        "final_position_qty": "0.170099",
+        "final_position_value": "10395.61399292",
+        "initial_equity": "10000",
+        "final_equity": "10395.66806471163",
+        "total_fees": "152.07574141837",
+        "realized_pnl": "372.31293790077",
+        "unrealized_pnl": "23.35512681086",
+        "return_pct": "3.9566806471163",
+        "buy_fills": 8,
+        "sell_fills": 7,
+        "closed_trades": 7,
+        "win_rate_pct": "28.5714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714",
+        "max_drawdown_pct": "2.47651077724521451901922995098820941583873484430633774249837493646199917206657641686290379812210797605827082796561677461"
+      }
+    },
+    {
+      "source": "analise_pivot_reversal_2026-12-29",
+      "strategy_id": "TV_PIVOT_REVERSAL@1",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "78267584db976374ad030024d9d49ef6c8e797232b5c54b77d8c1ca818439976",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": true,
+        "cooldown_bars": 60
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "tick": "0.01",
+        "left": 4,
+        "right": 2
+      },
+      "session": {
+        "name": "15 \u2014 Pivot reversal strategy",
+        "dataset_id": "8aeef52bfd2505a60649f277abe02be78090cdd9aef42c1eafe6265035ba60d5",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "106415e8a5eb4bf78fe02bd50b793c85"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "0.0037028493",
+        "final_position_qty": "0.175988",
+        "final_position_value": "10755.52069904",
+        "initial_equity": "10000",
+        "final_equity": "10755.5244018893",
+        "total_fees": "52.8211857107",
+        "realized_pnl": "790.48309289966",
+        "unrealized_pnl": "-34.95869101036",
+        "return_pct": "7.555244018893",
+        "buy_fills": 3,
+        "sell_fills": 2,
+        "closed_trades": 2,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "2.37799871193577008117182958184381485929966682867385566460198955617699307524923087113758152783546549748783757722116602726"
+      }
+    },
+    {
+      "source": "analise_pivot_reversal_2026-12-29",
+      "strategy_id": "TV_PIVOT_REVERSAL@1",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "a1ffc24b3c50a9d7daa87b2e08de202e45491f36f9522c3cc808b8fc96c68486",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.15",
+        "cooldown_filter": true,
+        "cooldown_bars": 12
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "tick": "0.01",
+        "left": 4,
+        "right": 2
+      },
+      "session": {
+        "name": "15 \u2014 Pivot reversal strategy",
+        "dataset_id": "8aeef52bfd2505a60649f277abe02be78090cdd9aef42c1eafe6265035ba60d5",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "106415e8a5eb4bf78fe02bd50b793c85"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "0.02754073495",
+        "final_position_qty": "0.170004",
+        "final_position_value": "10389.80806032",
+        "initial_equity": "10000",
+        "final_equity": "10389.83560105495",
+        "total_fees": "70.95488859505",
+        "realized_pnl": "366.49351804239",
+        "unrealized_pnl": "23.34208301256",
+        "return_pct": "3.8983560105495",
+        "buy_fills": 4,
+        "sell_fills": 3,
+        "closed_trades": 3,
+        "win_rate_pct": "66.6666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "max_drawdown_pct": "2.45890104652544301411998821222230791180892498019121226964828588004015584438521359919070145301529507427857345302797426007"
+      }
+    },
+    {
+      "source": "analise_pivot_reversal_2026-12-29",
+      "strategy_id": "TV_PIVOT_REVERSAL@1",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "7a1f80650cc101234fa1a27fb93b6e4c20e3dd56510a1ad0f7b82639a814c68e",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "tick": "0.01",
+        "left": 4,
+        "right": 2
+      },
+      "session": {
+        "name": "15 \u2014 Pivot reversal strategy",
+        "dataset_id": "8aeef52bfd2505a60649f277abe02be78090cdd9aef42c1eafe6265035ba60d5",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "106415e8a5eb4bf78fe02bd50b793c85"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "0.00602691955",
+        "final_position_qty": "0.168516",
+        "final_position_value": "10298.86882128",
+        "initial_equity": "10000",
+        "final_equity": "10298.87484819955",
+        "total_fees": "30.16471489045",
+        "realized_pnl": "87.34683110019",
+        "unrealized_pnl": "211.52801709936",
+        "return_pct": "2.9887484819955",
+        "buy_fills": 2,
+        "sell_fills": 1,
+        "closed_trades": 1,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "2.10131666344991343744127046890484011698946546531721835136165916757426788282342244278314274372037138449737994948340959748"
+      }
+    },
+    {
+      "source": "analise_pivot_reversal_2026-12-29",
+      "strategy_id": "TV_PIVOT_REVERSAL@1",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "ad3a59c317298e1252572a72f4fc44623449e29f10d188bd7e75dd06164b5eac",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "tick": "0.01",
+        "left": 4,
+        "right": 2
+      },
+      "session": {
+        "name": "15 \u2014 Pivot reversal strategy",
+        "dataset_id": "8aeef52bfd2505a60649f277abe02be78090cdd9aef42c1eafe6265035ba60d5",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "106415e8a5eb4bf78fe02bd50b793c85"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "0.00145778632",
+        "final_position_qty": "0.169709",
+        "final_position_value": "10371.77911172",
+        "initial_equity": "10000",
+        "final_equity": "10371.78056950632",
+        "total_fees": "9.99000853368",
+        "realized_pnl": "0",
+        "unrealized_pnl": "371.78056950632",
+        "return_pct": "3.7178056950632",
+        "buy_fills": 1,
+        "sell_fills": 0,
+        "closed_trades": 0,
+        "win_rate_pct": null,
+        "max_drawdown_pct": "2.69846874811237452567656110135060791452425624026687608189789267112177944093111182443514281060670729883983198179207076869"
+      }
+    },
+    {
+      "source": "analise_rsi_2026-12-30",
+      "strategy_id": "TV_RSI@1",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 14,
+        "oversold": "30",
+        "overbought": "70"
+      },
+      "session": {
+        "name": "18 \u2014 RSI strategy",
+        "dataset_id": "55162e8f1a34c34b257bdc029dbde8a4dc98ecbac236c72d3877ce511ccdbdc1",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "90de76a655e3401297ba2d4af94d3333"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10101.52880296931",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10101.52880296931",
+        "total_fees": "140.62079400069",
+        "realized_pnl": "101.52880296931",
+        "unrealized_pnl": "0",
+        "return_pct": "1.0152880296931",
+        "buy_fills": 7,
+        "sell_fills": 7,
+        "closed_trades": 7,
+        "win_rate_pct": "71.4285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714286",
+        "max_drawdown_pct": "0.650280555071105175026188566013825524197085828009989476044187456620586932156433248783988798302716087246245895426755054874"
+      }
+    },
+    {
+      "source": "analise_rsi_2026-12-30",
+      "strategy_id": "TV_RSI@1",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "8a7dab166539dabd1914f97933b835f98551db50f925578cd30f5a7d899dd97f",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 14,
+        "oversold": "30",
+        "overbought": "70"
+      },
+      "session": {
+        "name": "18 \u2014 RSI strategy",
+        "dataset_id": "55162e8f1a34c34b257bdc029dbde8a4dc98ecbac236c72d3877ce511ccdbdc1",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "90de76a655e3401297ba2d4af94d3333"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10215.78327056893",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10215.78327056893",
+        "total_fees": "182.07605426107",
+        "realized_pnl": "215.78327056893",
+        "unrealized_pnl": "0",
+        "return_pct": "2.1578327056893",
+        "buy_fills": 9,
+        "sell_fills": 9,
+        "closed_trades": 9,
+        "win_rate_pct": "77.7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777778",
+        "max_drawdown_pct": "1.22200650687858803832217822041228385686882873700645595484724816658670626389869133891842290272171795406782048968936602892"
+      }
+    },
+    {
+      "source": "analise_rsi_2026-12-30",
+      "strategy_id": "TV_RSI@1",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "5835951f0981b36b1f00c18c7b1eb90aa893527b0e0729b008a2e38444700779",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 14,
+        "oversold": "30",
+        "overbought": "70"
+      },
+      "session": {
+        "name": "18 \u2014 RSI strategy",
+        "dataset_id": "55162e8f1a34c34b257bdc029dbde8a4dc98ecbac236c72d3877ce511ccdbdc1",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "90de76a655e3401297ba2d4af94d3333"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "0.07360258506",
+        "final_position_qty": "0.12132",
+        "final_position_value": "10186.7890896",
+        "initial_equity": "10000",
+        "final_equity": "10186.86269218506",
+        "total_fees": "90.62653385494",
+        "realized_pnl": "131.91442929266",
+        "unrealized_pnl": "54.9482628924",
+        "return_pct": "1.8686269218506",
+        "buy_fills": 5,
+        "sell_fills": 4,
+        "closed_trades": 4,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "1.24988853291286140928879327563390543748840681924811052695867734896492180536524930716704433234723081045812890856258060241"
+      }
+    },
+    {
+      "source": "analise_rsi_2026-12-30",
+      "strategy_id": "TV_RSI@1",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "825ec561ea565cd907b7239127e47a0e33e63c4aebd9af199112396eb825eaf3",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 14,
+        "oversold": "30",
+        "overbought": "70"
+      },
+      "session": {
+        "name": "18 \u2014 RSI strategy",
+        "dataset_id": "55162e8f1a34c34b257bdc029dbde8a4dc98ecbac236c72d3877ce511ccdbdc1",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "90de76a655e3401297ba2d4af94d3333"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10139.21180167297",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10139.21180167297",
+        "total_fees": "40.25304495703",
+        "realized_pnl": "139.21180167297",
+        "unrealized_pnl": "0",
+        "return_pct": "1.3921180167297",
+        "buy_fills": 2,
+        "sell_fills": 2,
+        "closed_trades": 2,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "1.68813504875503048162375143584071716660342319412386394250556577704787433767865137738641541093112452400187162742307202362"
+      }
+    },
+    {
+      "source": "analise_rsi_2026-12-30",
+      "strategy_id": "TV_RSI@1",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "3a15ae238093ff1f0437d313251da48878475cffdb6325ce0e67c6bdd9c0c522",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 14,
+        "oversold": "30",
+        "overbought": "70"
+      },
+      "session": {
+        "name": "18 \u2014 RSI strategy",
+        "dataset_id": "55162e8f1a34c34b257bdc029dbde8a4dc98ecbac236c72d3877ce511ccdbdc1",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "90de76a655e3401297ba2d4af94d3333"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10117.19057062724",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10117.19057062724",
+        "total_fees": "20.11718053276",
+        "realized_pnl": "117.19057062724",
+        "unrealized_pnl": "0",
+        "return_pct": "1.1719057062724",
+        "buy_fills": 1,
+        "sell_fills": 1,
+        "closed_trades": 1,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "1.62074466467976176181737504942687847254650159070987976833720323312295922017601514233679673369892384782856869138216522643"
+      }
+    },
+    {
+      "source": "analise_stochastic_slow_2026-12-30",
+      "strategy_id": "TV_STOCHASTIC_SLOW@1",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": true,
+        "cooldown_bars": 180
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      "session": {
+        "name": "19 \u2014 Stochastic slow strategy",
+        "dataset_id": "7652c377efe413dbe7ef255127355e4e2312e977a12cab45bded5a0abaad7279",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "ec3640086b1940bf9d0da88cca287da2"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10159.50689331777",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10159.50689331777",
+        "total_fees": "161.05064151223",
+        "realized_pnl": "159.50689331777",
+        "unrealized_pnl": "0",
+        "return_pct": "1.5950689331777",
+        "buy_fills": 8,
+        "sell_fills": 8,
+        "closed_trades": 8,
+        "win_rate_pct": "62.5",
+        "max_drawdown_pct": "1.86131120403725702380496879425510852791683809581581602953971238079071179196674631844099753610287789741210042756822994677"
+      }
+    },
+    {
+      "source": "analise_stochastic_slow_2026-12-30",
+      "strategy_id": "TV_STOCHASTIC_SLOW@1",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "982a7d87a0fe636daf07bcd5244f242406c821cf408190609dce46bcbe30df87",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 2,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      "session": {
+        "name": "19 \u2014 Stochastic slow strategy",
+        "dataset_id": "7652c377efe413dbe7ef255127355e4e2312e977a12cab45bded5a0abaad7279",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "ec3640086b1940bf9d0da88cca287da2"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10183.10711513662",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10183.10711513662",
+        "total_fees": "121.14914192338",
+        "realized_pnl": "183.10711513662",
+        "unrealized_pnl": "0",
+        "return_pct": "1.8310711513662",
+        "buy_fills": 6,
+        "sell_fills": 6,
+        "closed_trades": 6,
+        "win_rate_pct": "83.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "max_drawdown_pct": "1.02501999423701246930744542763566839730585488067296736367164705746142047156819121631573557155116896539998999467593689555"
+      }
+    },
+    {
+      "source": "analise_stochastic_slow_2026-12-30",
+      "strategy_id": "TV_STOCHASTIC_SLOW@1",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "323254c188eea9e3ae51c56a84a9b7d603cdf0987898858d35c9b188992d2ab2",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 2,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      "session": {
+        "name": "19 \u2014 Stochastic slow strategy",
+        "dataset_id": "7652c377efe413dbe7ef255127355e4e2312e977a12cab45bded5a0abaad7279",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "ec3640086b1940bf9d0da88cca287da2"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10458.77896842531",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10458.77896842531",
+        "total_fees": "61.81058306469",
+        "realized_pnl": "458.77896842531",
+        "unrealized_pnl": "0",
+        "return_pct": "4.5877896842531",
+        "buy_fills": 3,
+        "sell_fills": 3,
+        "closed_trades": 3,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "1.10363026629987559742107915105063801071296773962050626151767114139652609767509510751755144023932471311308773299376515431"
+      }
+    },
+    {
+      "source": "analise_stochastic_slow_2026-12-30",
+      "strategy_id": "TV_STOCHASTIC_SLOW@1",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "e95248d9b86111a75779eba1a1c2fce4858c56c4307284484aad10f3c780a469",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      "session": {
+        "name": "19 \u2014 Stochastic slow strategy",
+        "dataset_id": "7652c377efe413dbe7ef255127355e4e2312e977a12cab45bded5a0abaad7279",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "ec3640086b1940bf9d0da88cca287da2"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10335.44323787",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10335.44323787",
+        "total_fees": "20.33575803",
+        "realized_pnl": "335.44323787",
+        "unrealized_pnl": "0",
+        "return_pct": "3.3544323787",
+        "buy_fills": 1,
+        "sell_fills": 1,
+        "closed_trades": 1,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "1.30265866076721787074715593146165482983290401207678508049507307856486258090606955539106372500687397592723972826571527074"
+      }
+    },
+    {
+      "source": "analise_stochastic_slow_2026-12-30",
+      "strategy_id": "TV_STOCHASTIC_SLOW@1",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "c3d24564ad1d5e7a09b57170fbc44b846622afaa11b5a81b6880a79007f190cd",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.15",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      "session": {
+        "name": "19 \u2014 Stochastic slow strategy",
+        "dataset_id": "7652c377efe413dbe7ef255127355e4e2312e977a12cab45bded5a0abaad7279",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "ec3640086b1940bf9d0da88cca287da2"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10300.99961731264",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10300.99961731264",
+        "total_fees": "20.30129276736",
+        "realized_pnl": "300.99961731264",
+        "unrealized_pnl": "0",
+        "return_pct": "3.0099961731264",
+        "buy_fills": 1,
+        "sell_fills": 1,
+        "closed_trades": 1,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "0.398837872116899374071668758451668945536328610060544902436253497750728669222485770889976802746448396965499051141892077644"
+      }
+    },
+    {
+      "source": "analise_supertrend_2026-12-30",
+      "strategy_id": "TV_SUPERTREND@1",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": true,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": true,
+        "cooldown_bars": 180
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 10,
+        "multiplier": "3"
+      },
+      "session": {
+        "name": "20 \u2014 Supertrend strategy",
+        "dataset_id": "595c98d792eb34de029f7e032532818a27d8b7e7abece0c8e44209e99173efb7",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "3b7a65c099d749818f9321223fd6c54f"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10166.03328201626",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10166.03328201626",
+        "total_fees": "182.34447774374",
+        "realized_pnl": "166.03328201626",
+        "unrealized_pnl": "0",
+        "return_pct": "1.6603328201626",
+        "buy_fills": 9,
+        "sell_fills": 9,
+        "closed_trades": 9,
+        "win_rate_pct": "44.4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444",
+        "max_drawdown_pct": "4.35039229502955469350672233338340320998488932709343399826461694564347373873994368376593436880079114352950109619431320818"
+      }
+    },
+    {
+      "source": "analise_supertrend_2026-12-30",
+      "strategy_id": "TV_SUPERTREND@1",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "9eed71805b38bac6b805965d4d731d3d41f026b185deb7501d5d8e2ae24b3dd5",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 2,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 10,
+        "multiplier": "3"
+      },
+      "session": {
+        "name": "20 \u2014 Supertrend strategy",
+        "dataset_id": "595c98d792eb34de029f7e032532818a27d8b7e7abece0c8e44209e99173efb7",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "3b7a65c099d749818f9321223fd6c54f"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10150.68706629682",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10150.68706629682",
+        "total_fees": "284.96105668318",
+        "realized_pnl": "150.68706629682",
+        "unrealized_pnl": "0",
+        "return_pct": "1.5068706629682",
+        "buy_fills": 14,
+        "sell_fills": 14,
+        "closed_trades": 14,
+        "win_rate_pct": "42.8571428571428571428571428571428571428571428571428571428571428571428571428571428571428571428571428571428571428571428571",
+        "max_drawdown_pct": "3.4042341198962970994533731358435825426947007892760730208919170315657470100187449972916524337545643047516095587563309974"
+      }
+    },
+    {
+      "source": "analise_supertrend_2026-12-30",
+      "strategy_id": "TV_SUPERTREND@1",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "e244d5a8a3d7d019e207b9709ec47aec97b34fc822f1ad98df6f3398a4ce9988",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 2,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 10,
+        "multiplier": "3"
+      },
+      "session": {
+        "name": "20 \u2014 Supertrend strategy",
+        "dataset_id": "595c98d792eb34de029f7e032532818a27d8b7e7abece0c8e44209e99173efb7",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "3b7a65c099d749818f9321223fd6c54f"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10463.40017851885",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10463.40017851885",
+        "total_fees": "81.79756187115",
+        "realized_pnl": "463.40017851885",
+        "unrealized_pnl": "0",
+        "return_pct": "4.6340017851885",
+        "buy_fills": 4,
+        "sell_fills": 4,
+        "closed_trades": 4,
+        "win_rate_pct": "50",
+        "max_drawdown_pct": "2.45890104652544301411998821222230791180892498019121226964828588004015584438521359919070145301529507427857345302797426007"
+      }
+    },
+    {
+      "source": "analise_supertrend_2026-12-30",
+      "strategy_id": "TV_SUPERTREND@1",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "f62b2aed07daffa463636c0d0f07040575ec9ed6f0b3caed6c11cd765e5d940f",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 10,
+        "multiplier": "3"
+      },
+      "session": {
+        "name": "20 \u2014 Supertrend strategy",
+        "dataset_id": "595c98d792eb34de029f7e032532818a27d8b7e7abece0c8e44209e99173efb7",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "3b7a65c099d749818f9321223fd6c54f"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "0.03801849492",
+        "final_position_qty": "0.171772",
+        "final_position_value": "10258.50039292",
+        "initial_equity": "10000",
+        "final_equity": "10258.53841141492",
+        "total_fees": "71.91113200508",
+        "realized_pnl": "389.63383645628",
+        "unrealized_pnl": "-131.09542504136",
+        "return_pct": "2.5853841141492",
+        "buy_fills": 4,
+        "sell_fills": 3,
+        "closed_trades": 3,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "5.39511141611981588020709361323479000513235417728208556555835409430116888164435461053154769567015994434897068990372619017"
+      }
+    },
+    {
+      "source": "analise_supertrend_2026-12-30",
+      "strategy_id": "TV_SUPERTREND@1",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "e86c0b674dcd93b450f620534ac0cc108e4f5b2a653a83dc58c39af5c5e6c53e",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 10,
+        "multiplier": "3"
+      },
+      "session": {
+        "name": "20 \u2014 Supertrend strategy",
+        "dataset_id": "595c98d792eb34de029f7e032532818a27d8b7e7abece0c8e44209e99173efb7",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "3b7a65c099d749818f9321223fd6c54f"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10273.73055185085",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10273.73055185085",
+        "total_fees": "40.67849811915",
+        "realized_pnl": "273.73055185085",
+        "unrealized_pnl": "0",
+        "return_pct": "2.7373055185085",
+        "buy_fills": 2,
+        "sell_fills": 2,
+        "closed_trades": 2,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "4.15146265413065818115647652421839552288507187866632685482119764806301646107251666170040521014623060481790403228639315957"
+      }
+    },
+    {
+      "source": "analise_technical_ratings_v2_2026-12-31",
+      "strategy_id": "TV_TECHNICAL_RATINGS@2",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 2,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": true,
+        "cooldown_bars": 180
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "slippage_bps": "5",
+        "min_notional": "5",
+        "end_policy": "keep_open",
+        "allocation_pct": "95",
+        "buy_threshold": "0.5",
+        "sell_threshold": "-0.5",
+        "atr_period": 14,
+        "stop_atr": "3",
+        "trail_activation_atr": "5",
+        "trail_distance_atr": "2",
+        "group": "all"
+      },
+      "session": {
+        "name": "21 \u2014 Technical ratings strategy",
+        "dataset_id": "f2a47407fa117d7274595345c473a90ca30215d0a76c131b6962a5dd27eb931c",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "1f0a30a3b7174ac5a1dac03c9b77f03f"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "9811.822893684991225",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "9811.822893684991225",
+        "total_fees": "151.221912734043775",
+        "realized_pnl": "-188.177106315008775",
+        "unrealized_pnl": "0",
+        "return_pct": "-1.88177106315008775",
+        "buy_fills": 8,
+        "sell_fills": 8,
+        "closed_trades": 8,
+        "win_rate_pct": "12.5",
+        "max_drawdown_pct": "3.3818529342544609163267193618517010507423913049018091353650768511619895894165631156903425544672918398978085929365563935"
+      }
+    },
+    {
+      "source": "analise_technical_ratings_v2_2026-12-31",
+      "strategy_id": "TV_TECHNICAL_RATINGS@2",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "fe92c4b906185d85025a1c897ef7e5c6db5f2b672ac15a1a2544b7719e13c11c",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 2,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": true,
+        "cooldown_bars": 60
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "slippage_bps": "5",
+        "min_notional": "5",
+        "end_policy": "keep_open",
+        "allocation_pct": "95",
+        "buy_threshold": "0.5",
+        "sell_threshold": "-0.5",
+        "atr_period": 14,
+        "stop_atr": "3",
+        "trail_activation_atr": "5",
+        "trail_distance_atr": "2",
+        "group": "all"
+      },
+      "session": {
+        "name": "21 \u2014 Technical ratings strategy",
+        "dataset_id": "f2a47407fa117d7274595345c473a90ca30215d0a76c131b6962a5dd27eb931c",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "1f0a30a3b7174ac5a1dac03c9b77f03f"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "9881.05159898477593",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "9881.05159898477593",
+        "total_fees": "152.03513706609407",
+        "realized_pnl": "-118.94840101522407",
+        "unrealized_pnl": "0",
+        "return_pct": "-1.1894840101522407",
+        "buy_fills": 8,
+        "sell_fills": 8,
+        "closed_trades": 8,
+        "win_rate_pct": "25",
+        "max_drawdown_pct": "3.2958697949412570945693873289367541294904557053113598281041840720251101587985335430104343426211052313502194037092151821"
+      }
+    },
+    {
+      "source": "analise_technical_ratings_v2_2026-12-31",
+      "strategy_id": "TV_TECHNICAL_RATINGS@2",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "a5f7c21e7945137c74c9fe51b0732f755650f471f327681012562c8f76fb52c2",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": true,
+        "cooldown_bars": 36
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "slippage_bps": "5",
+        "min_notional": "5",
+        "end_policy": "keep_open",
+        "allocation_pct": "95",
+        "buy_threshold": "0.5",
+        "sell_threshold": "-0.5",
+        "atr_period": 14,
+        "stop_atr": "3",
+        "trail_activation_atr": "5",
+        "trail_distance_atr": "2",
+        "group": "all"
+      },
+      "session": {
+        "name": "21 \u2014 Technical ratings strategy",
+        "dataset_id": "f2a47407fa117d7274595345c473a90ca30215d0a76c131b6962a5dd27eb931c",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "1f0a30a3b7174ac5a1dac03c9b77f03f"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "9883.309601872472665",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "9883.309601872472665",
+        "total_fees": "76.398302653842335",
+        "realized_pnl": "-116.690398127527335",
+        "unrealized_pnl": "0",
+        "return_pct": "-1.16690398127527335",
+        "buy_fills": 4,
+        "sell_fills": 4,
+        "closed_trades": 4,
+        "win_rate_pct": "25",
+        "max_drawdown_pct": "3.16608934999151150646781198507484573754221516949513143816919623566271973025913844440628235111125707766789278877518092999"
+      }
+    },
+    {
+      "source": "analise_technical_ratings_v2_2026-12-31",
+      "strategy_id": "TV_TECHNICAL_RATINGS@2",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "d3db18958e365ee689b4f7836ab42c7e3987d9a830be0e08e46e843a161d0cb8",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "slippage_bps": "5",
+        "min_notional": "5",
+        "end_policy": "keep_open",
+        "allocation_pct": "95",
+        "buy_threshold": "0.5",
+        "sell_threshold": "-0.5",
+        "atr_period": 14,
+        "stop_atr": "3",
+        "trail_activation_atr": "5",
+        "trail_distance_atr": "2",
+        "group": "all"
+      },
+      "session": {
+        "name": "21 \u2014 Technical ratings strategy",
+        "dataset_id": "f2a47407fa117d7274595345c473a90ca30215d0a76c131b6962a5dd27eb931c",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "1f0a30a3b7174ac5a1dac03c9b77f03f"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10245.730639845570565",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10245.730639845570565",
+        "total_fees": "19.245935089684435",
+        "realized_pnl": "245.730639845570565",
+        "unrealized_pnl": "0",
+        "return_pct": "2.45730639845570565",
+        "buy_fills": 1,
+        "sell_fills": 1,
+        "closed_trades": 1,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "2.1969454157007558563599587853938063385616787054197684063973171319637069091378997666825815570386772429650835106714287951"
+      }
+    },
+    {
+      "source": "analise_technical_ratings_v2_2026-12-31",
+      "strategy_id": "TV_TECHNICAL_RATINGS@2",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "86e092f8213cbdc5b783a8ece3e7bce4b8a6efe3600337859af2cc00502d64b9",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 2,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "slippage_bps": "5",
+        "min_notional": "5",
+        "end_policy": "keep_open",
+        "allocation_pct": "95",
+        "buy_threshold": "0.5",
+        "sell_threshold": "-0.5",
+        "atr_period": 14,
+        "stop_atr": "3",
+        "trail_activation_atr": "5",
+        "trail_distance_atr": "2",
+        "group": "all"
+      },
+      "session": {
+        "name": "21 \u2014 Technical ratings strategy",
+        "dataset_id": "f2a47407fa117d7274595345c473a90ca30215d0a76c131b6962a5dd27eb931c",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "1f0a30a3b7174ac5a1dac03c9b77f03f"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10245.730639845570565",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10245.730639845570565",
+        "total_fees": "19.245935089684435",
+        "realized_pnl": "245.730639845570565",
+        "unrealized_pnl": "0",
+        "return_pct": "2.45730639845570565",
+        "buy_fills": 1,
+        "sell_fills": 1,
+        "closed_trades": 1,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "2.1969454157007558563599587853938063385616787054197684063973171319637069091378997666825815570386772429650835106714287951"
+      }
+    },
+    {
+      "source": "analise_two_ma_cross_2026-12-31",
+      "strategy_id": "TV_TWO_MA_CROSS@1",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": true,
+        "cooldown_bars": 180
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "short_window": 9,
+        "long_window": 18
+      },
+      "session": {
+        "name": "22 \u2014 Two moving averages crossover",
+        "dataset_id": "08d427d27bb2616d8ad33b7c9880c800dcd0ea1f662b142ddf04613cbb18d460",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "8ce32bb6be9641349bef6e1478dcbbf8"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10316.87791800578",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10316.87791800578",
+        "total_fees": "40.97960139422",
+        "realized_pnl": "316.87791800578",
+        "unrealized_pnl": "0",
+        "return_pct": "3.1687791800578",
+        "buy_fills": 2,
+        "sell_fills": 2,
+        "closed_trades": 2,
+        "win_rate_pct": "50",
+        "max_drawdown_pct": "1.67963573689076698785045201780136428992054970617258642509847774900914231327608791909571241687123693483733696867331925065"
+      }
+    },
+    {
+      "source": "analise_two_ma_cross_2026-12-31",
+      "strategy_id": "TV_TWO_MA_CROSS@1",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "9eed71805b38bac6b805965d4d731d3d41f026b185deb7501d5d8e2ae24b3dd5",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": true,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "short_window": 9,
+        "long_window": 18
+      },
+      "session": {
+        "name": "22 \u2014 Two moving averages crossover",
+        "dataset_id": "08d427d27bb2616d8ad33b7c9880c800dcd0ea1f662b142ddf04613cbb18d460",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "8ce32bb6be9641349bef6e1478dcbbf8"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10051.19922362914",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10051.19922362914",
+        "total_fees": "20.05124955086",
+        "realized_pnl": "51.19922362914",
+        "unrealized_pnl": "0",
+        "return_pct": "0.5119922362914",
+        "buy_fills": 1,
+        "sell_fills": 1,
+        "closed_trades": 1,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "0.60964504656292555190209396911977991805797959462671444039730642668398387102806549683231024949768962329283500702143014646"
+      }
+    },
+    {
+      "source": "analise_two_ma_cross_2026-12-31",
+      "strategy_id": "TV_TWO_MA_CROSS@1",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "e244d5a8a3d7d019e207b9709ec47aec97b34fc822f1ad98df6f3398a4ce9988",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": true,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.40",
+        "cooldown_filter": true,
+        "cooldown_bars": 36
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "short_window": 9,
+        "long_window": 18
+      },
+      "session": {
+        "name": "22 \u2014 Two moving averages crossover",
+        "dataset_id": "08d427d27bb2616d8ad33b7c9880c800dcd0ea1f662b142ddf04613cbb18d460",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "8ce32bb6be9641349bef6e1478dcbbf8"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10030.68925255677",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10030.68925255677",
+        "total_fees": "60.17010803323",
+        "realized_pnl": "30.68925255677",
+        "unrealized_pnl": "0",
+        "return_pct": "0.3068925255677",
+        "buy_fills": 3,
+        "sell_fills": 3,
+        "closed_trades": 3,
+        "win_rate_pct": "66.6666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "max_drawdown_pct": "0.664281247381216704772431957606824929879622512459472738794551271878366320771876894509241840235069520329416034298985757551"
+      }
+    },
+    {
+      "source": "analise_two_ma_cross_2026-12-31",
+      "strategy_id": "TV_TWO_MA_CROSS@1",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "f62b2aed07daffa463636c0d0f07040575ec9ed6f0b3caed6c11cd765e5d940f",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": true,
+        "min_body_ratio": "0.15",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "short_window": 9,
+        "long_window": 18
+      },
+      "session": {
+        "name": "22 \u2014 Two moving averages crossover",
+        "dataset_id": "08d427d27bb2616d8ad33b7c9880c800dcd0ea1f662b142ddf04613cbb18d460",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "8ce32bb6be9641349bef6e1478dcbbf8"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10136.85898082784",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10136.85898082784",
+        "total_fees": "20.13690685216",
+        "realized_pnl": "136.85898082784",
+        "unrealized_pnl": "0",
+        "return_pct": "1.3685898082784",
+        "buy_fills": 1,
+        "sell_fills": 1,
+        "closed_trades": 1,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "0.977005973335777739586377143309427137439276262297552259865347816421159174914803963751565137716108628915257609835482009982"
+      }
+    },
+    {
+      "source": "analise_two_ma_cross_2026-12-31",
+      "strategy_id": "TV_TWO_MA_CROSS@1",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "e86c0b674dcd93b450f620534ac0cc108e4f5b2a653a83dc58c39af5c5e6c53e",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": false,
+        "cooldown_bars": 0
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "short_window": 9,
+        "long_window": 18
+      },
+      "session": {
+        "name": "22 \u2014 Two moving averages crossover",
+        "dataset_id": "08d427d27bb2616d8ad33b7c9880c800dcd0ea1f662b142ddf04613cbb18d460",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "8ce32bb6be9641349bef6e1478dcbbf8"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "9946.36522759056",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "9946.36522759056",
+        "total_fees": "19.94631348944",
+        "realized_pnl": "-53.63477240944",
+        "unrealized_pnl": "0",
+        "return_pct": "-0.5363477240944",
+        "buy_fills": 1,
+        "sell_fills": 1,
+        "closed_trades": 1,
+        "win_rate_pct": "0",
+        "max_drawdown_pct": "1.02278215550229120373989400498881838556365272745727268066202289307143029014432013395926773230182836694887518230126150152"
+      }
+    },
+    {
+      "source": "analise_volatility_expansion_2026-12-31",
+      "strategy_id": "TV_VOLATILITY_EXPANSION@1",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": true,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 3,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": true,
+        "cooldown_bars": 180
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 5,
+        "multiplier": "0.75"
+      },
+      "session": {
+        "name": "23 \u2014 Volatility expansion-close strategy",
+        "dataset_id": "1f4d86549bf84d3a24a9119078b4a0d9034f10b63b9b208150b77a8298953ff5",
+        "visual_dataset_id": null,
+        "initial_cash": "1000",
+        "fee_rate": "0.001",
+        "id": "68728fe287f04518b523d48aa720735c"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "1000",
+        "final_cash": "991.88299408512",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "1000",
+        "final_equity": "991.88299408512",
+        "total_fees": "3.98638363488",
+        "realized_pnl": "-8.11700591488",
+        "unrealized_pnl": "0",
+        "return_pct": "-0.811700591488",
+        "buy_fills": 2,
+        "sell_fills": 2,
+        "closed_trades": 2,
+        "win_rate_pct": "0",
+        "max_drawdown_pct": "1.47172955356970339238531192235268000919475677212282164032461262938256595384563437203549472284251792148133543192766720133"
+      }
+    },
+    {
+      "source": "analise_volatility_expansion_2026-12-31",
+      "strategy_id": "TV_VOLATILITY_EXPANSION@1",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "4e3adb53c65cf6c155c1b851480b098b2675dc96ea16972ccc6fc0b73114421d",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": true,
+        "cooldown_bars": 20
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 5,
+        "multiplier": "0.75"
+      },
+      "session": {
+        "name": "23 \u2014 Volatility expansion-close strategy",
+        "dataset_id": "1f4d86549bf84d3a24a9119078b4a0d9034f10b63b9b208150b77a8298953ff5",
+        "visual_dataset_id": null,
+        "initial_cash": "1000",
+        "fee_rate": "0.001",
+        "id": "68728fe287f04518b523d48aa720735c"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "1000",
+        "final_cash": "1020.86794496238",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "1000",
+        "final_equity": "1020.86794496238",
+        "total_fees": "8.07080863762",
+        "realized_pnl": "20.86794496238",
+        "unrealized_pnl": "0",
+        "return_pct": "2.086794496238",
+        "buy_fills": 4,
+        "sell_fills": 4,
+        "closed_trades": 4,
+        "win_rate_pct": "50",
+        "max_drawdown_pct": "3.10403572273149060065987464266823691122745185028329837672613477603857056100665398301537828731806887515108625200909515181"
+      }
+    },
+    {
+      "source": "analise_volatility_expansion_2026-12-31",
+      "strategy_id": "TV_VOLATILITY_EXPANSION@1",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "137fed0fb9cd95f96ec4a960f15bcb34afa31daaa78d73ba00c6f1d7b97a2b8e",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.15",
+        "cooldown_filter": true,
+        "cooldown_bars": 12
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 5,
+        "multiplier": "0.75"
+      },
+      "session": {
+        "name": "23 \u2014 Volatility expansion-close strategy",
+        "dataset_id": "1f4d86549bf84d3a24a9119078b4a0d9034f10b63b9b208150b77a8298953ff5",
+        "visual_dataset_id": null,
+        "initial_cash": "1000",
+        "fee_rate": "0.001",
+        "id": "68728fe287f04518b523d48aa720735c"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "1000",
+        "final_cash": "1009.64540745723",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "1000",
+        "final_equity": "1009.64540745723",
+        "total_fees": "6.00078717277",
+        "realized_pnl": "9.64540745723",
+        "unrealized_pnl": "0",
+        "return_pct": "0.964540745723",
+        "buy_fills": 3,
+        "sell_fills": 3,
+        "closed_trades": 3,
+        "win_rate_pct": "66.6666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "max_drawdown_pct": "3.3058980753629862257621713325154373484791160742603821306579539702521374463110420066269406593933213229189168316061610066"
+      }
+    },
+    {
+      "source": "analise_volatility_expansion_2026-12-31",
+      "strategy_id": "TV_VOLATILITY_EXPANSION@1",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "28d49256b5d4eeadc93b01b81fd678b979afafc48aa928d9fe4d801150429a2a",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": true,
+        "confirmations": 1,
+        "body_filter": true,
+        "min_body_ratio": "0.15",
+        "cooldown_filter": true,
+        "cooldown_bars": 12
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 5,
+        "multiplier": "0.75"
+      },
+      "session": {
+        "name": "23 \u2014 Volatility expansion-close strategy",
+        "dataset_id": "1f4d86549bf84d3a24a9119078b4a0d9034f10b63b9b208150b77a8298953ff5",
+        "visual_dataset_id": null,
+        "initial_cash": "1000",
+        "fee_rate": "0.001",
+        "id": "68728fe287f04518b523d48aa720735c"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "1000",
+        "final_cash": "1000",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "1000",
+        "final_equity": "1000",
+        "total_fees": "0",
+        "realized_pnl": "0",
+        "unrealized_pnl": "0",
+        "return_pct": "0",
+        "buy_fills": 0,
+        "sell_fills": 0,
+        "closed_trades": 0,
+        "win_rate_pct": null,
+        "max_drawdown_pct": "0"
+      }
+    },
+    {
+      "source": "analise_volatility_expansion_2026-12-31",
+      "strategy_id": "TV_VOLATILITY_EXPANSION@1",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "ab93f8392e39f4102f0e55f19df8c0c4e4673aa31317b5b124f540dfff0e4562",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "context_period": 20,
+        "confirmation_filter": false,
+        "confirmations": 1,
+        "body_filter": false,
+        "min_body_ratio": "0.25",
+        "cooldown_filter": true,
+        "cooldown_bars": 6
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 5,
+        "multiplier": "0.75"
+      },
+      "session": {
+        "name": "23 \u2014 Volatility expansion-close strategy",
+        "dataset_id": "1f4d86549bf84d3a24a9119078b4a0d9034f10b63b9b208150b77a8298953ff5",
+        "visual_dataset_id": null,
+        "initial_cash": "1000",
+        "fee_rate": "0.001",
+        "id": "68728fe287f04518b523d48aa720735c"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "1000",
+        "final_cash": "1006.60799295703",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "1000",
+        "final_equity": "1006.60799295703",
+        "total_fees": "2.00656573297",
+        "realized_pnl": "6.60799295703",
+        "unrealized_pnl": "0",
+        "return_pct": "0.660799295703",
+        "buy_fills": 1,
+        "sell_fills": 1,
+        "closed_trades": 1,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "1.19888420272877643722468048985954861405483333240577530249963409726764541778833453621370298471260600484660052664396752671"
+      }
+    },
+    {
+      "source": "analise_bollinger_secundarios_2026-12-26",
+      "strategy_id": "TV_BOLLINGER_STOP@1",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "0d3929cda83633d638de42b7ed1201872c9c6e652716616dcd3030103cde4f25",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "confirmation_filter": true,
+        "body_filter": false,
+        "cooldown_filter": false,
+        "context_period": 20,
+        "confirmations": 2,
+        "cooldown_bars": 0,
+        "min_body_ratio": "0.25"
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 20,
+        "deviations": "2"
+      },
+      "session": {
+        "name": "02 \u2014 Bollinger Bands strategy",
+        "dataset_id": "7613290be87fe0fef668f1f1ff5d4781b9ead37fe0f07c057d618449729ae471",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "39cb616fb49e4c35b960182b62343333"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10507.3519031343",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10507.3519031343",
+        "total_fees": "20.5078630657",
+        "realized_pnl": "507.3519031343",
+        "unrealized_pnl": "0",
+        "return_pct": "5.073519031343",
+        "buy_fills": 1,
+        "sell_fills": 1,
+        "closed_trades": 1,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "0.47780388331633151665478668518752667869717082258670995396600070015495701710902284963020910156700933636005334150111621118"
+      }
+    },
+    {
+      "source": "analise_bollinger_secundarios_2026-12-26",
+      "strategy_id": "TV_BOLLINGER_STOP@1",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "94c869803f2c23867fd589256aa158984f434db4e9f82d2adffb7f4391ddc1ad",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "confirmation_filter": false,
+        "body_filter": true,
+        "cooldown_filter": false,
+        "context_period": 20,
+        "confirmations": 1,
+        "cooldown_bars": 0,
+        "min_body_ratio": "0.15"
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 20,
+        "deviations": "2"
+      },
+      "session": {
+        "name": "02 \u2014 Bollinger Bands strategy",
+        "dataset_id": "7613290be87fe0fef668f1f1ff5d4781b9ead37fe0f07c057d618449729ae471",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "39cb616fb49e4c35b960182b62343333"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10335.46927657004",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10335.46927657004",
+        "total_fees": "60.98768498996",
+        "realized_pnl": "335.46927657004",
+        "unrealized_pnl": "0",
+        "return_pct": "3.3546927657004",
+        "buy_fills": 3,
+        "sell_fills": 3,
+        "closed_trades": 3,
+        "win_rate_pct": "100",
+        "max_drawdown_pct": "1.824554195262"
+      }
+    },
+    {
+      "source": "analise_bollinger_secundarios_2026-12-26",
+      "strategy_id": "TV_BOLLINGER_STOP@1",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "a3b5ba235435ebf0b3e3257e0a1f621c5d66153190359c3910c90b1c277a3e7f",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "confirmation_filter": false,
+        "body_filter": false,
+        "cooldown_filter": false,
+        "context_period": 20,
+        "confirmations": 1,
+        "cooldown_bars": 0,
+        "min_body_ratio": "0.25"
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 20,
+        "deviations": "2"
+      },
+      "session": {
+        "name": "02 \u2014 Bollinger Bands strategy",
+        "dataset_id": "7613290be87fe0fef668f1f1ff5d4781b9ead37fe0f07c057d618449729ae471",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "39cb616fb49e4c35b960182b62343333"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10308.80263205603",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10308.80263205603",
+        "total_fees": "61.16947841397",
+        "realized_pnl": "308.80263205603",
+        "unrealized_pnl": "0",
+        "return_pct": "3.0880263205603",
+        "buy_fills": 3,
+        "sell_fills": 3,
+        "closed_trades": 3,
+        "win_rate_pct": "66.6666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "max_drawdown_pct": "1.22848596114298184657133438447720556929864788956587996069327839743239356631857676898379003730247970091203246322719895331"
+      }
+    },
+    {
+      "source": "analise_bollinger_secundarios_2026-12-26",
+      "strategy_id": "TV_BOLLINGER_STOP@1",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "865013619a9b752b558f0d2fe1b95b275a56ff89a2801cc7c48122d77bbc5d9e",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "confirmation_filter": false,
+        "body_filter": true,
+        "cooldown_filter": false,
+        "context_period": 20,
+        "confirmations": 1,
+        "cooldown_bars": 0,
+        "min_body_ratio": "0.15"
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 20,
+        "deviations": "2"
+      },
+      "session": {
+        "name": "02 \u2014 Bollinger Bands strategy",
+        "dataset_id": "7613290be87fe0fef668f1f1ff5d4781b9ead37fe0f07c057d618449729ae471",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "39cb616fb49e4c35b960182b62343333"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10121.99331972879",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10121.99331972879",
+        "total_fees": "182.19768144121",
+        "realized_pnl": "121.99331972879",
+        "unrealized_pnl": "0",
+        "return_pct": "1.2199331972879",
+        "buy_fills": 9,
+        "sell_fills": 9,
+        "closed_trades": 9,
+        "win_rate_pct": "44.4444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444",
+        "max_drawdown_pct": "2.29023588218499542138953769551034333294295165876344643079042970682299796497637393530273691878235857960639603671000969324"
+      }
+    },
+    {
+      "source": "analise_bollinger_secundarios_2026-12-26",
+      "strategy_id": "TV_BOLLINGER_STOP@1",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "confirmation_filter": false,
+        "body_filter": true,
+        "cooldown_filter": true,
+        "context_period": 20,
+        "confirmations": 1,
+        "cooldown_bars": 180,
+        "min_body_ratio": "0.15"
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "period": 20,
+        "deviations": "2"
+      },
+      "session": {
+        "name": "02 \u2014 Bollinger Bands strategy",
+        "dataset_id": "7613290be87fe0fef668f1f1ff5d4781b9ead37fe0f07c057d618449729ae471",
+        "visual_dataset_id": null,
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "39cb616fb49e4c35b960182b62343333"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10089.18778816033",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10089.18778816033",
+        "total_fees": "181.59759084967",
+        "realized_pnl": "89.18778816033",
+        "unrealized_pnl": "0",
+        "return_pct": "0.8918778816033",
+        "buy_fills": 9,
+        "sell_fills": 9,
+        "closed_trades": 9,
+        "win_rate_pct": "22.2222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+        "max_drawdown_pct": "2.37803602418182286809954418312654363176024834351529602075727933222918058278616725914777025097211759900099728675234641624"
+      }
+    },
+    {
+      "source": "analise_intervalos_2026-12-26",
+      "strategy_id": "TV_BAR_UP_DOWN@1",
+      "interval": "1m",
+      "config": {
+        "dataset_id": "c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "1m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "confirmation_filter": true,
+        "body_filter": true,
+        "cooldown_filter": true,
+        "context_period": 20,
+        "confirmations": 1,
+        "cooldown_bars": 60,
+        "min_body_ratio": "0.15"
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "slippage_bps": "5",
+        "min_notional": "5",
+        "end_policy": "keep_open",
+        "allocation_pct": "95",
+        "daily_loss_pct": "1"
+      },
+      "session": {
+        "name": "01 - Bar up/down strategy (com secund\u00e1rio)",
+        "dataset_id": "3b1d67fbb8a17e95b78f25b4260d45ef2869b885fc40de1e1096cc943bb87ba1",
+        "visual_dataset_id": "1b1c46a0aa69b3869e9751c3e74563970399ce5d27159b74ac370cc5e97870cd",
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "b66953b1a6b24a13bd9bb796860d465a"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10174.636849074522895",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10174.636849074522895",
+        "total_fees": "57.276974384922105",
+        "realized_pnl": "174.636849074522895",
+        "unrealized_pnl": "0",
+        "return_pct": "1.74636849074522895",
+        "buy_fills": 3,
+        "sell_fills": 3,
+        "closed_trades": 3,
+        "win_rate_pct": "66.6666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "max_drawdown_pct": "0.924122733784072916681750112129754667826103974576539772745026649852135451342918683379920986850949013543527687705132168651"
+      }
+    },
+    {
+      "source": "analise_3m_30m_2026-12-26",
+      "strategy_id": "TV_BAR_UP_DOWN@1",
+      "interval": "3m",
+      "config": {
+        "dataset_id": "local-derived-3m-c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "3m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "confirmation_filter": true,
+        "body_filter": true,
+        "cooldown_filter": true,
+        "context_period": 20,
+        "confirmations": 1,
+        "cooldown_bars": 20,
+        "min_body_ratio": "0.15"
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "slippage_bps": "5",
+        "min_notional": "5",
+        "end_policy": "keep_open",
+        "allocation_pct": "95",
+        "daily_loss_pct": "1"
+      },
+      "session": {
+        "name": "01 - Bar up/down strategy (com secund\u00e1rio)",
+        "dataset_id": "3b1d67fbb8a17e95b78f25b4260d45ef2869b885fc40de1e1096cc943bb87ba1",
+        "visual_dataset_id": "1b1c46a0aa69b3869e9751c3e74563970399ce5d27159b74ac370cc5e97870cd",
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "b66953b1a6b24a13bd9bb796860d465a"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "506.075837103357655",
+        "final_position_qty": "0.156057",
+        "final_position_value": "9588.47916312",
+        "initial_equity": "10000",
+        "final_equity": "10094.555000223357655",
+        "total_fees": "86.605446140817345",
+        "realized_pnl": "120.817515812514645",
+        "unrealized_pnl": "-26.26251558915699",
+        "return_pct": "0.94555000223357655",
+        "buy_fills": 5,
+        "sell_fills": 4,
+        "closed_trades": 4,
+        "win_rate_pct": "50",
+        "max_drawdown_pct": "3.03175745306170034433420698659838893169895104167357549680234936439971270644799736395927525454519154898290090373960587537"
+      }
+    },
+    {
+      "source": "analise_intervalos_2026-12-26",
+      "strategy_id": "TV_BAR_UP_DOWN@1",
+      "interval": "5m",
+      "config": {
+        "dataset_id": "1b1c46a0aa69b3869e9751c3e74563970399ce5d27159b74ac370cc5e97870cd",
+        "interval": "5m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "confirmation_filter": true,
+        "body_filter": true,
+        "cooldown_filter": true,
+        "context_period": 20,
+        "confirmations": 1,
+        "cooldown_bars": 12,
+        "min_body_ratio": "0.25"
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "slippage_bps": "5",
+        "min_notional": "5",
+        "end_policy": "keep_open",
+        "allocation_pct": "95",
+        "daily_loss_pct": "1"
+      },
+      "session": {
+        "name": "01 - Bar up/down strategy (com secund\u00e1rio)",
+        "dataset_id": "3b1d67fbb8a17e95b78f25b4260d45ef2869b885fc40de1e1096cc943bb87ba1",
+        "visual_dataset_id": "1b1c46a0aa69b3869e9751c3e74563970399ce5d27159b74ac370cc5e97870cd",
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "b66953b1a6b24a13bd9bb796860d465a"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10334.27672088777025",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10334.27672088777025",
+        "total_fees": "117.04674143365975",
+        "realized_pnl": "334.27672088777025",
+        "unrealized_pnl": "0",
+        "return_pct": "3.3427672088777025",
+        "buy_fills": 6,
+        "sell_fills": 6,
+        "closed_trades": 6,
+        "win_rate_pct": "50",
+        "max_drawdown_pct": "1.52770986489817604051923067224065900201989632647016179513234299012464872137577996948564187687610034088726461365073808654"
+      }
+    },
+    {
+      "source": "analise_intervalos_2026-12-26",
+      "strategy_id": "TV_BAR_UP_DOWN@1",
+      "interval": "15m",
+      "config": {
+        "dataset_id": "1514a85d7192d8544fbd5aab0aaaf4d690f5167b8cb0791fcce1f6976b3cc646",
+        "interval": "15m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "confirmation_filter": true,
+        "body_filter": true,
+        "cooldown_filter": true,
+        "context_period": 20,
+        "confirmations": 2,
+        "cooldown_bars": 12,
+        "min_body_ratio": "0.15"
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "slippage_bps": "5",
+        "min_notional": "5",
+        "end_policy": "keep_open",
+        "allocation_pct": "95",
+        "daily_loss_pct": "1"
+      },
+      "session": {
+        "name": "01 - Bar up/down strategy (com secund\u00e1rio)",
+        "dataset_id": "3b1d67fbb8a17e95b78f25b4260d45ef2869b885fc40de1e1096cc943bb87ba1",
+        "visual_dataset_id": "1b1c46a0aa69b3869e9751c3e74563970399ce5d27159b74ac370cc5e97870cd",
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "b66953b1a6b24a13bd9bb796860d465a"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10093.17902840942185",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10093.17902840942185",
+        "total_fees": "37.85541186668815",
+        "realized_pnl": "93.17902840942185",
+        "unrealized_pnl": "0",
+        "return_pct": "0.9317902840942185",
+        "buy_fills": 2,
+        "sell_fills": 2,
+        "closed_trades": 2,
+        "win_rate_pct": "50",
+        "max_drawdown_pct": "2.1747423660774179"
+      }
+    },
+    {
+      "source": "analise_3m_30m_2026-12-26",
+      "strategy_id": "TV_BAR_UP_DOWN@1",
+      "interval": "30m",
+      "config": {
+        "dataset_id": "local-derived-30m-c4a75500b29c1642e99069b3f331894ce893ecf50e371b390581ab877657b03c",
+        "interval": "30m",
+        "warmup_basis": "primary",
+        "trend_filter": false,
+        "confirmation_filter": true,
+        "body_filter": true,
+        "cooldown_filter": true,
+        "context_period": 20,
+        "confirmations": 1,
+        "cooldown_bars": 12,
+        "min_body_ratio": "0.15"
+      },
+      "parameters": {
+        "warmup_bars": 240,
+        "slippage_bps": "5",
+        "min_notional": "5",
+        "end_policy": "keep_open",
+        "allocation_pct": "95",
+        "daily_loss_pct": "1"
+      },
+      "session": {
+        "name": "01 - Bar up/down strategy (com secund\u00e1rio)",
+        "dataset_id": "3b1d67fbb8a17e95b78f25b4260d45ef2869b885fc40de1e1096cc943bb87ba1",
+        "visual_dataset_id": "1b1c46a0aa69b3869e9751c3e74563970399ce5d27159b74ac370cc5e97870cd",
+        "initial_cash": "10000",
+        "fee_rate": "0.001",
+        "id": "b66953b1a6b24a13bd9bb796860d465a"
+      },
+      "quantity_step": "0.000001",
+      "old_summary": {
+        "initial_cash": "10000",
+        "final_cash": "10195.45636041723265",
+        "final_position_qty": "0",
+        "final_position_value": "0",
+        "initial_equity": "10000",
+        "final_equity": "10195.45636041723265",
+        "total_fees": "57.48867630693735",
+        "realized_pnl": "195.45636041723265",
+        "unrealized_pnl": "0",
+        "return_pct": "1.9545636041723265",
+        "buy_fills": 3,
+        "sell_fills": 3,
+        "closed_trades": 3,
+        "win_rate_pct": "33.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "max_drawdown_pct": "0.906619002026371400636864437445409014529043726845668032061685051520373538457113952529636720209012677306164696536933877845"
+      }
+    }
+  ],
+  "cost_stress": [
+    {
+      "name": "additional_5bps",
+      "additional_slippage_bps": "5",
+      "fee_multiplier": 1
+    },
+    {
+      "name": "additional_10bps",
+      "additional_slippage_bps": "10",
+      "fee_multiplier": 1
+    },
+    {
+      "name": "additional_10bps_double_fee",
+      "additional_slippage_bps": "10",
+      "fee_multiplier": 2
+    }
+  ],
+  "data_requirements": [
+    "Closed contiguous 1m bars covering warmup and validation",
+    "Separately acquired 1h bars reconciled with 1m OHLC and base volume",
+    "Full holdout published without retuning or choosing parameters from its returns"
+  ],
+  "decision_rule": "Descriptive evaluation only; no automatic parameter change or live trading approval",
+  "no_orders_or_automation": true
+}

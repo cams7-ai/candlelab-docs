@@ -1,0 +1,11 @@
+{
+  "api_directed_tests_passed": 707,
+  "web_passed": 863,
+  "web_skipped": 2,
+  "web_failed": 0,
+  "replay_comparisons": 44,
+  "default_contract": "SECONDARY_SIGNALS@4",
+  "fast_contract": "SECONDARY_SIGNALS@5",
+  "fast_default": false,
+  "build": "passed"
+}
